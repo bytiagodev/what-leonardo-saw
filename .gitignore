@@ -1,0 +1,14 @@
+node_modules/
+dist/
+test-results/
+playwright-report/
+*.local
+.DS_Store
+__pycache__/
+.venv/
+# Full-resolution scans and recordings stay out of git
+originals/
+**/*.webm
+**/*.mp4
+
+CLAUDE.md
