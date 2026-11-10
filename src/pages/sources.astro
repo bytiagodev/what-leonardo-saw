@@ -1,0 +1,75 @@
+---
+import Base from '../layouts/Base.astro';
+import Cite from '../components/Cite.astro';
+import { chapters } from '../data/chapters.js';
+import { images } from '../data/images.js';
+
+const plain = (html) => html.replace(/<[^>]+>/g, '');
+
+function claims(chapter) {
+  const out = [];
+  if (chapter.answerCite.length) out.push({ text: chapter.answer, cite: chapter.answerCite });
+  const add = (b) => {
+    if (b.table) b.table.rows.forEach((r) => r.cite.length && out.push({ text: plain(r.cells.join('. ')), cite: r.cite }));
+    else if (b.riddles) b.riddles.forEach((r) => out.push({ text: `${r.q} ${r.a}`, cite: r.cite }));
+    else if (b.cite?.length) out.push({ text: plain(b.quote ?? b.p), cite: b.cite });
+  };
+  chapter.evidence.forEach(add);
+  add(chapter.act.block);
+  if (chapter.act.end) add(chapter.act.end);
+  return out;
+}
+
+const legends = chapters.flatMap((c) => c.evidence.filter((b) => b.legend));
+---
+<Base title="Sources | Dimmi" description="Every claim, quotation and image on this site, with its source and licence.">
+  <h1>Sources</h1>
+  <p>His words are from Jean Paul Richter's translation, The Notebooks of Leonardo da Vinci, cited by paragraph number.</p>
+
+  <h2>The opening</h2>
+  <ul>
+    <li>Tell me if anything was ever done. <Cite cite={['R1365']} /></li>
+    <li>He wrote that again and again, often just to try out a pen. <Cite cite={['wikiquote']} /></li>
+    <li>The word Dimmi on Codex Atlanticus f. 71r. <Cite cite={['lessico']} /></li>
+  </ul>
+
+  {chapters.map((c) => (
+    <section>
+      <h2>{c.number}. {c.question}</h2>
+      <ul>
+        {claims(c).map((claim) => <li>{claim.text} <Cite cite={claim.cite} /></li>)}
+      </ul>
+    </section>
+  ))}
+
+  <h2>Legends</h2>
+  <p>Stories told on this site only as legends:</p>
+  <ul>
+    {legends.map((b) => <li>{plain(b.p)} <Cite cite={b.cite} /></li>)}
+  </ul>
+
+  <h2>Images</h2>
+  <p>All images are from Wikimedia Commons. All are his own work, or in one case a printed facsimile of it.</p>
+  <table>
+    <thead>
+      <tr><th scope="col">Image</th><th scope="col">Used in</th><th scope="col">Held by</th><th scope="col">Licence tag</th></tr>
+    </thead>
+    <tbody>
+      {images.map((img) => (
+        <tr>
+          <td><a href={img.page}>{img.title}</a></td>
+          <td>{img.usedIn}</td>
+          <td>{img.holder ?? 'To be confirmed'}</td>
+          <td>{img.licenceTags.join(', ')}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+
+  <h2>What was left out, and why</h2>
+  <ul>
+    <li>A bobbin winder and a rolling mill credited to him: the only source lists them with no citation.</li>
+    <li>The Turin red chalk portrait, often called his self-portrait: not used.</li>
+    <li>What the 2014 heart study actually found: its text could not be opened, so only its title appears.</li>
+  </ul>
+</Base>

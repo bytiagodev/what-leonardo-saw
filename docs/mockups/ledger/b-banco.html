@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ledger mock-up B: Banco di prova</title>
+<style>
+@font-face { font-family: Plex; src: url(fonts/ibm-plex-sans-latin-400-normal.woff2); }
+@font-face { font-family: Mono; src: url(fonts/ibm-plex-mono-latin-400-normal.woff2); }
+@font-face { font-family: Mono; font-weight: 500; src: url(fonts/ibm-plex-mono-latin-500-normal.woff2); }
+:root { --bg: #131517; --line: #33383c; --fg: #ece9e2; --dim: #9aa0a4; --mark: #e8b44a; --off: #e0705a; }
+* { box-sizing: border-box; margin: 0; }
+body { background: var(--bg); color: var(--fg); font: 17px/1.5 Plex, sans-serif; padding: 44px 48px; }
+.page { display: grid; grid-template-columns: 280px minmax(0, 1fr) 340px; gap: 44px; max-width: 1344px; margin: auto; }
+.mono, h2, .label, .tape { font-family: Mono, monospace; }
+.label { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--dim); }
+h1 { font: 400 27px/1.22 Plex, sans-serif; margin: 12px 0 20px; }
+.answer { color: #c9c8c2; font-size: 16.5px; }
+.bench { position: relative; padding: 18px; }
+.bench img { width: 100%; max-width: 700px; display: block; margin: auto; }
+.bench::before, .bench::after, .bench i::before, .bench i::after { content: ""; position: absolute; width: 18px; height: 18px; border: 0 solid var(--mark); }
+.bench::before { top: 0; left: 0; border-width: 1px 0 0 1px; }
+.bench::after { top: 0; right: 0; border-width: 1px 1px 0 0; }
+.bench i::before { bottom: 0; left: 0; border-width: 0 0 1px 1px; }
+.bench i::after { bottom: 0; right: 0; border-width: 0 1px 1px 0; }
+.spec { display: flex; justify-content: space-between; margin-top: 10px; }
+.read h2 { font-size: 13px; font-weight: 400; letter-spacing: .08em; color: var(--dim); text-transform: uppercase; }
+h3 { font: 400 34px/1.1 Plex, sans-serif; margin: 6px 0 22px; }
+.bets { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--line); font: 13px/1.2 Mono, monospace; }
+.bets span { padding: 11px 6px; text-align: center; border-left: 1px solid var(--line); color: var(--dim); }
+.bets span:first-child { border-left: 0; }
+.bets small { display: block; font-size: 11px; margin-top: 6px; letter-spacing: .06em; text-transform: uppercase; }
+.bets span { display: flex; flex-direction: column; justify-content: space-between; }
+.bets .you { box-shadow: inset 0 0 0 1px var(--off); color: var(--off); }
+.bets .real { background: var(--mark); color: var(--bg); font-weight: 500; }
+.result { margin: 22px 0 24px; }
+.result b { font-weight: 400; display: block; color: var(--mark); font-size: 22px; line-height: 1.25; margin-bottom: 6px; }
+.q { border-top: 1px solid var(--line); padding-top: 16px; }
+.q p:last-child { font-size: 20px; line-height: 1.28; margin-top: 8px; }
+.tape { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(6, 1fr); border-top: 1px solid var(--line); font-size: 13px; line-height: 1.45; }
+.tape div { padding: 14px 12px 0 12px; border-left: 1px solid var(--line); min-height: 104px; }
+.tape div:first-child { border-left: 0; padding-left: 0; }
+.tape strong { font-weight: 500; display: block; margin-bottom: 8px; }
+.tape em { font-style: normal; color: var(--dim); display: block; }
+.tape .none { color: var(--mark); }
+.tape .now { background: #1e2225; padding-left: 12px; }
+.tape .wait { color: #6f767b; }
+@media (max-width: 760px) {
+  body { padding: 28px 16px; }
+  .page { grid-template-columns: 1fr; gap: 28px; }
+  .tape { grid-template-columns: 1fr 1fr; }
+  .tape div, .tape div:first-child { padding: 10px 0 12px 10px; border-left: 1px solid var(--line); border-bottom: 1px solid var(--line); min-height: 0; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <aside>
+    <p class="label">Question 02 / 06</p>
+    <h1>Did his inventions help build the things we use today?</h1>
+    <p class="answer">Mostly no. His notebooks were scattered after 1570, his anatomy wasn't published until 1680, and helicopters and parachutes were invented again by people who had never seen his pages. His lasting mark was on painting.</p>
+  </aside>
+  <section>
+    <div class="bench"><i></i><img src="img/aerial-screw.jpg" alt="Leonardo's pen drawing of a helical screw on a round platform."></div>
+    <div class="spec label"><span>His drawing</span><span>Wikimedia Commons, PD-Art</span></div>
+  </section>
+  <section class="read">
+    <h2>Test 4 of 6</h2>
+    <h3>Aerial screw</h3>
+    <div class="bets"><span class="you">Works as drawn<small>Your bet</small></span><span>Partly<small>&nbsp;</small></span><span class="real">Not at all<small>Result</small></span></div>
+    <div class="result"><b>No, as man-powered.</b><p>The craft would spin against its rotor. A 2022 test found it lifts as a drone rotor.</p></div>
+    <div class="q"><p class="label">Did anyone who came later learn it from him?</p><p>Same principle as Sikorsky's, reached independently.</p></div>
+  </section>
+  <section class="tape" aria-label="The ledger so far">
+    <div><strong>01 Parachute</strong><em>Yes</em><em class="none">None known</em></div>
+    <div><strong>02 Golden Horn bridge</strong><em>Yes</em><em class="none">None known</em></div>
+    <div><strong>03 Breathing gear</strong><em>Partly</em><em class="none">None known</em></div>
+    <div class="now"><strong>04 Aerial screw</strong><em>No, as man-powered</em><em class="none">Reached independently</em></div>
+    <div class="wait"><strong>05 Armoured vehicle</strong></div>
+    <div class="wait"><strong>06 Giant crossbow</strong></div>
+  </section>
+</div>
+</body>
+</html>

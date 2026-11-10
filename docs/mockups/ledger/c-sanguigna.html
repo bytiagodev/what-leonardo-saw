@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ledger mock-up C: Sanguigna</title>
+<style>
+@font-face { font-family: Shoulders; font-weight: 800; src: url(fonts/big-shoulders-display-latin-800-normal.woff2); }
+@font-face { font-family: SourceSerif; src: url(fonts/source-serif-4-latin-400-normal.woff2); }
+@font-face { font-family: SourceSerif; font-style: italic; src: url(fonts/source-serif-4-latin-400-italic.woff2); }
+:root { --chalk: #a23a24; --deep: #7e2a18; --cream: #f7ecdb; --faint: #e7bfa8; }
+* { box-sizing: border-box; margin: 0; }
+body { background: var(--chalk); color: var(--cream); font: 18px/1.45 SourceSerif, serif; padding: 44px 56px; }
+.page { display: grid; grid-template-columns: 290px minmax(0, 1fr); gap: 64px; max-width: 1328px; margin: auto; }
+.chapter, .count, .ask, .bet { font-family: Shoulders, sans-serif; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; }
+.chapter { font-size: 22px; color: var(--faint); }
+h1 { font: italic 400 31px/1.16 SourceSerif, serif; margin: 12px 0 20px; }
+.answer { font-size: 17.5px; }
+.board { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 40px; }
+.count { font-size: 22px; display: flex; justify-content: space-between; grid-column: 1 / -1; border-bottom: 2px solid var(--cream); padding-bottom: 6px; }
+.big { font: 800 196px/.82 Shoulders, sans-serif; text-transform: uppercase; }
+h2 { font: 800 50px/1 Shoulders, sans-serif; text-transform: uppercase; margin-bottom: 18px; }
+.sub { font: 800 36px/1 Shoulders, sans-serif; text-transform: uppercase; margin: 12px 0 18px; }
+.bet { font-size: 20px; color: var(--faint); margin-bottom: 14px; }
+figure img { width: 100%; max-width: 620px; display: block; }
+figcaption { font-size: 14px; margin-top: 8px; color: var(--faint); }
+.ask { font-size: 22px; color: var(--faint); border-top: 2px solid var(--cream); padding-top: 14px; grid-column: 1 / -1; }
+.echo { grid-column: 1 / -1; font: 800 58px/.98 Shoulders, sans-serif; text-transform: uppercase; margin-top: -26px; }
+.echo span { display: block; color: var(--faint); }
+.echo b { font-weight: 800; color: var(--cream); display: block; font-size: 58px; }
+@media (max-width: 760px) {
+  body { padding: 28px 16px; font-size: 17px; }
+  .page, .board { grid-template-columns: 1fr; gap: 26px; }
+  .count { font-size: 18px; white-space: nowrap; }
+  .big { font-size: 128px; }
+  .echo, .echo b { font-size: 40px; margin-top: 0; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <aside>
+    <p class="chapter">Question 2</p>
+    <h1>Did his inventions help build the things we use today?</h1>
+    <p class="answer">Mostly no. His notebooks were scattered after 1570, his anatomy wasn't published until 1680, and helicopters and parachutes were invented again by people who had never seen his pages. His lasting mark was on painting.</p>
+  </aside>
+  <main class="board">
+    <p class="count"><span>The ledger, machine 4 of 6</span><span>Called 2 of 4</span></p>
+    <figure>
+      <img src="img/aerial-screw.jpg" alt="Leonardo's pen drawing of a helical screw on a round platform.">
+      <figcaption>His drawing. Wikimedia Commons, PD-Art.</figcaption>
+    </figure>
+    <div>
+      <h2>Aerial screw</h2>
+      <p class="bet">You bet: works as drawn</p>
+      <p class="big">No</p>
+      <p class="sub">as man-powered</p>
+      <p>The craft would spin against its rotor. A 2022 test found it lifts as a drone rotor.</p>
+    </div>
+    <p class="ask">Did anyone who came later learn it from him?</p>
+    <p class="echo"><span>Parachute: none known</span><span>Golden Horn bridge: none known</span><span>Breathing gear: none known</span><b>Aerial screw: reached independently</b></p>
+  </main>
+</div>
+</body>
+</html>

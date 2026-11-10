@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ledger mock-up A: Registro</title>
+<style>
+@font-face { font-family: Garamond; src: url(fonts/eb-garamond-latin-400-normal.woff2); }
+@font-face { font-family: Garamond; font-style: italic; src: url(fonts/eb-garamond-latin-400-italic.woff2); }
+@font-face { font-family: Garamond; font-weight: 500; src: url(fonts/eb-garamond-latin-500-normal.woff2); }
+:root { --paper: #f8f5ee; --ink: #231f1a; --soft: #6d665a; --red: #b23a2a; --rule: #d4cec0; }
+* { box-sizing: border-box; margin: 0; }
+body { background: var(--paper); color: var(--ink); font: 19px/1.42 Garamond, serif; font-feature-settings: "onum"; padding: 56px 64px; }
+.page { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 72px; max-width: 1312px; margin: auto; }
+.chapter { font-size: 15px; letter-spacing: .14em; text-transform: uppercase; color: var(--red); }
+h1 { font: 400 34px/1.14 Garamond, serif; margin: 12px 0 22px; }
+.answer { font-size: 20px; }
+.head { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 2px solid var(--ink); padding-bottom: 8px; }
+.head h2 { font: italic 400 30px Garamond, serif; }
+.sum { font-size: 18px; }
+.sum b { font-weight: 500; border-bottom: 3px double var(--red); padding: 0 2px; }
+.row, .cols { display: grid; grid-template-columns: minmax(0, 2.2fr) 1.1fr 1.1fr 1.7fr; }
+.cols { font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--soft); }
+.cols > *, .row > * { padding: 9px 14px; border-left: 1px solid var(--red); }
+.cols > :first-child, .row > :first-child { border-left: 0; padding-left: 0; }
+.row { border-bottom: 1px solid var(--rule); align-items: stretch; }
+.row > * { display: flex; align-items: center; }
+.machine { display: flex; gap: 14px; align-items: center; }
+.machine img { width: 46px; height: 46px; object-fit: cover; display: block; }
+.miss { color: var(--red); text-decoration: line-through; text-decoration-thickness: 1px; }
+.empty { color: var(--soft); }
+.open { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 36px; padding: 26px 0 28px; border-bottom: 2px solid var(--ink); }
+.open figure img { width: 100%; max-width: 620px; display: block; box-shadow: 0 1px 2px rgba(40,30,10,.25); }
+figcaption { font-size: 15px; color: var(--soft); margin-top: 8px; }
+.num { color: var(--red); font-size: 15px; letter-spacing: .12em; text-transform: uppercase; }
+h3 { font: 400 36px/1.1 Garamond, serif; margin: 2px 0 16px; }
+.verdict { font: italic 400 25px/1.2 Garamond, serif; color: var(--red); margin-bottom: 8px; }
+.you { font-size: 17px; color: var(--soft); margin-bottom: 4px; }
+.ask { font-style: italic; border-top: 1px solid var(--rule); margin-top: 18px; padding-top: 14px; }
+.reply { font-weight: 500; font-size: 22px; line-height: 1.2; margin-top: 4px; }
+@media (max-width: 760px) {
+  body { padding: 28px 16px; font-size: 18px; }
+  .page { grid-template-columns: 1fr; gap: 34px; }
+  .row, .cols { grid-template-columns: minmax(0, 1.6fr) 1fr 1.25fr; font-size: 16px; }
+  .cols { font-size: 11px; }
+  .cols > *, .row > * { padding: 8px; }
+  .cols > :nth-child(2), .row > :nth-child(2) { display: none; }
+  .machine img { display: none; }
+  .open { grid-template-columns: 1fr; gap: 16px; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <aside>
+    <p class="chapter">Question 2</p>
+    <h1>Did his inventions help build the things we use today?</h1>
+    <p class="answer">Mostly no. His notebooks were scattered after 1570, his anatomy wasn't published until 1680, and helicopters and parachutes were invented again by people who had never seen his pages. His lasting mark was on painting.</p>
+  </aside>
+  <main>
+    <div class="head"><h2>The ledger</h2><p class="sum">Called so far: <b>2 of 4</b></p></div>
+    <div class="cols"><span>Machine</span><span>Your bet</span><span>As drawn</span><span>Learned from him?</span></div>
+    <div class="row"><div class="machine"><img src="img/thumb-parachute.jpg" alt=""><span>Parachute</span></div><div>Works as drawn</div><div>Yes</div><div>None known</div></div>
+    <div class="row"><div class="machine"><img src="img/thumb-bridge.jpg" alt=""><span>Golden Horn bridge</span></div><div class="miss">Not at all</div><div>Yes</div><div>None known</div></div>
+    <div class="row"><div class="machine"><img src="img/thumb-diving.jpg" alt=""><span>Breathing gear</span></div><div>Partly</div><div>Partly</div><div>None known</div></div>
+    <div class="open">
+      <figure>
+        <img src="img/aerial-screw.jpg" alt="Leonardo's pen drawing of a helical screw on a round platform.">
+        <figcaption>His drawing. Wikimedia Commons, PD-Art.</figcaption>
+      </figure>
+      <div>
+        <p class="num">Machine 4 of 6</p>
+        <h3>Aerial screw</h3>
+        <p class="you">You bet: <span class="miss">works as drawn</span></p>
+        <p class="verdict">No, as man-powered.</p>
+        <p>The craft would spin against its rotor. A 2022 test found it lifts as a drone rotor.</p>
+        <p class="ask">Did anyone who came later learn it from him?</p>
+        <p class="reply">Same principle as Sikorsky's, reached independently.</p>
+      </div>
+    </div>
+    <div class="row"><div class="machine"><span>Armoured vehicle</span></div><div class="empty">·</div><div class="empty">·</div><div class="empty">·</div></div>
+    <div class="row"><div class="machine"><span>Giant crossbow</span></div><div class="empty">·</div><div class="empty">·</div><div class="empty">·</div></div>
+  </main>
+</div>
+</body>
+</html>

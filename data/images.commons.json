@@ -1,0 +1,772 @@
+[
+  {
+    "id": "aortic-valve",
+    "title": "The aortic valve, RCIN 919082",
+    "usedIn": "Chapter 1",
+    "file": "Leonardo da Vinci - RCIN 919082, The aortic valve c.1512-13.jpg",
+    "expected": [
+      1253,
+      1698
+    ],
+    "holder": "Royal Collection",
+    "status": "ok",
+    "pixels": [
+      1253,
+      1698
+    ],
+    "sizeMatches": true,
+    "mime": "image/jpeg",
+    "bytes": 788115,
+    "sha1": "6487efebace70b76c32bf91dec9b9a47c4d3e7e8",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/5/51/Leonardo_da_Vinci_-_RCIN_919082%2C_The_aortic_valve_c.1512-13.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "page": "https://commons.wikimedia.org/wiki/File:Leonardo_da_Vinci_-_RCIN_919082,_The_aortic_valve_c.1512-13.jpg",
+    "licenceTags": [
+      "PD-Art|PD-old"
+    ],
+    "licenceShort": "Public domain",
+    "licenceCode": "pd",
+    "nonPublicDomainTag": false,
+    "categories": "Uploaded with pattypan|Artworks without Wikidata item|PD-Art (PD-old)|CC-PD-Mark|PD-Art missing SDC copyright status|PD-old missing SDC copyright status|Drawings by Leonardo da Vinci in the Royal Collection of the United Kingdom|Creator Leonardo da Vinci missing SDC depicts",
+    "artist": "Leonardo da Vinci",
+    "credit": "https://www.rct.uk/collection/",
+    "objectDescription": ""
+  },
+  {
+    "id": "parachute",
+    "title": "Parachute, Codex Atlanticus f. 1058v",
+    "usedIn": "Chapter 2",
+    "file": "Leonardo da Vinci - Ambrosiana-Codice-Atlantico-Codex-Atlanticus-f-1058-verso.jpg",
+    "expected": [
+      2000,
+      2687
+    ],
+    "holder": "Biblioteca Ambrosiana",
+    "status": "ok",
+    "pixels": [
+      2000,
+      2687
+    ],
+    "sizeMatches": true,
+    "mime": "image/jpeg",
+    "bytes": 290427,
+    "sha1": "311cf989b0e701bdc856b06f582254a27c2fb273",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/8/8b/Leonardo_da_Vinci_-_Ambrosiana-Codice-Atlantico-Codex-Atlanticus-f-1058-verso.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "page": "https://commons.wikimedia.org/wiki/File:Leonardo_da_Vinci_-_Ambrosiana-Codice-Atlantico-Codex-Atlanticus-f-1058-verso.jpg",
+    "licenceTags": [
+      "PD-Art|PD-old"
+    ],
+    "licenceShort": "Public domain",
+    "licenceCode": "pd",
+    "nonPublicDomainTag": false,
+    "categories": "Codex Atlanticus|Uploaded with pattypan|Artworks without Wikidata item|PD-Art (PD-old)|CC-PD-Mark|PD-Art missing SDC copyright status|PD-old missing SDC copyright status|Creator Leonardo da Vinci missing SDC depicts",
+    "artist": "Leonardo da Vinci",
+    "credit": "https://www.ambrosiana.it/en/discover/collection/?filter_by=autore&amp;term=da-vinci-en",
+    "objectDescription": ""
+  },
+  {
+    "id": "golden-horn-bridge",
+    "title": "Golden Horn bridge, Manuscript L ff. 65v-66r",
+    "usedIn": "Chapter 2",
+    "file": "Leonardo Bridge.jpg",
+    "expected": [
+      786,
+      534
+    ],
+    "holder": "Institut de France",
+    "status": "ok",
+    "pixels": [
+      786,
+      534
+    ],
+    "sizeMatches": true,
+    "mime": "image/jpeg",
+    "bytes": 73812,
+    "sha1": "54e22ab3d77021c2142973125878a103f17521f8",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/9/99/Leonardo_Bridge.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "page": "https://commons.wikimedia.org/wiki/File:Leonardo_Bridge.jpg",
+    "licenceTags": [
+      "PD-Art|PD-old-auto-expired|deathyear=1519"
+    ],
+    "licenceShort": "Public domain",
+    "licenceCode": "pd",
+    "nonPublicDomainTag": false,
+    "categories": "Paris Manuscript L|Golden Horn|PD-old-100-expired|PD-Art (PD-old-auto-expired)|CC-PD-Mark|Creator Leonardo da Vinci missing SDC depicts|Mirror writings by Leonardo da Vinci|Diagrams of Leonardo bridges",
+    "artist": "Leonardo da Vinci",
+    "credit": "Leonardo da Vinci works",
+    "objectDescription": "Golden Horn Bridge designed by Leonardo da Vinci in 1502. Paris Manuscript L, Folio 65v and 66r"
+  },
+  {
+    "id": "diving-gear",
+    "title": "Diving gear, breathing tube on a float, Codex Atlanticus f. 1069r",
+    "usedIn": "Chapter 2",
+    "file": "Codex Atlanticus f1069 recto.png",
+    "expected": [
+      4960,
+      3560
+    ],
+    "holder": "Biblioteca Ambrosiana",
+    "status": "ok",
+    "pixels": [
+      4960,
+      3560
+    ],
+    "sizeMatches": true,
+    "mime": "image/png",
+    "bytes": 38365061,
+    "sha1": "18a012c645755f4be81b28d9224187b4cf1b1625",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/7/7e/Codex_Atlanticus_f1069_recto.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "page": "https://commons.wikimedia.org/wiki/File:Codex_Atlanticus_f1069_recto.png",
+    "licenceTags": [
+      "PD-Art|PD-old-100-1923"
+    ],
+    "licenceShort": "Public domain",
+    "licenceCode": "pd",
+    "nonPublicDomainTag": false,
+    "categories": "Artworks without Wikidata item|PD-old-100-expired|PD-Art (PD-old-100-expired)|Artworks with known accession number|Pages with complex technique templates|CC-PD-Mark|Autographs of Leonardo da Vinci|Codex Atlanticus (F1069)",
+    "artist": "Leonardo da Vinci",
+    "credit": "https://www.ambrosiana.it/en/opere/atlantic-codex-codex-atlanticus-f-1069-recto/",
+    "objectDescription": "Left: A device for breathing under water; machines that raise and pump water; At the top right: two devices intended to draw the water of a river; On the left below: a bucket with a siphon."
+  },
+  {
+    "id": "aerial-screw",
+    "title": "Aerial screw",
+    "usedIn": "Chapter 2",
+    "file": "Leonardo da Vinci helicopter.jpg",
+    "expected": [
+      700,
+      548
+    ],
+    "holder": null,
+    "status": "ok",
+    "pixels": [
+      700,
+      548
+    ],
+    "sizeMatches": true,
+    "mime": "image/jpeg",
+    "bytes": 322041,
+    "sha1": "923cce93238e40130326afeb3a1bcc1835be570c",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/3/37/Leonardo_da_Vinci_helicopter.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "page": "https://commons.wikimedia.org/wiki/File:Leonardo_da_Vinci_helicopter.jpg",
+    "licenceTags": [
+      "PD-Art|PD-old-100-expired"
+    ],
+    "licenceShort": "Public domain",
+    "licenceCode": "pd",
+    "nonPublicDomainTag": false,
+    "categories": "Aerial screw by Leonardo da Vinci|Vector version available|PD-old-100-expired|PD-Art (PD-old-100-expired)|CC-PD-Mark|PD-Art missing SDC copyright status|PD-old missing SDC copyright status",
+    "artist": "Leonardo da Vinci",
+    "credit": "ausschnitt aus http://commons.wikimedia.org/wiki/Image:Leonardo_da_Vinci_helicopter_and_lifting_wing.jpg",
+    "objectDescription": "Leonardo da Vinci: Entwurf eines Helikopters",
+    "holderNote": "To confirm. The parent Commons file says British Museum, London, with no source."
+  },
+  {
+    "id": "armoured-vehicle",
+    "title": "Armoured vehicle",
+    "usedIn": "Chapter 2",
+    "file": "Leonardo da Vinci - 1860,0616.99, Studies of military tank-like machines.jpg",
+    "expected": [
+      2500,
+      1794
+    ],
+    "holder": "British Museum",
+    "status": "ok",
+    "pixels": [
+      2500,
+      1794
+    ],
+    "sizeMatches": true,
+    "mime": "image/jpeg",
+    "bytes": 548796,
+    "sha1": "df28c1ff089e9188cc9053627341c25916ea2e56",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/1/16/Leonardo_da_Vinci_-_1860%2C0616.99%2C_Studies_of_military_tank-like_machines.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "page": "https://commons.wikimedia.org/wiki/File:Leonardo_da_Vinci_-_1860,0616.99,_Studies_of_military_tank-like_machines.jpg",
+    "licenceTags": [
+      "PD-Art|PD-old"
+    ],
+    "licenceShort": "Public domain",
+    "licenceCode": "pd",
+    "nonPublicDomainTag": false,
+    "categories": "Uploaded with pattypan|Artworks without Wikidata item|PD-Art (PD-old)|Images with extracted images|CC-PD-Mark|Creator Leonardo da Vinci missing SDC depicts|Studies of military tank-like machines (1860,0616.99)",
+    "artist": "Leonardo da Vinci",
+    "credit": "https://www.britishmuseum.org/collection/term/BIOG35533",
+    "objectDescription": ""
+  },
+  {
+    "id": "giant-crossbow",
+    "title": "Giant crossbow, 1894 printed facsimile",
+    "usedIn": "Chapter 2",
+    "file": "Reproduction of page from notebook of Leonardo da Vinci showing giant crossbow LCCN2006681087.jpg",
+    "expected": [
+      3287,
+      4096
+    ],
+    "holder": "Biblioteca Ambrosiana",
+    "status": "ok",
+    "pixels": [
+      3287,
+      4096
+    ],
+    "sizeMatches": true,
+    "mime": "image/jpeg",
+    "bytes": 2064961,
+    "sha1": "92b5e494cce0bcb9eee3ddfa22217903d146a867",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/4/45/Reproduction_of_page_from_notebook_of_Leonardo_da_Vinci_showing_giant_crossbow_LCCN2006681087.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "page": "https://commons.wikimedia.org/wiki/File:Reproduction_of_page_from_notebook_of_Leonardo_da_Vinci_showing_giant_crossbow_LCCN2006681087.jpg",
+    "licenceTags": [
+      "PD-old-70-1923"
+    ],
+    "licenceShort": "Public domain",
+    "licenceCode": "pd",
+    "nonPublicDomainTag": false,
+    "categories": "Images from the Library of Congress|PD-old-70-expired|Images uploaded by Fæ|CC-PD-Mark|Miscellaneous Items in High Demand, PPOC, Library of Congress|Media from Library of Congress to categorize|PD-old missing SDC copyright status",
+    "artist": "Leonardo, da Vinci, 1452-1519.",
+    "credit": "Library of Congress Catalog: https://lccn.loc.gov/2006681087 Image download: https://cdn.loc.gov/service/pnp/cph/3c10000/3c10000/3c10300/3c10329v.jpg Original url: https://www.loc.gov/pictures/item/2006681087/",
+    "objectDescription": "Title: Reproduction of page from notebook of Leonardo da Vinci showing giant crossbow Abstract/medium: 1 photomechanical print."
+  },
+  {
+    "id": "shoulder-neck",
+    "title": "Shoulder and neck",
+    "usedIn": "Chapter 3",
+    "file": "Leonardo da Vinci - Superficial anatomy of the shoulder and neck (recto) - Google Art Project.jpg",
+    "expected": [
+      3951,
+      5671
+    ],
+    "holder": "Royal Collection",
+    "status": "ok",
+    "pixels": [
+      3951,
+      5671
+    ],
+    "sizeMatches": true,
+    "mime": "image/jpeg",
+    "bytes": 7005005,
+    "sha1": "8a4b0cdcef004bf38433a0be581cf5151a199377",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/3/35/Leonardo_da_Vinci_-_Superficial_anatomy_of_the_shoulder_and_neck_%28recto%29_-_Google_Art_Project.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "page": "https://commons.wikimedia.org/wiki/File:Leonardo_da_Vinci_-_Superficial_anatomy_of_the_shoulder_and_neck_(recto)_-_Google_Art_Project.jpg",
+    "licenceTags": [
+      "PD-Art|PD-old-100-1923|deathyear=1519"
+    ],
+    "licenceShort": "Public domain",
+    "licenceCode": "pd",
+    "nonPublicDomainTag": false,
+    "categories": "Pectoralis major muscle|Sternocleidomastoid muscles|Deltoid muscle|Artworks without Wikidata item|PD-old-100-expired|PD-Art (PD-old-100-expired)|Artworks with known accession number|CC-PD-Mark|Google Art Project works in The Royal Collection of the United Kingdom|Human clavicle|Files from Google Arts & Culture|Creator Leonardo da Vinci missing SDC depicts|The superficial anatomy of the shoulder and neck (RCIN 919003)|Google Art Project works by Leonardo da Vinci",
+    "artist": "Leonardo da Vinci",
+    "credit": "oAG1jpfKAZFzWQ at Google Cultural Institute maximum zoom level",
+    "objectDescription": ""
+  },
+  {
+    "id": "foetus",
+    "title": "Foetus, RCIN 919102",
+    "usedIn": "Chapter 3",
+    "file": "Leonardo da Vinci - Studies of the foetus in the womb.jpg",
+    "expected": [
+      2289,
+      3136
+    ],
+    "holder": "Royal Collection",
+    "status": "ok",
+    "pixels": [
+      2289,
+      3136
+    ],
+    "sizeMatches": true,
+    "mime": "image/jpeg",
+    "bytes": 5851568,
+    "sha1": "0f3dfafd80e321ab85aaac717f945077422e1574",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/6/63/Leonardo_da_Vinci_-_Studies_of_the_foetus_in_the_womb.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "page": "https://commons.wikimedia.org/wiki/File:Leonardo_da_Vinci_-_Studies_of_the_foetus_in_the_womb.jpg",
+    "licenceTags": [
+      "PD-Art|PD-old-auto-expired|deathyear=1519"
+    ],
+    "licenceShort": "Public domain",
+    "licenceCode": "pd",
+    "nonPublicDomainTag": false,
+    "categories": "Files with no machine-readable source|The fetus in the womb (RCIN 919102)|PD-old-100-expired|Featured pictures on Wikipedia, English|PD-Art (PD-old-auto-expired)|Images without source|Featured pictures on Wikipedia, Persian|CC-PD-Mark|PD-Art missing SDC copyright status|PD-old missing SDC copyright status|Files with Assessments template missing SDC Commons no value quality assessment",
+    "artist": "Leonardo da Vinci",
+    "credit": "",
+    "objectDescription": "Studies of the Foetus in the Womb ."
+  },
+  {
+    "id": "imola",
+    "title": "Map of Imola, RCIN 912284",
+    "usedIn": "Chapter 4",
+    "file": "Leonardo da Vinci - Plan of Imola - Google Art Project.jpg",
+    "expected": [
+      6164,
+      4545
+    ],
+    "holder": "Royal Collection",
+    "status": "ok",
+    "pixels": [
+      6164,
+      4545
+    ],
+    "sizeMatches": true,
+    "mime": "image/jpeg",
+    "bytes": 5907700,
+    "sha1": "9814601e4014bf670850a261ecda41e723681ee9",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/8/85/Leonardo_da_Vinci_-_Plan_of_Imola_-_Google_Art_Project.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "page": "https://commons.wikimedia.org/wiki/File:Leonardo_da_Vinci_-_Plan_of_Imola_-_Google_Art_Project.jpg",
+    "licenceTags": [
+      "PD-Art|PD-old-100-1923|deathyear=1519"
+    ],
+    "licenceShort": "Public domain",
+    "licenceCode": "pd",
+    "nonPublicDomainTag": false,
+    "categories": "Artworks without Wikidata item|PD-old-100-expired|PD-Art (PD-old-100-expired)|Artworks with known accession number|CC-PD-Mark|Google Art Project works in The Royal Collection of the United Kingdom|PD-Art missing SDC copyright status|PD-old missing SDC copyright status|Files from Google Arts & Culture|Creator Leonardo da Vinci missing SDC depicts|A map of Imola (RCIN 912284)|Google Art Project works by Leonardo da Vinci",
+    "artist": "Leonardo da Vinci",
+    "credit": "hgEpMgZ5mn6R4A at Google Cultural Institute maximum zoom level",
+    "objectDescription": ""
+  },
+  {
+    "id": "brain",
+    "title": "The brain, RCIN 919127",
+    "usedIn": "Chapter 4",
+    "file": "Leonardo da Vinci - RCIN 919127, The brain c.1508-9.jpg",
+    "expected": [
+      1637,
+      1256
+    ],
+    "holder": "Royal Collection",
+    "status": "ok",
+    "pixels": [
+      1637,
+      1256
+    ],
+    "sizeMatches": true,
+    "mime": "image/jpeg",
+    "bytes": 995118,
+    "sha1": "10c285fd213740c4e664e199dc29790e24e4490b",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/4/48/Leonardo_da_Vinci_-_RCIN_919127%2C_The_brain_c.1508-9.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "page": "https://commons.wikimedia.org/wiki/File:Leonardo_da_Vinci_-_RCIN_919127,_The_brain_c.1508-9.jpg",
+    "licenceTags": [
+      "PD-Art|PD-old"
+    ],
+    "licenceShort": "Public domain",
+    "licenceCode": "pd",
+    "nonPublicDomainTag": false,
+    "categories": "Uploaded with pattypan|Artworks without Wikidata item|PD-Art (PD-old)|CC-PD-Mark|PD-Art missing SDC copyright status|PD-old missing SDC copyright status|Drawings by Leonardo da Vinci in the Royal Collection of the United Kingdom|Creator Leonardo da Vinci missing SDC depicts",
+    "artist": "Leonardo da Vinci",
+    "credit": "https://www.rct.uk/collection/",
+    "objectDescription": ""
+  },
+  {
+    "id": "saint-jerome",
+    "title": "Saint Jerome",
+    "usedIn": "Chapter 5",
+    "file": "Leonardo da Vinci 008.jpg",
+    "expected": [
+      2024,
+      2822
+    ],
+    "holder": "Pinacoteca Vaticana",
+    "status": "ok",
+    "pixels": [
+      2024,
+      2822
+    ],
+    "sizeMatches": true,
+    "mime": "image/jpeg",
+    "bytes": 353741,
+    "sha1": "91cf7cd88c40bca0529dae2196d9bf62b5b64a6f",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/d/d3/Leonardo_da_Vinci_008.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "page": "https://commons.wikimedia.org/wiki/File:Leonardo_da_Vinci_008.jpg",
+    "licenceTags": [
+      "PD-old-100",
+      "PD-Art-YorckProject"
+    ],
+    "licenceShort": "Public domain",
+    "licenceCode": "pd",
+    "nonPublicDomainTag": false,
+    "categories": "Saint Jerome by Leonardo da Vinci|Author died more than 100 years ago public domain images|PD-Art (Yorck Project)|Artworks with Wikidata item|Artworks with known accession number|CC-PD-Mark|Artworks with accession number from Wikidata|Yorck Project paintings missing described by source|Artworks digital representation of 2D work",
+    "artist": "Leonardo da Vinci",
+    "credit": "The Yorck Project (2002) 10.000 Meisterwerke der Malerei (DVD-ROM), distributed by DIRECTMEDIA Publishing GmbH. ISBN : 3936122202 .",
+    "objectDescription": "Jerome in the wilderness"
+  },
+  {
+    "id": "adoration",
+    "title": "Adoration of the Magi",
+    "usedIn": "Chapter 5",
+    "file": "Leonardo da Vinci - Adorazione dei Magi - Google Art Project.jpg",
+    "expected": [
+      3856,
+      3656
+    ],
+    "holder": "Uffizi",
+    "status": "ok",
+    "pixels": [
+      3856,
+      3656
+    ],
+    "sizeMatches": true,
+    "mime": "image/jpeg",
+    "bytes": 11091353,
+    "sha1": "7ee2ab96f7a45f813e8da8e09f36736e7dc81014",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/2/27/Leonardo_da_Vinci_-_Adorazione_dei_Magi_-_Google_Art_Project.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "page": "https://commons.wikimedia.org/wiki/File:Leonardo_da_Vinci_-_Adorazione_dei_Magi_-_Google_Art_Project.jpg",
+    "licenceTags": [
+      "PD-Art|PD-old-auto-expired|deathyear=1519"
+    ],
+    "licenceShort": "Public domain",
+    "licenceCode": "pd",
+    "nonPublicDomainTag": false,
+    "categories": "Adoration of the Magi by Leonardo da Vinci|PD-old-100-expired|PD-Art (PD-old-auto-expired)|Artworks with Wikidata item|Artworks with known accession number|Pages with complex technique templates|CC-PD-Mark|Artworks with accession number from Wikidata|Artworks digital representation of unknown type of work|Artworks digital representation of 2D work|Files from Google Arts & Culture|Google Art Project works by Leonardo da Vinci",
+    "artist": "Leonardo da Vinci",
+    "credit": "Google Arts &amp; Culture — RQFL5tibYCPGOg",
+    "objectDescription": "adoration of the Magi"
+  },
+  {
+    "id": "sforza-horse",
+    "title": "Sforza horse, study, RCIN 912358",
+    "usedIn": "Chapter 5",
+    "file": "Leonardo da Vinci - Study for an equestrian monument (recto) - Google Art Project.jpg",
+    "expected": [
+      2760,
+      2268
+    ],
+    "holder": "Royal Collection",
+    "status": "ok",
+    "pixels": [
+      2760,
+      2268
+    ],
+    "sizeMatches": true,
+    "mime": "image/jpeg",
+    "bytes": 1778070,
+    "sha1": "3a630d226bd45b90d83d7e2a67c171fee33d175c",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/5/58/Leonardo_da_Vinci_-_Study_for_an_equestrian_monument_%28recto%29_-_Google_Art_Project.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "page": "https://commons.wikimedia.org/wiki/File:Leonardo_da_Vinci_-_Study_for_an_equestrian_monument_(recto)_-_Google_Art_Project.jpg",
+    "licenceTags": [
+      "PD-Art|PD-old-100-1923|deathyear=1519"
+    ],
+    "licenceShort": "Public domain",
+    "licenceCode": "pd",
+    "nonPublicDomainTag": false,
+    "categories": "Codex Windsor|PD-old-100-expired|PD-Art (PD-old-100-expired)|Artworks with Wikidata item|Artworks with known accession number|CC-PD-Mark|Google Art Project works in The Royal Collection of the United Kingdom|Artworks with Wikidata item missing date|Artworks with Wikidata item missing medium|Artworks missing digital representation of for 2D work|Artworks with Wikidata item missing genre|Artworks with SDC link missing|Files from Google Arts & Culture|Creator Leonardo da Vinci missing SDC depicts|A design for an equestrian monument (RCIN 912358)|Google Art Project works by Leonardo da Vinci",
+    "artist": "Leonardo da Vinci",
+    "credit": "CQHpQyy0bvQVNA at Google Cultural Institute maximum zoom level",
+    "objectDescription": ""
+  },
+  {
+    "id": "last-supper",
+    "title": "The Last Supper",
+    "usedIn": "Chapter 5",
+    "file": "Leonardo da Vinci - The Last Supper high res.jpg",
+    "expected": [
+      5381,
+      2926
+    ],
+    "holder": "Santa Maria delle Grazie, Milan",
+    "status": "ok",
+    "pixels": [
+      5381,
+      2926
+    ],
+    "sizeMatches": true,
+    "mime": "image/jpeg",
+    "bytes": 3348944,
+    "sha1": "9429e47401f307b358f00e5b03d1e882e63ae86e",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/b/bb/Leonardo_da_Vinci_-_The_Last_Supper_high_res.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "page": "https://commons.wikimedia.org/wiki/File:Leonardo_da_Vinci_-_The_Last_Supper_high_res.jpg",
+    "licenceTags": [
+      "PD-art|PD-old-100-1923"
+    ],
+    "licenceShort": "Public domain",
+    "licenceCode": "pd",
+    "nonPublicDomainTag": false,
+    "categories": "Last Supper by Leonardo da Vinci|Images with annotations|PD-old-100-expired|PD-Art (PD-old-100-expired)|Artworks with Wikidata item|Pages with complex technique templates|CC-PD-Mark|Artworks digital representation of unknown type of work|Artworks digital representation of both 2D and 3D work",
+    "artist": "Leonardo da Vinci",
+    "credit": "File:Última_Cena_-_Da_Vinci_5.jpg",
+    "objectDescription": "Public Domain version of Leonardo da Vinci's Last Supper. High-resolution JPEG image, with no watermarks."
+  },
+  {
+    "id": "anatomy-treatise",
+    "title": "Anatomy treatise, RCIN 919008 verso",
+    "usedIn": "Chapter 5",
+    "file": "Leonardo da Vinci - RCIN 919008, Verso The muscles of the shoulder, arm and neck c.1510-11.jpg",
+    "expected": [
+      1567,
+      2250
+    ],
+    "holder": "Royal Collection",
+    "status": "ok",
+    "pixels": [
+      1567,
+      2250
+    ],
+    "sizeMatches": true,
+    "mime": "image/jpeg",
+    "bytes": 897796,
+    "sha1": "0ef2d1e96f9c39bbc797f10ce8ff67a506eb3df0",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/8/89/Leonardo_da_Vinci_-_RCIN_919008%2C_Verso_The_muscles_of_the_shoulder%2C_arm_and_neck_c.1510-11.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "page": "https://commons.wikimedia.org/wiki/File:Leonardo_da_Vinci_-_RCIN_919008,_Verso_The_muscles_of_the_shoulder,_arm_and_neck_c.1510-11.jpg",
+    "licenceTags": [
+      "PD-Art|PD-old"
+    ],
+    "licenceShort": "Public domain",
+    "licenceCode": "pd",
+    "nonPublicDomainTag": false,
+    "categories": "Uploaded with pattypan|Artworks without Wikidata item|PD-Art (PD-old)|CC-PD-Mark|Creator Leonardo da Vinci missing SDC depicts|The bones and muscles of the leg (RCIN 919008)",
+    "artist": "Leonardo da Vinci",
+    "credit": "https://www.rct.uk/collection/",
+    "objectDescription": ""
+  },
+  {
+    "id": "mona-lisa",
+    "title": "Mona Lisa",
+    "usedIn": "Chapter 5",
+    "file": "Mona Lisa, by Leonardo da Vinci, from C2RMF.jpg",
+    "expected": [
+      7854,
+      11498
+    ],
+    "holder": "Louvre",
+    "status": "ok",
+    "pixels": [
+      7854,
+      11498
+    ],
+    "sizeMatches": true,
+    "mime": "image/jpeg",
+    "bytes": 60066200,
+    "sha1": "9dd1ef62e956756ac03c33b373d9d839c4894a3d",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/b/b1/Mona_Lisa%2C_by_Leonardo_da_Vinci%2C_from_C2RMF.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "page": "https://commons.wikimedia.org/wiki/File:Mona_Lisa,_by_Leonardo_da_Vinci,_from_C2RMF.jpg",
+    "licenceTags": [
+      "PD-Art|PD-old-auto-expired|deathyear=1519"
+    ],
+    "licenceShort": "Public domain",
+    "licenceCode": "pd",
+    "nonPublicDomainTag": false,
+    "categories": "Mona Lisa|PD-old-100-expired|PD-Art (PD-old-auto-expired)|Artworks with Wikidata item|Artworks with known accession number|Originals|Large images|Base Joconde|High-resolution images from C2RMF|CC-PD-Mark|Artworks with accession number from Wikidata|Artworks digital representation of 2D work",
+    "artist": "Leonardo da Vinci",
+    "credit": "C2RMF: Galerie de tableaux en très haute définition : image page",
+    "objectDescription": ""
+  },
+  {
+    "id": "anghiari-study",
+    "title": "Battle of Anghiari, study",
+    "usedIn": "Chapter 5",
+    "file": "Leonardo da Vinci - Study of Two Warriors' Heads for the Battle of Anghiari - Google Art Project.jpg",
+    "expected": [
+      3811,
+      3920
+    ],
+    "holder": "Museum of Fine Arts, Budapest",
+    "status": "ok",
+    "pixels": [
+      3811,
+      3920
+    ],
+    "sizeMatches": true,
+    "mime": "image/jpeg",
+    "bytes": 4745424,
+    "sha1": "d00c5c4eb056960e32c651186381ac63e2cb7035",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/1/1d/Leonardo_da_Vinci_-_Study_of_Two_Warriors%27_Heads_for_the_Battle_of_Anghiari_-_Google_Art_Project.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "page": "https://commons.wikimedia.org/wiki/File:Leonardo_da_Vinci_-_Study_of_Two_Warriors%27_Heads_for_the_Battle_of_Anghiari_-_Google_Art_Project.jpg",
+    "licenceTags": [
+      "PD-Art|PD-old-100-1923|deathyear=1519"
+    ],
+    "licenceShort": "Public domain",
+    "licenceCode": "pd",
+    "nonPublicDomainTag": false,
+    "categories": "Google Art Project works in Museum of Fine Arts, Budapest|PD-old-100-expired|PD-Art (PD-old-100-expired)|Artworks with Wikidata item|Artworks with known accession number|Images with extracted images|CC-PD-Mark|Artworks with Wikidata item missing date|Artworks with Wikidata item missing medium|Artworks missing digital representation of for 2D work|Artworks with Wikidata item missing genre|PD-Art missing SDC copyright status|PD-old missing SDC copyright status|Artworks with SDC link missing|Files from Google Arts & Culture|Creator Leonardo da Vinci missing SDC depicts|Study of Two Warriors’ Heads for the Battle of Anghiari (1775)|Google Art Project works by Leonardo da Vinci",
+    "artist": "Leonardo da Vinci",
+    "credit": "PgEGla7mGPRP-w at Google Cultural Institute maximum zoom level",
+    "objectDescription": ""
+  },
+  {
+    "id": "vitruvian-man",
+    "title": "Vitruvian Man",
+    "usedIn": "Chapter 6",
+    "file": "Da Vinci Vitruve Luc Viatour.jpg",
+    "expected": [
+      2258,
+      3070
+    ],
+    "holder": "Gallerie dell'Accademia, Venice",
+    "status": "ok",
+    "pixels": [
+      2258,
+      3070
+    ],
+    "sizeMatches": true,
+    "mime": "image/jpeg",
+    "bytes": 6089809,
+    "sha1": "9ec9cad360b92846c1489c2c0fbd8cea94636530",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/2/22/Da_Vinci_Vitruve_Luc_Viatour.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "page": "https://commons.wikimedia.org/wiki/File:Da_Vinci_Vitruve_Luc_Viatour.jpg",
+    "licenceTags": [
+      "PD-Art|PD-old-100-expired"
+    ],
+    "licenceShort": "Public domain",
+    "licenceCode": "pd",
+    "nonPublicDomainTag": false,
+    "categories": "Taken with Nikon D80|Vitruvian Man by Leonardo da Vinci|Images with annotations|Vector version available|PD-old-100-expired|Featured pictures on Wikipedia, English|PD-Art (PD-old-100-expired)|Artworks with Wikidata item|Artworks with known accession number|Images with extracted images|Picture of week on the Czech Wikipedia|Files with derivative versions|Featured pictures on Wikipedia, Persian|Featured pictures on Wikipedia, Spanish|Featured pictures on Wikipedia, Turkish|Pages with complex technique templates|CC-PD-Mark|Artworks with accession number from Wikidata|Featured pictures on Wikipedia, Bengali|Artworks with Wikidata item missing medium|Artworks with Wikidata item missing genre|Featured pictures in the public domain|Artworks digital representation of 2D work|Photographs by Luc Viatour",
+    "artist": "Leonardo da Vinci",
+    "credit": "Leonardo Da Vinci - Photo from www.lucnix.be . 2007-09-08 (photograph). Photograpy: This image is the work of Luc Viatour Please credit it with: Luc Viatour / https://Lucnix.be in the immediate vicinity of the image. A link to my website https://lucnix.be is much appreciated but not mandatory. An email to Viatour Luc would be appreciated too. Do not copy this image illegally by ignoring the terms of the license below, as it is not in the public domain. If you would like special permission to use, license, or purchase the image please contact me Viatour Luc to negotiate terms. More free pictures in my personal gallery [Note: this is in the public domain, despite the photographer's contradictory claim. Any use is permissible, and no credit to the photographer is necessary.] Nikon case D80 optical Sigma 17-70mm F2,8/4,5 Macro",
+    "objectDescription": "Vitruvian Man"
+  },
+  {
+    "id": "water-sheet",
+    "title": "Water sheet, RCIN 912579",
+    "usedIn": "Chapter 6",
+    "file": "Leonardo da Vinci - RCIN 912579, Recto Studies of water, and a seated old man.jpg",
+    "expected": [
+      2000,
+      1514
+    ],
+    "holder": "Royal Collection",
+    "status": "ok",
+    "pixels": [
+      2000,
+      1514
+    ],
+    "sizeMatches": true,
+    "mime": "image/jpeg",
+    "bytes": 801322,
+    "sha1": "1e932e0d0820e50e87713777645025efb2e81099",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/f/f2/Leonardo_da_Vinci_-_RCIN_912579%2C_Recto_Studies_of_water%2C_and_a_seated_old_man.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "page": "https://commons.wikimedia.org/wiki/File:Leonardo_da_Vinci_-_RCIN_912579,_Recto_Studies_of_water,_and_a_seated_old_man.jpg",
+    "licenceTags": [
+      "PD-Art|PD-old"
+    ],
+    "licenceShort": "Public domain",
+    "licenceCode": "pd",
+    "nonPublicDomainTag": false,
+    "categories": "Uploaded with pattypan|Artworks without Wikidata item|PD-Art (PD-old)|CC-PD-Mark|Creator Leonardo da Vinci missing SDC depicts|Studies of water, and a seated old man (RCIN 912579)",
+    "artist": "Leonardo da Vinci",
+    "credit": "https://www.rct.uk/collection/",
+    "objectDescription": ""
+  },
+  {
+    "id": "codex-arundel",
+    "title": "Codex Arundel page",
+    "usedIn": "Chapter 6",
+    "file": "Codex Arundel 263 ff.174v-175r.jpg",
+    "expected": [
+      2758,
+      2062
+    ],
+    "holder": "British Library",
+    "status": "ok",
+    "pixels": [
+      2758,
+      2062
+    ],
+    "sizeMatches": true,
+    "mime": "image/jpeg",
+    "bytes": 1008339,
+    "sha1": "0029aa5075752e7d348379d7bbec7cd585e91c9f",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/8/87/Codex_Arundel_263_ff.174v-175r.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "page": "https://commons.wikimedia.org/wiki/File:Codex_Arundel_263_ff.174v-175r.jpg",
+    "licenceTags": [
+      "PD-Art|PD-old-auto-expired|deathyear=1519"
+    ],
+    "licenceShort": "Public domain",
+    "licenceCode": "pd",
+    "nonPublicDomainTag": false,
+    "categories": "Codex Arundel (c.1480-1518) - BL Arundel MS 263|PD-old-100-expired|PD-Art (PD-old-auto-expired)|Artworks with Wikidata item|CC-PD-Mark|Artworks with Wikidata item redundant artist|Artworks with Wikidata item missing genre|Keyed trumpets|Musical instrument diagrams in Italian",
+    "artist": "Leonardo da Vinci",
+    "credit": "https://artsandculture.google.com/asset/codex-arundel-arundel-ms-263-ff-174v-175r-leonardo-da-vinci/ewH1B8oxz1kukg",
+    "objectDescription": "Arundel MS 263, ff. 174v-175r"
+  },
+  {
+    "id": "dimmi-pen-trial",
+    "title": "Dimmi in his hand, pen trial, Codex Atlanticus f. 71r",
+    "usedIn": "Opening",
+    "file": "Leonardo da Vinci - Ambrosiana-Codice-Atlantico-Codex-Atlanticus-f-71-recto.jpg",
+    "expected": [
+      2000,
+      2741
+    ],
+    "holder": "Biblioteca Ambrosiana",
+    "status": "ok",
+    "pixels": [
+      2000,
+      2741
+    ],
+    "sizeMatches": true,
+    "mime": "image/jpeg",
+    "bytes": 202903,
+    "sha1": "8a404e9c12ac11aaab7e52665e0c6584f4ba812c",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/8/8c/Leonardo_da_Vinci_-_Ambrosiana-Codice-Atlantico-Codex-Atlanticus-f-71-recto.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "page": "https://commons.wikimedia.org/wiki/File:Leonardo_da_Vinci_-_Ambrosiana-Codice-Atlantico-Codex-Atlanticus-f-71-recto.jpg",
+    "licenceTags": [
+      "PD-Art|PD-old"
+    ],
+    "licenceShort": "Public domain",
+    "licenceCode": "pd",
+    "nonPublicDomainTag": false,
+    "categories": "Codex Atlanticus|Uploaded with pattypan|Artworks without Wikidata item|PD-Art (PD-old)|CC-PD-Mark|Creator Leonardo da Vinci missing SDC depicts",
+    "artist": "Leonardo da Vinci",
+    "credit": "https://www.ambrosiana.it/en/discover/collection/?filter_by=autore&amp;term=da-vinci-en",
+    "objectDescription": ""
+  },
+  {
+    "id": "todo-list",
+    "title": "To-do list, RCIN 919070 verso",
+    "usedIn": "Chapter 6",
+    "file": "Leonardo da Vinci - RCIN 919070, Verso Miscellaneous notes and anatomical sketches c.1508-10.jpg",
+    "expected": [
+      1234,
+      1772
+    ],
+    "holder": "Royal Collection",
+    "status": "ok",
+    "pixels": [
+      1234,
+      1772
+    ],
+    "sizeMatches": true,
+    "mime": "image/jpeg",
+    "bytes": 1122368,
+    "sha1": "40a0007a97666a20e83f7e968a88ad4d564a5436",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/6/6a/Leonardo_da_Vinci_-_RCIN_919070%2C_Verso_Miscellaneous_notes_and_anatomical_sketches_c.1508-10.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "page": "https://commons.wikimedia.org/wiki/File:Leonardo_da_Vinci_-_RCIN_919070,_Verso_Miscellaneous_notes_and_anatomical_sketches_c.1508-10.jpg",
+    "licenceTags": [
+      "PD-Art|PD-old"
+    ],
+    "licenceShort": "Public domain",
+    "licenceCode": "pd",
+    "nonPublicDomainTag": false,
+    "categories": "Uploaded with pattypan|Artworks without Wikidata item|PD-Art (PD-old)|CC-PD-Mark|Drawings by Leonardo da Vinci in the Royal Collection of the United Kingdom|Creator Leonardo da Vinci missing SDC depicts",
+    "artist": "Leonardo da Vinci",
+    "credit": "https://www.rct.uk/collection/",
+    "objectDescription": ""
+  },
+  {
+    "id": "codex-leicester",
+    "title": "Codex Leicester page",
+    "usedIn": "Chapter 1 (optional)",
+    "file": "Codex de leicester.jpg",
+    "expected": [
+      558,
+      749
+    ],
+    "holder": "Collection of Bill Gates",
+    "status": "ok",
+    "pixels": [
+      558,
+      749
+    ],
+    "sizeMatches": true,
+    "mime": "image/jpeg",
+    "bytes": 149692,
+    "sha1": "68fd3b64b5dbc21513e63660dda102eac5eaf5a5",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/f/f0/Codex_de_leicester.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "page": "https://commons.wikimedia.org/wiki/File:Codex_de_leicester.jpg",
+    "licenceTags": [
+      "PD-Art|PD-old-100"
+    ],
+    "licenceShort": "Public domain",
+    "licenceCode": "pd",
+    "nonPublicDomainTag": false,
+    "categories": "Exhibition Leonardo da Vinci - Louvre museum (2019-2020)|1500s drawings|PD-Art (PD-old-100)|CC-PD-Mark|Creator Leonardo da Vinci missing SDC depicts|Astronomical studies by Leonardo da Vinci|Codex Leicester (Leonardo da Vinci)",
+    "artist": "Leonardo da Vinci",
+    "credit": "scanné depuis l'original",
+    "objectDescription": "Scan d'une page du Codex de Leicester"
+  }
+]

@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+import Cite from '../components/Cite.astro';
+import { chapters } from '../data/chapters.js';
+---
+<Base title="Dimmi" description="Six honest questions for Leonardo da Vinci, answered with his own drawings and his own words.">
+  <figure>
+    <blockquote>Tell me if anything was ever done.</blockquote>
+    <figcaption>Leonardo, in his notebooks (Richter 1365)</figcaption>
+  </figure>
+  <Cite cite={['R1365']} />
+
+  <p>He wrote that again and again, often just to try out a pen. <em>Dimmi</em>: tell me.</p>
+  <Cite cite={['wikiquote']} />
+
+  <p>So we asked him six things.</p>
+
+  <ol>
+    {chapters.map((c) => <li><a href={`/${c.slug}`}>{c.question}</a></li>)}
+  </ol>
+
+  <p>The word <em>Dimmi</em> in his own hand is a pen trial on a sheet of machine sketches, written beside a sketch of a ladder. It is not the sentence quoted above.</p>
+  <Cite cite={['lessico']} image="dimmi-pen-trial" />
+</Base>
