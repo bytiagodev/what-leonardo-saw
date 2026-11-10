@@ -1,0 +1,31 @@
+{
+  "armoured-vehicle": {
+    "id": "armoured-vehicle",
+    "image": "armoured-vehicle",
+    "alt": "Leonardo's sheet of war machines: a scythed chariot above, and below it an armoured vehicle shown open, with its gears, and closed, moving in a cloud of dust.",
+    "ink": "#3f2713",
+    "chalk": "#9c3a22",
+    "tone": "#d3c0ab",
+    "width": 1440,
+    "height": 1008,
+    "maxWidth": 3150,
+    "srcset": "/sheets/armoured-vehicle-1440.jpg 1440w, /sheets/armoured-vehicle-2100.jpg 2100w",
+    "src": "/sheets/armoured-vehicle-1440.jpg",
+    "paper": "/sheets/armoured-vehicle-paper.jpg",
+    "paperWidth": 640,
+    "passages": {
+      "closed": {
+        "src": "/sheets/armoured-vehicle-closed.jpg",
+        "width": 880,
+        "height": 640,
+        "alt": "Leonardo's armoured vehicle: a cone-shaped shell moving in a cloud of dust, with his note beneath it."
+      },
+      "open": {
+        "src": "/sheets/armoured-vehicle-open.jpg",
+        "width": 760,
+        "height": 560,
+        "alt": "The same vehicle drawn open from above, showing four wheels and the gears between them."
+      }
+    }
+  }
+}

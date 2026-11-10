@@ -1,0 +1,17 @@
+---
+// Compass circles for counting. Each item: { label, said, state } where state is 'done', 'now' or 'next'.
+// In the ledger the circles stay empty: that is the point.
+const { items } = Astro.props;
+---
+<ol class="circles">
+  {items.map((item) => (
+    <li class={item.state}>
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+        <circle cx="32" cy="32" r="27" fill="none" stroke="currentColor" stroke-width={item.state === 'now' ? 1.6 : 0.9} stroke-dasharray={item.state === 'next' ? '2 4' : undefined} />
+        {item.state !== 'next' && <circle cx="32" cy="32" r="1.3" fill="currentColor" />}
+      </svg>
+      <span>{item.label}</span>
+      {item.said && <i>{item.said}</i>}
+    </li>
+  ))}
+</ol>

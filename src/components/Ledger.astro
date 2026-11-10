@@ -1,0 +1,35 @@
+---
+// Chapter 2, the ledger. Phase 1 shows one machine, the armoured vehicle, at the moment of the bet,
+// to prove the sheet, the notes and the circles. Phase 2 makes all six machines and the bet itself work.
+import Sheet from './Sheet.astro';
+import Note from './Note.astro';
+import Circles from './Circles.astro';
+import { sheetById } from '../data/sheets.js';
+
+const sheet = sheetById('armoured-vehicle');
+const circles = [
+  { label: 'Parachute', state: 'next' },
+  { label: 'Bridge', state: 'next' },
+  { label: 'Diving gear', state: 'next' },
+  { label: 'Aerial screw', state: 'next' },
+  { label: 'Armoured vehicle', state: 'now' },
+  { label: 'Giant crossbow', state: 'next' },
+];
+---
+<section class="ledger" aria-labelledby="ledger-title">
+  <Sheet id="armoured-vehicle" passage="closed">
+    <Note x={478} y={452} w={300} sheetHeight={sheet.height}>
+      <strong class="name" id="ledger-title">The armoured vehicle.</strong>
+      Bet before you know. Built as he drew it, would it work?
+      <ul class="bets">
+        <li>works as drawn</li>
+        <li>partly</li>
+        <li>not at all</li>
+      </ul>
+    </Note>
+  </Sheet>
+  <div class="foot">
+    <p class="ask">Did anyone who came later learn it from him?<small>One of six machines. British Museum, 1860,0616.99.</small></p>
+    <Circles items={circles} />
+  </div>
+</section>

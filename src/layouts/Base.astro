@@ -1,5 +1,11 @@
 ---
-const { title, description } = Astro.props;
+import '../styles/site.css';
+import { sheetById, BASE } from '../data/sheets.js';
+
+// Every page sits on the paper of one of his sheets. `sheet` names it; the armoured vehicle sheet is the default.
+const { title, description, sheet = 'armoured-vehicle' } = Astro.props;
+const paper = sheetById(sheet);
+const vars = `--paper:${paper.tone};--paper-tile:url(${paper.paper});--paper-size:${((paper.paperWidth / BASE) * 100).toFixed(3)}vw;--ink:${paper.ink};--chalk:${paper.chalk}`;
 ---
 <!doctype html>
 <html lang="en">
@@ -8,13 +14,16 @@ const { title, description } = Astro.props;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <link rel="preload" href="/fonts/im-fell-double-pica-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
   </head>
-  <body>
-    <header>
-      <nav aria-label="Site">
-        <a href="/">Dimmi</a> | <a href="/sources">Sources</a>
-      </nav>
-    </header>
+  <body style={vars}>
+    <slot name="head">
+      <header class="site-nav">
+        <nav aria-label="Site">
+          <a href="/">Dimmi</a>. <a href="/sources">Sources</a>
+        </nav>
+      </header>
+    </slot>
     <main>
       <slot />
     </main>

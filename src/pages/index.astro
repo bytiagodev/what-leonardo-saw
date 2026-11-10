@@ -4,6 +4,7 @@ import Cite from '../components/Cite.astro';
 import { chapters } from '../data/chapters.js';
 ---
 <Base title="Dimmi" description="Six honest questions for Leonardo da Vinci, answered with his own drawings and his own words.">
+<div class="page">
   <figure>
     <blockquote>Tell me if anything was ever done.</blockquote>
     <figcaption>Leonardo, in his notebooks (Richter 1365)</figcaption>
@@ -21,4 +22,5 @@ import { chapters } from '../data/chapters.js';
 
   <p>The word <em>Dimmi</em> in his own hand is a pen trial on a sheet of machine sketches, written beside a sketch of a ladder. It is not the sentence quoted above.</p>
   <Cite cite={['lessico']} image="dimmi-pen-trial" />
+</div>
 </Base>

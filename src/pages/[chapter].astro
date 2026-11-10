@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Block from '../components/Block.astro';
 import Cite from '../components/Cite.astro';
+import Ledger from '../components/Ledger.astro';
 import { chapters } from '../data/chapters.js';
 
 export function getStaticPaths() {
@@ -13,14 +14,22 @@ export function getStaticPaths() {
 
 const { chapter, next } = Astro.props;
 const { act } = chapter;
+const ordinal = ['first', 'second', 'third', 'fourth', 'fifth', 'sixth'][chapter.number - 1];
+const onSheet = chapter.slug === 'inventions';
 ---
 <Base title={`${chapter.question} | Dimmi`} description={chapter.answer}>
-  <article>
-    <header>
+  <header class="head" slot="head">
+    <div>
+      <p class="where"><a href="/">Dimmi</a>. The {ordinal} question</p>
       <h1>{chapter.question}</h1>
-      <p>{chapter.answer}</p>
-      <Cite cite={chapter.answerCite} />
-    </header>
+    </div>
+    <p class="answer">{chapter.answer}</p>
+  </header>
+
+  {onSheet && <Ledger />}
+
+  <article class="page">
+    <Cite cite={chapter.answerCite} />
 
     <section>
       <h2>The evidence</h2>
@@ -28,20 +37,21 @@ const { act } = chapter;
     </section>
 
     <section>
-      <h2>The one thing to do: {act.title}</h2>
+      <h2>{onSheet ? 'The whole ledger, in plain text' : `The one thing to do: ${act.title}`}</h2>
       <p>{act.intro}</p>
-      <p><small>This is the plain version. The interactive one comes in a later build.</small></p>
+      {!onSheet && <p><small>This is the plain version. The interactive one comes in a later build.</small></p>}
       <Block block={act.block} />
       {act.end && <Block block={act.end} />}
     </section>
-  </article>
 
-  <footer>
-    <nav aria-label="Questions">
-      {next && <p>Next: <a href={`/${next.slug}`}>{next.question}</a></p>}
-      <ol>
-        {chapters.map((c) => <li><a href={`/${c.slug}`}>{c.question}</a></li>)}
-      </ol>
-    </nav>
-  </footer>
+    <footer>
+      <nav aria-label="Questions">
+        {next && <p>Next: <a href={`/${next.slug}`}>{next.question}</a></p>}
+        <ol>
+          {chapters.map((c) => <li><a href={`/${c.slug}`}>{c.question}</a></li>)}
+        </ol>
+        <p><a href="/sources">Sources</a></p>
+      </nav>
+    </footer>
+  </article>
 </Base>

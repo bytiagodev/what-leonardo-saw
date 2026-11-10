@@ -1,0 +1,10 @@
+---
+// A chalk note written on a sheet. x, y and w are pixels at the sheet's design width (1440),
+// measured from the sheet's top left corner. On a phone the note sits beneath the passage instead.
+import { BASE } from '../data/sheets.js';
+
+const { x, y, w, sheetHeight, as: Tag = 'div', class: className = '' } = Astro.props;
+const pct = (v, of) => `${((v / of) * 100).toFixed(3)}%`;
+const style = `--x:${pct(x, BASE)};--y:${pct(y, sheetHeight)};--w:${pct(w, BASE)}`;
+---
+<Tag class:list={['note', className]} style={style}><slot /></Tag>
