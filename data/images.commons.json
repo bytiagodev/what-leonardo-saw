@@ -129,36 +129,37 @@
   },
   {
     "id": "aerial-screw",
-    "title": "Aerial screw",
+    "title": "Aerial screw, Manuscript B f. 83v",
     "usedIn": "Chapter 2",
-    "file": "Leonardo da Vinci helicopter.jpg",
+    "file": "Vis aerienne Luc Viatour.jpg",
     "expected": [
-      700,
-      548
+      1683,
+      2303
     ],
-    "holder": null,
-    "holderNote": "To confirm. The parent Commons file says British Museum, London, with no source.",
+    "holder": "Institut de France, Paris",
+    "photoCredit": "Luc Viatour",
+    "approved": "Approved by Tiago on 10 November 2026. The drawing is PD-old-100; the photographer tagged the photo CC BY-SA 3.0 / GFDL. It may be a photo of a facsimile: the Commons page does not say.",
     "status": "ok",
     "pixels": [
-      700,
-      548
+      1683,
+      2303
     ],
     "sizeMatches": true,
     "mime": "image/jpeg",
-    "bytes": 322041,
-    "sha1": "923cce93238e40130326afeb3a1bcc1835be570c",
-    "url": "https://upload.wikimedia.org/wikipedia/commons/3/37/Leonardo_da_Vinci_helicopter.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-    "page": "https://commons.wikimedia.org/wiki/File:Leonardo_da_Vinci_helicopter.jpg",
+    "bytes": 2636350,
+    "sha1": "24a5ef7fe796b687b52ace11624641a04cb50931",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/2/22/Vis_aerienne_Luc_Viatour.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "page": "https://commons.wikimedia.org/wiki/File:Vis_aerienne_Luc_Viatour.jpg",
     "licenceTags": [
-      "PD-Art|PD-old-100-expired"
+      "PD-old-100"
     ],
     "licenceShort": "Public domain",
     "licenceCode": "pd",
-    "nonPublicDomainTag": false,
-    "categories": "Aerial screw by Leonardo da Vinci|Vector version available|PD-old-100-expired|PD-Art (PD-old-100-expired)|CC-PD-Mark|PD-Art missing SDC copyright status|PD-old missing SDC copyright status",
-    "artist": "Leonardo da Vinci",
-    "credit": "ausschnitt aus http://commons.wikimedia.org/wiki/Image:Leonardo_da_Vinci_helicopter_and_lifting_wing.jpg",
-    "objectDescription": "Leonardo da Vinci: Entwurf eines Helikopters"
+    "nonPublicDomainTag": true,
+    "categories": "GFDL|Taken with Nikon D80|CC-BY-SA-2.5,2.0,1.0|Aerial screw by Leonardo da Vinci|Author died more than 100 years ago public domain images|License migration redundant|Self-published work|CC-PD-Mark|Mirror writings by Leonardo da Vinci",
+    "artist": "Photography Luc Viatour",
+    "credit": "Photography *own work www.lucnix.be Nikon case D80 optical Sigma 17-70mm F2,8/4,5 Macro",
+    "objectDescription": "Air screw is a drawing Ms B 83v by Leonardo da Vinci 1486-1490."
   },
   {
     "id": "armoured-vehicle",

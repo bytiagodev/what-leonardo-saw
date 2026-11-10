@@ -299,7 +299,7 @@ Every image comes from Wikimedia Commons, following the policy in `CLAUDE.md`, i
 | Parachute, Codex Atlanticus f. 1058v | Ch 2 | `Leonardo da Vinci - Ambrosiana-Codice-Atlantico-Codex-Atlanticus-f-1058-verso.jpg` | 2000 x 2687 | Biblioteca Ambrosiana |
 | Golden Horn bridge, Manuscript L ff. 65v-66r | Ch 2 | `Leonardo Bridge.jpg` | 786 x 534 | Institut de France |
 | Diving gear, breathing tube on a float, Codex Atlanticus f. 1069r | Ch 2 | `Codex Atlanticus f1069 recto.png` | 4960 x 3560 | Biblioteca Ambrosiana |
-| Aerial screw | Ch 2 | `Leonardo da Vinci helicopter.jpg` | 700 x 548 | Record at build |
+| Aerial screw, Manuscript B f. 83v, whole folio | Ch 2 | `Vis aerienne Luc Viatour.jpg` (photo tagged CC BY-SA by Luc Viatour, approved by Tiago 10 November 2026) | 1683 x 2303 | Institut de France |
 | Armoured vehicle | Ch 2 | `Leonardo da Vinci - 1860,0616.99, Studies of military tank-like machines.jpg` | 2500 x 1794 | British Museum |
 | Giant crossbow, 1894 printed facsimile | Ch 2 | `Reproduction of page from notebook of Leonardo da Vinci showing giant crossbow LCCN2006681087.jpg` (tagged PD-old-70-1923) | 3287 x 4096 | Biblioteca Ambrosiana |
 | Shoulder and neck | Ch 3 | `Leonardo da Vinci - Superficial anatomy of the shoulder and neck (recto) - Google Art Project.jpg` | 3951 x 5671 | Royal Collection |

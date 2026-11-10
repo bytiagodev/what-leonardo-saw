@@ -84,7 +84,7 @@ const dir = join(root, 'originals');
 mkdirSync(dir, { recursive: true });
 const skip = new Set(process.argv.filter((a) => a.startsWith('--skip=')).flatMap((a) => a.slice(7).split(',')));
 for (const r of out) {
-  if (r.status !== 'ok' || r.nonPublicDomainTag || skip.has(r.id)) { console.log(`skipped  ${r.id}`); continue; }
+  if (r.status !== 'ok' || (r.nonPublicDomainTag && !r.approved) || skip.has(r.id)) { console.log(`skipped  ${r.id}`); continue; }
   const dest = join(dir, r.id + extname(r.file).toLowerCase());
   if (existsSync(dest) && createHash('sha1').update(readFileSync(dest)).digest('hex') === r.sha1) { console.log(`have     ${r.id}`); continue; }
   const buf = Buffer.from(await (await get(r.url)).arrayBuffer());
