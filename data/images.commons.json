@@ -137,6 +137,7 @@
       548
     ],
     "holder": null,
+    "holderNote": "To confirm. The parent Commons file says British Museum, London, with no source.",
     "status": "ok",
     "pixels": [
       700,
@@ -157,8 +158,7 @@
     "categories": "Aerial screw by Leonardo da Vinci|Vector version available|PD-old-100-expired|PD-Art (PD-old-100-expired)|CC-PD-Mark|PD-Art missing SDC copyright status|PD-old missing SDC copyright status",
     "artist": "Leonardo da Vinci",
     "credit": "ausschnitt aus http://commons.wikimedia.org/wiki/Image:Leonardo_da_Vinci_helicopter_and_lifting_wing.jpg",
-    "objectDescription": "Leonardo da Vinci: Entwurf eines Helikopters",
-    "holderNote": "To confirm. The parent Commons file says British Museum, London, with no source."
+    "objectDescription": "Leonardo da Vinci: Entwurf eines Helikopters"
   },
   {
     "id": "armoured-vehicle",
