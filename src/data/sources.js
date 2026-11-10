@@ -1,0 +1,39 @@
+// Every page cited on the site. All were opened during research: see docs/answers.md and docs/script.md.
+
+const SOURCES = {
+  wikiSci: ['Science and inventions of Leonardo da Vinci, Wikipedia', 'https://en.wikipedia.org/wiki/Science_and_inventions_of_Leonardo_da_Vinci'],
+  wikiTreatise: ['A Treatise on Painting, Wikipedia', 'https://en.wikipedia.org/wiki/A_Treatise_on_Painting'],
+  wikiDivina: ['Divina proportione, Wikipedia', 'https://en.wikipedia.org/wiki/Divina_proportione'],
+  wikiHorse: ["Leonardo's horse, Wikipedia", 'https://en.wikipedia.org/wiki/Leonardo%27s_horse'],
+  wikiAnghiari: ['The Battle of Anghiari, Wikipedia', 'https://en.wikipedia.org/wiki/The_Battle_of_Anghiari_(Leonardo)'],
+  wikiAdoration: ['Adoration of the Magi, Wikipedia', 'https://en.wikipedia.org/wiki/Adoration_of_the_Magi_(Leonardo)'],
+  wikiJerome: ['Saint Jerome in the Wilderness, Wikipedia', 'https://en.wikipedia.org/wiki/Saint_Jerome_in_the_Wilderness_(Leonardo)'],
+  wikiMona: ['Mona Lisa, Wikipedia', 'https://en.wikipedia.org/wiki/Mona_Lisa'],
+  wikiNicholas: ['Adrian Nicholas, Wikipedia', 'https://en.wikipedia.org/wiki/Adrian_Nicholas'],
+  wikiquote: ['Léonard de Vinci, Wikiquote (quoting Kenneth Clark and Martin Kemp)', 'https://fr.wikiquote.org/wiki/L%C3%A9onard_de_Vinci'],
+  lessico: ['Leonardotheka, Lessico, Museo Galileo', 'https://teche.museogalileo.it/leonardo/lessico/index.html'],
+  rctAnatomy: ["Leonardo's study of anatomy, Royal Collection Trust", 'https://rct.uk/collection/stories/leonardo-in-the-royal-collection/leonardos-study-of-anatomy'],
+  rct919082: ['The aortic valve, RCIN 919082, Royal Collection Trust', 'https://www.rct.uk/collection/919082/the-aortic-valve'],
+  rct912284: ['A map of Imola, RCIN 912284, Royal Collection Trust', 'https://rct.uk/collection/912284'],
+  bissell: ['Flow vortices in the aortic root, Bissell, Dall\'Armellina and Choudhury, European Heart Journal, 2014 (title only)', 'https://ora.ox.ac.uk/objects/uuid:1a9e3be1-9102-4975-8613-3c26a71b6884'],
+  smithsonian: ['Leonardo da Vinci, paleontology pioneer, Smithsonian Magazine', 'https://www.smithsonianmag.com/science-nature/leonardo-da-vinci-paleontology-pioneer-1-73326275/'],
+  henryFord: ['From Sketch to Sky, The Henry Ford', 'https://www.thehenryford.org/collections/explore/articles/2026/from-sketch-to-sky--how-leonardo-da-vinci-thought-like-an-inventor'],
+  atlasObscura: ['Leonardo da Vinci designed a nightmare scuba suit, Atlas Obscura', 'https://www.atlasobscura.com/articles/leonardo-da-vinci-designed-a-nightmare-scuba-suit'],
+  britannica: ['How many Leonardo da Vinci paintings are there?, Britannica', 'https://www.britannica.com/question/How-many-Leonardo-da-Vinci-paintings-are-there'],
+  googleLetter: ["Leonardo's Cover Letter, Google Arts & Culture", 'https://artsandculture.google.com/story/sQVRpZ4EhlnSKg'],
+  records: ['The Records 1494-1519, Fra Pietro da Novellara\'s letters', 'https://bookdome.com/biography/Leonardo-DaVinci/The-Records-1494-1519-Part-4.html'],
+  cenacolo: ['A fragile heritage, Cenacolo Vinciano', 'https://cenacolovinciano.org/en/museum/backstage/'],
+  snopes: ["Da Vinci's last words, Snopes", 'https://www.snopes.com/da-vinci-last-words/'],
+};
+
+const RICHTER_URL = 'https://www.gutenberg.org/ebooks/5000';
+
+/** Resolve a citation key, or "R1365" for a Richter paragraph, to { label, url }. */
+export function source(key) {
+  const richter = key.match(/^R(\d+)$/);
+  if (richter) return { label: `Richter ${richter[1]}`, url: RICHTER_URL };
+  if (key === 'RichterPreface') return { label: "Richter's preface", url: RICHTER_URL };
+  const entry = SOURCES[key];
+  if (!entry) throw new Error(`Unknown source: ${key}`);
+  return { label: entry[0], url: entry[1] };
+}

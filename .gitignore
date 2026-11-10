@@ -12,3 +12,4 @@ originals/
 **/*.mp4
 
 CLAUDE.md
+.astro/

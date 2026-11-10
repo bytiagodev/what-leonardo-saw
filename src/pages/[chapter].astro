@@ -1,0 +1,47 @@
+---
+import Base from '../layouts/Base.astro';
+import Block from '../components/Block.astro';
+import Cite from '../components/Cite.astro';
+import { chapters } from '../data/chapters.js';
+
+export function getStaticPaths() {
+  return chapters.map((chapter, i) => ({
+    params: { chapter: chapter.slug },
+    props: { chapter, next: chapters[i + 1] },
+  }));
+}
+
+const { chapter, next } = Astro.props;
+const { act } = chapter;
+---
+<Base title={`${chapter.question} | Dimmi`} description={chapter.answer}>
+  <article>
+    <header>
+      <h1>{chapter.question}</h1>
+      <p>{chapter.answer}</p>
+      <Cite cite={chapter.answerCite} />
+    </header>
+
+    <section>
+      <h2>The evidence</h2>
+      {chapter.evidence.map((block) => <Block block={block} />)}
+    </section>
+
+    <section>
+      <h2>The one thing to do: {act.title}</h2>
+      <p>{act.intro}</p>
+      <p><small>This is the plain version. The interactive one comes in a later build.</small></p>
+      <Block block={act.block} />
+      {act.end && <Block block={act.end} />}
+    </section>
+  </article>
+
+  <footer>
+    <nav aria-label="Questions">
+      {next && <p>Next: <a href={`/${next.slug}`}>{next.question}</a></p>}
+      <ol>
+        {chapters.map((c) => <li><a href={`/${c.slug}`}>{c.question}</a></li>)}
+      </ol>
+    </nav>
+  </footer>
+</Base>
