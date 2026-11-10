@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dimmi mock-up F: phone</title>
+<style>
+@font-face{font-family:Fell;src:url(fonts/im-fell-double-pica-latin-400-normal.woff2) format("woff2");font-style:normal}
+@font-face{font-family:Fell;src:url(fonts/im-fell-double-pica-latin-400-italic.woff2) format("woff2");font-style:italic}
+:root{--paper:#d3c1ab;--ink:#3f2713;--chalk:#9c3a22}
+*{box-sizing:border-box}
+body{margin:0;background:#807868;font-family:Fell,serif;font-size:19px;line-height:1.4;color:var(--ink);display:flex;gap:30px;align-items:flex-start}
+.phone{width:390px;background:var(--paper);padding:22px 0 34px;flex:none}
+.pad{padding:0 22px}
+.where{font-style:italic;font-size:15px;opacity:.75;margin:0 0 6px}
+.q{font-style:italic;font-size:28px;line-height:1.12;margin:0 0 12px}
+.a{margin:0;font-size:19.5px}
+/* On a phone the sheet is walked through: one passage of it at a time, each fading into the same paper. */
+.pass{position:relative;margin:6px 0 0}
+.pass img{display:block;width:390px;height:auto;
+  -webkit-mask-image:linear-gradient(to bottom,transparent,#000 16%,#000 84%,transparent);mask-image:linear-gradient(to bottom,transparent,#000 16%,#000 84%,transparent)}
+.pass svg{position:absolute;inset:0;width:100%;height:100%}
+.n{color:var(--chalk);font-style:italic}
+.n .t{color:var(--ink);font-style:normal;font-size:24px;display:block;margin-bottom:2px}
+.n .you{font-size:17px;color:var(--ink);opacity:.8;display:block}
+.n .no{font-size:62px;line-height:.95;display:block;margin:0 0 6px}
+.n .why{font-size:22px;line-height:1.24;display:block}
+.bets{list-style:none;margin:10px 0 0;padding:0;font-size:27px;line-height:1.9}
+.bets li{position:relative;width:max-content;padding:0 14px;margin-left:-14px}
+.bets .on::after{content:"";position:absolute;inset:6px -8px 4px -8px;border:2px solid var(--chalk);border-radius:50%;transform:rotate(-2.5deg);opacity:.8}
+.whole{font-size:15.5px;font-style:italic;opacity:.8;margin:18px 0 0}
+.whole u{text-decoration-thickness:1px;text-underline-offset:3px}
+.ask2{font-style:italic;font-size:23px;line-height:1.2;margin:26px 0 14px}
+.ask2 b{font-weight:400;color:var(--chalk)}
+.six{display:grid;grid-template-columns:repeat(3,1fr);row-gap:14px;text-align:center;font-size:15px;line-height:1.2}
+.six svg{display:block;margin:0 auto 4px;width:50px;height:50px}
+.six i{display:block;color:var(--chalk);min-height:1.2em}
+.six .next{opacity:.35}
+</style>
+
+<!-- the bet -->
+<div class="phone">
+  <div class="pad">
+    <p class="where">Dimmi. The second question</p>
+    <p class="q">Did his inventions help build the things we use today?</p>
+    <p class="a">Mostly no. His notebooks were scattered after 1570, his anatomy wasn't published until 1680, and helicopters and parachutes were invented again by people who had never seen his pages. His lasting mark was on painting.</p>
+  </div>
+  <div class="pass"><img src="img/vehicle-closed.jpg" alt="Leonardo's armoured vehicle: a cone-shaped shell moving in a cloud of dust, with his note beneath it."></div>
+  <div class="pad n"><span class="t">The armoured vehicle.</span>Bet before you know. Built as he drew it, would it work?
+    <ul class="bets"><li class="on">works as drawn</li><li>partly</li><li>not at all</li></ul>
+    <p class="whole" style="color:var(--ink)">The fifth of six machines. <u>See the whole sheet</u></p>
+  </div>
+</div>
+
+<!-- the result -->
+<div class="phone">
+  <div class="pad">
+    <p class="where">Dimmi. The second question</p>
+    <p class="q">Did his inventions help build the things we use today?</p>
+    <p class="a">Mostly no. His notebooks were scattered after 1570, his anatomy wasn't published until 1680, and helicopters and parachutes were invented again by people who had never seen his pages. His lasting mark was on painting.</p>
+  </div>
+  <div class="pass"><img src="img/vehicle-open.jpg" alt="The same vehicle drawn open from above, showing four wheels and the gears between them.">
+    <svg viewBox="0 0 390 287" fill="none" stroke="#9c3a22" stroke-linecap="round" stroke-width="2" opacity=".8">
+      <ellipse cx="188" cy="140" rx="172" ry="86" transform="rotate(-3 188 140)"/>
+    </svg>
+  </div>
+  <div class="pad n"><span class="you">The armoured vehicle. You bet it works as drawn.</span><span class="no">No.</span><span class="why">The gears drive the wheels in opposite directions.</span>
+    <p class="ask2" style="color:var(--ink)">Did anyone who came later learn it from him? <b>None.</b></p>
+    <div class="six" style="color:var(--ink);font-style:normal" data-done="5"></div>
+    <p class="whole" style="color:var(--ink)">British Museum, 1860,0616.99. <u>See the whole sheet</u></p>
+  </div>
+</div>
+
+<script>
+// Mock-up only: draws the six compass circles.
+const names=['Parachute','Bridge','Diving gear','Aerial screw','Armoured vehicle','Giant crossbow'];
+const said=['none known','none known','none known','reached without him','none','none'];
+for(const el of document.querySelectorAll('.six')){
+  const done=+el.dataset.done, ink='#3f2713', chalk='#9c3a22';
+  el.innerHTML=names.map((n,i)=>{const now=i===done,next=i>done,c=now?chalk:ink;
+    return `<div class="${next?'next':''}"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="27" fill="none" stroke="${c}" stroke-width="${now?1.8:1}"/><circle cx="32" cy="32" r="1.5" fill="${c}"/></svg>${n}<i>${i<done?said[i]:''}</i></div>`;}).join('');
+}
+</script>
+</html>

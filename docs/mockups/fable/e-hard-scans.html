@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dimmi mock-up E: the two hardest scans</title>
+<style>
+@font-face{font-family:Fell;src:url(fonts/im-fell-double-pica-latin-400-normal.woff2) format("woff2");font-style:normal}
+@font-face{font-family:Fell;src:url(fonts/im-fell-double-pica-latin-400-italic.woff2) format("woff2");font-style:italic}
+*{box-sizing:border-box}
+body{margin:0;font-family:Fell,serif;font-size:21px;line-height:1.42;background:#807868}
+/* Each page takes its paper from its own sheet. */
+.leaf{position:relative;width:1440px;margin:0 auto;padding-top:36px;background:var(--paper);color:var(--ink)}
+.screw{--paper:#cfae72;--ink:#2e1a08;--chalk:#7a2410}
+.bridge{--paper:#f7edcd;--ink:#3a2412;--chalk:#9c3a22}
+.head{display:grid;grid-template-columns:440px 1fr;gap:70px;padding:0 84px;align-items:start}
+.head .q{font-style:italic;font-size:36px;line-height:1.12;margin:0}
+.head .q small{display:block;font-size:17px;margin-bottom:10px;opacity:.75}
+.head .a{font-size:23px;margin:6px 0 0;max-width:33em}
+.stage{position:relative;margin-top:26px}
+.stage img{position:absolute;right:60px;top:0;display:block;
+  -webkit-mask-image:linear-gradient(to right,transparent,#000 12%,#000 88%,transparent),linear-gradient(to bottom,transparent,#000 12%,#000 88%,transparent);-webkit-mask-composite:source-in;
+  mask-image:linear-gradient(to right,transparent,#000 12%,#000 88%,transparent),linear-gradient(to bottom,transparent,#000 12%,#000 88%,transparent);mask-composite:intersect}
+.stage svg{position:absolute;inset:0;width:100%;height:100%}
+.n{position:absolute;left:84px;color:var(--chalk);font-style:italic}
+.n .t{color:var(--ink);font-style:normal;font-size:25px;display:block;margin-bottom:4px}
+.n .you{font-size:19px;color:var(--ink);opacity:.8;display:block}
+.n .no{font-size:64px;line-height:1;display:block;margin:4px 0 10px}
+.n .why{font-size:23px;line-height:1.26;display:block}
+.bets{list-style:none;margin:14px 0 0;padding:0;font-size:27px;line-height:1.5}
+.bets li{position:relative;width:max-content;padding:0 14px;margin-left:-14px}
+.bets .on::after{content:"";position:absolute;inset:-3px -8px -5px -8px;border:2px solid var(--chalk);border-radius:50%;transform:rotate(-2.5deg);opacity:.8}
+.foot{padding:26px 84px 52px;display:grid;grid-template-columns:440px 1fr;gap:70px;align-items:center}
+.foot p{margin:0;font-style:italic;font-size:24px;line-height:1.2}
+.foot p b{font-weight:400;color:var(--chalk)}
+.foot p span{display:block;font-style:normal;font-size:17px;opacity:.75;margin-top:8px}
+.six{display:grid;grid-template-columns:repeat(6,1fr);text-align:center;font-size:15.5px;line-height:1.2}
+.six svg{display:block;margin:0 auto 6px;width:64px;height:64px;position:static}
+.six i{display:block;color:var(--chalk);min-height:1.2em}
+.six .next{opacity:.35}
+.split{height:26px}
+</style>
+
+<!-- AERIAL SCREW, 700 x 548 native, shown at 1.35x. The result. -->
+<div class="leaf screw">
+  <div class="head">
+    <p class="q"><small>Dimmi. The second question</small>Did his inventions help build the things we use today?</p>
+    <p class="a">Mostly no. His notebooks were scattered after 1570, his anatomy wasn't published until 1680, and helicopters and parachutes were invented again by people who had never seen his pages. His lasting mark was on painting.</p>
+  </div>
+  <div class="stage" style="height:760px">
+    <img src="img/screw-sheet.jpg" width="945" height="740" alt="Leonardo's drawing of the aerial screw: a spiral sail above a round platform.">
+    <svg viewBox="0 0 1440 760" fill="none" stroke="#7a2410" stroke-linecap="round" stroke-width="2" opacity=".85">
+      <path d="M210 366 C 330 420, 560 470, 688 592"/><path d="M688 592 l -17 -4 M688 592 l -5 -17"/>
+    </svg>
+    <div class="n" style="top:150px;width:370px"><span class="you">The aerial screw. You bet it works as drawn.</span><span class="no">No,</span><span class="why">as man-powered. The craft would spin against its rotor. A 2022 test found it lifts as a drone rotor.</span></div>
+  </div>
+  <div class="foot">
+    <p>Did anyone who came later learn it from him? <b>No.</b><span>Same principle as Sikorsky's, reached independently.</span></p>
+    <div class="six" data-done="4"></div>
+  </div>
+</div>
+
+<div class="split"></div>
+
+<!-- GOLDEN HORN BRIDGE, 786 x 534 native, shown at 1.25x. The bet. -->
+<div class="leaf bridge">
+  <div class="head">
+    <p class="q"><small>Dimmi. The second question</small>Did his inventions help build the things we use today?</p>
+    <p class="a">Mostly no. His notebooks were scattered after 1570, his anatomy wasn't published until 1680, and helicopters and parachutes were invented again by people who had never seen his pages. His lasting mark was on painting.</p>
+  </div>
+  <div class="stage" style="height:690px">
+    <img src="img/bridge-sheet.jpg" width="982" height="667" alt="Two small notebook pages by Leonardo. At the top left, a single-span bridge seen from above and from the side.">
+    <div class="n" style="top:96px;width:290px"><span class="t">The bridge for the Golden Horn.</span>Bet before you know. Built as he drew it, would it work?
+      <ul class="bets"><li>works as drawn</li><li class="on">partly</li><li>not at all</li></ul>
+    </div>
+  </div>
+  <div class="foot">
+    <p>Did anyone who came later learn it from him?<span>The second of six machines. Manuscript L, Institut de France.</span></p>
+    <div class="six" data-done="1"></div>
+  </div>
+</div>
+
+<script>
+// Mock-up only: draws the six compass circles. The real site renders these as plain HTML.
+const names=['Parachute','Bridge','Diving gear','Aerial screw','Armoured vehicle','Giant crossbow'];
+const said=['none known','none known','none known','reached without him','none','none'];
+for(const el of document.querySelectorAll('.six')){
+  const done=+el.dataset.done, cs=getComputedStyle(el), ink=cs.getPropertyValue('--ink'), chalk=cs.getPropertyValue('--chalk');
+  el.innerHTML=names.map((n,i)=>{
+    const now=i===done, next=i>done, c=now?chalk:ink;
+    return `<div class="${next?'next':''}"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="27" fill="none" stroke="${c}" stroke-width="${now?1.6:.9}" ${next?'stroke-dasharray="2 4"':''}/>${next?'':`<circle cx="32" cy="32" r="1.3" fill="${c}"/>`}</svg>${n}<i>${i<done?said[i]:''}</i></div>`;}).join('');
+}
+</script>
+</html>

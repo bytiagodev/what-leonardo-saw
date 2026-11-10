@@ -45,15 +45,16 @@
   },
   {
     "id": "aerial-screw",
-    "title": "Aerial screw",
+    "title": "Aerial screw, Manuscript B f. 83v",
     "usedIn": "Chapter 2",
-    "file": "Leonardo da Vinci helicopter.jpg",
+    "file": "Vis aerienne Luc Viatour.jpg",
     "expected": [
-      700,
-      548
+      1683,
+      2303
     ],
-    "holder": null,
-    "holderNote": "To confirm. The parent Commons file says British Museum, London, with no source."
+    "holder": "Institut de France, Paris",
+    "photoCredit": "Luc Viatour",
+    "approved": "Approved by Tiago on 10 November 2026. The drawing is PD-old-100; the photographer tagged the photo CC BY-SA 3.0 / GFDL. It may be a photo of a facsimile: the Commons page does not say."
   },
   {
     "id": "armoured-vehicle",
