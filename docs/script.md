@@ -1,6 +1,8 @@
 # Dimmi: the script
 
-Draft for Tiago's approval, 9 November 2026, revised the same day to follow the image rights policy in `CLAUDE.md`, and again to add the three missing sheets. No design or code starts until this is approved.
+**Approved by Tiago, 10 November 2026.**
+
+Drafted 9 November 2026, revised the same day to follow the image rights policy in `CLAUDE.md`, and again to add the three missing sheets.
 
 This document defines what the site is, screen by screen. It settles content, order, layout in plain terms, and behaviour. It does not settle typefaces, colours or motion style, which come after approval.
 
@@ -358,11 +360,11 @@ Each step produces a usable page.
 5. **Chapter 3's ranking.**
 6. **Chapter 1's Flood argument.**
 7. **Chapter 6's reader on the Vitruvian page.** The riskiest piece, built last, so nothing depends on it. It should be proved on one page before any others are prepared.
-8. **`CREDITS.md` complete and the remaining sheets looked for, then public release.**
+8. **`CREDITS.md` complete, then public release.**
 
 ## 9. Decisions for Tiago
 
 1. **The opening. Decided 9 November 2026:** the site opens on "Tell me if anything was ever done".
 2. **Images. Decided 9 November 2026:** the rights policy in `CLAUDE.md` replaces the earlier plan to use old printed reproductions. The real Windsor sheets are back, from Commons (section 6).
-3. **Chapter 6's title.** "What did he actually write?" replaces "His own words" so all six read as questions.
-4. **Interactions.** Chapters 2 and 4 are both "guess, then reveal". They feel different, a bet on machines and a riddle, but if you want more variety, chapter 4 is the one to change.
+3. **Chapter 6's title. Decided 10 November 2026:** "What did he actually write?" replaces "His own words" so all six read as questions.
+4. **Interactions. Decided 10 November 2026:** chapters 2 and 4 stay as they are. Both are "guess, then reveal", but they feel different: a bet on machines and a riddle.
