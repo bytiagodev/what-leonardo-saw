@@ -69,9 +69,25 @@ Image ids are the names in `data/images.json`. "Paper" is the sheet the page's p
 
 ### Opening, `/`
 - **Paper and main sheet:** `dimmi-pen-trial` (Codex Atlanticus f. 71r). Type A: this sheet is mostly open paper.
-- **Content, in order:** the word *Dimmi* in his hand, shown where it is on the sheet with a chalk circle; "Tell me if anything was ever done." large, with "Leonardo, in his notebooks (Richter 1365)"; "He wrote that again and again, often just to try out a pen. *Dimmi*: tell me. So we asked him six things."; the six questions as a chalk list, each a link; the caption saying the pen trial is not the sentence quoted.
+- **What is wrong with it now** (Tiago, 10 November 2026): it is a menu of six links, "like picking a save point in a video game". No images, no introduction. The script asked for "a nearly empty page" and a plain list, and that is what failed. The opening has to introduce the man and the site before it offers a choice.
+- **Content, in order:**
+  1. **His hand.** The pen trial sheet fills the screen. The word *Dimmi* is circled in chalk where he wrote it. Beside it, large: "Tell me if anything was ever done." and "Leonardo, in his notebooks (Richter 1365)".
+  2. **Why that phrase.** "He wrote that again and again, often just to try out a pen. *Dimmi*: tell me." With the caption that the circled word is a pen trial on a sheet of machine sketches, not the sentence quoted.
+  3. **Who he was.** New copy, not in the script, using only facts already sourced in it. Draft: "Leonardo da Vinci, 1452 to 1519. Fewer than twenty paintings are firmly his. The rest of what he left is paper: notebooks of drawings and backwards handwriting, and about two thirds of those are lost. The posters make him a prophet who invented the modern world. His pages say something more interesting."
+  4. **What this site does.** Draft: "So we asked him six things, and let his own drawings and his own words answer. The unflattering parts are left in."
+  5. **The six questions, each with its evidence in view.** Not a list of links. Each question sits with a detail of that chapter's main drawing and the first sentence of its honest answer, so a visitor who goes no further has still been told something true:
+     | Question | Drawing shown | First sentence of the answer |
+     | --- | --- | --- |
+     | How was he so advanced for his time? | `aortic-valve` | He had no secret knowledge, and he wasn't ahead in everything. |
+     | Did his inventions help build the things we use today? | `armoured-vehicle` | Mostly no. |
+     | What was he best at, and least good at? | `shoulder-neck` | He was best at seeing, and at drawing what he saw. |
+     | What goes unnoticed about him? | `imola` | The parts that don't fit the poster: a map, a wax cast, his lists, his jokes. |
+     | Why did he leave so much unfinished? | `adoration` | There's no single reason. |
+     | What did he actually write? | `vitruvian-man` | His words mattered to him as much as his drawings, and on most pages the two work together. |
+  6. **The way on:** "Sources".
 - **To find before design:** exactly where on f. 71r the word is.
 - **Interaction:** none. Visited questions are quietly marked.
+- **Not settled until the still:** how six drawings on six different papers sit together on one page.
 
 ### Chapter 1, `/advanced`
 - **Paper and main sheet:** `aortic-valve` (blue prepared paper). Type B: the sheet is covered in his writing.
@@ -122,10 +138,10 @@ Nothing moves past a gate without Tiago's yes.
 
 1. **Throw away the unapproved chapter 2 layout** in the working folder. Keep the image pipeline (`npm run sheets`, the paper code).
 2. **Fix the paper** so it shows no pattern at four widths. Add the ink check for notes (rule 2).
-3. **Still 1: the whole chapter 2 page,** top to bottom, at 1440 and 390 wide, with one type A leaf (armoured vehicle) and one type B leaf (parachute). Shows the answer, evidence, two leaves, circles, the way on. **Gate.**
-4. **Typeface:** two or three candidates on still 1. **Gate.**
-5. **Build chapter 2** to the approved still. Checked top to bottom at 390, 1024, 1440 and 1920, clicked through, by keyboard, and without JavaScript, with screenshots sent before it is called done. **Gate.**
-6. **Still 2: the opening.** Then build it and the sources page. **Gate.**
+3. **Still 1: the whole opening page,** top to bottom, at 1440 and 390 wide. It is the first thing a visitor sees and the page Tiago called out. **Gate.**
+4. **Still 2: the whole chapter 2 page,** top to bottom, at 1440 and 390 wide, with one type A leaf (armoured vehicle) and one type B leaf (parachute). Shows the answer, evidence, two leaves, circles, the way on. **Gate.**
+5. **Typeface:** two or three candidates on stills 1 and 2. **Gate.**
+6. **Build the opening and chapter 2** to the approved stills, then the sources page. Checked top to bottom at 390, 1024, 1440 and 1920, clicked through, by keyboard, and without JavaScript, with screenshots sent before anything is called done. **Gate.**
 7. **Still 3: chapter 5,** including type C and the colour question. **Gate.**
 8. **Chapters 4, 5, 3, 1,** each: still if it needs a new arrangement, then build, then gate.
 9. **Chapter 6,** on the Vitruvian page first.
@@ -145,3 +161,4 @@ Nothing moves past a gate without Tiago's yes.
 1. **Sources (rule 13):** one "Sources for this page" line per chapter instead of a source line on every piece of evidence. This changes the approved script.
 2. **Chapter 2 as six leaves down the page** instead of one machine at a time. The script says "one at a time"; the bet and the reveal are unchanged.
 3. **Leaving out the Codex Leicester image** in chapter 1 (the script marks it optional).
+4. **The opening's new introduction** (section 5, items 3 and 4): the draft wording, and showing each question with a drawing and the first sentence of its answer. This replaces the script's "nearly empty page" and plain list.
