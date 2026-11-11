@@ -1,5 +1,32 @@
 [
   {
+    "id": "water-sheet",
+    "image": "water-sheet",
+    "credit": "Royal Collection, RCIN 912579",
+    "ink": "#33271a",
+    "chalk": "#9c3a22",
+    "views": {
+      "main": {
+        "window": {
+          "left": 100,
+          "top": 115,
+          "width": 1770,
+          "height": 1280
+        },
+        "alt": "A sheet by Leonardo. On the left an old man sits with his chin resting on his hand. On the right, four studies of water curling into eddies as it flows past a board, with a note in mirror writing beneath them."
+      },
+      "man": {
+        "window": {
+          "left": 230,
+          "top": 170,
+          "width": 800,
+          "height": 900
+        },
+        "alt": "An old man sitting with his chin resting on his hand, drawn in pen."
+      }
+    }
+  },
+  {
     "id": "dimmi-pen-trial",
     "image": "dimmi-pen-trial",
     "credit": "Codex Atlanticus, f. 71r. Biblioteca Ambrosiana, Milan",

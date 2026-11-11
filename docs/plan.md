@@ -1,47 +1,36 @@
-# Dimmi: build plan
+# Dimmi: state of the build
 
-Written 10 November 2026. Tiago's instruction: plan everything, build it, commit in working phases, report when done. The site is defined in `docs/script.md` (second version). This file is the order of work and its status.
+Updated 11 November 2026. The site is defined by its own text in `src/content/`, which `npm run script` writes out as `docs/script.md`.
 
-## What "done" means for a page
+## What exists
 
-- Every block the script lists for that page is on it.
-- Seen top to bottom at 390, 1024, 1440 and 1920 wide (`node scripts/shoot.mjs`), not just the first screen.
-- Every interaction clicked through to its end state, and usable by keyboard.
-- Readable with JavaScript off.
-- No source links in the body. No text of ours on top of his writing. No flat colour beside a scan. No visible repeat in the paper.
+- **The opening** (`/`): a sheet of his as the hero, with the title and the phrase in its open paper; what that sheet shows and says; who he was; the six questions, each above its own drawing.
+- **Six chapters,** each an essay in one reading column with drawings between the paragraphs: `/advanced`, `/inventions`, `/best-and-worst`, `/unnoticed`, `/unfinished`, `/his-words`.
+- **The written page** in chapter 6: the Vitruvian page's handwriting appears line by line, right to left, with the English keeping pace.
+- **Sources** (`/sources`) and a page for every whole sheet (`/sheet/<id>`).
 
-## Phases
+## Commands
 
-Each phase ends with a working site and a commit.
+- `npm run images`: fetch originals from Wikimedia Commons into `originals/` (not in git).
+- `npm run sheets`: cut web images and paper tiles from `originals/` into `public/sheets/`.
+- `npm run writing`: make the blank strips and line positions for the written page (after `sheets`).
+- `npm run script`: write `docs/script.md` from `src/content/`.
+- `npm run links`: check that every cited source still answers.
+- `node scripts/shoot.mjs <dir> <path> <name> [height] [widths]`: screenshot a page of the running site.
 
-1. **The system.** Paper tile that shows no pattern at any width. The four leaves (sheet, split, text, plate) as components. Type scale, chalk elements, the top line and the foot. `npm run sheets` cuts every window and passage.
-2. **The opening.**
-3. **Chapter 2**, the ledger.
-4. **Chapter 4**, the unnoticed and the prophecies.
-5. **Chapter 1**, the heart and the Flood.
-6. **Chapter 3**, the ranking.
-7. **Chapter 5**, his life down the page. Dark.
-8. **Chapter 6**, reading over his shoulder.
-9. **Sources, whole-sheet views, link check.**
-10. **Final pass:** every page at four widths, credits, `CLAUDE.md` brought up to date.
+## Rules the build follows
 
-## Status
+- One reading column on every screen. Nothing is set side by side.
+- A drawing runs edge to edge on its own paper; our words go under it, never on it. The one exception is the opening's hero, where the title and phrase sit in open paper.
+- A painting is a picture on the page with its own edges. It never sets the colour of the page.
+- Every factual claim rests on a page that was opened. `src/content/sources-by-page.js` lists them per page.
+- No games. A visitor can mirror his writing, open a whole sheet, and run the written page.
 
-- Phase 1, the system: done.
-- Phase 2, the opening: done.
-- Phase 3, chapter 2: done. Bets clicked through in the browser; score, focus and states verified.
-- Phase 4, chapter 4: done.
-- Phase 5, chapter 1: done.
-- Phase 6, chapter 3: done. Ranking and comparison clicked through.
-- Phase 7, chapter 5: done.
-- Phase 8, chapter 6: done for the Vitruvian page (Richter 343, copied from the Gutenberg text). The water sheet is not built.
-- Phase 9, sources and whole-sheet views: in progress.
+## Not done
 
-## Decisions made while building
-
-Recorded here so they can be overruled.
-
-- **Typeface:** IM Fell Double Pica, served from the site. It is 17th-century English, not his world, but its inked, uneven letterforms sit on the scans better than any clean revival, and it is the face on the page Tiago liked.
-- **No split leaves.** A drawing fading sideways into a field of paper read as gradient and blur. Crowded sheets use a strip leaf instead: our words on the sheet's paper, then the drawing edge to edge beneath them. Nothing ever sits beside a drawing.
-- **Where two papers meet** the upper one fades into the lower over a short distance (at most 90 px).
-- **Paper tone** is the colour of the emptiest patch of each sheet, not the median of the whole view, so his ink does not darken the paper around a crowded sheet.
+- The animation of the written page was checked as a still part way through and by clicking its controls. It has not been watched running from start to finish.
+- Only the opening, chapter 2 and chapter 6 were checked at phone width after the rewrite. Chapters 1, 3, 4 and 5 were checked at desktop width only.
+- The water sheet in chapter 6 is not written out: only the Vitruvian page is.
+- The word *Dimmi* in his own hand is not shown anywhere: the one scan of it is too small to read.
+- The typeface (IM Fell Double Pica) has not been reviewed by Tiago as a decision.
+- Nothing is deployed.

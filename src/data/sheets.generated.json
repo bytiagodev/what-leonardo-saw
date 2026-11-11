@@ -762,5 +762,45 @@
         "focus": "50% 50%"
       }
     }
+  },
+  "water-sheet": {
+    "id": "water-sheet",
+    "image": "water-sheet",
+    "credit": "Royal Collection, RCIN 912579",
+    "dark": false,
+    "ink": "#33271a",
+    "chalk": "#9c3a22",
+    "tone": "#e2ceb4",
+    "paper": "/sheets/water-sheet-paper.jpg",
+    "height": 1041,
+    "views": {
+      "main": {
+        "src": "/sheets/water-sheet-main-1440.jpg",
+        "srcset": "/sheets/water-sheet-main-800.jpg 800w, /sheets/water-sheet-main-1440.jpg 1440w, /sheets/water-sheet-main-1770.jpg 1770w",
+        "width": 1770,
+        "height": 1280,
+        "maxWidth": 2655,
+        "alt": "A sheet by Leonardo. On the left an old man sits with his chin resting on his hand. On the right, four studies of water curling into eddies as it flows past a board, with a note in mirror writing beneath them.",
+        "focus": "50% 50%"
+      },
+      "man": {
+        "src": "/sheets/water-sheet-man-800.jpg",
+        "srcset": "/sheets/water-sheet-man-800.jpg 800w",
+        "width": 800,
+        "height": 900,
+        "maxWidth": 1200,
+        "alt": "An old man sitting with his chin resting on his hand, drawn in pen.",
+        "focus": "50% 50%"
+      },
+      "whole": {
+        "src": "/sheets/water-sheet-whole-1600.jpg",
+        "srcset": "/sheets/water-sheet-whole-800.jpg 800w, /sheets/water-sheet-whole-1600.jpg 1600w",
+        "width": 2000,
+        "height": 1514,
+        "maxWidth": 3000,
+        "alt": "A sheet by Leonardo. On the left an old man sits with his chin resting on his hand. On the right, four studies of water curling into eddies as it flows past a board, with a note in mirror writing beneath them.",
+        "focus": "50% 50%"
+      }
+    }
   }
 }

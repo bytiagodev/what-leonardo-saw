@@ -1,0 +1,37 @@
+---
+// A chapter: one question, answered as an illustrated essay in a single reading column.
+// The text of each chapter is in src/content/. Drawings run edge to edge between the paragraphs.
+import Base from '../layouts/Base.astro';
+import Leaf from '../components/Leaf.astro';
+import Figure from '../components/Figure.astro';
+import Prose from '../components/Prose.astro';
+import Foot from '../components/Foot.astro';
+import Writing from '../components/Writing.astro';
+import { chapters, segments } from '../content/index.js';
+
+export function getStaticPaths() {
+  return chapters.map((chapter) => ({ params: { chapter: chapter.slug }, props: { chapter } }));
+}
+
+const { chapter } = Astro.props;
+const parts = segments(chapter);
+const last = parts[parts.length - 1].paper;
+---
+<Base title={`${chapter.question} | Dimmi`} description={chapter.lede[0]} paper={chapter.paper} where={`The ${chapter.ordinal} question`}>
+  <article>
+    <Leaf sheet={chapter.paper} kind="text" class="first head">
+      <div class="col">
+        <h1 class="question">{chapter.question}</h1>
+        {chapter.lede.map((p, i) => <p class={i === 0 ? 'answer' : 'answer-more'}>{p}</p>)}
+      </div>
+    </Leaf>
+    {parts.map((part) => (
+      <Fragment>
+        {part.kind === 'text' && <Leaf sheet={part.paper} kind="text"><Prose blocks={part.blocks} /></Leaf>}
+        {part.kind === 'writing' && <Leaf sheet={part.paper} kind="writing"><Writing /></Leaf>}
+        {(part.kind === 'sheet' || part.kind === 'plate') && <Figure segment={part} />}
+      </Fragment>
+    ))}
+  </article>
+  <Foot sheet={last} slug={chapter.slug} />
+</Base>

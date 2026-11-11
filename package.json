@@ -8,7 +8,10 @@
     "preview": "astro preview",
     "images": "node scripts/fetch-images.mjs",
     "credits": "node scripts/make-credits.mjs",
-    "sheets": "node scripts/build-sheets.mjs"
+    "sheets": "node scripts/build-sheets.mjs",
+    "writing": "node scripts/build-writing.mjs",
+    "links": "node scripts/check-links.mjs",
+    "script": "node scripts/export-script.mjs"
   },
   "dependencies": {
     "astro": "^7.4.8"

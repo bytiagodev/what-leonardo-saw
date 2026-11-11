@@ -15,7 +15,7 @@ const second = passageVerdict ? viewOf(sheet, passageVerdict) : null;
 const marked = second ?? first;
 ---
 <Leaf sheet={id} after={after} kind="sheet" class={className} {...rest}>
-  <figure class:list={['sheet', { 'marks-always': marksAlways, 'two-passages': second }]} style={`--sheet-max:${main.maxWidth}px`}>
+  <figure class:list={['sheet-leaf', { 'marks-always': marksAlways, 'two-passages': second }]} style={`--sheet-max:${main.maxWidth}px`}>
     <div class="sheet-image first">
       <picture>
         {first && <source media="(max-width: 899px)" srcset={first.srcset} sizes="100vw" width={first.width} height={first.height} />}

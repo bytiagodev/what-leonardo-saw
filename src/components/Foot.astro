@@ -1,21 +1,23 @@
 ---
 // The foot of every page: the next question, then two quiet links. Nothing else.
 import Leaf from './Leaf.astro';
-import { chapters } from '../data/chapters.js';
+import { chapters } from '../content/index.js';
 
 const { sheet, after, slug } = Astro.props;
 const at = chapters.findIndex((c) => c.slug === slug);
 const next = at >= 0 ? chapters[at + 1] : null;
 ---
-<Leaf sheet={sheet} after={after} kind="foot" class="foot">
-  {next && (
-    <a class="next" href={`/${next.slug}`}>
-      <span class="kicker">The next question</span>
-      <span class="question" style="display:block">{next.question}</span>
-    </a>
-  )}
-  <nav class="links" aria-label="Site">
-    <a href="/#questions">All six questions</a>
-    <a href="/sources">Sources</a>
-  </nav>
+<Leaf sheet={sheet} after={after} kind="foot">
+  <div class="col">
+    {next && (
+      <a class="next" href={`/${next.slug}`}>
+        <span class="kicker">The next question</span>
+        <span class="question">{next.question}</span>
+      </a>
+    )}
+    <nav class="links" aria-label="Site">
+      <a href="/#questions">All six questions</a>
+      <a href="/sources">Sources</a>
+    </nav>
+  </div>
 </Leaf>

@@ -1,0 +1,32 @@
+---
+// A run of text in the reading column: one column, read top to bottom, on every screen.
+// Block kinds: h (subhead), p (paragraph), q (his words), steps, dates, riddles.
+const { blocks } = Astro.props;
+---
+<div class="col prose">
+  {blocks.map((b) => (
+    <Fragment>
+      {b.h && <h2 class="heading">{b.h}</h2>}
+      {b.p && <p set:html={b.p} />}
+      {b.q && (
+        <blockquote class="his">
+          {b.lead && <p class="lead">{b.lead}</p>}
+          <p class="words">{b.q}</p>
+          <footer class="ref">{b.ref}</footer>
+        </blockquote>
+      )}
+      {b.steps && <ol class="steps">{b.steps.map((s, i) => <li><b class="chalk">{i + 1}</b><span>{s}</span></li>)}</ol>}
+      {b.dates && <ol class="dates">{b.dates.map(([year, what]) => <li><b class="chalk">{year}</b><span>{what}</span></li>)}</ol>}
+      {b.riddles && (
+        <ol class="riddles">
+          {b.riddles.map((r) => (
+            <li>
+              <p class="words">{r.q}</p>
+              <p class="meant"><span class="kicker">He meant</span> <span class="chalk">{r.a}</span> <span class="ref">{r.ref}</span></p>
+            </li>
+          ))}
+        </ol>
+      )}
+    </Fragment>
+  ))}
+</div>

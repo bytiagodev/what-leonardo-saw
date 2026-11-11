@@ -16,9 +16,11 @@ const whole = viewOf(sheet, 'whole');
 const image = imageById(sheet.image);
 ---
 <Base title={`${image.title} | Dimmi`} description={whole.alt} paper={sheet.id} where="The whole sheet" dark={sheet.dark}>
-  <Leaf sheet={sheet.id} kind="text" class="first whole-head">
-    <h1 class="heading">{image.title}</h1>
-    <p class="small">{sheet.credit}.</p>
+  <Leaf sheet={sheet.id} kind="text" class="first head">
+    <div class="col">
+      <h1 class="heading">{image.title}</h1>
+      <p class="small">{sheet.credit}.</p>
+    </div>
   </Leaf>
   <Leaf sheet={sheet.id} kind="whole">
     <figure class="whole-sheet" style={`--view-max:${Math.min(whole.maxWidth, 1800)}px`}>
@@ -26,9 +28,9 @@ const image = imageById(sheet.image);
     </figure>
   </Leaf>
   <Leaf sheet={sheet.id} kind="text" class="whole-foot">
-    <nav class="links" aria-label="Site">
+    <div class="col"><nav class="links" aria-label="Site">
       <a href="/#questions">All six questions</a>
       <a href="/sources">Sources</a>
-    </nav>
+    </nav></div>
   </Leaf>
 </Base>

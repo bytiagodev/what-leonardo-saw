@@ -1,65 +1,81 @@
 ---
-// The opening: his hand, who he was, what this site does, and the six questions, each with its evidence in view.
+// The opening: one of his sheets with the phrase written on its open paper, what that sheet says,
+// who he was, and the six questions, each above its own drawing. No answers are given away here.
 import Base from '../layouts/Base.astro';
 import Leaf from '../components/Leaf.astro';
 import SheetLeaf from '../components/SheetLeaf.astro';
-import StripLeaf from '../components/StripLeaf.astro';
 import Note from '../components/Note.astro';
-import { chapters } from '../data/chapters.js';
-import { opening } from '../data/opening.js';
+import { chapters } from '../content/index.js';
+import { opening } from '../content/opening.js';
+import { sheetById, viewOf } from '../data/sheets.js';
 
-const first = (text) => text.match(/^.*?[.?!](?=\s|$)/)[0];
-const bands = chapters.map((c, i) => ({ ...c, ...opening.bands[c.slug], side: i % 2 ? 'left' : 'right' }));
+const bands = chapters.map((c) => ({ ...c, ...opening.bands[c.slug] }));
 ---
-<Base title="Dimmi: six honest questions for Leonardo da Vinci" description={opening.description} paper="dimmi-pen-trial">
-  <SheetLeaf sheet="dimmi-pen-trial" passage="word" marks={opening.marks} passageMarks={opening.passageMarks} class="hero">
-    <Note sheet="dimmi-pen-trial" x={640} y={138} w={300} class="label">
-      <p class="chalk"><i>Dimmi</i>, in his own hand.</p>
+<Base title="Dimmi: six honest questions about Leonardo da Vinci" description={opening.description} paper={opening.sheet}>
+  <SheetLeaf sheet={opening.sheet} passage="man" class="hero" credit={false}>
+    <Note sheet={opening.sheet} x={566} y={42} w={410} class="title">
+      <h1 class="wordmark chalk">Dimmi</h1>
     </Note>
-    <Note sheet="dimmi-pen-trial" x={966} y={262} w={440} class="phrase">
+    <Note sheet={opening.sheet} x={736} y={292} w={236} class="phrase">
       <blockquote>
-        <p class="said">Tell me if anything was ever done.</p>
-        <footer class="small">Leonardo, in his notebooks (Richter 1365)</footer>
+        <p class="said">{opening.phrase}</p>
+        <footer class="ref">{opening.phraseRef}</footer>
       </blockquote>
     </Note>
   </SheetLeaf>
 
-  <Leaf sheet="dimmi-pen-trial" kind="text" class="intro">
-    <h1 class="kicker">Dimmi. Six honest questions for Leonardo da Vinci.</h1>
-    <div class="columns two">
-      <p class="answer">{opening.who}</p>
-      <div class="measure">
-        {opening.what.map((p) => <p set:html={p} />)}
-      </div>
+  <Leaf sheet={opening.sheet} kind="text" class="intro">
+    <div class="col prose">
+      {opening.looking.map((p) => <p class="answer">{p}</p>)}
+      <blockquote class="his">
+        <p class="words">{opening.wrote}</p>
+        <footer class="ref">{opening.wroteRef}</footer>
+      </blockquote>
+      <p>{opening.after}</p>
+      {opening.sections.map((s) => (
+        <Fragment>
+          <h2 class="heading">{s.h}</h2>
+          {s.p.map((p) => <p set:html={p} />)}
+        </Fragment>
+      ))}
     </div>
   </Leaf>
 
   <div id="questions">
-    {bands.map((b, i) => (
-      <StripLeaf sheet={b.sheet} view={b.view} data-slug={b.slug} after={i === 0 ? 'dimmi-pen-trial' : bands[i - 1].sheet} class="band" credit={false}>
-        <a class="band-link" href={`/${b.slug}`}>
-          <span class="ask">
-            <span class="kicker">The {['first', 'second', 'third', 'fourth', 'fifth', 'sixth'][i]} question<span class="asked">. You have asked this one.</span></span>
-            <span class="question">{b.question}</span>
-          </span>
-          <span class="told">
-            <span class="answer">{first(b.answer)}</span>
-            <span class="chalk-link go">Ask him</span>
-          </span>
-        </a>
-      </StripLeaf>
-    ))}
+    {bands.map((b, i) => {
+      const sheet = sheetById(b.sheet);
+      const view = viewOf(sheet, b.view);
+      return (
+        <Leaf sheet={b.sheet} after={i === 0 ? opening.sheet : bands[i - 1].sheet} kind="band" data-slug={b.slug}>
+          <a class="band-link" href={`/${b.slug}`}>
+            <span class="col">
+              <span class="kicker">The {b.ordinal} question<span class="asked">. You have read this one.</span></span>
+              <span class="question">{b.question}</span>
+              <span class="find">{b.find}</span>
+              <span class="chalk-link go">Read the answer</span>
+            </span>
+            <span class="drawing sheet">
+              <span class="frame">
+                <img src={view.src} srcset={view.srcset} sizes="100vw" width={view.width} height={view.height} alt={view.alt} loading="lazy" style={`object-position:${view.focus}`} />
+              </span>
+            </span>
+          </a>
+        </Leaf>
+      );
+    })}
   </div>
 
-  <Leaf sheet="dimmi-pen-trial" after={bands[bands.length - 1].sheet} kind="text" class="colophon">
-    <p class="small measure">{opening.caption}</p>
-    <nav class="links" aria-label="Site"><a href="/sources">Sources</a></nav>
+  <Leaf sheet={opening.sheet} after={bands[bands.length - 1].sheet} kind="text" class="colophon">
+    <div class="col">
+      <p class="small">{opening.caption} <a href={`/sheet/${opening.sheet}`}>See the whole sheet</a></p>
+      <nav class="links" aria-label="Site"><a href="/sources">Sources</a></nav>
+    </div>
   </Leaf>
 </Base>
 
 <script>
-  // Questions already asked are quietly marked. This is remembered on the visitor's own device only.
-  document.querySelectorAll('.band[data-slug]').forEach((band) => {
-    try { if (localStorage.getItem('dimmi:' + band.dataset.slug)) band.classList.add('was-asked'); } catch (e) {}
+  // Questions already read are quietly marked. This is remembered on the visitor's own device only.
+  document.querySelectorAll('.leaf-band[data-slug]').forEach((band) => {
+    try { if (localStorage.getItem('dimmi:' + band.dataset.slug)) band.classList.add('was-read'); } catch (e) {}
   });
 </script>
