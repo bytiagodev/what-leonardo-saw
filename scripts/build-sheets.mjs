@@ -54,7 +54,6 @@ for (const s of sheets) {
   const from = s.views[s.paperFrom ?? 'main'] ?? Object.values(s.views)[0];
   const win = from.window ?? whole;
   const scale = Math.min(MAX_ZOOM, BASE / win.width);
-  const tone = s.tone ? s.tone.match(/\w\w/g).map((h) => parseInt(h, 16)) : await paperTone(src, s.toneFrom ?? win);
   // The largest patch of paper that is really empty. A crowded sheet only has small ones.
   let patch = s.patch;
   for (const unit of [120, 80, 54, 36]) {
@@ -62,6 +61,8 @@ for (const s of sheets) {
     const found = await blankPatchScored(src, win, Math.round(unit / scale));
     if (found.score <= 8.5 || unit === 36) patch = found.patch;
   }
+  // The tone is the colour of that empty patch, so his ink does not darken the paper around the sheet.
+  const tone = s.tone ? s.tone.match(/[0-9a-f]{2}/gi).map((h) => parseInt(h, 16)) : await paperTone(src, s.toneFrom ?? patch);
   await paperTile(src, patch, scale, tone, join(out, `${s.id}-paper.jpg`), s.grain ?? 1);
 
   const main = views.main;

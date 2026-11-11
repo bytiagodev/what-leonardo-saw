@@ -1,0 +1,94 @@
+---
+// Chapter 1: how was he so advanced for his time? His method in his words, the heart experiment on its
+// own sheet, where the method ran out, and the Flood argument for the visitor to make.
+import Base from '../layouts/Base.astro';
+import Leaf from '../components/Leaf.astro';
+import StripLeaf from '../components/StripLeaf.astro';
+import ChapterHead from '../components/ChapterHead.astro';
+import Foot from '../components/Foot.astro';
+import { chapters } from '../data/chapters.js';
+
+const chapter = chapters.find((c) => c.slug === 'advanced');
+const steps = chapter.evidence[1].ol;
+const checks = chapter.act.block.table.rows.map((r) => ({ check: r.cells[0], finding: r.cells[1], ref: r.cite[0].replace('R', 'Richter ') }));
+const ring = (cx, cy, rx, ry) => `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" transform="rotate(-3 ${cx} ${cy})"/>`;
+// Chalk rings on the top of the sheet, in the pixels of its "top" view: the mould (step 2) and the crumpled cusps (step 4).
+const marks = ring(1015, 292, 150, 246) + '<text x="832" y="306">2</text>' + ring(585, 82, 172, 70) + '<text x="772" y="64">4</text>';
+---
+<Base title={`${chapter.question} | Dimmi`} description={chapter.answer} paper="aortic-valve" where="The first question">
+  <ChapterHead chapter={chapter} sheet="aortic-valve" />
+
+  <Leaf sheet="aortic-valve" kind="text" class="tight method">
+    <div class="measure">
+      <p class="kicker">His method, in his words</p>
+      <p class="his big">"I shall rely on that which is much greater and more worthy: on experience, the mistress of their Masters."</p>
+      <p class="ref">Richter 11</p>
+    </div>
+  </Leaf>
+
+  <StripLeaf sheet="aortic-valve" view="top" marks={marks} class="whole heart">
+    <div class="columns two">
+      <div class="measure">
+        <h2 class="heading">The heart, about 1512.</h2>
+        <p>He wanted to know how the valve at the root of the aorta closes. He tested it in four steps, and two of them are on this sheet.</p>
+      </div>
+      <ol class="steps">
+        {steps.map((s, i) => <li><b class="chalk">{i + 1}</b><span>{s}</span></li>)}
+      </ol>
+    </div>
+  </StripLeaf>
+
+  <StripLeaf sheet="aortic-valve" view="strip" class="ran-out" credit={false}>
+    <div class="columns two">
+      <div class="measure">
+        <h2 class="heading">Where the method ran out</h2>
+        <p class="answer">A supreme observer, not a prophet.</p>
+      </div>
+      <div class="measure">
+        <p>On this same sheet he draws the wall of the ventricle thickening just below the valve, which the Royal Collection's note marks as incorrect. And he still believed blood was consumed by the muscles.</p>
+        <p>In 2014 a study in the <i>European Heart Journal</i> was titled: in vivo 4D-MRI confirms predictions of Leonardo da Vinci.</p>
+      </div>
+    </div>
+  </StripLeaf>
+
+  <Leaf sheet="aortic-valve" kind="text" class="flood" data-need="3">
+    <div class="columns two">
+      <div class="measure">
+        <h2 class="heading">Argue with the Flood</h2>
+        <p class="answer">{chapter.act.intro}</p>
+        <p class="chalk flood-ask">Pick a check. He made each of them.</p>
+        <p class="verdict-flood chalk" tabindex="-1">{chapter.act.end.p}</p>
+      </div>
+      <ol class="check-list">
+        {checks.map((c) => (
+          <li>
+            <details>
+              <summary><span class="chalk-choice">{c.check}</span></summary>
+              <p class="his" set:html={c.finding} />
+              <p class="ref">{c.ref}</p>
+            </details>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </Leaf>
+
+  <Foot sheet="aortic-valve" slug="advanced" />
+</Base>
+
+<script>
+  // The Flood argument: his verdict appears once the visitor has made three of the five checks.
+  const flood = document.querySelector('.flood');
+  if (flood) {
+    const need = Number(flood.dataset.need);
+    const all = [...flood.querySelectorAll('details')];
+    const update = () => {
+      const opened = all.filter((d) => d.dataset.seen).length;
+      if (opened >= need && flood.dataset.done !== 'yes') {
+        flood.dataset.done = 'yes';
+        flood.querySelector('.verdict-flood').focus({ preventScroll: true });
+      }
+    };
+    all.forEach((d) => d.addEventListener('toggle', () => { if (d.open) { d.dataset.seen = 'yes'; update(); } }));
+  }
+</script>

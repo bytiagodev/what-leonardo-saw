@@ -88,6 +88,15 @@
         },
         "alt": "Leonardo's drawings of the aortic valve on blue paper, with his notes around them.",
         "focus": "78% 50%"
+      },
+      "top": {
+        "window": {
+          "left": 30,
+          "top": 10,
+          "width": 1195,
+          "height": 560
+        },
+        "alt": "The top of Leonardo's sheet on the aortic valve, on blue paper: small drawings of the valve down the left, a block of his notes in the middle, and the outline of a glass vessel at the right."
       }
     },
     "paperFrom": "strip"

@@ -10,7 +10,7 @@ import { opening } from '../data/opening.js';
 
 export function getStaticPaths() {
   // Chapters that have their own page file.
-  const built = ['inventions', 'unnoticed'];
+  const built = ['inventions', 'unnoticed', 'advanced'];
   return chapters.filter((c) => !built.includes(c.slug)).map((chapter) => ({ params: { chapter: chapter.slug }, props: { chapter } }));
 }
 

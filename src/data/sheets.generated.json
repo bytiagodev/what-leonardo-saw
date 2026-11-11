@@ -6,7 +6,7 @@
     "dark": false,
     "ink": "#3a2714",
     "chalk": "#9c3a22",
-    "tone": "#e4d3b3",
+    "tone": "#e7d6b8",
     "paper": "/sheets/dimmi-pen-trial-paper.jpg",
     "height": 881,
     "views": {
@@ -37,7 +37,7 @@
     "dark": false,
     "ink": "#3f2713",
     "chalk": "#9c3a22",
-    "tone": "#d3c0ab",
+    "tone": "#d8c7b5",
     "paper": "/sheets/armoured-vehicle-paper.jpg",
     "height": 1008,
     "views": {
@@ -86,7 +86,7 @@
     "dark": false,
     "ink": "#2b2a2c",
     "chalk": "#8f2f1c",
-    "tone": "#afb7af",
+    "tone": "#aab5ad",
     "paper": "/sheets/aortic-valve-paper.jpg",
     "height": null,
     "views": {
@@ -98,6 +98,15 @@
         "maxWidth": 1770,
         "alt": "Leonardo's drawings of the aortic valve on blue paper, with his notes around them.",
         "focus": "78% 50%"
+      },
+      "top": {
+        "src": "/sheets/aortic-valve-top-1195.jpg",
+        "srcset": "/sheets/aortic-valve-top-900.jpg 900w, /sheets/aortic-valve-top-1195.jpg 1195w",
+        "width": 1195,
+        "height": 560,
+        "maxWidth": 1793,
+        "alt": "The top of Leonardo's sheet on the aortic valve, on blue paper: small drawings of the valve down the left, a block of his notes in the middle, and the outline of a glass vessel at the right.",
+        "focus": "50% 50%"
       }
     }
   },
@@ -108,7 +117,7 @@
     "dark": false,
     "ink": "#3a2a18",
     "chalk": "#9c3a22",
-    "tone": "#d9d0bb",
+    "tone": "#e4d8c1",
     "paper": "/sheets/shoulder-neck-paper.jpg",
     "height": null,
     "views": {
@@ -170,7 +179,7 @@
     "dark": true,
     "ink": "#eadfc6",
     "chalk": "#e08a5f",
-    "tone": "#3e2c03",
+    "tone": "#624404",
     "paper": "/sheets/adoration-paper.jpg",
     "height": null,
     "views": {
@@ -192,7 +201,7 @@
     "dark": false,
     "ink": "#3a2108",
     "chalk": "#86280f",
-    "tone": "#d0af73",
+    "tone": "#ccb172",
     "paper": "/sheets/vitruvian-man-paper.jpg",
     "height": null,
     "views": {
@@ -214,7 +223,7 @@
     "dark": false,
     "ink": "#3a2714",
     "chalk": "#9c3a22",
-    "tone": "#e4d1af",
+    "tone": "#e7d5b7",
     "paper": "/sheets/parachute-paper.jpg",
     "height": null,
     "views": {
@@ -245,7 +254,7 @@
     "dark": false,
     "ink": "#3a2412",
     "chalk": "#9c3a22",
-    "tone": "#faf2ce",
+    "tone": "#fdf5ce",
     "paper": "/sheets/golden-horn-bridge-paper.jpg",
     "height": null,
     "views": {
@@ -276,7 +285,7 @@
     "dark": false,
     "ink": "#33291a",
     "chalk": "#93361f",
-    "tone": "#c5b383",
+    "tone": "#cebc8b",
     "paper": "/sheets/diving-gear-paper.jpg",
     "height": null,
     "views": {
@@ -307,7 +316,7 @@
     "dark": false,
     "ink": "#3a2108",
     "chalk": "#86280f",
-    "tone": "#caa460",
+    "tone": "#d3af6c",
     "paper": "/sheets/aerial-screw-paper.jpg",
     "height": 891,
     "views": {
@@ -338,7 +347,7 @@
     "dark": false,
     "ink": "#1d1b19",
     "chalk": "#8f2f1c",
-    "tone": "#a8a8a8",
+    "tone": "#c5c5c5",
     "paper": "/sheets/giant-crossbow-paper.jpg",
     "height": 1121,
     "views": {
@@ -369,7 +378,7 @@
     "dark": false,
     "ink": "#33291c",
     "chalk": "#93361f",
-    "tone": "#cfc8b5",
+    "tone": "#d0c7b2",
     "paper": "/sheets/brain-paper.jpg",
     "height": null,
     "views": {
