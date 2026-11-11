@@ -9,7 +9,7 @@ export default {
   ],
   blocks: [
     { h: 'A map you could still use' },
-    { sheet: 'imola', view: 'main',
+    { sheet: 'imola', view: 'main', phone: 'town',
       caption: 'The town of Imola, drawn in 1502, seen from directly above. Every street and block is there, the walls, the moat in blue, the fortress at the lower left, and the river bending past.' },
     { p: 'Maps of towns at that time were symbolic, with the churches drawn large because they mattered. This one is a measurement. He paced out the streets and took compass bearings, and drew the town as it would look from a height no one could reach.' },
     { p: 'The Royal Collection, which holds it, says it "may still be used to find one\'s way around Imola today". The small notes in the margins give directions and distances to other towns:' },

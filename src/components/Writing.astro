@@ -133,6 +133,7 @@ const parts = [
       if (!current()) blocks.forEach((b) => { b.t = 0; b.paint(); });
       if (still) { blocks.forEach((b) => { b.t = b.total; b.paint(); }); label(); return; }
       running = !running;
+      root.classList.add('live');
       last = 0;
       label();
       if (running) { current().el.scrollIntoView({ behavior: 'smooth', block: 'center' }); requestAnimationFrame(frame); }
@@ -144,8 +145,15 @@ const parts = [
       mirror.setAttribute('aria-pressed', String(on));
       root.classList.toggle('mirrored', on);
     });
-    // For screenshots: ?write=0.4 shows the first block that far through; ?write=all shows everything written.
+    // For screenshots: ?write=0.4 shows the first block that far through, ?write=1.5 the first block whole
+    // and the second half written, and ?write=all everything.
     const forced = new URLSearchParams(location.search).get('write');
-    if (forced) blocks.forEach((b, i) => { b.t = forced === 'all' ? b.total : (i === 0 ? Number(forced) * b.total : 0); const wait = setInterval(() => { if (b.blank) { b.paint(); clearInterval(wait); } }, 50); });
+    if (forced) {
+      const v = forced === 'all' ? blocks.length : Number(forced);
+      blocks.forEach((b, i) => {
+        b.t = Math.max(0, Math.min(1, v - i)) * b.total;
+        const wait = setInterval(() => { if (b.blank) { b.paint(); clearInterval(wait); } }, 50);
+      });
+    }
   }
 </script>

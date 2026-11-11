@@ -10,14 +10,19 @@ const { block, kind, paper, before, heading } = segment;
 const id = block.sheet ?? block.plate;
 const sheet = sheetById(id);
 const view = viewOf(sheet, block.view ?? 'strip');
+const near = block.phone ? viewOf(sheet, block.phone) : null;
 const showCredit = block.credit !== false;
 ---
 <Leaf sheet={paper} after={before} kind={kind}>
   {heading && <div class="col over"><h2 class="heading">{heading}</h2></div>}
-  <figure class:list={['drawing', kind]} style={`--view-max:${view.maxWidth}px`}>
+  <figure class:list={['drawing', kind, { 'has-phone': near }]} style={`--view-max:${view.maxWidth}px`}>
     <span class="frame">
+      <picture>
+        {near && <source media="(max-width: 899px)" srcset={near.srcset} sizes="100vw" width={near.width} height={near.height} />}
       <img src={view.src} srcset={view.srcset} sizes={kind === 'plate' ? '(min-width: 1180px) 1100px, 94vw' : '100vw'} width={view.width} height={view.height} alt={view.alt} loading="lazy" />
-      {block.marks && <svg class="marks" viewBox={kind === 'sheet' && (block.view ?? 'strip') === 'main' ? `0 0 1440 ${sheet.height}` : `0 0 ${view.width} ${view.height}`} aria-hidden="true" set:html={block.marks} />}
+      </picture>
+      {block.marks && <svg class="marks marks-wide" viewBox={kind === 'sheet' && (block.view ?? 'strip') === 'main' ? `0 0 1440 ${sheet.height}` : `0 0 ${view.width} ${view.height}`} aria-hidden="true" set:html={block.marks} />}
+      {near && block.phoneMarks && <svg class="marks marks-phone" viewBox={`0 0 ${near.width} ${near.height}`} aria-hidden="true" set:html={block.phoneMarks} />}
     </span>
     <figcaption class="col caption">
       <p>{block.caption}</p>

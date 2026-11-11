@@ -26,10 +26,17 @@ Updated 11 November 2026. The site is defined by its own text in `src/content/`,
 - Every factual claim rests on a page that was opened. `src/content/sources-by-page.js` lists them per page.
 - No games. A visitor can mirror his writing, open a whole sheet, and run the written page.
 
+## Checked on 11 November 2026
+
+- Every chapter and the opening seen top to bottom at 1440 and 390 wide.
+- The written page captured at four points: blank, part of the first block, part of the second, and finished. Its three controls were clicked.
+- On phones the six machines, and the map, use closer crops with their own chalk marks.
+- `npm run links`: no broken links. Some sites refuse automated requests but are live.
+
 ## Not done
 
-- The animation of the written page was checked as a still part way through and by clicking its controls. It has not been watched running from start to finish.
-- Only the opening, chapter 2 and chapter 6 were checked at phone width after the rewrite. Chapters 1, 3, 4 and 5 were checked at desktop width only.
+- The written page has not been watched running in a visible browser from start to finish. It was checked as stills.
+- Widths between phone and 1440, and above 1440, were not re-checked after the rewrite.
 - The water sheet in chapter 6 is not written out: only the Vitruvian page is.
 - The word *Dimmi* in his own hand is not shown anywhere: the one scan of it is too small to read.
 - The typeface (IM Fell Double Pica) has not been reviewed by Tiago as a decision.
