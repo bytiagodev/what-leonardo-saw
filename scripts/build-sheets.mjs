@@ -1,64 +1,83 @@
 // Cuts the web images for every sheet in data/sheets.json from originals/ into public/sheets/,
-// makes each sheet's paper tile, and writes src/data/sheets.generated.json for the Sheet component.
-// Usage: npm run sheets
+// makes each sheet's paper tile, and writes src/data/sheets.generated.json for the leaf components.
+// Usage: npm run sheets            (everything)
+//        npm run sheets -- id id   (only those sheets; the rest keep their generated records)
+//
+// A sheet has named views: crops of the scan. "main" is the wide window a sheet leaf shows.
+// Other views are details, used by split leaves and as phone passages.
 import sharp from 'sharp';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { blankPatch, hex, paperTile, paperTone } from './lib/paper.mjs';
+import { blankPatchScored, hex, paperTile, paperTone } from './lib/paper.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const out = join(root, 'public/sheets');
+const record = join(root, 'src/data/sheets.generated.json');
 mkdirSync(out, { recursive: true });
 
-// A sheet is designed at this width in CSS pixels. Notes and marks use coordinates at this size.
-const BASE = 1440;
-// House rule: never show a scan above 1.5x its native resolution.
-const MAX_ZOOM = 1.5;
+const BASE = 1440;      // design width of a sheet leaf, in CSS pixels
+const MAX_ZOOM = 1.5;   // house rule: never show a scan above 1.5x its native resolution
+const SIZES = [900, 1600, 2600];
 
 const sheets = JSON.parse(readFileSync(join(root, 'data/sheets.json'), 'utf8'));
+const only = process.argv.slice(2);
+const generated = existsSync(record) && only.length ? JSON.parse(readFileSync(record, 'utf8')) : {};
 const original = (id) => ['.jpg', '.png'].map((ext) => join(root, 'originals', id + ext)).find(existsSync);
-const cut = (src, win, width, file) =>
-  sharp(src, { limitInputPixels: false }).extract(win).resize({ width, withoutEnlargement: true }).jpeg({ quality: 84, mozjpeg: true }).toFile(join(out, file));
 
-const generated = {};
 for (const s of sheets) {
+  if (only.length && !only.includes(s.id)) continue;
   const src = original(s.image);
   if (!src) throw new Error(`originals/${s.image} is missing. Run: npm run images`);
-  const win = s.window;
-  const scale = BASE / win.width;
+  const meta = await sharp(src, { limitInputPixels: false }).metadata();
+  const whole = { left: 0, top: 0, width: meta.width, height: meta.height };
 
-  // The wide sheet, at the design width and at the largest size the 1.5x rule and a 2x screen can use.
-  const widths = [...new Set([Math.min(BASE, win.width), Math.min(BASE * 2, win.width)])];
-  for (const w of widths) await cut(src, win, w, `${s.id}-${w}.jpg`);
-
-  const tone = await paperTone(src, win);
-  const tile = await paperTile(src, await blankPatch(src, win, Math.round(110 / scale)), scale, tone, join(out, `${s.id}-paper.jpg`));
-
-  // Phone passages: one part of the sheet at a time, full width.
-  const passages = {};
-  for (const [name, p] of Object.entries(s.passages ?? {})) {
-    const w = Math.min(780, p.window.width);
-    await cut(src, p.window, w, `${s.id}-${name}.jpg`);
-    passages[name] = { src: `/sheets/${s.id}-${name}.jpg`, width: p.window.width, height: p.window.height, alt: p.alt };
+  const views = {};
+  for (const [name, v] of Object.entries(s.views)) {
+    const win = v.window ?? whole;
+    const widths = [...new Set(SIZES.map((w) => Math.min(w, win.width)))];
+    for (const w of widths) {
+      await sharp(src, { limitInputPixels: false }).extract(win).resize({ width: w }).jpeg({ quality: 82, mozjpeg: true }).toFile(join(out, `${s.id}-${name}-${w}.jpg`));
+    }
+    views[name] = {
+      src: `/sheets/${s.id}-${name}-${widths[Math.min(1, widths.length - 1)]}.jpg`,
+      srcset: widths.map((w) => `/sheets/${s.id}-${name}-${w}.jpg ${w}w`).join(', '),
+      width: win.width,
+      height: win.height,
+      maxWidth: Math.round(win.width * MAX_ZOOM),
+      alt: v.alt ?? s.alt,
+      focus: v.focus ?? '50% 50%',
+    };
   }
 
+  // Paper: tone and grain from the main view, or the view the sheet names.
+  const from = s.views[s.paperFrom ?? 'main'] ?? Object.values(s.views)[0];
+  const win = from.window ?? whole;
+  const scale = Math.min(MAX_ZOOM, BASE / win.width);
+  const tone = s.tone ? s.tone.match(/\w\w/g).map((h) => parseInt(h, 16)) : await paperTone(src, s.toneFrom ?? win);
+  // The largest patch of paper that is really empty. A crowded sheet only has small ones.
+  let patch = s.patch;
+  for (const unit of [120, 80, 54, 36]) {
+    if (patch) break;
+    const found = await blankPatchScored(src, win, Math.round(unit / scale));
+    if (found.score <= 8.5 || unit === 36) patch = found.patch;
+  }
+  await paperTile(src, patch, scale, tone, join(out, `${s.id}-paper.jpg`), s.grain ?? 1);
+
+  const main = views.main;
   generated[s.id] = {
     id: s.id,
     image: s.image,
-    alt: s.alt,
-    ink: s.ink,
-    chalk: s.chalk,
+    credit: s.credit,
+    dark: Boolean(s.dark),
+    ink: s.ink ?? '#3a2714',
+    chalk: s.chalk ?? '#9c3a22',
     tone: hex(tone),
-    width: BASE,
-    height: Math.round(win.height * scale),
-    maxWidth: Math.round(win.width * MAX_ZOOM),
-    srcset: widths.map((w) => `/sheets/${s.id}-${w}.jpg ${w}w`).join(', '),
-    src: `/sheets/${s.id}-${widths[0]}.jpg`,
     paper: `/sheets/${s.id}-paper.jpg`,
-    paperWidth: tile.width,
-    passages,
+    // The height of the main view when it is drawn 1440 wide: notes on a sheet leaf are placed against this.
+    height: main ? Math.round(main.height * (BASE / main.width)) : null,
+    views,
   };
-  console.log(`${s.id}: ${widths.join(', ')} px, paper ${hex(tone)}, ${Object.keys(passages).length} passages`);
+  console.log(`${s.id}: ${Object.keys(views).join(', ')}; paper ${hex(tone)}`);
 }
-writeFileSync(join(root, 'src/data/sheets.generated.json'), JSON.stringify(generated, null, 2) + '\n');
+writeFileSync(record, JSON.stringify(generated, null, 2) + '\n');

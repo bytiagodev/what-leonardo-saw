@@ -27,10 +27,14 @@ Each phase ends with a working site and a commit.
 
 ## Status
 
-- Phase 1: in progress.
+- Phase 1, the system: done.
+- Phase 2, the opening: done.
+- Phase 3, chapter 2: in progress.
 
 ## Decisions made while building
 
 Recorded here so they can be overruled.
 
 - **Typeface:** IM Fell Double Pica, served from the site. It is 17th-century English, not his world, but its inked, uneven letterforms sit on the scans better than any clean revival, and it is the face on the page Tiago liked.
+- **No split leaves.** A drawing fading sideways into a field of paper read as gradient and blur. Crowded sheets use a strip leaf instead: our words on the sheet's paper, then the drawing edge to edge beneath them. Nothing ever sits beside a drawing.
+- **Where two papers meet** the upper one fades into the lower over a short distance (at most 90 px).

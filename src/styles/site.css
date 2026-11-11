@@ -1,103 +1,180 @@
-/* Dimmi. The sheet is the page: his paper, sepia ink, red chalk. No boxes, borders, rules or flat colour fields. */
+/* Dimmi. The page is his notebook: a stack of leaves, each on the paper of one of his sheets.
+   Sepia ink for what we state, red chalk for what the visitor does. No boxes, borders, rules or flat fields. */
 
 @font-face { font-family: Fell; src: url(/fonts/im-fell-double-pica-latin-400-normal.woff2) format('woff2'); font-style: normal; font-display: swap; }
 @font-face { font-family: Fell; src: url(/fonts/im-fell-double-pica-latin-400-italic.woff2) format('woff2'); font-style: italic; font-display: swap; }
 
-*, *::before, *::after { box-sizing: border-box; }
-
-body {
-  margin: 0;
-  /* --paper, --paper-tile and --paper-size come from the page's sheet, set in Base.astro. */
-  background: var(--paper) var(--paper-tile);
-  background-size: max(var(--paper-size), 260px) auto;
-  color: var(--ink);
-  font-family: Fell, 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
-  font-size: clamp(18px, 1.46vw, 26px);
-  line-height: 1.42;
+:root {
+  --gutter: clamp(22px, 5.8vw, 132px);
+  --fs: clamp(1.12rem, 0.6rem + 0.82vw, 1.5rem);
+  /* A paper tile is 1024 px of sheet at the 1440 design width. It scales with the page, as the sheets do. */
+  --paper-size: max(71.11vw, 560px);
 }
 
-a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
-a:focus-visible, button:focus-visible { outline: 2px solid var(--chalk); outline-offset: 3px; border-radius: 2px; }
-em, cite { font-style: italic; }
-small { font-size: 0.8em; opacity: 0.8; }
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; font-family: Fell, 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif; font-size: var(--fs); line-height: 1.42; }
 
-/* Plain text on the paper: everything that is not written on a sheet. */
-.page { padding: 0 5.8vw; }
-.page > * { max-width: 34em; }
-.site-nav { padding: 1.4em 5.8vw 0; font-style: italic; font-size: 0.8em; opacity: 0.8; }
-.site-nav a { text-decoration: none; }
-h1, h2, h3 { font-weight: 400; margin: 0; }
-h2 { font-style: italic; font-size: 1.25em; margin-top: 2.2em; }
-blockquote { margin: 1em 0; font-style: italic; font-size: 1.15em; }
-table { border-collapse: collapse; margin: 1em 0; max-width: none; }
-th, td { text-align: left; vertical-align: top; padding: 0.3em 1.2em 0.3em 0; font-weight: 400; }
-th { font-style: italic; }
+/* Paper: the tone and grain of one sheet. --paper, --paper-tile, --ink and --chalk come from that sheet. */
+body, .leaf { background: var(--paper) var(--paper-tile); background-size: var(--paper-size) auto; color: var(--ink); }
 
-/* The head of a chapter: the question, then the honest answer, visible with no interaction. */
-.head { display: grid; grid-template-columns: minmax(0, 30.5fr) minmax(0, 58fr); gap: 4.9vw; padding: 1.2em 5.8vw 0; align-items: start; position: relative; z-index: 2; }
-.head .where { font-style: italic; font-size: 0.74em; opacity: 0.75; margin: 0 0 0.5em; }
-.head .where a { text-decoration: none; }
-.head h1 { font-style: italic; font-size: 1.62em; line-height: 1.12; }
-.head .answer { font-size: 1.05em; margin: 0.3em 0 0; max-width: 33em; }
+a { color: inherit; text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+a:hover { text-decoration-color: var(--chalk); }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; margin: 0; cursor: pointer; text-align: inherit; }
+a:focus-visible, button:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--chalk); outline-offset: 4px; border-radius: 3px; }
+[tabindex='-1']:focus { outline: none; }
+h1, h2, h3 { font-weight: 400; margin: 0; font-size: 1em; }
+p, ol, ul, blockquote, figure { margin: 0; padding: 0; }
+ol, ul { list-style: none; }
+em, cite, i { font-style: italic; }
+[hidden] { display: none !important; }
 
-/* The sheet. */
+/* Our words. */
+.measure { max-width: 33em; }
+.measure > * + * { margin-top: 0.75em; }
+.question { font-style: italic; font-size: 2.35em; line-height: 1.06; letter-spacing: -0.005em; text-wrap: balance; }
+.answer { font-size: 1.36em; line-height: 1.32; text-wrap: pretty; }
+.kicker { font-style: italic; font-size: 0.8em; opacity: 0.72; }
+.heading { font-style: italic; font-size: 1.5em; line-height: 1.15; text-wrap: balance; }
+.small { font-size: 0.78em; opacity: 0.78; }
+.chalk { color: var(--chalk); }
+.his { font-style: italic; font-size: 1.22em; line-height: 1.3; text-wrap: pretty; }
+.his + .ref, .ref { font-size: 0.74em; opacity: 0.7; font-style: normal; white-space: nowrap; }
+
+/* The top line sits over the first leaf. */
+.top { position: absolute; z-index: 5; inset: 0 0 auto 0; display: flex; justify-content: space-between; gap: 1em; padding: 1.1em var(--gutter) 0; font-style: italic; font-size: 0.8em; color: var(--ink); }
+.top a { text-decoration: none; }
+.top span { opacity: 0.7; }
+
+/* Leaves. */
+.leaf { position: relative; isolation: isolate; }
+/* Where two papers meet, the one above fades into the one below. */
+.leaf::before { content: ''; position: absolute; z-index: -1; inset: 0 0 auto 0; height: min(9vh, 90px); background: linear-gradient(var(--prev, transparent), transparent); pointer-events: none; }
+.leaf.dark { --ink: #eadfc6; }
+
+.leaf-text { padding: clamp(2.2em, 7vh, 5em) var(--gutter); }
+.leaf-text.first { padding-top: clamp(5em, 14vh, 8em); }
+.leaf-text.tight { padding-top: 1.2em; }
+.columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17em), 1fr)); gap: 2em var(--gutter); align-items: start; }
+.columns.two { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+.columns > * > * + * { margin-top: 0.6em; }
+
+/* A sheet leaf: his sheet edge to edge, our notes in its open paper. */
 .sheet { position: relative; margin: 0 auto; max-width: var(--sheet-max); container-type: inline-size; }
 .sheet-image { position: relative; }
 .sheet-image img { display: block; width: 100%; height: auto;
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0, rgba(0,0,0,.5) 9%, #000 22%, #000 84%, rgba(0,0,0,.5) 94%, transparent 100%);
-          mask-image: linear-gradient(to bottom, transparent 0, rgba(0,0,0,.5) 9%, #000 22%, #000 84%, rgba(0,0,0,.5) 94%, transparent 100%); }
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, rgba(0,0,0,.55) 6%, #000 15%, #000 87%, rgba(0,0,0,.55) 95%, transparent 100%);
+          mask-image: linear-gradient(to bottom, transparent 0, rgba(0,0,0,.55) 6%, #000 15%, #000 87%, rgba(0,0,0,.55) 95%, transparent 100%); }
+.sheet-image.second { display: none; }
 .marks { position: absolute; inset: 0; width: 100%; height: 100%; mix-blend-mode: multiply; pointer-events: none;
   fill: none; stroke: var(--chalk); stroke-width: 2.2; stroke-linecap: round; opacity: 0.78; }
+.dark .marks { mix-blend-mode: normal; }
 .marks-passage { display: none; }
+.credit { padding: 0.5em var(--gutter) 0; font-size: 0.68em; font-style: italic; opacity: 0.66; }
+.leaf-sheet .credit { margin-top: -0.6em; text-align: right; }
 
-/* Chalk notes written on the sheet. Sizes follow the sheet's width, so a note stays in its patch of blank paper. */
-.note { position: absolute; left: var(--x); top: var(--y); width: var(--w); margin: 0;
-  color: var(--chalk); font-style: italic; font-size: 1.53cqw; line-height: 1.25; mix-blend-mode: multiply; }
-.note .name { display: block; color: var(--ink); font-style: normal; font-weight: 400; font-size: 1.14em; margin-bottom: 0.15em; }
-.note .aside { display: block; color: var(--ink); font-size: 0.86em; opacity: 0.85; }
-.note .verdict { display: block; font-size: 3.4em; line-height: 0.95; margin: 0.03em 0 0.08em; }
-.note .why { display: block; font-size: 1.05em; line-height: 1.24; }
+/* Chalk notes written on a sheet. Sizes follow the sheet's width, so a note stays in its patch of open paper. */
+.note { position: absolute; left: var(--x); top: var(--y); width: var(--w); font-size: 1.53cqw; line-height: 1.25; mix-blend-mode: multiply; }
+.dark .note { mix-blend-mode: normal; }
+.note > * + * { margin-top: 0.3em; }
 
-/* The three bets: words on the paper, the chosen one circled in chalk by hand. */
-.bets { list-style: none; margin: 0.5em 0 0; padding: 0; font-size: 1.23em; line-height: 1.5; }
-.bets li { position: relative; width: max-content; padding: 0 0.5em; margin-left: -0.5em; }
-.bets .chosen::after { content: ''; position: absolute; inset: -0.1em -0.3em -0.2em; border: 0.08em solid var(--chalk); border-radius: 50%; transform: rotate(-2.5deg); opacity: 0.8; }
+/* Chalk words the visitor can act on. The chosen one is circled by hand. */
+.chalk-choice { position: relative; display: inline-block; padding: 0 0.45em; margin-left: -0.45em; font-style: italic; color: var(--chalk); }
+.chalk-choice::after { content: ''; position: absolute; inset: -0.08em -0.2em -0.16em; border: 0.075em solid var(--chalk); border-radius: 50%; transform: rotate(-2.5deg); opacity: 0; }
+.chalk-choice:hover::after, .chalk-choice:focus-visible::after { opacity: 0.42; }
+.chalk-choice.chosen::after, .chalk-choice[aria-pressed='true']::after { opacity: 0.82; }
+.chalk-choice:focus-visible { outline: none; }
+.chalk-link { font-style: italic; color: var(--chalk); text-decoration: underline; text-decoration-color: var(--chalk); text-decoration-thickness: 1.5px; text-underline-offset: 0.22em; }
 
-/* Under the sheet: the second question and the six circles. */
-.foot { display: grid; grid-template-columns: minmax(0, 30.5fr) minmax(0, 58fr); gap: 4.9vw; padding: 0 5.8vw 2.6em; margin-top: -0.3em; align-items: center; }
-.foot .ask { margin: 0; font-style: italic; font-size: 1.1em; line-height: 1.2; }
-.foot .ask b { font-weight: 400; color: var(--chalk); }
-.foot .ask small { display: block; font-style: normal; margin-top: 0.5em; }
-.circles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, 1fr); text-align: center; font-size: 0.7em; line-height: 1.2; }
-.circles svg { display: block; width: 4.1em; height: 4.1em; margin: 0 auto 0.4em; }
+/* Compass circles for counting. */
+.circles { display: grid; grid-template-columns: repeat(6, 1fr); text-align: center; font-size: 0.72em; line-height: 1.2; }
+.circles svg { display: block; width: 4.2em; height: 4.2em; margin: 0 auto 0.4em; }
 .circles span { display: block; }
-.circles i { display: block; color: var(--chalk); }
+.circles i { display: block; color: var(--chalk); min-height: 1.2em; }
 .circles .now svg { color: var(--chalk); }
-.circles .next { opacity: 0.35; }
+.circles .next { opacity: 0.4; }
 
-/* Phones: the sheet is walked through one passage at a time, with the notes beneath. */
+/* The foot of every page: the next question, then two quiet links. */
+.foot { padding: clamp(3em, 12vh, 7em) var(--gutter) clamp(2em, 6vh, 3.5em); }
+.foot .next { display: block; max-width: 24em; text-decoration: none; }
+.foot .next .question { font-size: 1.9em; margin-top: 0.15em; }
+.foot .next:hover .question { text-decoration: underline; text-decoration-color: var(--chalk); text-decoration-thickness: 1.5px; text-underline-offset: 0.16em; }
+.foot .links { margin-top: 2.6em; display: flex; gap: 2em; font-style: italic; font-size: 0.8em; opacity: 0.8; }
+
+/* Phones: a sheet is walked through one passage at a time, with our words beneath it. */
 @media (max-width: 899px) {
-  body { font-size: 19px; }
-  .page, .site-nav { padding-left: 22px; padding-right: 22px; }
-  .head { display: block; padding: 14px 22px 0; }
-  .head h1 { font-size: 1.47em; margin-bottom: 0.45em; }
-  .head .answer { font-size: 1.02em; margin: 0; }
-  .sheet { container-type: normal; margin-top: 6px; }
+  .question { font-size: 1.72em; }
+  .answer { font-size: 1.16em; }
+  .heading { font-size: 1.3em; }
+  .leaf-text.first { padding-top: 4.2em; }
+  .columns.two { grid-template-columns: 1fr; }
+  .sheet { container-type: normal; }
   .sheet-image img {
-    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 16%, #000 84%, transparent);
-            mask-image: linear-gradient(to bottom, transparent, #000 16%, #000 84%, transparent); }
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 13%, #000 87%, transparent);
+            mask-image: linear-gradient(to bottom, transparent, #000 13%, #000 87%, transparent); }
   .marks-wide { display: none; }
   .marks-passage { display: block; }
-  .note { position: static; width: auto; padding: 0 22px; margin-top: 0.4em; font-size: 1em; mix-blend-mode: normal; }
-  .note .verdict { font-size: 3.2em; }
-  .bets { font-size: 1.42em; line-height: 1.9; }
-  .bets .chosen::after { inset: 0.2em -0.3em 0.15em; }
-  .foot { display: block; padding: 0 22px 34px; margin-top: 1.4em; }
-  .foot .ask { margin-bottom: 0.8em; }
-  .circles { grid-template-columns: repeat(3, 1fr); row-gap: 14px; font-size: 0.79em; }
-  .circles svg { width: 50px; height: 50px; }
+  .note { position: static; width: auto; padding: 0 var(--gutter); margin-top: 0.6em; font-size: 1em; mix-blend-mode: normal; }
+  .leaf-sheet .credit { margin-top: 0.8em; text-align: left; }
+  .circles { grid-template-columns: repeat(3, 1fr); row-gap: 1em; font-size: 0.8em; }
+  .foot .links { gap: 1.4em; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation: none !important; transition: none !important; }
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+
+/* The opening. */
+.hero .note.phrase .said { font-style: italic; font-size: 3.05em; line-height: 1.02; text-wrap: balance; }
+.hero .note.phrase footer { margin-top: 1em; }
+.hero .note.label { font-size: 1.25cqw; }
+.intro { padding-top: clamp(1.5em, 5vh, 3em); }
+.intro .kicker { margin-bottom: 1.6em; }
+.colophon { padding-bottom: 3em; }
+.colophon .links { margin-top: 1.6em; font-style: italic; font-size: 0.8em; }
+
+/* Plain typeset pages: chapters not yet built as leaves, and the sources. */
+.plain h2 { font-style: italic; font-size: 1.3em; margin-top: 1.6em; }
+.plain blockquote { font-style: italic; font-size: 1.15em; }
+.plain ol { list-style: decimal; padding-left: 1.2em; }
+.plain details { margin-top: 0.6em; }
+.plain summary { cursor: pointer; font-style: italic; }
+.measure.wide { max-width: 46em; }
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; }
+th, td { text-align: left; vertical-align: top; padding: 0.3em 1.4em 0.5em 0; font-weight: 400; }
+th { font-style: italic; }
+
+@media (max-width: 899px) {
+  .hero .note.phrase .said { font-size: 2.3em; }
+  .hero .note.label { font-size: 0.9em; }
+}
+
+/* A strip leaf: our words on the sheet's paper, then the drawing edge to edge. Nothing sits beside a drawing. */
+.strip-words { padding: clamp(2.4em, 8vh, 5em) var(--gutter) 0.4em; position: relative; z-index: 2; }
+.leaf-strip.under { display: flex; flex-direction: column-reverse; }
+.leaf-strip.under .strip-words { padding: 0.6em var(--gutter) clamp(2em, 6vh, 4em); }
+.strip { margin: 0 auto; max-width: var(--view-max); }
+.strip .frame { position: relative; display: block; }
+.strip img { display: block; width: 100%; height: auto; aspect-ratio: var(--ratio); max-height: 88vh; object-fit: cover; object-position: var(--focus);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, rgba(0,0,0,.55) 7%, #000 17%, #000 86%, rgba(0,0,0,.55) 95%, transparent 100%), linear-gradient(to right, transparent 0, #000 3.5%, #000 96.5%, transparent 100%);
+  -webkit-mask-composite: source-in;
+          mask-image: linear-gradient(to bottom, transparent 0, rgba(0,0,0,.55) 7%, #000 17%, #000 86%, rgba(0,0,0,.55) 95%, transparent 100%), linear-gradient(to right, transparent 0, #000 3.5%, #000 96.5%, transparent 100%);
+          mask-composite: intersect; }
+.strip .credit { text-align: right; margin-top: -0.4em; }
+
+/* The six questions on the opening: each one asked on its own paper, above its own drawing. */
+.band-link { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: var(--gutter); align-items: end; text-decoration: none; }
+.band-link::after { content: ''; position: absolute; inset: 0; z-index: 3; }
+.band-link span { display: block; }
+.band-link .question { font-size: 2.1em; margin-top: 0.2em; }
+.band-link .answer { font-size: 1.22em; }
+.band-link .go { display: inline-block; margin-top: 0.7em; font-size: 0.92em; }
+.band:hover .question, .band-link:focus-visible .question { text-decoration: underline; text-decoration-color: var(--chalk); text-decoration-thickness: 1.5px; text-underline-offset: 0.14em; }
+.band .strip img { max-height: 58vh; }
+
+@media (max-width: 899px) {
+  .strip img { aspect-ratio: auto; height: clamp(230px, 62vw, 420px); }
+  .band-link { display: block; }
+  .band-link .question { font-size: 1.6em; margin-bottom: 0.35em; }
 }

@@ -1,20 +1,183 @@
 [
   {
+    "id": "dimmi-pen-trial",
+    "image": "dimmi-pen-trial",
+    "credit": "Codex Atlanticus, f. 71r. Biblioteca Ambrosiana, Milan",
+    "ink": "#3a2714",
+    "chalk": "#9c3a22",
+    "views": {
+      "main": {
+        "window": {
+          "left": 600,
+          "top": 620,
+          "width": 1340,
+          "height": 820
+        },
+        "alt": "A sheet of sketches by Leonardo: two ladders, a knot pattern and parts of machines. Above one ladder is a small word in his mirror writing."
+      },
+      "word": {
+        "window": {
+          "left": 850,
+          "top": 760,
+          "width": 560,
+          "height": 560
+        },
+        "alt": "A small word in mirror writing above a sketch of a ladder."
+      }
+    }
+  },
+  {
     "id": "armoured-vehicle",
     "image": "armoured-vehicle",
-    "window": { "left": 140, "top": 125, "width": 2100, "height": 1470 },
+    "credit": "British Museum, 1860,0616.99",
     "ink": "#3f2713",
     "chalk": "#9c3a22",
-    "alt": "Leonardo's sheet of war machines: a scythed chariot above, and below it an armoured vehicle shown open, with its gears, and closed, moving in a cloud of dust.",
-    "passages": {
+    "views": {
+      "main": {
+        "window": {
+          "left": 140,
+          "top": 125,
+          "width": 2100,
+          "height": 1470
+        },
+        "alt": "Leonardo's sheet of war machines: a scythed chariot above, and below it an armoured vehicle shown open, with its gears, and closed, moving in a cloud of dust."
+      },
       "closed": {
-        "window": { "left": 1180, "top": 860, "width": 880, "height": 640 },
+        "window": {
+          "left": 1180,
+          "top": 860,
+          "width": 880,
+          "height": 640
+        },
         "alt": "Leonardo's armoured vehicle: a cone-shaped shell moving in a cloud of dust, with his note beneath it."
       },
       "open": {
-        "window": { "left": 150, "top": 980, "width": 760, "height": 560 },
+        "window": {
+          "left": 150,
+          "top": 980,
+          "width": 760,
+          "height": 560
+        },
         "alt": "The same vehicle drawn open from above, showing four wheels and the gears between them."
+      },
+      "strip": {
+        "window": {
+          "left": 140,
+          "top": 780,
+          "width": 2100,
+          "height": 770
+        },
+        "alt": "Leonardo's armoured vehicle, drawn open with its gears and closed, moving in a cloud of dust.",
+        "focus": "60% 50%"
       }
     }
+  },
+  {
+    "id": "aortic-valve",
+    "image": "aortic-valve",
+    "credit": "Royal Collection, RCIN 919082",
+    "ink": "#2b2a2c",
+    "chalk": "#8f2f1c",
+    "views": {
+      "strip": {
+        "window": {
+          "left": 36,
+          "top": 560,
+          "width": 1180,
+          "height": 460
+        },
+        "alt": "Leonardo's drawings of the aortic valve on blue paper, with his notes around them.",
+        "focus": "78% 50%"
+      }
+    },
+    "paperFrom": "strip"
+  },
+  {
+    "id": "shoulder-neck",
+    "image": "shoulder-neck",
+    "credit": "Royal Collection, Windsor",
+    "ink": "#3a2a18",
+    "chalk": "#9c3a22",
+    "views": {
+      "strip": {
+        "window": {
+          "left": 600,
+          "top": 150,
+          "width": 3100,
+          "height": 1150
+        },
+        "alt": "Leonardo's drawing of an old man's head, neck and shoulder, showing the muscles under the skin.",
+        "focus": "55% 40%"
+      }
+    },
+    "paperFrom": "strip"
+  },
+  {
+    "id": "imola",
+    "image": "imola",
+    "credit": "Royal Collection, RCIN 912284",
+    "ink": "#3a2714",
+    "chalk": "#9c3a22",
+    "views": {
+      "strip": {
+        "window": {
+          "left": 700,
+          "top": 900,
+          "width": 4800,
+          "height": 1750
+        },
+        "alt": "Leonardo's map of the town of Imola, drawn from above inside a circle.",
+        "focus": "45% 50%"
+      }
+    },
+    "paperFrom": "strip",
+    "toneFrom": {
+      "left": 150,
+      "top": 300,
+      "width": 650,
+      "height": 900
+    }
+  },
+  {
+    "id": "adoration",
+    "image": "adoration",
+    "credit": "Uffizi, Florence",
+    "dark": true,
+    "ink": "#eadfc6",
+    "chalk": "#e08a5f",
+    "grain": 1.6,
+    "views": {
+      "strip": {
+        "window": {
+          "left": 300,
+          "top": 1750,
+          "width": 3300,
+          "height": 1200
+        },
+        "alt": "The unfinished Adoration of the Magi: the Virgin and Child in brown underpaint, surrounded by kneeling figures.",
+        "focus": "52% 50%"
+      }
+    },
+    "paperFrom": "strip"
+  },
+  {
+    "id": "vitruvian-man",
+    "image": "vitruvian-man",
+    "credit": "Gallerie dell'Accademia, Venice",
+    "ink": "#3a2108",
+    "chalk": "#86280f",
+    "views": {
+      "strip": {
+        "window": {
+          "left": 150,
+          "top": 620,
+          "width": 1950,
+          "height": 710
+        },
+        "alt": "The Vitruvian Man: the head, chest and outstretched arms of the figure inside a circle and a square.",
+        "focus": "50% 40%"
+      }
+    },
+    "paperFrom": "strip"
   }
 ]

@@ -16,14 +16,16 @@ export async function paperTone(src, win) {
 }
 
 // The emptiest patch of paper inside a window: the block whose surface strays least from its surroundings.
-// Tries a wide patch first, because a larger tile repeats less visibly, and falls back to smaller ones
-// when the sheet has no clean stretch that size.
+// Tries a wide patch first and falls back to smaller ones when the sheet has no clean stretch that size.
 export async function blankPatch(src, win, unit) {
-  const shapes = [[3.4, 1.2], [2.2, 1.4], [1.5, 1.5], [1, 1]];
+  return (await blankPatchScored(src, win, unit)).patch;
+}
+
+export async function blankPatchScored(src, win, unit) {
   const found = [];
-  for (const [a, b] of shapes) found.push(await emptiest(src, win, Math.round(unit * a), Math.round(unit * b)));
+  for (const [a, b] of [[3.4, 1.2], [2.2, 1.4], [1.5, 1.5], [1, 1]]) found.push(await emptiest(src, win, Math.round(unit * a), Math.round(unit * b)));
   const small = found[found.length - 1];
-  return (found.find((f) => f.score <= small.score * 1.15) ?? small).patch;
+  return found.find((f) => f.score <= small.score * 1.15) ?? small;
 }
 
 async function emptiest(src, win, pw, ph) {
@@ -47,35 +49,35 @@ async function emptiest(src, win, pw, ph) {
 }
 
 // Real paper grain: a blank patch of the sheet with its slow tone drift, specks and strokes removed, set to the given tone.
-// The patch is scattered over a larger tile at random positions and flips, each copy feathered into the ones beneath,
+// The patch is scattered over a large tile at random positions and flips, each copy feathered into the ones beneath
 // and wrapped at the edges, so the tile repeats without seams and without the symmetry that mirror-tiling shows.
-// Returns the tile's size in pixels.
-export async function paperTile(src, patch, scale, tone, file) {
-  const w = Math.round(patch.width * scale), h = Math.round(patch.height * scale);
+// `strength` scales the grain: scans differ, and a painting's craquelure needs more than a clean sheet's fibres.
+export async function paperTile(src, patch, scale, tone, file, strength = 1) {
+  const w = Math.max(40, Math.round(patch.width * scale)), h = Math.max(40, Math.round(patch.height * scale));
   const base = sharp(await open(src).extract(patch).resize(w, h).removeAlpha().toBuffer());
-  const p = await base.clone().raw().toBuffer(), b = await base.clone().blur(7).raw().toBuffer();
+  const p = await base.clone().raw().toBuffer(), b = await base.clone().blur(18).raw().toBuffer();
   const grain = new Float32Array(p.length);
-  for (let i = 0; i < p.length; i++) grain[i] = Math.max(-8, Math.min(8, p[i] - b[i]));
+  for (let i = 0; i < p.length; i++) grain[i] = Math.max(-11, Math.min(11, (p[i] - b[i]) * strength));
 
-  const T = 640, out = new Float32Array(T * T * 3);
+  const T = 1024, out = new Float32Array(T * T * 3);
   let seed = 20261110;
   const rnd = () => (seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296;
-  // Each copy fades out towards its edges. The first pass lays copies on a grid so every pixel is covered.
   const stamp = (ox, oy, fx, fy) => {
     for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
-      const ex = Math.min(x, w - 1 - x) / (w * 0.3), ey = Math.min(y, h - 1 - y) / (h * 0.3);
-      const al = Math.min(1, ex) * Math.min(1, ey);
+      const al = Math.min(1, Math.min(x, w - 1 - x) / (w * 0.3)) * Math.min(1, Math.min(y, h - 1 - y) / (h * 0.3));
       if (al <= 0) continue;
       const sx = fx ? w - 1 - x : x, sy = fy ? h - 1 - y : y;
       const t = ((((oy + y) % T) + T) % T * T + (((ox + x) % T) + T) % T) * 3, g = (sy * w + sx) * 3;
       for (let c = 0; c < 3; c++) out[t + c] = out[t + c] * (1 - al) + grain[g + c] * al;
     }
   };
+  // A first pass on a loose grid covers every pixel; a second scatters more copies so no grid shows.
   for (let y = -h / 2; y < T; y += h * 0.45) for (let x = -w / 2; x < T; x += w * 0.45) stamp(Math.round(x + rnd() * w * 0.3), Math.round(y + rnd() * h * 0.3), rnd() < 0.5, rnd() < 0.5);
-  for (let i = 0; i < 60; i++) stamp(Math.floor(rnd() * T), Math.floor(rnd() * T), rnd() < 0.5, rnd() < 0.5);
+  const extra = Math.round((T * T) / (w * h) * 1.5);
+  for (let i = 0; i < extra; i++) stamp(Math.floor(rnd() * T), Math.floor(rnd() * T), rnd() < 0.5, rnd() < 0.5);
 
   const px = Buffer.alloc(T * T * 3);
   for (let i = 0; i < px.length; i++) px[i] = Math.max(0, Math.min(255, Math.round(out[i] + tone[i % 3])));
-  await sharp(px, { raw: { width: T, height: T, channels: 3 } }).jpeg({ quality: 90 }).toFile(file);
+  await sharp(px, { raw: { width: T, height: T, channels: 3 } }).jpeg({ quality: 82, mozjpeg: true }).toFile(file);
   return { width: T, height: T };
 }

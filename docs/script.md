@@ -23,7 +23,7 @@ Exact on-screen wording lives in `src/data/`. This document says what each page 
 | Leaf | What it is | Used for |
 | --- | --- | --- |
 | Sheet | His sheet edge to edge, cut to its subject, never taller than the screen. Where the sheet has open paper, our few words are written on it in chalk | Clean sheets: the armoured vehicle, the aerial screw, the crossbow, the pen trial, the map |
-| Split | A detail of a crowded sheet on one side, running off the edge of the screen and dissolving into its own paper. Our words on that paper on the other side. We never write on top of his writing | Crowded sheets: the parachute, the heart, the foetus |
+| Strip | Our words on the sheet's own paper, then the drawing running edge to edge beneath them. We never write on top of his writing, and nothing sits beside a drawing | Crowded sheets: the parachute, the heart, the foetus |
 | Text | Our words alone, on the paper of the leaf above | Answers, short evidence, endings |
 | Plate | A painting, whole, with nothing written on it | Chapter 5 |
 
@@ -49,7 +49,7 @@ Exact on-screen wording lives in `src/data/`. This document says what each page 
 
 1. **His hand** (sheet leaf, `dimmi-pen-trial`). The phrase, large: "Tell me if anything was ever done." with "Leonardo, in his notebooks (Richter 1365)".
 2. **Who he was and what this is** (text leaf). "Leonardo da Vinci, 1452 to 1519. Fewer than twenty paintings are firmly his. The rest of what he left is paper: notebooks of drawings and backwards handwriting, and about two thirds of those are lost. The posters make him a prophet who invented the modern world. His pages say something more interesting." Then: "He wrote that sentence again and again, often just to try out a pen. *Dimmi*: tell me. So we asked him six things, and let his own drawings and his own words answer. The unflattering parts are left in."
-3. **The six questions** (six split leaves, one per chapter, each on that chapter's paper). Each shows a detail of the chapter's main drawing, the question, and the first sentence of its honest answer. The whole leaf is the link.
+3. **The six questions** (six strip leaves, one per chapter, each on that chapter's paper). Each shows a strip of the chapter's main drawing, the question, and the first sentence of its honest answer. The whole leaf is the link.
 4. **Foot:** "Sources". A caption that the word *Dimmi* on the first sheet is a pen trial, not the sentence quoted.
 
 ## Chapter 1, `/advanced`: How was he so advanced for his time?
@@ -58,7 +58,7 @@ Paper: `aortic-valve`, blue prepared paper.
 
 1. Question and answer.
 2. His method, in his words: "I shall rely on that which is much greater and more worthy: on experience, the mistress of their Masters." (Richter 11)
-3. **The heart** (split leaf, `aortic-valve`): the experiment in four steps beside the sheet.
+3. **The heart** (strip leaf, `aortic-valve`): the experiment in four steps beside the sheet.
 4. **Where the method ran out** (text leaf): the thickened ventricle wall on the same sheet, and the blood he thought the muscles consumed. "A supreme observer, not a prophet." Then the 2014 study title.
 5. **Argue with the Flood** (text leaf, interactive). Five checks. Each opens his finding. After three, the verdict.
 
@@ -67,7 +67,7 @@ Paper: `aortic-valve`, blue prepared paper.
 Paper: changes with each machine.
 
 1. Question and answer.
-2. **The ledger.** Six leaves down the page, one machine each, all present in the page. On each: the bet, then what happened, then "Did anyone who came later learn it from him?". Sheet leaves for the armoured vehicle, aerial screw and crossbow; split leaves for the parachute, bridge and diving gear.
+2. **The ledger.** Six leaves down the page, one machine each, all present in the page. On each: the bet, then what happened, then "Did anyone who came later learn it from him?". Sheet leaves for the armoured vehicle, aerial screw and crossbow; strip leaves for the parachute, bridge and diving gear.
 3. **The count** (text leaf): the six compass circles, still empty, "You called n of 6", and the closing line.
 4. **Why nobody learned from him** (text leaf): the dates, the museum's verdict, and his line about hiding his method (Richter 1). Moved after the ledger, where it explains what the visitor has just seen.
 
@@ -78,8 +78,8 @@ Paper: `shoulder-neck`.
 1. Question and answer.
 2. **Rank him first** (text leaf, interactive): order the six fields before seeing any verdict. A judgement is fairer to argue with before it is given.
 3. **Three rankings side by side:** yours, his (the letter to the Duke of Milan, Richter 1340), the evidence's. "He sold himself as a military engineer. Painting came last on his own list."
-4. **The case, field by field:** drawing (`shoulder-neck`, split leaf), anatomy, painting, engineering, mathematics, sharing his work.
-5. **His mistakes, kept visible** (split leaf, `foetus`).
+4. **The case, field by field:** drawing (`shoulder-neck`, strip leaf), anatomy, painting, engineering, mathematics, sharing his work.
+5. **His mistakes, kept visible** (strip leaf, `foetus`).
 
 ## Chapter 4, `/unnoticed`: What goes unnoticed about him?
 
@@ -87,7 +87,7 @@ Paper: `imola`.
 
 1. Question and answer.
 2. **The map** (sheet leaf, `imola`), with his margin note (Richter 1050).
-3. **The wax cast** (split leaf, `brain`).
+3. **The wax cast** (strip leaf, `brain`).
 4. **His lists, his temper, his jokes** (text leaf): three quotations.
 5. **Solve his prophecies** (text leaf, interactive): five riddles, the letters one first, each opening his answer.
 

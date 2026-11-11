@@ -1,11 +1,9 @@
 ---
 import '../styles/site.css';
-import { sheetById, BASE } from '../data/sheets.js';
+import { paperVars } from '../data/sheets.js';
 
-// Every page sits on the paper of one of his sheets. `sheet` names it; the armoured vehicle sheet is the default.
-const { title, description, sheet = 'armoured-vehicle' } = Astro.props;
-const paper = sheetById(sheet);
-const vars = `--paper:${paper.tone};--paper-tile:url(${paper.paper});--paper-size:${((paper.paperWidth / BASE) * 100).toFixed(3)}vw;--ink:${paper.ink};--chalk:${paper.chalk}`;
+// `paper` names the sheet whose paper the page starts on. `where` is the small line at the top right.
+const { title, description, paper = 'armoured-vehicle', where = '', dark = false } = Astro.props;
 ---
 <!doctype html>
 <html lang="en">
@@ -14,16 +12,15 @@ const vars = `--paper:${paper.tone};--paper-tile:url(${paper.paper});--paper-siz
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <script is:inline>document.documentElement.classList.add('js');</script>
     <link rel="preload" href="/fonts/im-fell-double-pica-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/im-fell-double-pica-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin />
   </head>
-  <body style={vars}>
-    <slot name="head">
-      <header class="site-nav">
-        <nav aria-label="Site">
-          <a href="/">Dimmi</a>. <a href="/sources">Sources</a>
-        </nav>
-      </header>
-    </slot>
+  <body style={paperVars(paper)} class:list={[{ dark }]}>
+    <header class="top">
+      <a href="/">Dimmi</a>
+      {where && <span>{where}</span>}
+    </header>
     <main>
       <slot />
     </main>

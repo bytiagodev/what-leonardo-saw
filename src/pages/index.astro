@@ -1,26 +1,58 @@
 ---
+// The opening: his hand, who he was, what this site does, and the six questions, each with its evidence in view.
 import Base from '../layouts/Base.astro';
-import Cite from '../components/Cite.astro';
+import Leaf from '../components/Leaf.astro';
+import SheetLeaf from '../components/SheetLeaf.astro';
+import StripLeaf from '../components/StripLeaf.astro';
+import Note from '../components/Note.astro';
 import { chapters } from '../data/chapters.js';
+import { opening } from '../data/opening.js';
+
+const first = (text) => text.match(/^.*?[.?!](?=\s|$)/)[0];
+const bands = chapters.map((c, i) => ({ ...c, ...opening.bands[c.slug], side: i % 2 ? 'left' : 'right' }));
 ---
-<Base title="Dimmi" description="Six honest questions for Leonardo da Vinci, answered with his own drawings and his own words.">
-<div class="page">
-  <figure>
-    <blockquote>Tell me if anything was ever done.</blockquote>
-    <figcaption>Leonardo, in his notebooks (Richter 1365)</figcaption>
-  </figure>
-  <Cite cite={['R1365']} />
+<Base title="Dimmi: six honest questions for Leonardo da Vinci" description={opening.description} paper="dimmi-pen-trial">
+  <SheetLeaf sheet="dimmi-pen-trial" passage="word" marks={opening.marks} passageMarks={opening.passageMarks} class="hero">
+    <Note sheet="dimmi-pen-trial" x={640} y={138} w={300} class="label">
+      <p class="chalk"><i>Dimmi</i>, in his own hand.</p>
+    </Note>
+    <Note sheet="dimmi-pen-trial" x={966} y={262} w={440} class="phrase">
+      <blockquote>
+        <p class="said">Tell me if anything was ever done.</p>
+        <footer class="small">Leonardo, in his notebooks (Richter 1365)</footer>
+      </blockquote>
+    </Note>
+  </SheetLeaf>
 
-  <p>He wrote that again and again, often just to try out a pen. <em>Dimmi</em>: tell me.</p>
-  <Cite cite={['wikiquote']} />
+  <Leaf sheet="dimmi-pen-trial" kind="text" class="intro">
+    <h1 class="kicker">Dimmi. Six honest questions for Leonardo da Vinci.</h1>
+    <div class="columns two">
+      <p class="answer">{opening.who}</p>
+      <div class="measure">
+        {opening.what.map((p) => <p set:html={p} />)}
+      </div>
+    </div>
+  </Leaf>
 
-  <p>So we asked him six things.</p>
+  <div id="questions">
+    {bands.map((b, i) => (
+      <StripLeaf sheet={b.sheet} view={b.view} after={i === 0 ? 'dimmi-pen-trial' : bands[i - 1].sheet} class="band" credit={false}>
+        <a class="band-link" href={`/${b.slug}`}>
+          <span class="ask">
+            <span class="kicker">The {['first', 'second', 'third', 'fourth', 'fifth', 'sixth'][i]} question</span>
+            <span class="question">{b.question}</span>
+          </span>
+          <span class="told">
+            <span class="answer">{first(b.answer)}</span>
+            <span class="chalk-link go">Ask him</span>
+          </span>
+        </a>
+      </StripLeaf>
+    ))}
+  </div>
 
-  <ol>
-    {chapters.map((c) => <li><a href={`/${c.slug}`}>{c.question}</a></li>)}
-  </ol>
-
-  <p>The word <em>Dimmi</em> in his own hand is a pen trial on a sheet of machine sketches, written beside a sketch of a ladder. It is not the sentence quoted above.</p>
-  <Cite cite={['lessico']} image="dimmi-pen-trial" />
-</div>
+  <Leaf sheet="dimmi-pen-trial" after={bands[bands.length - 1].sheet} kind="text" class="colophon">
+    <p class="small measure">{opening.caption}</p>
+    <nav class="links" aria-label="Site"><a href="/sources">Sources</a></nav>
+  </Leaf>
 </Base>

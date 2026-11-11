@@ -1,0 +1,21 @@
+---
+// A strip leaf: our words on the sheet's own paper, then the drawing running edge to edge beneath them.
+// For sheets too crowded to write on. The drawing never sits beside the words, only above or below them.
+// `marks` are chalk shapes in the pixel coordinates of the view. `under` puts the words below the drawing.
+import Leaf from './Leaf.astro';
+import { sheetById, viewOf } from '../data/sheets.js';
+
+const { sheet: id, view: name = 'strip', after, marks = '', credit = true, under = false, class: className = '', ...rest } = Astro.props;
+const sheet = sheetById(id);
+const view = viewOf(sheet, name);
+---
+<Leaf sheet={id} after={after} kind="strip" class:list={[className, { under }]} {...rest}>
+  <div class="strip-words"><slot /></div>
+  <figure class="strip" style={`--view-max:${view.maxWidth}px;--focus:${view.focus};--ratio:${view.width}/${view.height}`}>
+    <span class="frame">
+      <img src={view.src} srcset={view.srcset} sizes="100vw" width={view.width} height={view.height} alt={view.alt} loading="lazy" />
+      {marks && <svg class="marks" viewBox={`0 0 ${view.width} ${view.height}`} preserveAspectRatio="xMidYMid slice" aria-hidden="true" set:html={marks} />}
+    </span>
+    {credit && <figcaption class="credit">{sheet.credit}</figcaption>}
+  </figure>
+</Leaf>

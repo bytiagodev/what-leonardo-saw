@@ -11,14 +11,12 @@ const { block } = Astro.props;
     <thead>
       <tr>
         {block.table.head.map((h) => <th scope="col">{h}</th>)}
-        <th scope="col">Source</th>
       </tr>
     </thead>
     <tbody>
       {block.table.rows.map((row) => (
         <tr>
           {row.cells.map((cell) => <td set:html={cell} />)}
-          <td><Cite cite={row.cite} image={row.image} /></td>
         </tr>
       ))}
     </tbody>
@@ -29,7 +27,5 @@ const { block } = Astro.props;
     <summary>{r.q}</summary>
     <p>{r.a}</p>
     {r.note && <p>{r.note}</p>}
-    <Cite cite={r.cite} />
   </details>
 ))}
-{!block.table && !block.riddles && <Cite cite={block.cite} image={block.image} />}
