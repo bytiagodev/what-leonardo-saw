@@ -18,7 +18,8 @@ mkdirSync(out, { recursive: true });
 
 const BASE = 1440;      // design width of a sheet leaf, in CSS pixels
 const MAX_ZOOM = 1.5;   // house rule: never show a scan above 1.5x its native resolution
-const SIZES = [900, 1600, 2600];
+const SIZES = [800, 1440, 2200];
+const WHOLE_SIZES = [800, 1600];
 
 const sheets = JSON.parse(readFileSync(join(root, 'data/sheets.json'), 'utf8'));
 const only = process.argv.slice(2);
@@ -33,11 +34,13 @@ for (const s of sheets) {
   const whole = { left: 0, top: 0, width: meta.width, height: meta.height };
 
   const views = {};
-  for (const [name, v] of Object.entries(s.views)) {
+  // Every sheet also has a view of the whole scan, for the page that shows it in full.
+  const wanted = { ...s.views, whole: s.views.whole ?? { alt: s.wholeAlt ?? Object.values(s.views)[0].alt } };
+  for (const [name, v] of Object.entries(wanted)) {
     const win = v.window ?? whole;
-    const widths = [...new Set(SIZES.map((w) => Math.min(w, win.width)))];
+    const widths = [...new Set((name === 'whole' ? WHOLE_SIZES : SIZES).map((w) => Math.min(w, win.width)))];
     for (const w of widths) {
-      await sharp(src, { limitInputPixels: false }).extract(win).resize({ width: w }).jpeg({ quality: 82, mozjpeg: true }).toFile(join(out, `${s.id}-${name}-${w}.jpg`));
+      await sharp(src, { limitInputPixels: false }).extract(win).resize({ width: w }).jpeg({ quality: 74, mozjpeg: true }).toFile(join(out, `${s.id}-${name}-${w}.jpg`));
     }
     views[name] = {
       src: `/sheets/${s.id}-${name}-${widths[Math.min(1, widths.length - 1)]}.jpg`,

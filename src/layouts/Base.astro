@@ -12,7 +12,7 @@ const { title, description, paper = 'armoured-vehicle', where = '', dark = false
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <script is:inline>document.documentElement.classList.add('js');</script>
+    <script is:inline>document.documentElement.classList.add('js'); try { localStorage.setItem('dimmi:' + location.pathname.split('/').join(''), '1'); } catch (e) {}</script>
     <link rel="preload" href="/fonts/im-fell-double-pica-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/im-fell-double-pica-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin />
   </head>

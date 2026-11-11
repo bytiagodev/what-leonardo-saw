@@ -338,3 +338,34 @@ html:not(.js) .rankings { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .reader.mirrored .strip .frame { transform: scaleX(-1); }
 html:not(.js) .controls, html:not(.js) .reader-intro .answer { display: none; }
 .figure .strip-words { padding: 0; }
+
+/* Credits under a drawing: small, plain, with one link to the whole sheet. */
+.credit a { text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); }
+
+/* A whole sheet on its own page. */
+.whole-head { padding-bottom: 1em; }
+.whole-head .small { margin-top: 0.4em; }
+.whole-sheet { margin: 0 auto; max-width: var(--view-max); }
+.whole-sheet img { display: block; width: 100%; height: auto;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 2.5%, #000 97.5%, transparent 100%), linear-gradient(to right, transparent 0, #000 2.5%, #000 97.5%, transparent 100%);
+  -webkit-mask-composite: source-in;
+          mask-image: linear-gradient(to bottom, transparent 0, #000 2.5%, #000 97.5%, transparent 100%), linear-gradient(to right, transparent 0, #000 2.5%, #000 97.5%, transparent 100%);
+          mask-composite: intersect; }
+.whole-foot .links, .sources .links { display: flex; gap: 2em; font-style: italic; font-size: 0.8em; opacity: 0.8; }
+.sources .links { margin-top: 3em; }
+
+/* Sources: the one page where links are the content. */
+.sources section + section { margin-top: 2.6em; }
+.sources .heading { margin-bottom: 0.7em; }
+.sources li { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 0.2em var(--gutter); padding: 0.35em 0; font-size: 0.86em; }
+.sources .left-out li { display: block; max-width: 40em; }
+.sources .from { font-style: italic; opacity: 0.85; }
+.sources table { font-size: 0.82em; margin-top: 1em; }
+
+/* A question already asked, on the opening. */
+.band-link .asked { display: none; color: var(--chalk); }
+.band.was-asked .band-link .asked { display: inline; }
+
+@media (max-width: 899px) {
+  .sources li { grid-template-columns: 1fr; }
+}

@@ -22,7 +22,7 @@ const near = passage ? viewOf(sheet, passage) : null;
       {marks && <svg class="marks marks-wide" viewBox={`0 0 ${view.width} ${view.height}`} preserveAspectRatio="xMidYMid slice" aria-hidden="true" set:html={marks} />}
       {near && passageMarks && <svg class="marks marks-passage" viewBox={`0 0 ${near.width} ${near.height}`} aria-hidden="true" set:html={passageMarks} />}
     </span>
-    {credit && <figcaption class="credit">{sheet.credit}</figcaption>}
+    {credit && <figcaption class="credit">{sheet.credit}. <a href={"/sheet/" + sheet.id}>See the whole sheet</a></figcaption>}
   </figure>
   <slot name="below" />
 </Leaf>

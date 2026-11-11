@@ -32,6 +32,6 @@ const marked = second ?? first;
     )}
     <slot />
   </figure>
-  {credit && <p class="credit">{sheet.credit}</p>}
+  {credit && <p class="credit">{sheet.credit}. <a href={"/sheet/" + sheet.id}>See the whole sheet</a></p>}
   <slot name="below" />
 </Leaf>

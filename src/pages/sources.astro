@@ -1,8 +1,11 @@
 ---
+// Sources: every claim on the site with the page it came from, every image with its file, holder and licence,
+// the legends listed as legends, and what was left out. The one page where links are the content.
 import Base from '../layouts/Base.astro';
-import Cite from '../components/Cite.astro';
+import Leaf from '../components/Leaf.astro';
 import { chapters } from '../data/chapters.js';
 import { images } from '../data/images.js';
+import { source } from '../data/sources.js';
 
 const plain = (html) => html.replace(/<[^>]+>/g, '');
 
@@ -21,59 +24,82 @@ function claims(chapter) {
 }
 
 const legends = chapters.flatMap((c) => c.evidence.filter((b) => b.legend));
+const opening = [
+  { text: 'Tell me if anything was ever done.', cite: ['R1365'] },
+  { text: 'He wrote that sentence again and again, often just to try out a pen.', cite: ['wikiquote'] },
+  { text: 'The word Dimmi on Codex Atlanticus f. 71r, a pen trial beside a ladder.', cite: ['lessico'] },
+  { text: 'Fewer than twenty paintings are firmly his.', cite: ['britannica'] },
+  { text: 'About two thirds of his notebooks are lost.', cite: ['wikiSci', 'wikiTreatise'] },
+];
+const extra = { 'his-words': [{ text: 'The writing above and below the Vitruvian Man, in English.', cite: ['R343'] }] };
+const sections = [{ title: 'The opening', items: opening }, ...chapters.map((c) => ({ title: c.question, items: [...claims(c), ...(extra[c.slug] ?? [])] }))];
 ---
-<Base title="Sources | Dimmi" description="Every claim, quotation and image on this site, with its source and licence.">
-<div class="leaf-text first plain"><div class="measure wide">
-<div class="page">
-  <h1>Sources</h1>
-  <p>His words are from Jean Paul Richter's translation, The Notebooks of Leonardo da Vinci, cited by paragraph number.</p>
+<Base title="Sources | Dimmi" description="Every claim, quotation and image on this site, with its source and licence." paper="dimmi-pen-trial" where="Sources">
+  <Leaf sheet="dimmi-pen-trial" kind="text" class="first">
+    <div class="measure">
+      <h1 class="question">Sources</h1>
+      <p class="answer">Everything this site says, with the page it came from. His words are from Jean Paul Richter's translation, <i>The Notebooks of Leonardo da Vinci</i>, cited by paragraph number.</p>
+    </div>
+  </Leaf>
 
-  <h2>The opening</h2>
-  <ul>
-    <li>Tell me if anything was ever done. <Cite cite={['R1365']} /></li>
-    <li>He wrote that again and again, often just to try out a pen. <Cite cite={['wikiquote']} /></li>
-    <li>The word Dimmi on Codex Atlanticus f. 71r. <Cite cite={['lessico']} /></li>
-  </ul>
+  <Leaf sheet="dimmi-pen-trial" kind="text" class="tight sources">
+    {sections.map((s) => (
+      <section>
+        <h2 class="heading">{s.title}</h2>
+        <ul>
+          {s.items.map((item) => (
+            <li>
+              <span class="claim">{item.text}</span>
+              <span class="from">{item.cite.map(source).map((l, i) => <Fragment>{i > 0 && '; '}<a href={l.url}>{l.label}</a></Fragment>)}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
 
-  {chapters.map((c) => (
     <section>
-      <h2>{c.number}. {c.question}</h2>
+      <h2 class="heading">Legends</h2>
+      <p class="measure">Stories told on this site only as legends.</p>
       <ul>
-        {claims(c).map((claim) => <li>{claim.text} <Cite cite={claim.cite} /></li>)}
+        {legends.map((b) => (
+          <li>
+            <span class="claim">{plain(b.p)}</span>
+            <span class="from">{b.cite.map(source).map((l, i) => <Fragment>{i > 0 && '; '}<a href={l.url}>{l.label}</a></Fragment>)}</span>
+          </li>
+        ))}
       </ul>
     </section>
-  ))}
 
-  <h2>Legends</h2>
-  <p>Stories told on this site only as legends:</p>
-  <ul>
-    {legends.map((b) => <li>{plain(b.p)} <Cite cite={b.cite} /></li>)}
-  </ul>
+    <section>
+      <h2 class="heading">Images</h2>
+      <p class="measure">Every image is from Wikimedia Commons and is his own work, or in one case a printed facsimile of it. One photograph, of the aerial screw page, is by Luc Viatour.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th scope="col">Image</th><th scope="col">Held by</th><th scope="col">Licence tag</th></tr>
+          </thead>
+          <tbody>
+            {images.map((img) => (
+              <tr>
+                <td><a href={img.page}>{img.title}</a></td>
+                <td>{img.holder ?? 'To be confirmed'}</td>
+                <td>{img.licenceTags.join(', ')}{img.photoCredit && `. Photo: ${img.photoCredit}`}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
 
-  <h2>Images</h2>
-  <p>All images are from Wikimedia Commons. All are his own work, or in one case a printed facsimile of it.</p>
-  <table>
-    <thead>
-      <tr><th scope="col">Image</th><th scope="col">Used in</th><th scope="col">Held by</th><th scope="col">Licence tag</th></tr>
-    </thead>
-    <tbody>
-      {images.map((img) => (
-        <tr>
-          <td><a href={img.page}>{img.title}</a></td>
-          <td>{img.usedIn}</td>
-          <td>{img.holder ?? 'To be confirmed'}</td>
-          <td>{img.licenceTags.join(', ')}</td>
-        </tr>
-      ))}
-    </tbody>
-  </table>
+    <section>
+      <h2 class="heading">What was left out, and why</h2>
+      <ul class="left-out">
+        <li>A bobbin winder and a rolling mill credited to him: the only source lists them with no citation.</li>
+        <li>The Turin red chalk portrait, often called his self-portrait: not used.</li>
+        <li>What the 2014 heart study actually found: its text could not be opened, so only its title appears.</li>
+      </ul>
+    </section>
 
-  <h2>What was left out, and why</h2>
-  <ul>
-    <li>A bobbin winder and a rolling mill credited to him: the only source lists them with no citation.</li>
-    <li>The Turin red chalk portrait, often called his self-portrait: not used.</li>
-    <li>What the 2014 heart study actually found: its text could not be opened, so only its title appears.</li>
-  </ul>
-</div>
-</div></div>
+    <nav class="links" aria-label="Site"><a href="/#questions">All six questions</a></nav>
+  </Leaf>
 </Base>

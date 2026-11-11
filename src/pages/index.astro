@@ -36,10 +36,10 @@ const bands = chapters.map((c, i) => ({ ...c, ...opening.bands[c.slug], side: i 
 
   <div id="questions">
     {bands.map((b, i) => (
-      <StripLeaf sheet={b.sheet} view={b.view} after={i === 0 ? 'dimmi-pen-trial' : bands[i - 1].sheet} class="band" credit={false}>
+      <StripLeaf sheet={b.sheet} view={b.view} data-slug={b.slug} after={i === 0 ? 'dimmi-pen-trial' : bands[i - 1].sheet} class="band" credit={false}>
         <a class="band-link" href={`/${b.slug}`}>
           <span class="ask">
-            <span class="kicker">The {['first', 'second', 'third', 'fourth', 'fifth', 'sixth'][i]} question</span>
+            <span class="kicker">The {['first', 'second', 'third', 'fourth', 'fifth', 'sixth'][i]} question<span class="asked">. You have asked this one.</span></span>
             <span class="question">{b.question}</span>
           </span>
           <span class="told">
@@ -56,3 +56,10 @@ const bands = chapters.map((c, i) => ({ ...c, ...opening.bands[c.slug], side: i 
     <nav class="links" aria-label="Site"><a href="/sources">Sources</a></nav>
   </Leaf>
 </Base>
+
+<script>
+  // Questions already asked are quietly marked. This is remembered on the visitor's own device only.
+  document.querySelectorAll('.band[data-slug]').forEach((band) => {
+    try { if (localStorage.getItem('dimmi:' + band.dataset.slug)) band.classList.add('was-asked'); } catch (e) {}
+  });
+</script>
