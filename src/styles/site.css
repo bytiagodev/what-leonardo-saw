@@ -298,3 +298,21 @@ html:not(.js) .rankings { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 @media (max-width: 899px) {
   .rankings, .js .rank[data-state='ranking'] .rankings, html:not(.js) .rankings { grid-template-columns: 1fr; gap: 1.6em; margin-top: 1.4em; }
 }
+
+/* Chapter 5: his life down the page. */
+.to-life { font-style: italic; margin-top: 1.1em; }
+.year { font-style: italic; font-size: 3.2em; line-height: 1; letter-spacing: -0.01em; }
+.work .heading { margin-top: 0.2em; }
+.work .kicker { margin-top: 0.3em; }
+.work .pattern .chalk { font-style: italic; font-size: 1.2em; }
+.work .still { font-style: italic; opacity: 0.85; }
+.work .strip img { max-height: 74vh; }
+.witness { padding-top: 1.5em; }
+.last-year { text-align: center; padding-top: clamp(4em, 16vh, 9em); padding-bottom: clamp(3em, 10vh, 6em); }
+.last-year .said { font-style: italic; font-size: 3em; line-height: 1.05; margin-top: 0.25em; text-wrap: balance; }
+.last-year .ref { display: block; margin-top: 1.2em; }
+
+@media (max-width: 899px) {
+  .year { font-size: 2.5em; }
+  .last-year .said { font-size: 2.1em; }
+}

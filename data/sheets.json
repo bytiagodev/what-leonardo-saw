@@ -402,9 +402,9 @@
     "id": "saint-jerome",
     "image": "saint-jerome",
     "credit": "Pinacoteca Vaticana, Rome",
-    "dark": true,
-    "ink": "#eadfc6",
-    "chalk": "#e08a5f",
+    "dark": false,
+    "ink": "#2a1c10",
+    "chalk": "#7d2412",
     "grain": 1.5,
     "paperFrom": "strip",
     "views": {
@@ -514,10 +514,10 @@
     "views": {
       "strip": {
         "window": {
-          "left": 250,
-          "top": 450,
-          "width": 3300,
-          "height": 1500
+          "left": 150,
+          "top": 1000,
+          "width": 3500,
+          "height": 1650
         },
         "alt": "A chalk study for the Battle of Anghiari: the head of a warrior shouting, with a second head in profile beside it.",
         "focus": "40% 40%"

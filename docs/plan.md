@@ -33,7 +33,8 @@ Each phase ends with a working site and a commit.
 - Phase 4, chapter 4: done.
 - Phase 5, chapter 1: done.
 - Phase 6, chapter 3: done. Ranking and comparison clicked through.
-- Phase 7, chapter 5: in progress.
+- Phase 7, chapter 5: done.
+- Phase 8, chapter 6: in progress.
 
 ## Decisions made while building
 

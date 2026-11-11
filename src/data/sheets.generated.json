@@ -191,6 +191,15 @@
         "maxWidth": 4950,
         "alt": "The unfinished Adoration of the Magi: the Virgin and Child in brown underpaint, surrounded by kneeling figures.",
         "focus": "52% 50%"
+      },
+      "work": {
+        "src": "/sheets/adoration-work-1600.jpg",
+        "srcset": "/sheets/adoration-work-900.jpg 900w, /sheets/adoration-work-1600.jpg 1600w, /sheets/adoration-work-2600.jpg 2600w",
+        "width": 3450,
+        "height": 1560,
+        "maxWidth": 5175,
+        "alt": "The Adoration of the Magi, left as an underdrawing in brown: the Virgin and Child at the centre with figures crowding round them.",
+        "focus": "50% 45%"
       }
     }
   },
@@ -412,6 +421,138 @@
         "maxWidth": 3300,
         "alt": "Leonardo's drawing of a foetus curled inside an opened womb, in ink and red chalk, with smaller studies and notes around it.",
         "focus": "30% 50%"
+      }
+    }
+  },
+  "saint-jerome": {
+    "id": "saint-jerome",
+    "image": "saint-jerome",
+    "credit": "Pinacoteca Vaticana, Rome",
+    "dark": false,
+    "ink": "#2a1c10",
+    "chalk": "#7d2412",
+    "tone": "#ac866b",
+    "paper": "/sheets/saint-jerome-paper.jpg",
+    "height": null,
+    "views": {
+      "strip": {
+        "src": "/sheets/saint-jerome-strip-1600.jpg",
+        "srcset": "/sheets/saint-jerome-strip-900.jpg 900w, /sheets/saint-jerome-strip-1600.jpg 1600w, /sheets/saint-jerome-strip-2024.jpg 2024w",
+        "width": 2024,
+        "height": 880,
+        "maxWidth": 3036,
+        "alt": "Saint Jerome in the Wilderness, unfinished: the saint kneeling, drawn in brown underpaint with only parts of the picture worked up.",
+        "focus": "60% 40%"
+      }
+    }
+  },
+  "sforza-horse": {
+    "id": "sforza-horse",
+    "image": "sforza-horse",
+    "credit": "Royal Collection, RCIN 912358",
+    "dark": false,
+    "ink": "#22262b",
+    "chalk": "#8f2f1c",
+    "tone": "#7392a3",
+    "paper": "/sheets/sforza-horse-paper.jpg",
+    "height": null,
+    "views": {
+      "strip": {
+        "src": "/sheets/sforza-horse-strip-1600.jpg",
+        "srcset": "/sheets/sforza-horse-strip-900.jpg 900w, /sheets/sforza-horse-strip-1600.jpg 1600w, /sheets/sforza-horse-strip-2600.jpg 2600w",
+        "width": 2760,
+        "height": 1240,
+        "maxWidth": 4140,
+        "alt": "A study for the Sforza monument on blue paper: a rearing horse with a rider, drawn in metalpoint.",
+        "focus": "50% 40%"
+      }
+    }
+  },
+  "last-supper": {
+    "id": "last-supper",
+    "image": "last-supper",
+    "credit": "Santa Maria delle Grazie, Milan",
+    "dark": true,
+    "ink": "#eadfc6",
+    "chalk": "#e08a5f",
+    "tone": "#423933",
+    "paper": "/sheets/last-supper-paper.jpg",
+    "height": null,
+    "views": {
+      "strip": {
+        "src": "/sheets/last-supper-strip-1600.jpg",
+        "srcset": "/sheets/last-supper-strip-900.jpg 900w, /sheets/last-supper-strip-1600.jpg 1600w, /sheets/last-supper-strip-2600.jpg 2600w",
+        "width": 5381,
+        "height": 2150,
+        "maxWidth": 8072,
+        "alt": "The Last Supper: Christ at the centre of a long table with the twelve apostles in groups of three, the paint visibly worn and flaked.",
+        "focus": "50% 50%"
+      }
+    }
+  },
+  "anatomy-treatise": {
+    "id": "anatomy-treatise",
+    "image": "anatomy-treatise",
+    "credit": "Royal Collection, RCIN 919008",
+    "dark": false,
+    "ink": "#33271a",
+    "chalk": "#93361f",
+    "tone": "#dbd6c4",
+    "paper": "/sheets/anatomy-treatise-paper.jpg",
+    "height": null,
+    "views": {
+      "strip": {
+        "src": "/sheets/anatomy-treatise-strip-1567.jpg",
+        "srcset": "/sheets/anatomy-treatise-strip-900.jpg 900w, /sheets/anatomy-treatise-strip-1567.jpg 1567w",
+        "width": 1567,
+        "height": 720,
+        "maxWidth": 2351,
+        "alt": "Leonardo's drawings of the muscles of the shoulder, arm and neck, shown from several angles, with notes between them.",
+        "focus": "50% 50%"
+      }
+    }
+  },
+  "mona-lisa": {
+    "id": "mona-lisa",
+    "image": "mona-lisa",
+    "credit": "Louvre, Paris",
+    "dark": true,
+    "ink": "#eadfc6",
+    "chalk": "#e08a5f",
+    "tone": "#41301a",
+    "paper": "/sheets/mona-lisa-paper.jpg",
+    "height": null,
+    "views": {
+      "strip": {
+        "src": "/sheets/mona-lisa-strip-1600.jpg",
+        "srcset": "/sheets/mona-lisa-strip-900.jpg 900w, /sheets/mona-lisa-strip-1600.jpg 1600w, /sheets/mona-lisa-strip-2600.jpg 2600w",
+        "width": 6450,
+        "height": 2850,
+        "maxWidth": 9675,
+        "alt": "The Mona Lisa: her face and the hazy landscape of rocks, water and a winding road behind her.",
+        "focus": "50% 40%"
+      }
+    }
+  },
+  "anghiari-study": {
+    "id": "anghiari-study",
+    "image": "anghiari-study",
+    "credit": "Museum of Fine Arts, Budapest",
+    "dark": false,
+    "ink": "#2e241a",
+    "chalk": "#93361f",
+    "tone": "#e9ded0",
+    "paper": "/sheets/anghiari-study-paper.jpg",
+    "height": null,
+    "views": {
+      "strip": {
+        "src": "/sheets/anghiari-study-strip-1600.jpg",
+        "srcset": "/sheets/anghiari-study-strip-900.jpg 900w, /sheets/anghiari-study-strip-1600.jpg 1600w, /sheets/anghiari-study-strip-2600.jpg 2600w",
+        "width": 3500,
+        "height": 1650,
+        "maxWidth": 5250,
+        "alt": "A chalk study for the Battle of Anghiari: the head of a warrior shouting, with a second head in profile beside it.",
+        "focus": "40% 40%"
       }
     }
   }
