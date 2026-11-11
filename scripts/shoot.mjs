@@ -15,25 +15,27 @@ const h = Number(height);
 const widths = list.split(',').map(Number);
 mkdirSync(outDir, { recursive: true });
 
-const shoot = (target, w, file) =>
-  execFileSync(EDGE, ['--headless=new', '--disable-gpu', '--hide-scrollbars', '--force-device-scale-factor=1', `--window-size=${w},${h}`, '--virtual-time-budget=8000', `--screenshot=${file}`, target], { stdio: 'ignore' });
+// Headless Edge fails silently on very tall narrow windows, so a phone frame is capped.
+const PHONE_MAX = 6000;
+const shoot = (target, w, file, hh = h) =>
+  execFileSync(EDGE, ['--headless=new', '--disable-gpu', '--hide-scrollbars', '--force-device-scale-factor=1', `--window-size=${w},${hh}`, '--virtual-time-budget=8000', `--screenshot=${file}`, target], { stdio: 'ignore' });
 
 for (const w of widths) {
   const file = join(outDir, `${name}-${w}.png`);
   if (w >= 500) { shoot(url, w, file); continue; }
   // Headless Edge will not render narrower than 500 px, so a phone is a narrow frame in a wider window.
   const frame = join(outDir, `frame-${w}.html`);
-  writeFileSync(frame, `<!doctype html><body style="margin:0;background:#666"><iframe src="${url}" width="${w}" height="${h}" style="border:0;display:block"></iframe>`);
+  writeFileSync(frame, `<!doctype html><body style="margin:0;background:#666"><iframe src="${url}" width="${w}" height="${Math.min(h, PHONE_MAX)}" style="border:0;display:block"></iframe>`);
   const raw = join(outDir, `${name}-${w}-raw.png`);
-  shoot(pathToFileURL(frame).href, 500, raw);
-  await sharp(raw).extract({ left: 0, top: 0, width: w, height: h }).toFile(file);
+  shoot(pathToFileURL(frame).href, 500, raw, Math.min(h, PHONE_MAX));
+  await sharp(raw).extract({ left: 0, top: 0, width: w, height: Math.min(h, PHONE_MAX) }).toFile(file);
 }
 
 const target = 1400;
 const parts = [];
 let x = 0;
 for (const w of widths) {
-  const input = await sharp(join(outDir, `${name}-${w}.png`)).resize({ height: target }).toBuffer();
+  const input = await sharp(join(outDir, `${name}-${w}.png`)).resize({ height: target, fit: "inside" }).toBuffer();
   parts.push({ input, left: x, top: 0 });
   x += (await sharp(input).metadata()).width + 12;
 }

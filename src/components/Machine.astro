@@ -1,0 +1,58 @@
+---
+// One machine of the ledger, as a leaf. Three beats: the bet, what happened when someone built it,
+// then whether anyone who came later learned it from him. Without JavaScript all three are shown.
+import SheetLeaf from './SheetLeaf.astro';
+import StripLeaf from './StripLeaf.astro';
+import Note from './Note.astro';
+import { BETS, ASK, ASK_LEARNED } from '../data/ledger.js';
+
+const { machine: m, index, after } = Astro.props;
+const ordinal = ['first', 'second', 'third', 'fourth', 'fifth', 'last'][index];
+const common = { id: m.id, 'data-answer': m.answer, 'data-state': 'bet', 'data-machine': index, 'aria-labelledby': `${m.id}-name` };
+---
+{m.kind === 'sheet' ? (
+  <SheetLeaf sheet={m.sheet} after={after} passage={m.passage} passageVerdict={m.passageVerdict} marks={m.marks} passageMarks={m.passageMarks} marksAlways={m.marksAlways} class="machine" {...common}>
+    <Note sheet={m.sheet} x={m.main.x} y={m.main.y} w={m.main.w} class={m.side ? 'main has-side' : 'main'}>
+      <p class="kicker ink">The {ordinal} of six machines</p>
+      <h2 class="name" id={`${m.id}-name`}>{m.name}.</h2>
+      {!m.side && <p class="prompt chalk">{ASK}</p>}
+      <div class="bets" role="group" aria-label={`Your bet on the ${m.short.toLowerCase()}`}>
+        {BETS.map((b) => <button type="button" class="chalk-choice" data-bet={b.key} data-said={b.said}>{b.label}</button>)}
+      </div>
+      <div class="result" tabindex="-1">
+        <p class="you"></p>
+        <p class="verdict chalk">{m.verdict}</p>
+        {!m.side && <p class="why chalk">{m.why}</p>}
+      </div>
+    </Note>
+    {m.side && (
+      <Note sheet={m.sheet} x={m.side.x} y={m.side.y} w={m.side.w} class="side">
+        <p class="prompt chalk">{ASK}</p>
+        <p class="why chalk result">{m.why}</p>
+      </Note>
+    )}
+    <p class="learn" slot="below"><button type="button" class="ask-learned">{ASK_LEARNED}</button> <b class="learned chalk" tabindex="-1">{m.learned}</b></p>
+  </SheetLeaf>
+) : (
+  <StripLeaf sheet={m.sheet} after={after} marks={m.marks} passage={m.passage} passageMarks={m.passageMarks} class={m.marksAlways ? 'machine whole marks-always' : 'machine whole'} {...common}>
+    <div class="machine-head">
+      <div>
+        <p class="kicker">The {ordinal} of six machines</p>
+        <h2 class="name question" id={`${m.id}-name`}>{m.name}.</h2>
+      </div>
+      <div class="machine-act">
+        {m.lead && <p class="lead">{m.lead}</p>}
+        <p class="prompt chalk">{ASK}</p>
+        <div class="bets row" role="group" aria-label={`Your bet on the ${m.short.toLowerCase()}`}>
+          {BETS.map((b) => <button type="button" class="chalk-choice" data-bet={b.key} data-said={b.said}>{b.label}</button>)}
+        </div>
+        <div class="result" tabindex="-1">
+          <p class="you"></p>
+          <p class="verdict chalk">{m.verdict}</p>
+          <p class="why chalk">{m.why}</p>
+        </div>
+      </div>
+    </div>
+    <p class="learn" slot="below"><button type="button" class="ask-learned">{ASK_LEARNED}</button> <b class="learned chalk" tabindex="-1">{m.learned}</b></p>
+  </StripLeaf>
+)}

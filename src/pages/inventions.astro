@@ -1,0 +1,114 @@
+---
+// Chapter 2: did his inventions help build the things we use today?
+// The answer, then the ledger (six machines, a leaf each), the count, and why nobody learned from him.
+import Base from '../layouts/Base.astro';
+import Leaf from '../components/Leaf.astro';
+import Foot from '../components/Foot.astro';
+import Machine from '../components/Machine.astro';
+import Circles from '../components/Circles.astro';
+import { chapters } from '../data/chapters.js';
+import { machines, END } from '../data/ledger.js';
+
+const chapter = chapters.find((c) => c.slug === 'inventions');
+const firstPaper = machines[0].sheet;
+const lastPaper = machines[machines.length - 1].sheet;
+const circles = machines.map((m) => ({ key: m.id, label: m.short, said: m.said, state: 'next' }));
+---
+<Base title={`${chapter.question} | Dimmi`} description={chapter.answer} paper={firstPaper} where="The second question">
+  <Leaf sheet={firstPaper} kind="text" class="first chapter-head">
+    <div class="columns two">
+      <h1 class="question">{chapter.question}</h1>
+      <div class="measure">
+        <p class="answer">{chapter.answer}</p>
+        <p class="chalk to-ledger">Six of his machines follow. Bet on each before you read what happened.</p>
+      </div>
+    </div>
+  </Leaf>
+
+  <div class="ledger">
+    {machines.map((m, i) => <Machine machine={m} index={i} after={i === 0 ? firstPaper : machines[i - 1].sheet} />)}
+  </div>
+
+  <Leaf sheet="armoured-vehicle" after={lastPaper} kind="text" class="count">
+    <div class="columns two">
+      <div class="measure">
+        <h2 class="heading">Did anyone who came later learn it from him?</h2>
+        <p class="answer chalk"><span class="score"></span> {END}</p>
+      </div>
+      <Circles items={circles} class="tally" />
+    </div>
+  </Leaf>
+
+  <Leaf sheet="armoured-vehicle" kind="text" class="tight why-not">
+    <h2 class="heading">Why nobody learned from him</h2>
+    <div class="columns">
+      <div>
+        <p class="kicker">Nobody saw the pages</p>
+        <ol class="dates">
+          <li><b>1519</b> He dies.</li>
+          <li><b>1570</b> Melzi dies and the notebooks scatter.</li>
+          <li><b>1651</b> The <i>Treatise on Painting</i> is printed.</li>
+          <li><b>1680</b> The anatomy.</li>
+        </ol>
+        <p>About two thirds of the books Melzi gathered are lost.</p>
+      </div>
+      <div>
+        <p class="kicker">The museum's verdict</p>
+        <p>His notes "probably did not directly influence or inspire later innovators".</p>
+        <p class="ref">The Henry Ford</p>
+      </div>
+      <div>
+        <p class="kicker">Sometimes he hid things on purpose</p>
+        <p class="his">"I do not publish nor divulge these, by reason of the evil nature of men."</p>
+        <p class="ref">On a method for staying under water. Richter 1</p>
+      </div>
+    </div>
+  </Leaf>
+
+  <Foot sheet="armoured-vehicle" slug="inventions" />
+</Base>
+
+<script>
+  // The ledger. Each machine keeps its own state: bet, then verdict, then learned.
+  const sections = [...document.querySelectorAll('.machine')];
+  const tally = document.querySelector('.tally');
+  const score = document.querySelector('.count .score');
+  let called = 0;
+
+  const count = () => {
+    const done = sections.filter((s) => s.dataset.state === 'learned').length;
+    document.querySelector('.count').dataset.done = String(done);
+    if (score && done === sections.length) score.textContent = `You called ${called} of ${sections.length}.`;
+  };
+
+  sections.forEach((s) => {
+    const item = tally?.querySelector(`[data-key="${s.id}"]`);
+    s.querySelectorAll('[data-bet]').forEach((button) => {
+      button.addEventListener('click', () => {
+        if (s.dataset.state !== 'bet') return;
+        if (button.dataset.bet === s.dataset.answer) called += 1;
+        button.classList.add('chosen');
+        s.querySelector('.you').textContent = button.dataset.said;
+        s.dataset.state = 'verdict';
+        s.querySelector('.result').focus({ preventScroll: true });
+      });
+    });
+    s.querySelector('.ask-learned').addEventListener('click', () => {
+      if (s.dataset.state !== 'verdict') return;
+      s.dataset.state = 'learned';
+      item?.classList.replace('next', 'done');
+      s.querySelector('.learned').focus({ preventScroll: true });
+      count();
+    });
+  });
+
+  // For screenshots: ?state=verdict or ?state=learned shows every machine already answered.
+  const forced = new URLSearchParams(location.search).get('state');
+  if (forced === 'verdict' || forced === 'learned') {
+    sections.forEach((s) => {
+      s.querySelector(`[data-bet="${s.dataset.answer}"]`).click();
+      if (forced === 'learned') s.querySelector('.ask-learned').click();
+    });
+  }
+  count();
+</script>

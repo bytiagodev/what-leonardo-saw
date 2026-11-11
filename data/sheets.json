@@ -179,5 +179,145 @@
       }
     },
     "paperFrom": "strip"
+  },
+  {
+    "id": "parachute",
+    "image": "parachute",
+    "credit": "Codex Atlanticus, f. 1058v. Biblioteca Ambrosiana, Milan",
+    "ink": "#3a2714",
+    "chalk": "#9c3a22",
+    "paperFrom": "strip",
+    "views": {
+      "strip": {
+        "window": {
+          "left": 560,
+          "top": 560,
+          "width": 1340,
+          "height": 640
+        },
+        "alt": "Part of a sheet of flying machine sketches by Leonardo. At the right a man hangs from a pyramid-shaped parachute, with his note written beside it."
+      },
+      "near": {
+        "window": {
+          "left": 1040,
+          "top": 620,
+          "width": 860,
+          "height": 560
+        },
+        "alt": "Leonardo's sketch of a man hanging from a pyramid-shaped parachute, with his note written beside it."
+      }
+    },
+    "grain": 0.45
+  },
+  {
+    "id": "golden-horn-bridge",
+    "image": "golden-horn-bridge",
+    "credit": "Manuscript L, ff. 65v-66r. Institut de France, Paris",
+    "ink": "#3a2412",
+    "chalk": "#9c3a22",
+    "paperFrom": "strip",
+    "views": {
+      "strip": {
+        "window": {
+          "left": 8,
+          "top": 8,
+          "width": 770,
+          "height": 518
+        },
+        "alt": "Two small notebook pages by Leonardo. At the top left, a single-span bridge seen from above and from the side."
+      },
+      "near": {
+        "window": {
+          "left": 10,
+          "top": 50,
+          "width": 400,
+          "height": 250
+        },
+        "alt": "Leonardo's drawing of a single-span bridge, seen from above and from the side."
+      }
+    }
+  },
+  {
+    "id": "diving-gear",
+    "image": "diving-gear",
+    "credit": "Codex Atlanticus, f. 1069r. Biblioteca Ambrosiana, Milan",
+    "ink": "#33291a",
+    "chalk": "#93361f",
+    "paperFrom": "strip",
+    "views": {
+      "strip": {
+        "window": {
+          "left": 80,
+          "top": 760,
+          "width": 1920,
+          "height": 1560
+        },
+        "alt": "The left side of a sheet of machines by Leonardo. At the far left a thin tube runs down from a floating disc to the mouth of a bearded man.",
+        "focus": "0% 50%"
+      },
+      "near": {
+        "window": {
+          "left": 80,
+          "top": 820,
+          "width": 640,
+          "height": 1480
+        },
+        "alt": "A floating disc at the top, a thin tube running down from it, and at the bottom the head of a bearded man with the tube at his mouth."
+      }
+    }
+  },
+  {
+    "id": "aerial-screw",
+    "image": "aerial-screw",
+    "credit": "Manuscript B, f. 83v. Institut de France, Paris. Photo: Luc Viatour",
+    "ink": "#3a2108",
+    "chalk": "#86280f",
+    "views": {
+      "main": {
+        "window": {
+          "left": 70,
+          "top": 620,
+          "width": 1551,
+          "height": 960
+        },
+        "alt": "A notebook page by Leonardo: the aerial screw, a spiral sail above a round platform, with his notes beside and below it."
+      },
+      "detail": {
+        "window": {
+          "left": 560,
+          "top": 950,
+          "width": 800,
+          "height": 560
+        },
+        "alt": "Leonardo's aerial screw: a spiral sail on a mast above a round platform."
+      }
+    }
+  },
+  {
+    "id": "giant-crossbow",
+    "image": "giant-crossbow",
+    "credit": "Codex Atlanticus, in a printed facsimile of 1894. Biblioteca Ambrosiana, Milan",
+    "ink": "#1d1b19",
+    "chalk": "#8f2f1c",
+    "views": {
+      "main": {
+        "window": {
+          "left": 420,
+          "top": 1760,
+          "width": 2440,
+          "height": 1900
+        },
+        "alt": "A printed facsimile of the giant crossbow by Leonardo: a huge bow on a wheeled carriage, with a man standing on it for scale."
+      },
+      "detail": {
+        "window": {
+          "left": 420,
+          "top": 2060,
+          "width": 2440,
+          "height": 1560
+        },
+        "alt": "The giant crossbow: a huge bow on a wheeled carriage, with a man standing on it for scale."
+      }
+    }
   }
 ]

@@ -175,6 +175,64 @@ th { font-style: italic; }
 
 @media (max-width: 899px) {
   .strip img { aspect-ratio: auto; height: clamp(230px, 62vw, 420px); }
+  .strip.has-passage img, .leaf-strip.whole .strip img { height: auto; }
+  .strip .marks-wide { display: none; }
+  .strip.has-passage .marks-passage { display: block; }
+  .strip:not(.has-passage) .marks-wide { display: block; }
   .band-link { display: block; }
   .band-link .question { font-size: 1.6em; margin-bottom: 0.35em; }
+}
+
+/* The head of a chapter: the question beside its honest answer. */
+.chapter-head .columns.two { align-items: start; }
+.chapter-head .to-ledger { font-style: italic; margin-top: 1.2em; }
+
+/* The ledger. Each machine has three beats: bet, verdict, learned. */
+.machine .name { font-size: 1.3em; line-height: 1.1; }
+.machine .note .kicker { font-size: 0.72em; }
+.machine .note .name { color: var(--ink); }
+.machine .ink, .machine .you { color: var(--ink); }
+.machine .you { font-style: italic; font-size: 0.86em; opacity: 0.85; }
+.machine .prompt { font-style: italic; }
+.machine .verdict { font-style: italic; font-size: 3.3em; line-height: 0.98; margin: 0.04em 0 0.1em; }
+.machine .has-side .verdict { font-size: 2.3em; line-height: 1.05; }
+.machine .why { font-style: italic; font-size: 1.05em; line-height: 1.26; }
+.bets { display: flex; flex-direction: column; align-items: flex-start; font-size: 1.2em; line-height: 1.5; margin-top: 0.3em; }
+.bets.row, .has-side .bets { flex-direction: row; flex-wrap: wrap; gap: 0 1.1em; }
+.machine-head { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: var(--gutter); align-items: end; }
+.machine-head .name { font-size: 2.1em; margin-top: 0.15em; }
+.machine-act > * + * { margin-top: 0.35em; }
+.machine-act .lead { margin-bottom: 0.7em; }
+.machine-act .verdict { font-size: 2.9em; }
+.leaf-strip.whole .strip img { max-height: none; }
+.learn { padding: 0.9em var(--gutter) clamp(2em, 7vh, 4em); font-size: 1.16em; font-style: italic; }
+.ask-learned { font-style: italic; }
+.learned { font-weight: 400; }
+
+html:not(.js) .bets, html:not(.js) .prompt, html:not(.js) .you, html:not(.js) .to-ledger, html:not(.js) .score { display: none; }
+html:not(.js) .ask-learned { cursor: text; }
+.js .machine[data-state='bet'] .result,
+.js .machine[data-state='bet']:not(.marks-always) .marks,
+.js .machine[data-state='bet'] .sheet:not(.marks-always) .marks,
+.js .machine:not([data-state='learned']) .learned { display: none; }
+.js .machine[data-state='bet'] .learn { visibility: hidden; }
+.js .machine:not([data-state='bet']) .bets, .js .machine:not([data-state='bet']) .prompt { display: none; }
+.js .machine[data-state='verdict'] .ask-learned { color: var(--chalk); text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 0.22em; }
+.js .machine[data-state='learned'] .ask-learned { cursor: default; }
+
+/* The count: six circles that stay empty. */
+.count .tally { align-self: center; }
+.js .count .tally .next i { visibility: hidden; }
+.js .count:not([data-done='6']) .answer { opacity: 0.45; }
+.why-not .heading { margin-bottom: 1em; }
+.dates b { font-weight: 400; display: inline-block; width: 3.2em; color: var(--chalk); }
+
+@media (max-width: 899px) {
+  .machine-head { display: block; }
+  .machine-head .name { font-size: 1.6em; margin-bottom: 0.4em; }
+  .machine .verdict, .machine .has-side .verdict, .machine-act .verdict { font-size: 2.7em; }
+  .bets, .bets.row, .has-side .bets { flex-direction: column; font-size: 1.35em; line-height: 1.85; }
+  .js .machine:not([data-state='bet']) .two-passages .sheet-image.first { display: none; }
+  .js .machine:not([data-state='bet']) .sheet-image.second, html:not(.js) .sheet-image.second { display: block; }
+  .count .tally { margin-top: 1.6em; }
 }

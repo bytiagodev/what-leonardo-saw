@@ -188,5 +188,160 @@
         "focus": "50% 40%"
       }
     }
+  },
+  "parachute": {
+    "id": "parachute",
+    "image": "parachute",
+    "credit": "Codex Atlanticus, f. 1058v. Biblioteca Ambrosiana, Milan",
+    "dark": false,
+    "ink": "#3a2714",
+    "chalk": "#9c3a22",
+    "tone": "#e4d1af",
+    "paper": "/sheets/parachute-paper.jpg",
+    "height": null,
+    "views": {
+      "strip": {
+        "src": "/sheets/parachute-strip-1340.jpg",
+        "srcset": "/sheets/parachute-strip-900.jpg 900w, /sheets/parachute-strip-1340.jpg 1340w",
+        "width": 1340,
+        "height": 640,
+        "maxWidth": 2010,
+        "alt": "Part of a sheet of flying machine sketches by Leonardo. At the right a man hangs from a pyramid-shaped parachute, with his note written beside it.",
+        "focus": "50% 50%"
+      },
+      "near": {
+        "src": "/sheets/parachute-near-860.jpg",
+        "srcset": "/sheets/parachute-near-860.jpg 860w",
+        "width": 860,
+        "height": 560,
+        "maxWidth": 1290,
+        "alt": "Leonardo's sketch of a man hanging from a pyramid-shaped parachute, with his note written beside it.",
+        "focus": "50% 50%"
+      }
+    }
+  },
+  "golden-horn-bridge": {
+    "id": "golden-horn-bridge",
+    "image": "golden-horn-bridge",
+    "credit": "Manuscript L, ff. 65v-66r. Institut de France, Paris",
+    "dark": false,
+    "ink": "#3a2412",
+    "chalk": "#9c3a22",
+    "tone": "#faf2ce",
+    "paper": "/sheets/golden-horn-bridge-paper.jpg",
+    "height": null,
+    "views": {
+      "strip": {
+        "src": "/sheets/golden-horn-bridge-strip-770.jpg",
+        "srcset": "/sheets/golden-horn-bridge-strip-770.jpg 770w",
+        "width": 770,
+        "height": 518,
+        "maxWidth": 1155,
+        "alt": "Two small notebook pages by Leonardo. At the top left, a single-span bridge seen from above and from the side.",
+        "focus": "50% 50%"
+      },
+      "near": {
+        "src": "/sheets/golden-horn-bridge-near-400.jpg",
+        "srcset": "/sheets/golden-horn-bridge-near-400.jpg 400w",
+        "width": 400,
+        "height": 250,
+        "maxWidth": 600,
+        "alt": "Leonardo's drawing of a single-span bridge, seen from above and from the side.",
+        "focus": "50% 50%"
+      }
+    }
+  },
+  "diving-gear": {
+    "id": "diving-gear",
+    "image": "diving-gear",
+    "credit": "Codex Atlanticus, f. 1069r. Biblioteca Ambrosiana, Milan",
+    "dark": false,
+    "ink": "#33291a",
+    "chalk": "#93361f",
+    "tone": "#c5b383",
+    "paper": "/sheets/diving-gear-paper.jpg",
+    "height": null,
+    "views": {
+      "strip": {
+        "src": "/sheets/diving-gear-strip-1600.jpg",
+        "srcset": "/sheets/diving-gear-strip-900.jpg 900w, /sheets/diving-gear-strip-1600.jpg 1600w, /sheets/diving-gear-strip-1920.jpg 1920w",
+        "width": 1920,
+        "height": 1560,
+        "maxWidth": 2880,
+        "alt": "The left side of a sheet of machines by Leonardo. At the far left a thin tube runs down from a floating disc to the mouth of a bearded man.",
+        "focus": "0% 50%"
+      },
+      "near": {
+        "src": "/sheets/diving-gear-near-640.jpg",
+        "srcset": "/sheets/diving-gear-near-640.jpg 640w",
+        "width": 640,
+        "height": 1480,
+        "maxWidth": 960,
+        "alt": "A floating disc at the top, a thin tube running down from it, and at the bottom the head of a bearded man with the tube at his mouth.",
+        "focus": "50% 50%"
+      }
+    }
+  },
+  "aerial-screw": {
+    "id": "aerial-screw",
+    "image": "aerial-screw",
+    "credit": "Manuscript B, f. 83v. Institut de France, Paris. Photo: Luc Viatour",
+    "dark": false,
+    "ink": "#3a2108",
+    "chalk": "#86280f",
+    "tone": "#caa460",
+    "paper": "/sheets/aerial-screw-paper.jpg",
+    "height": 891,
+    "views": {
+      "main": {
+        "src": "/sheets/aerial-screw-main-1551.jpg",
+        "srcset": "/sheets/aerial-screw-main-900.jpg 900w, /sheets/aerial-screw-main-1551.jpg 1551w",
+        "width": 1551,
+        "height": 960,
+        "maxWidth": 2327,
+        "alt": "A notebook page by Leonardo: the aerial screw, a spiral sail above a round platform, with his notes beside and below it.",
+        "focus": "50% 50%"
+      },
+      "detail": {
+        "src": "/sheets/aerial-screw-detail-800.jpg",
+        "srcset": "/sheets/aerial-screw-detail-800.jpg 800w",
+        "width": 800,
+        "height": 560,
+        "maxWidth": 1200,
+        "alt": "Leonardo's aerial screw: a spiral sail on a mast above a round platform.",
+        "focus": "50% 50%"
+      }
+    }
+  },
+  "giant-crossbow": {
+    "id": "giant-crossbow",
+    "image": "giant-crossbow",
+    "credit": "Codex Atlanticus, in a printed facsimile of 1894. Biblioteca Ambrosiana, Milan",
+    "dark": false,
+    "ink": "#1d1b19",
+    "chalk": "#8f2f1c",
+    "tone": "#a8a8a8",
+    "paper": "/sheets/giant-crossbow-paper.jpg",
+    "height": 1121,
+    "views": {
+      "main": {
+        "src": "/sheets/giant-crossbow-main-1600.jpg",
+        "srcset": "/sheets/giant-crossbow-main-900.jpg 900w, /sheets/giant-crossbow-main-1600.jpg 1600w, /sheets/giant-crossbow-main-2440.jpg 2440w",
+        "width": 2440,
+        "height": 1900,
+        "maxWidth": 3660,
+        "alt": "A printed facsimile of the giant crossbow by Leonardo: a huge bow on a wheeled carriage, with a man standing on it for scale.",
+        "focus": "50% 50%"
+      },
+      "detail": {
+        "src": "/sheets/giant-crossbow-detail-1600.jpg",
+        "srcset": "/sheets/giant-crossbow-detail-900.jpg 900w, /sheets/giant-crossbow-detail-1600.jpg 1600w, /sheets/giant-crossbow-detail-2440.jpg 2440w",
+        "width": 2440,
+        "height": 1560,
+        "maxWidth": 3660,
+        "alt": "The giant crossbow: a huge bow on a wheeled carriage, with a man standing on it for scale.",
+        "focus": "50% 50%"
+      }
+    }
   }
 }
