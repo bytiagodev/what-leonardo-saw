@@ -183,6 +183,16 @@
         },
         "alt": "The unfinished Adoration of the Magi: the Virgin and Child in brown underpaint, surrounded by kneeling figures.",
         "focus": "52% 50%"
+      },
+      "work": {
+        "window": {
+          "left": 200,
+          "top": 1500,
+          "width": 3450,
+          "height": 1560
+        },
+        "alt": "The Adoration of the Magi, left as an underdrawing in brown: the Virgin and Child at the centre with figures crowding round them.",
+        "focus": "50% 45%"
       }
     },
     "paperFrom": "strip"
@@ -364,6 +374,153 @@
         },
         "alt": "Leonardo's drawings of the brain: a head cut in half, and the hollow chambers inside the brain shown from above.",
         "focus": "55% 50%"
+      }
+    }
+  },
+  {
+    "id": "foetus",
+    "image": "foetus",
+    "credit": "Royal Collection, RCIN 919102",
+    "ink": "#33271a",
+    "chalk": "#93361f",
+    "paperFrom": "strip",
+    "views": {
+      "strip": {
+        "window": {
+          "left": 40,
+          "top": 560,
+          "width": 2200,
+          "height": 1250
+        },
+        "alt": "Leonardo's drawing of a foetus curled inside an opened womb, in ink and red chalk, with smaller studies and notes around it.",
+        "focus": "30% 50%"
+      }
+    },
+    "grain": 0.5
+  },
+  {
+    "id": "saint-jerome",
+    "image": "saint-jerome",
+    "credit": "Pinacoteca Vaticana, Rome",
+    "dark": true,
+    "ink": "#eadfc6",
+    "chalk": "#e08a5f",
+    "grain": 1.5,
+    "paperFrom": "strip",
+    "views": {
+      "strip": {
+        "window": {
+          "left": 0,
+          "top": 330,
+          "width": 2024,
+          "height": 880
+        },
+        "alt": "Saint Jerome in the Wilderness, unfinished: the saint kneeling, drawn in brown underpaint with only parts of the picture worked up.",
+        "focus": "60% 40%"
+      }
+    }
+  },
+  {
+    "id": "sforza-horse",
+    "image": "sforza-horse",
+    "credit": "Royal Collection, RCIN 912358",
+    "ink": "#22262b",
+    "chalk": "#8f2f1c",
+    "paperFrom": "strip",
+    "views": {
+      "strip": {
+        "window": {
+          "left": 0,
+          "top": 260,
+          "width": 2760,
+          "height": 1240
+        },
+        "alt": "A study for the Sforza monument on blue paper: a rearing horse with a rider, drawn in metalpoint.",
+        "focus": "50% 40%"
+      }
+    }
+  },
+  {
+    "id": "last-supper",
+    "image": "last-supper",
+    "credit": "Santa Maria delle Grazie, Milan",
+    "dark": true,
+    "ink": "#eadfc6",
+    "chalk": "#e08a5f",
+    "grain": 1.5,
+    "paperFrom": "strip",
+    "views": {
+      "strip": {
+        "window": {
+          "left": 0,
+          "top": 330,
+          "width": 5381,
+          "height": 2150
+        },
+        "alt": "The Last Supper: Christ at the centre of a long table with the twelve apostles in groups of three, the paint visibly worn and flaked.",
+        "focus": "50% 50%"
+      }
+    }
+  },
+  {
+    "id": "anatomy-treatise",
+    "image": "anatomy-treatise",
+    "credit": "Royal Collection, RCIN 919008",
+    "ink": "#33271a",
+    "chalk": "#93361f",
+    "paperFrom": "strip",
+    "views": {
+      "strip": {
+        "window": {
+          "left": 0,
+          "top": 170,
+          "width": 1567,
+          "height": 720
+        },
+        "alt": "Leonardo's drawings of the muscles of the shoulder, arm and neck, shown from several angles, with notes between them.",
+        "focus": "50% 50%"
+      }
+    }
+  },
+  {
+    "id": "mona-lisa",
+    "image": "mona-lisa",
+    "credit": "Louvre, Paris",
+    "dark": true,
+    "ink": "#eadfc6",
+    "chalk": "#e08a5f",
+    "grain": 1.5,
+    "paperFrom": "strip",
+    "views": {
+      "strip": {
+        "window": {
+          "left": 700,
+          "top": 1500,
+          "width": 6450,
+          "height": 2850
+        },
+        "alt": "The Mona Lisa: her face and the hazy landscape of rocks, water and a winding road behind her.",
+        "focus": "50% 40%"
+      }
+    }
+  },
+  {
+    "id": "anghiari-study",
+    "image": "anghiari-study",
+    "credit": "Museum of Fine Arts, Budapest",
+    "ink": "#2e241a",
+    "chalk": "#93361f",
+    "paperFrom": "strip",
+    "views": {
+      "strip": {
+        "window": {
+          "left": 250,
+          "top": 450,
+          "width": 3300,
+          "height": 1500
+        },
+        "alt": "A chalk study for the Battle of Anghiari: the head of a warrior shouting, with a second head in profile beside it.",
+        "focus": "40% 40%"
       }
     }
   }

@@ -392,5 +392,27 @@
         "focus": "55% 50%"
       }
     }
+  },
+  "foetus": {
+    "id": "foetus",
+    "image": "foetus",
+    "credit": "Royal Collection, RCIN 919102",
+    "dark": false,
+    "ink": "#33271a",
+    "chalk": "#93361f",
+    "tone": "#dbd7d2",
+    "paper": "/sheets/foetus-paper.jpg",
+    "height": null,
+    "views": {
+      "strip": {
+        "src": "/sheets/foetus-strip-1600.jpg",
+        "srcset": "/sheets/foetus-strip-900.jpg 900w, /sheets/foetus-strip-1600.jpg 1600w, /sheets/foetus-strip-2200.jpg 2200w",
+        "width": 2200,
+        "height": 1250,
+        "maxWidth": 3300,
+        "alt": "Leonardo's drawing of a foetus curled inside an opened womb, in ink and red chalk, with smaller studies and notes around it.",
+        "focus": "30% 50%"
+      }
+    }
   }
 }

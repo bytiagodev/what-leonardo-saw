@@ -275,3 +275,26 @@ html:not(.js) .ask-learned { cursor: text; }
 .flood .flood-ask { margin-top: 1em; font-style: italic; }
 .js .flood:not([data-done='yes']) .verdict-flood { display: none; }
 .js .flood[data-done='yes'] .flood-ask, html:not(.js) .flood-ask { display: none; }
+
+/* Chapter 3: rank him, then compare. */
+.rankings { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5em; align-items: start; }
+.ranking ol { counter-reset: rank; margin-top: 0.5em; }
+.ranking li { counter-increment: rank; display: grid; grid-template-columns: 1.5em 1fr; align-items: baseline; padding: 0.22em 0; }
+.ranking li::before { content: counter(rank); font-style: italic; color: var(--chalk); font-size: 1.15em; }
+.rank-list li { grid-template-columns: 1.5em 1fr auto; }
+.rank-list .moves { display: flex; gap: 0.5em; font-size: 0.82em; }
+.rank-list li:first-child .up, .rank-list li:last-child .down { visibility: hidden; }
+.rank-end { margin-top: 1.6em; max-width: 30em; font-style: italic; }
+.rank-go { margin-top: 1.2em; }
+.js .rank[data-state='ranking'] .his-own, .js .rank[data-state='ranking'] .evidence, .js .rank[data-state='ranking'] .rank-end { display: none; }
+.js .rank[data-state='ranking'] .rankings { grid-template-columns: minmax(0, 26em); }
+.js .rank[data-state='compared'] .moves, .js .rank[data-state='compared'] .rank-go { display: none; }
+html:not(.js) .yours, html:not(.js) .rank-go { display: none; }
+html:not(.js) .rankings { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.fields .columns { gap: 2.4em var(--gutter); }
+.fields .heading { font-size: 1.3em; }
+.verdict-line { font-style: italic; font-size: 1.15em; }
+
+@media (max-width: 899px) {
+  .rankings, .js .rank[data-state='ranking'] .rankings, html:not(.js) .rankings { grid-template-columns: 1fr; gap: 1.6em; margin-top: 1.4em; }
+}
