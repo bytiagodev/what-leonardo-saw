@@ -270,12 +270,7 @@
       }
     },
     "paperFrom": "figure",
-    "toneFrom": {
-      "left": 110,
-      "top": 500,
-      "width": 260,
-      "height": 1700
-    }
+    "tone": "e7c990"
   },
   {
     "id": "parachute",
