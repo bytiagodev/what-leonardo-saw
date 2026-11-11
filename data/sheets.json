@@ -128,9 +128,27 @@
         },
         "alt": "Leonardo's map of the town of Imola, drawn from above inside a circle.",
         "focus": "45% 50%"
+      },
+      "main": {
+        "window": {
+          "left": 60,
+          "top": 120,
+          "width": 6044,
+          "height": 4000
+        },
+        "alt": "Leonardo's map of the town of Imola, drawn from above inside a circle: streets, walls and a moat in colour, with the river curving below."
+      },
+      "town": {
+        "window": {
+          "left": 1400,
+          "top": 1100,
+          "width": 3200,
+          "height": 2200
+        },
+        "alt": "The centre of Leonardo's map of Imola: every street and block of the walled town, coloured in ochre and red."
       }
     },
-    "paperFrom": "strip",
+    "paperFrom": "main",
     "toneFrom": {
       "left": 150,
       "top": 300,
@@ -317,6 +335,26 @@
           "height": 1560
         },
         "alt": "The giant crossbow: a huge bow on a wheeled carriage, with a man standing on it for scale."
+      }
+    }
+  },
+  {
+    "id": "brain",
+    "image": "brain",
+    "credit": "Royal Collection, RCIN 919127",
+    "ink": "#33291c",
+    "chalk": "#93361f",
+    "paperFrom": "strip",
+    "views": {
+      "strip": {
+        "window": {
+          "left": 40,
+          "top": 60,
+          "width": 1560,
+          "height": 640
+        },
+        "alt": "Leonardo's drawings of the brain: a head cut in half, and the hollow chambers inside the brain shown from above.",
+        "focus": "55% 50%"
       }
     }
   }

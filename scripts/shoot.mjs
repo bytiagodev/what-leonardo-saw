@@ -3,7 +3,7 @@
 // Writes <outDir>/<name>-<width>.png for each width (390 is shot as a phone frame),
 // and <outDir>/<name>-all.jpg with them side by side at reduced size.
 import { execFileSync } from 'node:child_process';
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import sharp from 'sharp';
@@ -17,8 +17,25 @@ mkdirSync(outDir, { recursive: true });
 
 // Headless Edge fails silently on very tall narrow windows, so a phone frame is capped.
 const PHONE_MAX = 6000;
-const shoot = (target, w, file, hh = h) =>
-  execFileSync(EDGE, ['--headless=new', '--disable-gpu', '--hide-scrollbars', '--force-device-scale-factor=1', `--window-size=${w},${hh}`, '--virtual-time-budget=8000', `--screenshot=${file}`, target], { stdio: 'ignore' });
+const shoot = (target, w, file, hh = h) => {
+  // Edge sometimes exits without writing the file, so try a few times.
+  for (let attempt = 0; attempt < 4; attempt++) {
+    rmSync(file, { force: true });
+    try {
+      execFileSync(EDGE, ['--headless=new', '--disable-gpu', '--hide-scrollbars', '--force-device-scale-factor=1', `--window-size=${w},${hh}`, '--virtual-time-budget=8000', `--screenshot=${file}`, target], { stdio: 'ignore' });
+    } catch {}
+    // Edge can return before the file is on disk: wait for it, and for its size to settle.
+    let size = -1;
+    for (let i = 0; i < 80; i++) {
+      Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 250);
+      if (!existsSync(file)) continue;
+      const now = statSync(file).size;
+      if (now > 0 && now === size) return;
+      size = now;
+    }
+  }
+  throw new Error(`Edge did not write ${file}`);
+};
 
 for (const w of widths) {
   const file = join(outDir, `${name}-${w}.png`);

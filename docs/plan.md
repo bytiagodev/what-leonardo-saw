@@ -30,7 +30,8 @@ Each phase ends with a working site and a commit.
 - Phase 1, the system: done.
 - Phase 2, the opening: done.
 - Phase 3, chapter 2: done. Bets clicked through in the browser; score, focus and states verified.
-- Phase 4, chapter 4: in progress.
+- Phase 4, chapter 4: done.
+- Phase 5, chapter 1: in progress.
 
 ## Decisions made while building
 
