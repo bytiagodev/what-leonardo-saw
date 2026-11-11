@@ -213,9 +213,42 @@
         },
         "alt": "The Vitruvian Man: the head, chest and outstretched arms of the figure inside a circle and a square.",
         "focus": "50% 40%"
+      },
+      "top": {
+        "window": {
+          "left": 60,
+          "top": 70,
+          "width": 2140,
+          "height": 400
+        },
+        "alt": "The writing above the Vitruvian Man: six lines in Leonardo's mirror script."
+      },
+      "figure": {
+        "window": {
+          "left": 60,
+          "top": 470,
+          "width": 2140,
+          "height": 1810
+        },
+        "alt": "The Vitruvian Man: a figure with arms and legs in two positions inside a circle and a square."
+      },
+      "bottom": {
+        "window": {
+          "left": 60,
+          "top": 2290,
+          "width": 2140,
+          "height": 700
+        },
+        "alt": "The scale and the writing below the Vitruvian Man: one short line, then nine lines in Leonardo's mirror script."
       }
     },
-    "paperFrom": "strip"
+    "paperFrom": "figure",
+    "toneFrom": {
+      "left": 110,
+      "top": 500,
+      "width": 260,
+      "height": 1700
+    }
   },
   {
     "id": "parachute",

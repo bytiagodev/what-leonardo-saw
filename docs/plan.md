@@ -34,7 +34,8 @@ Each phase ends with a working site and a commit.
 - Phase 5, chapter 1: done.
 - Phase 6, chapter 3: done. Ranking and comparison clicked through.
 - Phase 7, chapter 5: done.
-- Phase 8, chapter 6: in progress.
+- Phase 8, chapter 6: done for the Vitruvian page (Richter 343, copied from the Gutenberg text). The water sheet is not built.
+- Phase 9, sources and whole-sheet views: in progress.
 
 ## Decisions made while building
 

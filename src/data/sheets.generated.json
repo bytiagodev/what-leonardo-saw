@@ -210,7 +210,7 @@
     "dark": false,
     "ink": "#3a2108",
     "chalk": "#86280f",
-    "tone": "#ccb172",
+    "tone": "#cdac6d",
     "paper": "/sheets/vitruvian-man-paper.jpg",
     "height": null,
     "views": {
@@ -222,6 +222,33 @@
         "maxWidth": 2925,
         "alt": "The Vitruvian Man: the head, chest and outstretched arms of the figure inside a circle and a square.",
         "focus": "50% 40%"
+      },
+      "top": {
+        "src": "/sheets/vitruvian-man-top-1600.jpg",
+        "srcset": "/sheets/vitruvian-man-top-900.jpg 900w, /sheets/vitruvian-man-top-1600.jpg 1600w, /sheets/vitruvian-man-top-2140.jpg 2140w",
+        "width": 2140,
+        "height": 400,
+        "maxWidth": 3210,
+        "alt": "The writing above the Vitruvian Man: six lines in Leonardo's mirror script.",
+        "focus": "50% 50%"
+      },
+      "figure": {
+        "src": "/sheets/vitruvian-man-figure-1600.jpg",
+        "srcset": "/sheets/vitruvian-man-figure-900.jpg 900w, /sheets/vitruvian-man-figure-1600.jpg 1600w, /sheets/vitruvian-man-figure-2140.jpg 2140w",
+        "width": 2140,
+        "height": 1810,
+        "maxWidth": 3210,
+        "alt": "The Vitruvian Man: a figure with arms and legs in two positions inside a circle and a square.",
+        "focus": "50% 50%"
+      },
+      "bottom": {
+        "src": "/sheets/vitruvian-man-bottom-1600.jpg",
+        "srcset": "/sheets/vitruvian-man-bottom-900.jpg 900w, /sheets/vitruvian-man-bottom-1600.jpg 1600w, /sheets/vitruvian-man-bottom-2140.jpg 2140w",
+        "width": 2140,
+        "height": 700,
+        "maxWidth": 3210,
+        "alt": "The scale and the writing below the Vitruvian Man: one short line, then nine lines in Leonardo's mirror script.",
+        "focus": "50% 50%"
       }
     }
   },
