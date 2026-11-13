@@ -1,5 +1,7 @@
 # Dimmi: state of the build
 
+**13 November 2026: this version was scored 3 out of 10 and is being rebuilt.** The brief for the rebuild, approved by Tiago, is in `docs/nine/`. Start at `docs/nine/README.md`. Nothing in `docs/nine/` has been built yet. What follows describes the third version, which is the starting point.
+
 Updated 11 November 2026. The site is defined by its own text in `src/content/`, which `npm run script` writes out as `docs/script.md`.
 
 ## What exists
