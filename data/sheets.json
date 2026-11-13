@@ -1,0 +1,582 @@
+[
+  {
+    "id": "water-sheet",
+    "image": "water-sheet",
+    "credit": "Royal Collection, RCIN 912579",
+    "ink": "#33271a",
+    "chalk": "#9c3a22",
+    "views": {
+      "main": {
+        "window": {
+          "left": 100,
+          "top": 115,
+          "width": 1770,
+          "height": 1280
+        },
+        "alt": "A sheet by Leonardo. On the left an old man sits with his chin resting on his hand. On the right, four studies of water curling into eddies as it flows past a board, with a note in mirror writing beneath them."
+      },
+      "man": {
+        "window": {
+          "left": 230,
+          "top": 170,
+          "width": 800,
+          "height": 900
+        },
+        "alt": "An old man sitting with his chin resting on his hand, drawn in pen."
+      }
+    }
+  },
+  {
+    "id": "dimmi-pen-trial",
+    "image": "dimmi-pen-trial",
+    "credit": "Codex Atlanticus, f. 71r. Biblioteca Ambrosiana, Milan",
+    "ink": "#3a2714",
+    "chalk": "#9c3a22",
+    "views": {
+      "main": {
+        "window": {
+          "left": 600,
+          "top": 620,
+          "width": 1340,
+          "height": 820
+        },
+        "alt": "A sheet of sketches by Leonardo: two ladders, a knot pattern and parts of machines. Above one ladder is a small word in his mirror writing."
+      },
+      "word": {
+        "window": {
+          "left": 850,
+          "top": 760,
+          "width": 560,
+          "height": 560
+        },
+        "alt": "A small word in mirror writing above a sketch of a ladder."
+      }
+    }
+  },
+  {
+    "id": "armoured-vehicle",
+    "image": "armoured-vehicle",
+    "credit": "British Museum, 1860,0616.99",
+    "ink": "#3f2713",
+    "chalk": "#9c3a22",
+    "views": {
+      "main": {
+        "window": {
+          "left": 140,
+          "top": 125,
+          "width": 2100,
+          "height": 1470
+        },
+        "alt": "Leonardo's sheet of war machines: a scythed chariot above, and below it an armoured vehicle shown open, with its gears, and closed, moving in a cloud of dust."
+      },
+      "closed": {
+        "window": {
+          "left": 1180,
+          "top": 860,
+          "width": 880,
+          "height": 640
+        },
+        "alt": "Leonardo's armoured vehicle: a cone-shaped shell moving in a cloud of dust, with his note beneath it."
+      },
+      "open": {
+        "window": {
+          "left": 150,
+          "top": 980,
+          "width": 760,
+          "height": 560
+        },
+        "alt": "The same vehicle drawn open from above, showing four wheels and the gears between them."
+      },
+      "strip": {
+        "window": {
+          "left": 140,
+          "top": 780,
+          "width": 2100,
+          "height": 770
+        },
+        "alt": "Leonardo's armoured vehicle, drawn open with its gears and closed, moving in a cloud of dust.",
+        "focus": "60% 50%"
+      }
+    }
+  },
+  {
+    "id": "aortic-valve",
+    "image": "aortic-valve",
+    "credit": "Royal Collection, RCIN 919082",
+    "ink": "#2b2a2c",
+    "chalk": "#8f2f1c",
+    "views": {
+      "strip": {
+        "window": {
+          "left": 36,
+          "top": 560,
+          "width": 1180,
+          "height": 460
+        },
+        "alt": "Leonardo's drawings of the aortic valve on blue paper, with his notes around them.",
+        "focus": "78% 50%"
+      },
+      "top": {
+        "window": {
+          "left": 30,
+          "top": 10,
+          "width": 1195,
+          "height": 560
+        },
+        "alt": "The top of Leonardo's sheet on the aortic valve, on blue paper: small drawings of the valve down the left, a block of his notes in the middle, and the outline of a glass vessel at the right."
+      }
+    },
+    "paperFrom": "strip"
+  },
+  {
+    "id": "shoulder-neck",
+    "image": "shoulder-neck",
+    "credit": "Royal Collection, Windsor",
+    "ink": "#3a2a18",
+    "chalk": "#9c3a22",
+    "views": {
+      "strip": {
+        "window": {
+          "left": 600,
+          "top": 150,
+          "width": 3100,
+          "height": 1150
+        },
+        "alt": "Leonardo's drawing of an old man's head, neck and shoulder, showing the muscles under the skin.",
+        "focus": "55% 40%"
+      }
+    },
+    "paperFrom": "strip"
+  },
+  {
+    "id": "imola",
+    "image": "imola",
+    "credit": "Royal Collection, RCIN 912284",
+    "ink": "#3a2714",
+    "chalk": "#9c3a22",
+    "views": {
+      "strip": {
+        "window": {
+          "left": 700,
+          "top": 900,
+          "width": 4800,
+          "height": 1750
+        },
+        "alt": "Leonardo's map of the town of Imola, drawn from above inside a circle.",
+        "focus": "45% 50%"
+      },
+      "main": {
+        "window": {
+          "left": 60,
+          "top": 120,
+          "width": 6044,
+          "height": 4000
+        },
+        "alt": "Leonardo's map of the town of Imola, drawn from above inside a circle: streets, walls and a moat in colour, with the river curving below."
+      },
+      "town": {
+        "window": {
+          "left": 1400,
+          "top": 1100,
+          "width": 3200,
+          "height": 2200
+        },
+        "alt": "The centre of Leonardo's map of Imola: every street and block of the walled town, coloured in ochre and red."
+      }
+    },
+    "paperFrom": "main",
+    "toneFrom": {
+      "left": 150,
+      "top": 300,
+      "width": 650,
+      "height": 900
+    }
+  },
+  {
+    "id": "adoration",
+    "image": "adoration",
+    "credit": "Uffizi, Florence",
+    "dark": true,
+    "ink": "#eadfc6",
+    "chalk": "#e08a5f",
+    "grain": 1.6,
+    "views": {
+      "strip": {
+        "window": {
+          "left": 300,
+          "top": 1750,
+          "width": 3300,
+          "height": 1200
+        },
+        "alt": "The unfinished Adoration of the Magi: the Virgin and Child in brown underpaint, surrounded by kneeling figures.",
+        "focus": "52% 50%"
+      },
+      "work": {
+        "window": {
+          "left": 200,
+          "top": 1500,
+          "width": 3450,
+          "height": 1560
+        },
+        "alt": "The Adoration of the Magi, left as an underdrawing in brown: the Virgin and Child at the centre with figures crowding round them.",
+        "focus": "50% 45%"
+      }
+    },
+    "paperFrom": "strip"
+  },
+  {
+    "id": "vitruvian-man",
+    "image": "vitruvian-man",
+    "credit": "Gallerie dell'Accademia, Venice",
+    "ink": "#3a2108",
+    "chalk": "#86280f",
+    "views": {
+      "strip": {
+        "window": {
+          "left": 150,
+          "top": 620,
+          "width": 1950,
+          "height": 710
+        },
+        "alt": "The Vitruvian Man: the head, chest and outstretched arms of the figure inside a circle and a square.",
+        "focus": "50% 40%"
+      },
+      "top": {
+        "window": {
+          "left": 60,
+          "top": 70,
+          "width": 2140,
+          "height": 400
+        },
+        "alt": "The writing above the Vitruvian Man: six lines in Leonardo's mirror script."
+      },
+      "figure": {
+        "window": {
+          "left": 60,
+          "top": 470,
+          "width": 2140,
+          "height": 1810
+        },
+        "alt": "The Vitruvian Man: a figure with arms and legs in two positions inside a circle and a square."
+      },
+      "bottom": {
+        "window": {
+          "left": 60,
+          "top": 2290,
+          "width": 2140,
+          "height": 700
+        },
+        "alt": "The scale and the writing below the Vitruvian Man: one short line, then nine lines in Leonardo's mirror script."
+      }
+    },
+    "paperFrom": "figure",
+    "tone": "e7c990"
+  },
+  {
+    "id": "parachute",
+    "image": "parachute",
+    "credit": "Codex Atlanticus, f. 1058v. Biblioteca Ambrosiana, Milan",
+    "ink": "#3a2714",
+    "chalk": "#9c3a22",
+    "paperFrom": "strip",
+    "views": {
+      "strip": {
+        "window": {
+          "left": 560,
+          "top": 560,
+          "width": 1340,
+          "height": 640
+        },
+        "alt": "Part of a sheet of flying machine sketches by Leonardo. At the right a man hangs from a pyramid-shaped parachute, with his note written beside it."
+      },
+      "near": {
+        "window": {
+          "left": 1040,
+          "top": 620,
+          "width": 860,
+          "height": 560
+        },
+        "alt": "Leonardo's sketch of a man hanging from a pyramid-shaped parachute, with his note written beside it."
+      }
+    },
+    "grain": 0.45
+  },
+  {
+    "id": "golden-horn-bridge",
+    "image": "golden-horn-bridge",
+    "credit": "Manuscript L, ff. 65v-66r. Institut de France, Paris",
+    "ink": "#3a2412",
+    "chalk": "#9c3a22",
+    "paperFrom": "strip",
+    "views": {
+      "strip": {
+        "window": {
+          "left": 8,
+          "top": 8,
+          "width": 770,
+          "height": 518
+        },
+        "alt": "Two small notebook pages by Leonardo. At the top left, a single-span bridge seen from above and from the side."
+      },
+      "near": {
+        "window": {
+          "left": 10,
+          "top": 50,
+          "width": 400,
+          "height": 250
+        },
+        "alt": "Leonardo's drawing of a single-span bridge, seen from above and from the side."
+      }
+    }
+  },
+  {
+    "id": "diving-gear",
+    "image": "diving-gear",
+    "credit": "Codex Atlanticus, f. 1069r. Biblioteca Ambrosiana, Milan",
+    "ink": "#33291a",
+    "chalk": "#93361f",
+    "paperFrom": "strip",
+    "views": {
+      "strip": {
+        "window": {
+          "left": 80,
+          "top": 760,
+          "width": 1920,
+          "height": 1560
+        },
+        "alt": "The left side of a sheet of machines by Leonardo. At the far left a thin tube runs down from a floating disc to the mouth of a bearded man.",
+        "focus": "0% 50%"
+      },
+      "near": {
+        "window": {
+          "left": 80,
+          "top": 820,
+          "width": 640,
+          "height": 1480
+        },
+        "alt": "A floating disc at the top, a thin tube running down from it, and at the bottom the head of a bearded man with the tube at his mouth."
+      }
+    }
+  },
+  {
+    "id": "aerial-screw",
+    "image": "aerial-screw",
+    "credit": "Manuscript B, f. 83v. Institut de France, Paris. Photo: Luc Viatour",
+    "ink": "#3a2108",
+    "chalk": "#86280f",
+    "views": {
+      "main": {
+        "window": {
+          "left": 70,
+          "top": 620,
+          "width": 1551,
+          "height": 960
+        },
+        "alt": "A notebook page by Leonardo: the aerial screw, a spiral sail above a round platform, with his notes beside and below it."
+      },
+      "detail": {
+        "window": {
+          "left": 560,
+          "top": 950,
+          "width": 800,
+          "height": 560
+        },
+        "alt": "Leonardo's aerial screw: a spiral sail on a mast above a round platform."
+      }
+    }
+  },
+  {
+    "id": "giant-crossbow",
+    "image": "giant-crossbow",
+    "credit": "Codex Atlanticus, in a printed facsimile of 1894. Biblioteca Ambrosiana, Milan",
+    "ink": "#1d1b19",
+    "chalk": "#8f2f1c",
+    "views": {
+      "main": {
+        "window": {
+          "left": 420,
+          "top": 1760,
+          "width": 2440,
+          "height": 1900
+        },
+        "alt": "A printed facsimile of the giant crossbow by Leonardo: a huge bow on a wheeled carriage, with a man standing on it for scale."
+      },
+      "detail": {
+        "window": {
+          "left": 420,
+          "top": 2060,
+          "width": 2440,
+          "height": 1560
+        },
+        "alt": "The giant crossbow: a huge bow on a wheeled carriage, with a man standing on it for scale."
+      }
+    }
+  },
+  {
+    "id": "brain",
+    "image": "brain",
+    "credit": "Royal Collection, RCIN 919127",
+    "ink": "#33291c",
+    "chalk": "#93361f",
+    "paperFrom": "strip",
+    "views": {
+      "strip": {
+        "window": {
+          "left": 40,
+          "top": 60,
+          "width": 1560,
+          "height": 640
+        },
+        "alt": "Leonardo's drawings of the brain: a head cut in half, and the hollow chambers inside the brain shown from above.",
+        "focus": "55% 50%"
+      }
+    }
+  },
+  {
+    "id": "foetus",
+    "image": "foetus",
+    "credit": "Royal Collection, RCIN 919102",
+    "ink": "#33271a",
+    "chalk": "#93361f",
+    "paperFrom": "strip",
+    "views": {
+      "strip": {
+        "window": {
+          "left": 40,
+          "top": 560,
+          "width": 2200,
+          "height": 1250
+        },
+        "alt": "Leonardo's drawing of a foetus curled inside an opened womb, in ink and red chalk, with smaller studies and notes around it.",
+        "focus": "30% 50%"
+      }
+    },
+    "grain": 0.5
+  },
+  {
+    "id": "saint-jerome",
+    "image": "saint-jerome",
+    "credit": "Pinacoteca Vaticana, Rome",
+    "dark": false,
+    "ink": "#2a1c10",
+    "chalk": "#7d2412",
+    "grain": 1.5,
+    "paperFrom": "strip",
+    "views": {
+      "strip": {
+        "window": {
+          "left": 0,
+          "top": 330,
+          "width": 2024,
+          "height": 880
+        },
+        "alt": "Saint Jerome in the Wilderness, unfinished: the saint kneeling, drawn in brown underpaint with only parts of the picture worked up.",
+        "focus": "60% 40%"
+      }
+    }
+  },
+  {
+    "id": "sforza-horse",
+    "image": "sforza-horse",
+    "credit": "Royal Collection, RCIN 912358",
+    "ink": "#22262b",
+    "chalk": "#8f2f1c",
+    "paperFrom": "strip",
+    "views": {
+      "strip": {
+        "window": {
+          "left": 0,
+          "top": 260,
+          "width": 2760,
+          "height": 1240
+        },
+        "alt": "A study for the Sforza monument on blue paper: a rearing horse with a rider, drawn in metalpoint.",
+        "focus": "50% 40%"
+      }
+    }
+  },
+  {
+    "id": "last-supper",
+    "image": "last-supper",
+    "credit": "Santa Maria delle Grazie, Milan",
+    "dark": true,
+    "ink": "#eadfc6",
+    "chalk": "#e08a5f",
+    "grain": 1.5,
+    "paperFrom": "strip",
+    "views": {
+      "strip": {
+        "window": {
+          "left": 0,
+          "top": 330,
+          "width": 5381,
+          "height": 2150
+        },
+        "alt": "The Last Supper: Christ at the centre of a long table with the twelve apostles in groups of three, the paint visibly worn and flaked.",
+        "focus": "50% 50%"
+      }
+    }
+  },
+  {
+    "id": "anatomy-treatise",
+    "image": "anatomy-treatise",
+    "credit": "Royal Collection, RCIN 919008",
+    "ink": "#33271a",
+    "chalk": "#93361f",
+    "paperFrom": "strip",
+    "views": {
+      "strip": {
+        "window": {
+          "left": 0,
+          "top": 170,
+          "width": 1567,
+          "height": 720
+        },
+        "alt": "Leonardo's drawings of the muscles of the shoulder, arm and neck, shown from several angles, with notes between them.",
+        "focus": "50% 50%"
+      }
+    }
+  },
+  {
+    "id": "mona-lisa",
+    "image": "mona-lisa",
+    "credit": "Louvre, Paris",
+    "dark": true,
+    "ink": "#eadfc6",
+    "chalk": "#e08a5f",
+    "grain": 1.5,
+    "paperFrom": "strip",
+    "views": {
+      "strip": {
+        "window": {
+          "left": 700,
+          "top": 1500,
+          "width": 6450,
+          "height": 2850
+        },
+        "alt": "The Mona Lisa: her face and the hazy landscape of rocks, water and a winding road behind her.",
+        "focus": "50% 40%"
+      }
+    }
+  },
+  {
+    "id": "anghiari-study",
+    "image": "anghiari-study",
+    "credit": "Museum of Fine Arts, Budapest",
+    "ink": "#2e241a",
+    "chalk": "#93361f",
+    "paperFrom": "strip",
+    "views": {
+      "strip": {
+        "window": {
+          "left": 150,
+          "top": 1000,
+          "width": 3500,
+          "height": 1650
+        },
+        "alt": "A chalk study for the Battle of Anghiari: the head of a warrior shouting, with a second head in profile beside it.",
+        "focus": "40% 40%"
+      }
+    }
+  }
+]

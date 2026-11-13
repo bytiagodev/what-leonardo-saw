@@ -1,6 +1,14 @@
 // Every page cited on the site. All were opened during research: see docs/answers.md and docs/script.md.
 
 const SOURCES = {
+  wikiScrew: ["Leonardo's aerial screw, Wikipedia", 'https://en.wikipedia.org/wiki/Leonardo%27s_aerial_screw'],
+  wikiVehicle: ["Leonardo's fighting vehicle, Wikipedia", 'https://en.wikipedia.org/wiki/Leonardo%27s_fighting_vehicle'],
+  wikiCrossbow: ["Leonardo's crossbow, Wikipedia", 'https://en.wikipedia.org/wiki/Leonardo%27s_crossbow'],
+  wikiBridge: ['Vebjørn Sand Da Vinci Project, Wikipedia', 'https://en.wikipedia.org/wiki/Vebj%C3%B8rn_Sand_Da_Vinci_Project'],
+  museoGalileo: ['Leonardotheka 2.0, Museo Galileo', 'https://museogalileo.it/en/activities/news/leonardotheka-2-0-online-from-monday-june-8.html'],
+  wikiArundel: ['Codex Arundel, Wikipedia', 'https://en.wikipedia.org/wiki/Codex_Arundel'],
+  natgeo: ['Leonardo da Vinci transformed mapping from art to science, National Geographic', 'https://www.nationalgeographic.com/history/history-magazine/article/leonardo-da-vinci-transformed-mapping-art-science'],
+  discovering: ['Tales, Jests and Fables, Discovering da Vinci', 'https://discoveringdavinci.com/notebooks/subjects/tales-fables.html'],
   wikiSci: ['Science and inventions of Leonardo da Vinci, Wikipedia', 'https://en.wikipedia.org/wiki/Science_and_inventions_of_Leonardo_da_Vinci'],
   wikiTreatise: ['A Treatise on Painting, Wikipedia', 'https://en.wikipedia.org/wiki/A_Treatise_on_Painting'],
   wikiDivina: ['Divina proportione, Wikipedia', 'https://en.wikipedia.org/wiki/Divina_proportione'],

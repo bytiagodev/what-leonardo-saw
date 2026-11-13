@@ -1,0 +1,201 @@
+/* Dimmi. The page is his notebook: a stack of leaves, each on the paper of one of his sheets.
+   Everything is read in one column, top to bottom. Drawings run edge to edge between the paragraphs.
+   Sepia ink for what we say, red chalk for marks and links, italics for what he said. */
+
+@font-face { font-family: Fell; src: url(/fonts/im-fell-double-pica-latin-400-normal.woff2) format('woff2'); font-style: normal; font-display: swap; }
+@font-face { font-family: Fell; src: url(/fonts/im-fell-double-pica-latin-400-italic.woff2) format('woff2'); font-style: italic; font-display: swap; }
+
+:root {
+  --gutter: clamp(22px, 5.8vw, 132px);
+  --fs: clamp(1.16rem, 0.74rem + 0.72vw, 1.5rem);
+  --measure: 35em;
+  /* A paper tile is 1024 px of sheet at the 1440 design width. It scales with the page, as the sheets do. */
+  --paper-size: max(71.11vw, 560px);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; font-family: Fell, 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif; font-size: var(--fs); line-height: 1.5; }
+
+/* Paper: the tone and grain of one sheet. --paper, --paper-tile, --ink and --chalk come from that sheet. */
+body, .leaf { background: var(--paper) var(--paper-tile); background-size: var(--paper-size) auto; color: var(--ink); }
+
+a { color: inherit; text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+a:hover { text-decoration-color: var(--chalk); }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; margin: 0; cursor: pointer; text-align: inherit; }
+a:focus-visible, button:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--chalk); outline-offset: 4px; border-radius: 3px; }
+[tabindex='-1']:focus { outline: none; }
+h1, h2, h3 { font-weight: 400; margin: 0; font-size: 1em; }
+p, ol, ul, blockquote, figure { margin: 0; padding: 0; }
+ol, ul { list-style: none; }
+em, cite, i { font-style: italic; }
+[hidden] { display: none !important; }
+
+/* The reading column: one column, centred, on every screen. */
+.col { display: block; width: 100%; max-width: calc(var(--measure) + 2 * var(--gutter)); margin-inline: auto; padding-inline: var(--gutter); }
+
+.question { display: block; font-style: italic; font-size: 2.5em; line-height: 1.06; letter-spacing: -0.005em; text-wrap: balance; }
+.answer { font-size: 1.3em; line-height: 1.38; text-wrap: pretty; }
+.kicker { font-style: italic; font-size: 0.8em; opacity: 0.72; }
+.heading { font-style: italic; font-size: 1.62em; line-height: 1.15; text-wrap: balance; }
+.small { font-size: 0.8em; opacity: 0.8; }
+.chalk { color: var(--chalk); }
+.ref { display: block; font-size: 0.74em; opacity: 0.72; font-style: normal; }
+.chalk-link { font-style: italic; color: var(--chalk); text-decoration: underline; text-decoration-color: var(--chalk); text-decoration-thickness: 1.5px; text-underline-offset: 0.22em; }
+.chalk-choice { position: relative; display: inline-block; padding: 0 0.45em; font-style: italic; color: var(--chalk); }
+.chalk-choice::after { content: ''; position: absolute; inset: -0.08em -0.2em -0.16em; border: 0.075em solid var(--chalk); border-radius: 50%; transform: rotate(-2.5deg); opacity: 0; }
+.chalk-choice:hover::after, .chalk-choice:focus-visible::after { opacity: 0.42; }
+.chalk-choice[aria-pressed='true']::after { opacity: 0.82; }
+.chalk-choice:focus-visible { outline: none; }
+
+/* The top line sits over the first leaf. */
+.top { position: absolute; z-index: 5; inset: 0 0 auto 0; display: flex; justify-content: space-between; gap: 1em; padding: 1.1em var(--gutter) 0; font-style: italic; font-size: 0.8em; color: var(--ink); }
+.top a { text-decoration: none; }
+.top span { opacity: 0.7; }
+
+/* Leaves. Where two papers meet, the one above fades into the one below over a short distance. */
+.leaf { position: relative; isolation: isolate; }
+.leaf::before { content: ''; position: absolute; z-index: -1; inset: 0 0 auto 0; height: min(9vh, 90px); background: linear-gradient(var(--prev, transparent), transparent); pointer-events: none; }
+
+.leaf-text { padding-block: clamp(1.4em, 4vh, 2.6em); }
+.leaf-text.first { padding-top: clamp(5.5em, 16vh, 9em); padding-bottom: clamp(1.4em, 4vh, 2.4em); }
+.head .question { margin-bottom: 0.55em; }
+.head .answer-more { margin-top: 0.8em; }
+
+/* Prose. */
+.prose > * + * { margin-top: 0.85em; }
+.prose > .heading { margin-top: 2.1em; }
+.prose > .heading:first-child { margin-top: 0.6em; }
+.prose > .heading + * { margin-top: 0.6em; }
+.his { padding-left: 1.4em; }
+.his .lead { font-size: 0.86em; font-style: italic; opacity: 0.8; margin-bottom: 0.25em; margin-left: -1.63em; }
+.his .words, .riddles .words, .english .words { font-style: italic; font-size: 1.18em; line-height: 1.42; text-wrap: pretty; }
+.his .words::before { content: '\201C'; }
+.his .words::after { content: '\201D'; }
+.his .ref { margin-top: 0.35em; }
+.steps li, .dates li { display: grid; grid-template-columns: 2em 1fr; align-items: baseline; }
+.dates li { grid-template-columns: 3.4em 1fr; }
+.steps li + li, .dates li + li { margin-top: 0.55em; }
+.steps b, .dates b { font-weight: 400; font-style: italic; font-size: 1.2em; line-height: 1; }
+.steps b { font-size: 1.5em; }
+.riddles li + li { margin-top: 1.5em; }
+.riddles .words::before { content: '\201C'; }
+.riddles .words::after { content: '\201D'; }
+.riddles .meant { margin-top: 0.3em; }
+.riddles .meant .chalk { font-style: italic; font-size: 1.1em; }
+.riddles .ref { display: inline; margin-left: 0.5em; }
+
+/* A drawing in the flow of the page: edge to edge, then what you are looking at, in the column. */
+.drawing { display: block; }
+.drawing .frame { position: relative; display: block; margin-inline: auto; max-width: var(--view-max, none); }
+.drawing img { display: block; width: 100%; height: auto; }
+.drawing.sheet img {
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, rgba(0,0,0,.55) 5%, #000 13%, #000 88%, rgba(0,0,0,.55) 95%, transparent 100%), linear-gradient(to right, transparent 0, #000 3%, #000 97%, transparent 100%);
+  -webkit-mask-composite: source-in;
+          mask-image: linear-gradient(to bottom, transparent 0, rgba(0,0,0,.55) 5%, #000 13%, #000 88%, rgba(0,0,0,.55) 95%, transparent 100%), linear-gradient(to right, transparent 0, #000 3%, #000 97%, transparent 100%);
+          mask-composite: intersect; }
+/* A painting is a picture on the page, with its own edges. */
+.drawing.plate .frame { max-width: min(1100px, 100% - 2 * var(--gutter), var(--view-max)); }
+.leaf-plate { padding-top: 0.6em; }
+.marks { position: absolute; inset: 0; width: 100%; height: 100%; mix-blend-mode: multiply; pointer-events: none;
+  fill: none; stroke: var(--chalk); stroke-width: 2.2; stroke-linecap: round; opacity: 0.8; }
+.marks-phone { display: none; }
+.marks text { fill: var(--chalk); stroke: none; font: italic 46px Fell, serif; }
+.over { padding-top: clamp(2.2em, 7vh, 4em); padding-bottom: 0.2em; }
+.caption { padding-top: 0.5em; padding-bottom: clamp(0.6em, 2vh, 1.2em); font-size: 0.88em; line-height: 1.42; }
+.caption p + p { margin-top: 0.4em; }
+.credit { font-size: 0.8em; font-style: italic; opacity: 0.72; }
+.credit a { text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); }
+
+/* A sheet leaf with our words written in its open paper: the opening only. */
+.sheet-leaf { position: relative; margin: 0 auto; max-width: var(--sheet-max); container-type: inline-size; }
+.sheet-image { position: relative; }
+.sheet-image img { display: block; width: 100%; height: auto;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 88%, rgba(0,0,0,.55) 95%, transparent 100%);
+          mask-image: linear-gradient(to bottom, #000 0, #000 88%, rgba(0,0,0,.55) 95%, transparent 100%); }
+.sheet-image.second, .marks-passage { display: none; }
+.note { position: absolute; left: var(--x); top: var(--y); width: var(--w); font-size: 1.53cqw; line-height: 1.25; mix-blend-mode: multiply; }
+.hero .wordmark { font-style: italic; font-size: 6.6em; line-height: 0.9; letter-spacing: -0.01em; }
+.hero .said { font-style: italic; font-size: 2.05em; line-height: 1.08; color: var(--ink); }
+.hero .ref { margin-top: 0.8em; font-size: 0.8em; }
+.intro { padding-top: 0.6em; }
+
+/* The six questions on the opening: each asked on its own paper, above its own drawing. */
+.leaf-band { padding-top: clamp(2.6em, 9vh, 5.5em); }
+.band-link { display: block; text-decoration: none; }
+.band-link > .col > span { display: block; }
+.band-link .question { font-size: 2.2em; margin: 0.15em 0 0.4em; }
+.band-link .find { font-size: 1.08em; max-width: 30em; }
+.band-link .go { display: inline-block; margin-top: 0.8em; }
+.band-link .drawing { margin-top: 1.2em; }
+.band-link .drawing img { height: clamp(260px, 34vw, 60vh); object-fit: cover; }
+.band-link:hover .question, .band-link:focus-visible .question { text-decoration: underline; text-decoration-color: var(--chalk); text-decoration-thickness: 1.5px; text-underline-offset: 0.14em; }
+.band-link .asked { display: none; color: var(--chalk); }
+.was-read .band-link .asked { display: inline; }
+.colophon { padding-block: 3em; }
+.links { display: flex; gap: 2em; margin-top: 1.6em; font-style: italic; font-size: 0.8em; opacity: 0.8; }
+
+/* The foot of every page: the next question, then two quiet links. */
+.leaf-foot { padding-block: clamp(3em, 12vh, 7em) clamp(2em, 6vh, 3.5em); }
+.leaf-foot .next { display: block; text-decoration: none; }
+.leaf-foot .next span { display: block; }
+.leaf-foot .next .question { font-size: 2em; margin-top: 0.15em; }
+.leaf-foot .next:hover .question { text-decoration: underline; text-decoration-color: var(--chalk); text-decoration-thickness: 1.5px; text-underline-offset: 0.16em; }
+.leaf-foot .links { margin-top: 2.6em; }
+
+/* One page, written in front of you. */
+.writing { padding-top: 1.2em; }
+.write-controls { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.5em 1.6em; font-size: 1.12em; padding-bottom: 1.2em; }
+.write-block .frame { overflow: hidden; }
+.write-block canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, rgba(0,0,0,.55) 5%, #000 13%, #000 88%, rgba(0,0,0,.55) 95%, transparent 100%), linear-gradient(to right, transparent 0, #000 3%, #000 97%, transparent 100%);
+  -webkit-mask-composite: source-in;
+          mask-image: linear-gradient(to bottom, transparent 0, rgba(0,0,0,.55) 5%, #000 13%, #000 88%, rgba(0,0,0,.55) 95%, transparent 100%), linear-gradient(to right, transparent 0, #000 3%, #000 97%, transparent 100%);
+          mask-composite: intersect; }
+.writing.mirrored .write-block .frame { transform: scaleX(-1); }
+.english { padding-block: 0.8em 1.6em; }
+.english .words { margin-top: 0.3em; font-size: 1.1em; }
+.english .ref { margin-top: 0.5em; }
+.js .english .piece { opacity: 0.16; }
+.js .writing.live .english .piece { transition: opacity 0.5s; }
+.js .english .piece.shown { opacity: 1; }
+html:not(.js) .write-controls { display: none; }
+
+/* Sources: the one page where links are the content. A whole sheet on its own page. */
+.sources section + section { margin-top: 2.2em; }
+.sources .heading { font-size: 1.3em; margin-bottom: 0.5em; }
+.sources li { padding: 0.18em 0; }
+.sources .left-out li + li { margin-top: 0.4em; }
+.table-wrap { overflow-x: auto; margin-top: 0.8em; }
+table { border-collapse: collapse; font-size: 0.82em; }
+th, td { text-align: left; vertical-align: top; padding: 0.3em 1.4em 0.5em 0; font-weight: 400; }
+th { font-style: italic; }
+.whole-sheet { margin: 0 auto; max-width: var(--view-max); }
+.whole-sheet img { display: block; width: 100%; height: auto;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 2.5%, #000 97.5%, transparent 100%), linear-gradient(to right, transparent 0, #000 2.5%, #000 97.5%, transparent 100%);
+  -webkit-mask-composite: source-in;
+          mask-image: linear-gradient(to bottom, transparent 0, #000 2.5%, #000 97.5%, transparent 100%), linear-gradient(to right, transparent 0, #000 2.5%, #000 97.5%, transparent 100%);
+          mask-composite: intersect; }
+
+@media (max-width: 899px) {
+  .question { font-size: 1.85em; }
+  .answer { font-size: 1.14em; }
+  .heading { font-size: 1.36em; }
+  .leaf-text.first { padding-top: 4.4em; }
+  .his { padding-left: 1em; }
+  .his .lead { margin-left: -1.16em; }
+  .sheet-leaf { container-type: normal; }
+  .has-phone .marks-wide { display: none; }
+  .has-phone .marks-phone { display: block; }
+  .note { position: static; width: auto; padding: 0 var(--gutter); margin-top: 0.5em; font-size: 1em; mix-blend-mode: normal; }
+  .hero .wordmark { font-size: 4.2em; margin-top: -0.1em; }
+  .hero .said { font-size: 1.7em; }
+  .band-link .question { font-size: 1.6em; }
+  .band-link .drawing img { height: clamp(220px, 60vw, 380px); }
+  .leaf-foot .next .question { font-size: 1.6em; }
+  .links { gap: 1.4em; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}

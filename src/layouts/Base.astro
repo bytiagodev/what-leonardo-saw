@@ -1,5 +1,9 @@
 ---
-const { title, description } = Astro.props;
+import '../styles/site.css';
+import { paperVars } from '../data/sheets.js';
+
+// `paper` names the sheet whose paper the page starts on. `where` is the small line at the top right.
+const { title, description, paper = 'armoured-vehicle', where = '', dark = false } = Astro.props;
 ---
 <!doctype html>
 <html lang="en">
@@ -8,12 +12,14 @@ const { title, description } = Astro.props;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <script is:inline>document.documentElement.classList.add('js'); try { localStorage.setItem('dimmi:' + location.pathname.split('/').join(''), '1'); } catch (e) {}</script>
+    <link rel="preload" href="/fonts/im-fell-double-pica-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/im-fell-double-pica-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin />
   </head>
-  <body>
-    <header>
-      <nav aria-label="Site">
-        <a href="/">Dimmi</a> | <a href="/sources">Sources</a>
-      </nav>
+  <body style={paperVars(paper)} class:list={[{ dark }]}>
+    <header class="top">
+      <a href="/">Dimmi</a>
+      {where && <span>{where}</span>}
     </header>
     <main>
       <slot />

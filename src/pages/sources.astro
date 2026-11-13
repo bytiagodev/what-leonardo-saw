@@ -1,75 +1,77 @@
 ---
+// Sources: the pages each part of the site rests on, every image with its file, holder and licence,
+// what is told only as a legend, and what was left out. The one page where links are the content.
 import Base from '../layouts/Base.astro';
-import Cite from '../components/Cite.astro';
-import { chapters } from '../data/chapters.js';
+import Leaf from '../components/Leaf.astro';
+import { chapters } from '../content/index.js';
+import { pageSources } from '../content/sources-by-page.js';
 import { images } from '../data/images.js';
+import { source } from '../data/sources.js';
 
-const plain = (html) => html.replace(/<[^>]+>/g, '');
-
-function claims(chapter) {
-  const out = [];
-  if (chapter.answerCite.length) out.push({ text: chapter.answer, cite: chapter.answerCite });
-  const add = (b) => {
-    if (b.table) b.table.rows.forEach((r) => r.cite.length && out.push({ text: plain(r.cells.join('. ')), cite: r.cite }));
-    else if (b.riddles) b.riddles.forEach((r) => out.push({ text: `${r.q} ${r.a}`, cite: r.cite }));
-    else if (b.cite?.length) out.push({ text: plain(b.quote ?? b.p), cite: b.cite });
-  };
-  chapter.evidence.forEach(add);
-  add(chapter.act.block);
-  if (chapter.act.end) add(chapter.act.end);
-  return out;
-}
-
-const legends = chapters.flatMap((c) => c.evidence.filter((b) => b.legend));
+const sections = [{ title: 'The opening', keys: pageSources.opening }, ...chapters.map((c) => ({ title: c.question, keys: pageSources[c.slug] }))];
+// Richter paragraphs are gathered into one line; other sources are listed one by one.
+const richter = (keys) => keys.filter((k) => /^R\d+$/.test(k)).map((k) => k.slice(1));
+const others = (keys) => keys.filter((k) => !/^R\d+$/.test(k)).map(source);
 ---
-<Base title="Sources | Dimmi" description="Every claim, quotation and image on this site, with its source and licence.">
-  <h1>Sources</h1>
-  <p>His words are from Jean Paul Richter's translation, The Notebooks of Leonardo da Vinci, cited by paragraph number.</p>
+<Base title="Sources | Dimmi" description="The sources for everything on this site, and the licence of every image." paper="water-sheet" where="Sources">
+  <Leaf sheet="water-sheet" kind="text" class="first head">
+    <div class="col">
+      <h1 class="question">Sources</h1>
+      <p class="answer">What each page of this site rests on. His words are from Jean Paul Richter's translation, <i>The Notebooks of Leonardo da Vinci</i>, first published in 1883, cited by paragraph number.</p>
+    </div>
+  </Leaf>
 
-  <h2>The opening</h2>
-  <ul>
-    <li>Tell me if anything was ever done. <Cite cite={['R1365']} /></li>
-    <li>He wrote that again and again, often just to try out a pen. <Cite cite={['wikiquote']} /></li>
-    <li>The word Dimmi on Codex Atlanticus f. 71r. <Cite cite={['lessico']} /></li>
-  </ul>
-
-  {chapters.map((c) => (
-    <section>
-      <h2>{c.number}. {c.question}</h2>
-      <ul>
-        {claims(c).map((claim) => <li>{claim.text} <Cite cite={claim.cite} /></li>)}
-      </ul>
-    </section>
-  ))}
-
-  <h2>Legends</h2>
-  <p>Stories told on this site only as legends:</p>
-  <ul>
-    {legends.map((b) => <li>{plain(b.p)} <Cite cite={b.cite} /></li>)}
-  </ul>
-
-  <h2>Images</h2>
-  <p>All images are from Wikimedia Commons. All are his own work, or in one case a printed facsimile of it.</p>
-  <table>
-    <thead>
-      <tr><th scope="col">Image</th><th scope="col">Used in</th><th scope="col">Held by</th><th scope="col">Licence tag</th></tr>
-    </thead>
-    <tbody>
-      {images.map((img) => (
-        <tr>
-          <td><a href={img.page}>{img.title}</a></td>
-          <td>{img.usedIn}</td>
-          <td>{img.holder ?? 'To be confirmed'}</td>
-          <td>{img.licenceTags.join(', ')}</td>
-        </tr>
+  <Leaf sheet="water-sheet" kind="text" class="sources">
+    <div class="col">
+      {sections.map((s) => (
+        <section>
+          <h2 class="heading">{s.title}</h2>
+          <ul>
+            {richter(s.keys).length > 0 && <li><a href="https://www.gutenberg.org/ebooks/5000">Richter</a>, paragraphs {richter(s.keys).join(', ')}</li>}
+            {others(s.keys).map((l) => <li><a href={l.url}>{l.label}</a></li>)}
+          </ul>
+        </section>
       ))}
-    </tbody>
-  </table>
 
-  <h2>What was left out, and why</h2>
-  <ul>
-    <li>A bobbin winder and a rolling mill credited to him: the only source lists them with no citation.</li>
-    <li>The Turin red chalk portrait, often called his self-portrait: not used.</li>
-    <li>What the 2014 heart study actually found: its text could not be opened, so only its title appears.</li>
-  </ul>
+      <section>
+        <h2 class="heading">Told only as a legend</h2>
+        <ul class="left-out">
+          <li>Vasari's deathbed scene, in which he regrets having offended God and mankind. Richter called it "demonstrably fictitious".</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 class="heading">What was left out, and why</h2>
+        <ul class="left-out">
+          <li>A bobbin winder and a rolling mill credited to him: the only source lists them with no citation.</li>
+          <li>The Turin red chalk portrait, often called his self-portrait: not used.</li>
+          <li>What the 2014 heart study actually found: its text could not be opened, so only its title appears.</li>
+          <li>The word <i>Dimmi</i> in his own hand: the one scan found of it is too small to read.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 class="heading">Images</h2>
+        <p>Every image is from Wikimedia Commons and is his own work, or in one case a printed facsimile of it. One photograph, of the aerial screw page, is by Luc Viatour.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th scope="col">Image</th><th scope="col">Held by</th><th scope="col">Licence tag</th></tr>
+            </thead>
+            <tbody>
+              {images.map((img) => (
+                <tr>
+                  <td><a href={img.page}>{img.title}</a></td>
+                  <td>{img.holder ?? 'To be confirmed'}</td>
+                  <td>{img.licenceTags.join(', ')}{img.photoCredit && `. Photo: ${img.photoCredit}`}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <nav class="links" aria-label="Site"><a href="/#questions">All six questions</a></nav>
+    </div>
+  </Leaf>
 </Base>

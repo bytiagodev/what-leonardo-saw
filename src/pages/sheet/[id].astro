@@ -1,0 +1,36 @@
+---
+// One of his sheets, whole: the full scan on its own paper, with what it is and who holds it.
+// Reached from "See the whole sheet" under any drawing on the site.
+import Base from '../../layouts/Base.astro';
+import Leaf from '../../components/Leaf.astro';
+import records from '../../data/sheets.generated.json';
+import { imageById } from '../../data/images.js';
+import { viewOf } from '../../data/sheets.js';
+
+export function getStaticPaths() {
+  return Object.values(records).map((sheet) => ({ params: { id: sheet.id }, props: { sheet } }));
+}
+
+const { sheet } = Astro.props;
+const whole = viewOf(sheet, 'whole');
+const image = imageById(sheet.image);
+---
+<Base title={`${image.title} | Dimmi`} description={whole.alt} paper={sheet.id} where="The whole sheet" dark={sheet.dark}>
+  <Leaf sheet={sheet.id} kind="text" class="first head">
+    <div class="col">
+      <h1 class="heading">{image.title}</h1>
+      <p class="small">{sheet.credit}.</p>
+    </div>
+  </Leaf>
+  <Leaf sheet={sheet.id} kind="whole">
+    <figure class="whole-sheet" style={`--view-max:${Math.min(whole.maxWidth, 1800)}px`}>
+      <img src={whole.src} srcset={whole.srcset} sizes="(min-width: 1800px) 1800px, 100vw" width={whole.width} height={whole.height} alt={whole.alt} />
+    </figure>
+  </Leaf>
+  <Leaf sheet={sheet.id} kind="text" class="whole-foot">
+    <div class="col"><nav class="links" aria-label="Site">
+      <a href="/#questions">All six questions</a>
+      <a href="/sources">Sources</a>
+    </nav></div>
+  </Leaf>
+</Base>

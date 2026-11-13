@@ -1,370 +1,525 @@
-# Dimmi: the script
+# Dimmi: the script, third version
 
-**Approved by Tiago, 10 November 2026.**
+Written on 11 November 2026 from his own sheets and his own words, after Tiago rejected the second version as a rearrangement of the first. This file is generated from `src/content/` by `npm run script`: the text below is exactly the text on the site. Edit the content files, not this file.
 
-Drafted 9 November 2026, revised the same day to follow the image rights policy in `CLAUDE.md`, and again to add the three missing sheets.
+## What changed from the earlier scripts
 
-This document defines what the site is, screen by screen. It settles content, order, layout in plain terms, and behaviour. It does not settle typefaces, colours or motion style, which come after approval.
+- **Every chapter is an essay with an argument,** read in one column from top to bottom. The earlier versions were a few lines of evidence and a game.
+- **Every drawing is explained:** what it shows, what he wrote on or about it, what he was trying to do, and whether it works.
+- **No games.** No bets, no ranking, no reveal-the-answer. The only things a visitor operates are the mirror, the whole-sheet view, and the page that is written out in chapter 6.
+- **The opening introduces him** and does not give the answers away.
+- **The hero is a sheet where his drawing and his writing are both in view,** not the pen trial, whose only scan is too small to read.
+- **Paintings are pictures on the page.** A painting never sets the colour of the page.
+- **Sources are on their own page,** linked from the foot of every page.
 
-On-screen copy is written in full so it can be judged. Source links for claims already sourced are in `docs/answers.md`. Anything new found while writing this script is linked here, and section 7 lists every change to the research.
+## The opening
 
-## 1. The idea
-
-*Dimmi* is not only the Italian for "tell me". It is, as it turns out, Leonardo's own phrase.
-
-Richter paragraph 1365 reads, in full: **"Tell me if anything was ever done."** Paragraph 1366: **"Tell me if ever I did a thing which me …."** Martin Kemp says the formula, shortened to *Dimmi semmai*, seems to surface whenever he scribbled to try out a new pen. Kenneth Clark calls it a refrain ([both quoted on French Wikiquote](https://fr.wikiquote.org/wiki/L%C3%A9onard_de_Vinci)).
-
-So the site's title is the sentence he kept writing when his mind was idle, and it happens to be the question of chapter 5. The visitor borrows his words to question him. The whole site hangs on that:
-
-> He kept asking "tell me". So we ask him.
-
-**A caution for the copy:** Richter translates it as "done". Clark's French translation pushes it towards "finished". The site uses Richter's "done" and does not sharpen it into a confession.
-
-## 2. How the site works
-
-**It is an app with six rooms, not a film.** Each chapter is its own page with its own address. There is no forced order, no scroll-jacking, and no sequence the visitor has to sit through.
-
-| Page | Address | What it is for |
-| --- | --- | --- |
-| Opening | `/` | The phrase, the name, the six questions |
-| Chapters 1 to 6 | `/advanced`, `/inventions`, `/best-and-worst`, `/unnoticed`, `/unfinished`, `/his-words` | One question each |
-| Sources | `/sources` | Every claim, quote and image with its source and licence |
-
-**The visitor's path:** arrive, read one sentence in his words, pick whichever question they actually care about, get a straight answer in seconds, look at the evidence, do one thing, then either take the next question or leave. Someone who gives the site twenty seconds still leaves with an honest answer.
-
-### The shape of every chapter
-
-Every chapter is one page in three parts, always in this order.
-
-1. **The question and the honest answer.** Visible immediately, with no interaction needed. Two or three sentences.
-2. **The evidence.** His drawings and his words, each with a source line. Tapping any source line opens the reference.
-3. **The one thing to do.** A single interaction that answers the question better than reading would.
-
-At the foot: the next question, and the list of all six.
-
-### Layout, in plain terms
-
-- **Wide screens:** the answer stays in a narrow column on the left. Evidence and interaction use the rest of the screen, because the drawings need the room.
-- **Phones:** a single column in the same order. Every interaction works by tap, and none depends on hover or a precise drag.
-- **Drawings:** tap to open full screen, then pan and zoom, capped at 1.5x the scan's native resolution.
-- **Text on screen:** short. Longer material goes behind a "read more" only when it is evidence, never when it is the answer.
-
-### What is deliberately left out
-
-- No chatbot or AI "Leonardo". He only ever says what he wrote.
-- No 3D, no redrawn diagrams, no illustrated stand-ins. If an interaction needs a picture, it uses his sheet or it uses words.
-- No Vitruvian Man as a navigation map, no ink film between chapters (see "What was tried and dropped" in `CLAUDE.md`).
-- The Turin red chalk portrait is not used. If that changes, it is captioned "often called his self-portrait".
-
-## 3. The opening
-
-**On arrival:** a nearly empty page. One line, large:
+**Dimmi**
 
 > Tell me if anything was ever done.
 >
-> *Leonardo, in his notebooks (Richter 1365)*
+> Leonardo, in his notebooks. Richter 1365
 
-Below it, after a beat or on the first scroll or tap:
+*Hero: the sheet `water-sheet`, with the title and the phrase written in its open paper.*
 
-> He wrote that again and again, often just to try out a pen. *Dimmi*: tell me.
+This is one of his sheets. An old man sits with his chin on his hand. Beside him water pours past a board and curls into eddies, drawn four times. Nobody knows whether the two drawings belong together. The note in the corner is about the water:
+
+> Observe the motion of the surface of the water which resembles that of hair, and has two motions, of which one goes on with the flow of the surface, the other forms the lines of the eddies; thus the water forms eddying whirlpools one part of which are due to the impetus of the principal current and the other to the incidental motion and return flow.
 >
-> So we asked him six things.
+> Richter 389
 
-Then the six questions, as a plain list, each one a link:
+His pages are like this: a drawing, and beside it, in handwriting that runs backwards, what he was thinking. Most books and websites show the drawing and leave out the words. This one reads both.
 
-1. How was he so advanced for his time?
-2. Did his inventions help build the things we use today?
-3. What was he best at, and least good at?
-4. What goes unnoticed about him?
-5. Why did he leave so much unfinished?
-6. What did he actually write?
+### Dimmi
 
-The list is the navigation. Questions already visited are quietly marked (remembered on the visitor's own device only). No hero animation stands between the visitor and the list. The list must be reachable within one scroll on any screen.
+*Dimmi* is Italian for "tell me". He wrote "Tell me if anything was ever done" again and again in his notebooks, often just to try out a new pen. It is the nearest thing he left to a motto, and it is a question.
 
-**His handwriting.** Above the English, the opening shows the word *Dimmi* in his own hand, in mirror script: a pen trial on Codex Atlanticus f. 71r, written beside a sketch of a ladder. Museo Galileo's word index of the Codex Atlanticus lists "Dimmi" on this folio ([Leonardotheka, Lessico](https://teche.museogalileo.it/leonardo/lessico/index.html)). The full sheet is on Commons at 2000 x 2741 (section 6). The detail is shown within the 1.5x limit, with the whole sheet a tap away, and the caption says plainly that it is a pen trial on a sheet of machine sketches, not the sentence quoted above.
+So this site puts six questions to him. Each has its own page, and each page answers from what he drew and what he wrote, with the unflattering parts left in.
 
-## 4. The six chapters
+### Who he was
 
-### Chapter 1: How was he so advanced for his time?
+Leonardo da Vinci, 1452 to 1519. He is remembered as a painter, though fewer than twenty paintings are firmly his. Most of what he left is paper. The largest collection alone, the Codex Atlanticus in Milan, has about 1,200 sheets: anatomy, water, flight, light, machines, fables, jokes and lists of things to find out. He wrote from right to left, with his left hand, so his pages read in a mirror.
 
-**The answer**
+He planned books and finished none. After he died the notebooks were scattered, and about two thirds of them are lost. What survives shows someone more interesting than the prophet on the posters: a man who looked harder than anyone, was often wrong, left most things unfinished, and knew it.
 
-> He had no secret knowledge, and he wasn't ahead in everything. He trusted what he could see and test over what the books said, then recorded it with great precision. Where he couldn't watch something closely, he kept the old errors.
+### The six questions
 
-**The evidence**
+Each is shown above its own drawing, with one line on what the page contains. No answers are given here.
 
-- **His own statement of the method.** "I shall rely on that which is much greater and more worthy: on experience, the mistress of their Masters." (Richter 11. Richter prints a dash after the colon. Where his punctuation has a dash, the site drops it, to follow the writing rule.)
-- **The heart, RCIN 919082, c. 1512-13.** The real sheet is the chapter's main image, shown beside the experiment told in four short steps, per the [Royal Collection's note](https://www.rct.uk/collection/919082/the-aortic-valve). Steps 2 and 4 point at the part of the sheet that shows them:
-  1. He poured wax into an ox's heart to learn the true shape of the valve.
-  2. He made a mould (top right of the sheet) to blow a glass model of it.
-  3. He pumped water carrying grass seeds through the glass and watched eddies form above the valve.
-  4. He concluded those eddies open out the cusps to close the valve, and sketched how they would crumple without them (upper centre).
-- **Then, one line:** "In 2014 a study in the *European Heart Journal* was titled: in vivo 4D-MRI confirms predictions of Leonardo da Vinci." We use the title only, because the paper's text could not be opened (section 7).
-- **Where the method ran out.** On this same sheet he draws the wall of the ventricle thickening just below the valve, which the Royal Collection's note marks as incorrect. And he still believed blood was consumed by the muscles. A supreme observer, not a prophet.
+- **How was he so advanced for his time?** An experiment on the heart, an argument about sea shells in the mountains, and the mistakes he could not see past. *(drawing: `aortic-valve`)*
 
-**The one thing to do: Argue with the Flood**
+- **Did his inventions help build the things we use today?** Six of his machines, read from the sheets he drew them on: what he wanted each to do, and what happened when someone built it. *(drawing: `armoured-vehicle`)*
 
-The chapter's claim is that he checked instead of believing. So the visitor does the checking, on a real argument he had.
+- **What was he best at, and least good at?** The case for what he did better than anyone, the case for what he did badly, and how he ranked himself. *(drawing: `shoulder-neck`)*
 
-- **The setup:** "You find sea shells high in the mountains of Italy. The usual explanation: the Flood carried them there. What would you check?"
-- **The visitor picks from five checks,** in any order. Each opens his actual answer:
+- **What goes unnoticed about him?** A map, a wax cast, his lists, his temper, his jokes, and five riddles written as prophecies. *(drawing: `imola`)*
 
-| The check | His finding (Richter) |
-| --- | --- |
-| Where on the mountain are they? | A flood would have left them "on the mountains; and not such a little way from the foot of the mountains" (987) |
-| Are they all at one level? | A flood would not have left them "all at one level, nor in layers upon layers" (987) |
-| Could the shells have climbed with the rising water? | "the cockle is an animal of not more rapid movement than the snail is" (987) |
-| Are they all the same age and state? | A single cause could not place "the old with the young" or "some broken and others whole" (988) |
-| Is there anything else in the rock? | "the traces of the worms which crawled upon them when they were not yet dry" (990) |
+- **Why did he leave so much unfinished?** Seven works, in the order he began them, and where each one stopped. *(drawing: `sforza-horse`)*
 
-- **End state:** after three checks, the verdict appears: "You just did it. No book, no authority, only looking. Steno reached the same conclusion in the mid-1600s."
+- **What did he actually write?** How he wrote, what survives, and one famous page written out in front of you and read in full. *(drawing: `vitruvian-man`)*
 
-**Note:** fossils now live here only, so chapter 4 does not repeat them. Friction stays out of the main flow because the only source is Wikipedia.
+## Chapter 1: How was he so advanced for his time?
 
-### Chapter 2: Did his inventions help build the things we use today?
+*Address: `/advanced`. Paper: `aortic-valve`.*
 
-**The answer**
+He had no secret knowledge, and he was not ahead in everything. What he had was a habit. He trusted what he could see and test over what the books said, and he drew what he saw more exactly than anyone alive.
 
-> Mostly no. His notebooks were scattered after 1570, his anatomy wasn't published until 1680, and helicopters and parachutes were invented again by people who had never seen his pages. His lasting mark was on painting.
+Where he could look closely for a long time, he sometimes reached conclusions that took others centuries. Where he could not look, he repeated the mistakes of his age. Two examples show the habit working, on subjects that have nothing else in common: sea shells and the human heart.
 
-**The evidence**
+### The habit, in his own words
 
-- **Why nobody saw them.** A short line of dates: 1519, he dies. 1570, Melzi dies and the notebooks scatter. 1651, the *Treatise on Painting* is printed. 1680, the anatomy. Then: "about two thirds of the books Melzi gathered are lost."
-- **The museum's verdict.** His notes "probably did not directly influence or inspire later innovators" (The Henry Ford).
-- **Sometimes he hid things on purpose.** On a method for staying under water: "I do not publish nor divulge these, by reason of the evil nature of men" (Richter 1).
+He was not a scholar, and the scholars of his day let him know it. He could not quote the ancient authors the way they did. This is his answer to them.
 
-**The one thing to do: The ledger**
+> Though I may not, like them, be able to quote other authors, I shall rely on that which is much greater and more worthy: on experience, the mistress of their Masters. They go about puffed up and pompous, dressed and decorated with the fruits, not of their own labours, but of those of others.
+>
+> Richter 11
 
-Six machines, one at a time, each on his actual drawing.
+And to those who would say he contradicted the authorities:
 
-1. The visitor bets: **works as drawn, partly, or not at all.**
-2. The card turns to what happened when someone built it.
-3. A second question: **did anyone who came later learn it from him?** The answer is the same every time, and that repetition is the point.
+> my works are the issue of pure and simple experience, who is the one true mistress.
+>
+> Richter 12
 
-| Machine | As drawn | What happened | Later influence |
-| --- | --- | --- | --- |
-| Parachute | Yes | Adrian Nicholas jumped with a replica in 2000 and landed safely | None known |
-| Bridge for the Golden Horn | Yes | Smaller version built in Norway, 2001; MIT model proved it stable, 2019 | None known |
-| Diving gear: a breathing tube held up by a float | Partly | A 2003 BBC build of his diving suit worked to a limited depth. His designs run the breathing tubes to a floating disc ([Atlas Obscura](https://www.atlasobscura.com/articles/leonardo-da-vinci-designed-a-nightmare-scuba-suit)), which is what this sheet shows | None known |
-| Aerial screw | No, as man-powered | The craft would spin against its rotor; a 2022 test found it lifts as a drone rotor | Same principle as Sikorsky's, reached independently |
-| Armoured vehicle | No | The gears drive the wheels in opposite directions | None |
-| Giant crossbow | No | A British Army build could not be made to fire | None |
+### Looking: the shells in the mountains
 
-**End state:** "You called [n] of 6. As far as anyone can show, none of the people who later built these things learned them from him."
+High in the hills of northern Italy, far from any sea, the rock is full of sea shells. Everyone knew this. There were two explanations. One was that Noah's Flood had carried them up there. The other was that they had simply grown in the rock, under the influence of the stars.
 
-**Why this beats reading:** most visitors arrive believing the poster. Betting on the machines, then watching the second answer come back empty six times, is what changes their mind.
+He went and looked at them, and then took both explanations apart. He did it the way a detective would, by asking what each story would leave behind if it were true.
 
-### Chapter 3: What was he best at, and least good at?
+If a flood covering the mountains had dropped them, they would lie on the tops. They do not.
 
-**The answer**
+> these shells, which always live near the sea-shore, should have been left on the mountains; and not such a little way from the foot of the mountains; nor all at one level, nor in layers upon layers.
+>
+> Richter 987
 
-> He was best at seeing, and at drawing what he saw. He was weakest at mathematics, at finishing, and at getting his work to other people. That is our judgement, not a settled fact, so here is the case.
+Could the shellfish have climbed, following the water as it rose? He knew how a cockle moves. It ploughs a furrow in the sand and covers, he says, three to four arm's lengths a day. The Flood is said to have lasted forty days.
 
-**The evidence** (six fields, each one line and one image or quote)
+> this creature, with so slow a motion, could not have travelled from the Adriatic sea as far as Monferrato in Lombardy, which is 250 miles distance, in 40 days.
+>
+> Richter 987
 
-| Field | Verdict | The evidence on screen |
-| --- | --- | --- |
-| Drawing and observation | His greatest gift | The shoulder and neck sheet, large. Some of these sheets are "remarkably similar in approach to modern medical imagery" (Royal Collection) |
-| Anatomy | Brilliant, wasted in his time | "I have dissected more than ten human bodies" (Richter 796); the Royal Collection counts perhaps thirty across his life; never published |
-| Painting | Revolutionary, tiny output | Fewer than 20 surviving paintings firmly attributed |
-| Engineering | Imaginative, often unbuildable | Link to the ledger in chapter 2 |
-| Mathematics | His weakest field | Beside the verdict, his own warning: "Let no man who is not a Mathematician read the elements of my work." (Richter 3) |
-| Sharing his work | Close to a failure | The anatomy never published; the painting book printed in 1651. The nearest he came to print was some sixty woodcuts after his drawings in [Pacioli's book of 1509](https://en.wikipedia.org/wiki/Divina_proportione) |
+And if they had grown in the rock, they would all be alike. Instead he found the old beside the young, the broken beside the whole, crab claws without their bodies, shells with other shells stuck to them, and something almost nobody else would have noticed:
 
-**His mistakes, kept visible:** the foetus drawn with features of a cow's placenta, shown on the sheet itself (RCIN 919102); the belief that the lungs simply cooled the heart.
+> there are still to be found the traces of the worms which crawled upon them when they were not yet dry.
+>
+> Richter 990
 
-**The one thing to do: Rank him**
+He even points out that you can count a shell's age in its rings, as you can in the horns of a bull, so these animals lived for years where they lie. His conclusion is the one a geologist would give now: the hills were once a sea shore, and these are its dead, buried in mud that turned to stone.
 
-1. The visitor orders the six fields, best to worst. (Tap to move up or down on phones.)
-2. Reveal **his own ranking**: the c. 1482 letter to the Duke of Milan. Nine points of military engineering. Then point 10, in peacetime: architecture, moving water, and last of all, sculpture and painting, "as well as any other, be he whom he may" (Richter 1340).
-3. Reveal **the evidence's ranking**, the table above.
-4. **End state:** three columns side by side: yours, his, the evidence's. "He sold himself as a military engineer. Painting came last on his own list."
+Nicolas Steno reached the same conclusion in the mid-1600s and is remembered for it. Leonardo's argument sat unread in a notebook.
 
-**Why this beats reading:** the verdict is an argued judgement. The honest way to present a judgement is to let someone disagree with it first.
+### Testing: the valve of the heart
 
-### Chapter 4: What goes unnoticed about him?
+*Drawing: `aortic-valve`, view `top`, with chalk marks.* The top of a sheet on blue paper, about 1512. Down the left, the valve at the root of the aorta, drawn open and closed. In the middle, his notes. The two chalk rings mark steps 2 and 4 of the experiment described below.
 
-**The answer**
+About 1512, when he was sixty, he wanted to know how the valve at the root of the aorta closes. Looking at a dead heart could not tell him, because the valve only works when blood is moving through it. So he built an experiment. The Royal Collection, which holds the sheet, sets out what he did.
 
-> The parts that don't fit the poster: a map, a wax cast, his lists, his jokes. They show the man better than the flying machines do.
+1. He poured wax into the heart of an ox to get the true shape of the valve and the vessel above it.
+2. From the wax he made a mould, and had a glass model blown from it. The outline of the vessel is at the top right of the sheet, ringed and numbered 2.
+3. He pumped water through the glass with grass seeds in it, so that he could watch how the water moved. Above the valve it curled back on itself in eddies.
+4. He concluded that those eddies press the flaps open and then swing them shut. At the top of the sheet, ringed and numbered 4, he sketched how the flaps would crumple if the eddies were not there.
 
-**The evidence** (a small collection, in no order, each a single item)
+*Drawing: `aortic-valve`, view `strip`.* Lower on the same sheet: the valve seen from above with its three flaps closed, and a heart.
 
-- **The map of Imola, 1502.** The real sheet in full colour, RCIN 912284. He paced the streets and took bearings. The Royal Collection says it "may still be used to find one's way around Imola today". His own note from the margin: "Imola, as regards Bologna, is five points from the West, towards the North West, at a distance of 20 miles." (Richter 1050)
-- **The wax cast, c. 1509.** He injected molten wax into the brain's cavities to find their real shape, a sculptor's trick turned into an experiment (the real sheet, RCIN 919127).
-- **His shopping list of curiosity.** "Describe the tongue of the woodpecker and the jaw of the crocodile." (Richter 819) "Ask Benedetto Portinari how the people go on the ice in Flanders." (Richter 1448)
-- **His temper.** On Giacomo, a ten-year-old who came to live with him in 1490 and stole from him within two days: "Thief, liar, obstinate, glutton." (Richter 1458)
-- **His jokes.** "If Petrarch was so fond of bay, it was because it is of a good taste in sausages and with tunny." (Richter 1332)
+He was right. In 2014 a study in the *European Heart Journal*, which filmed blood moving in a living heart, was titled: "in vivo 4D-MRI confirms predictions of Leonardo da Vinci".
 
-**The one thing to do: Solve his prophecies**
+### Where the habit ran out
 
-He wrote riddles disguised as terrifying predictions. The visitor reads one and guesses what it means, then taps to see his answer. The first is Richter 1296, and the other four are Richter 1295.
+The same sheet has a mistake on it. Just below the valve he draws the wall of the heart growing thicker, and the Royal Collection's note marks it as wrong.
 
-| The prophecy | The answer he wrote |
-| --- | --- |
-| "Men will speak with each other from the most remote countries, and reply." | Of writing letters from one country to another |
-| "Men will walk and not stir, they will talk to those who are not present, and hear those who do not speak." | Of dreaming |
-| "The masters of estates will eat their own labourers." | Of oxen, which are eaten |
-| "Huge bodies will be seen, devoid of life, carrying, in fierce haste, a multitude of men to the destruction of their lives." | Of ships which sink |
-| "Shapes and figures of men and animals will be seen following these animals and men wherever they flee." | Of a man's shadow which moves with him |
+More telling is what he never questioned. He worked out how a valve steers blood, but he still believed, as the books taught, that blood was used up by the muscles and that the lungs were there to cool the heart. Those were things he could not watch happening, so he had nothing to set against the books.
 
-**End state:** the first riddle is the trap, and it should come first. Today, most of us would read it as the telephone. The reveal says: "He meant letters. People have been reading their own century into Leonardo ever since." That sentence quietly answers chapter 2 as well.
+That is the honest size of his advantage. He was not a prophet. He was the best observer of his time, and exactly as good as what he could get in front of his eyes.
 
-### Chapter 5: Why did he leave so much unfinished?
+*Sources for this page: R11, R12, R987, R988, R990, smithsonian, rct919082, bissell, rctAnatomy, wikiSci.*
 
-**The answer**
+## Chapter 2: Did his inventions help build the things we use today?
 
-> There's no single reason. He moved when patrons and cities changed, his experimental techniques failed, he kept works to perfect them, and his curiosity pulled him from the brush. Some of it was bad luck, and some of it was him.
+*Address: `/inventions`. Paper: `armoured-vehicle`.*
 
-**The evidence**
+Mostly no. Some of his machines were sound and some could never have worked, but that is not the reason. The reason is that almost nobody saw them. He finished none of the books he planned, his notebooks were scattered after 1570, and helicopters, parachutes and diving gear were invented again, centuries later, by people who had never seen his pages.
 
-- **A witness, 1501.** Fra Pietro da Novellara: his "mathematical studies have so estranged him from painting that he cannot endure to use a brush".
-- **Money.** "I had to feed 6 men for 56 months, and have had 50 ducats." "It vexes me greatly that having to earn my living has forced me to interrupt the work." (Richter 1344)
-- **The horse.** "Of the horse I will say nothing because I know the times." (Richter 723)
-- **He could see it in others.** On another master: "with so very much business he will never finish it." (Richter 1347)
-- **A legend, labelled as one.** Vasari's deathbed scene, in which he regrets having offended God and mankind. Marked **Legend**, with Richter's verdict that it is "demonstrably fictitious".
+To see what the machines were, read them where he drew them. Six of his sheets follow, with what he wrote on them.
 
-**The one thing to do: Walk through his life**
+### A job application
 
-A single timeline from 1452 to 1519, set in type, with the visitor moving a marker along it by drag or by tapping the years. Each work opens as a bar when it begins and stops where it stalled.
+About 1482 he drafted a letter to Ludovico Sforza, the ruler of Milan, asking for work. He was about thirty. The letter barely mentions painting. It lists ten things he can do, and nine of them are for war.
 
-| Work | Span shown | Where the bar ends | Pattern |
-| --- | --- | --- | --- |
-| Saint Jerome | c. 1480-90 | Left as a monochrome sketch; reason unknown | Unknown |
-| Adoration of the Magi | 1481-82 | He left for Milan the next year, leaving the underdrawing. Commission passed to Filippino Lippi | Moved on |
-| The Sforza horse | 1482-99 | The bronze went to cannons in 1494; soldiers shot at the clay model in 1499 | Events |
-| The Last Supper | 1490s-1568 | Finished, but in tempera on dry plaster. "Beginning to decay" by 1517, "a glowing stain" by 1568 | Technique |
-| Anatomy treatise | 1489 onwards | Never published | Kept to perfect it |
-| Mona Lisa | 1503-c. 1517 | Never delivered; taken to France | Kept to perfect it |
-| Battle of Anghiari | 1504-05 | Oil on the wall ran; abandoned, later painted over | Technique |
+> I have a sort of extremely light and strong bridges, adapted to be most easily carried, and with them you may pursue, and at any time flee from the enemy.
+>
+> Richter 1340, point 1
 
-- **What the visitor sees that a table can't show:** the overlap. Around 1481-90 and again around 1503-05, he is carrying several of these at once.
-- **Each bar opens** to the work itself and one line of what happened. The horse and the Anghiari wall no longer exist, so those two open to his own studies, labelled as studies, and the anatomy treatise opens to one of its sheets. No copies by other hands.
-- **End state, at 1519:** the bars stay as they stopped, and the phrase comes back from the opening, now loaded with everything the visitor has just seen: "Tell me if anything was ever done."
+Several of the machines on this page are that letter, drawn. He ends it by offering to prove any of them: "I am most ready to make the experiment in your park."
 
-The Adoration row states the sequence and no more. Wikipedia places the unfinished work and his departure side by side without giving a cause, and reports a separate conjecture that the monks rejected the design.
+### The armoured vehicle
 
-### Chapter 6: What did he actually write?
+*Drawing: `armoured-vehicle`, view `main`, with chalk marks.* Two machines on one sheet. Above, a chariot with turning scythes. Below, the armoured vehicle drawn twice: on the left with its cover off, showing four wheels and the gears between them; on the right closed, moving and firing in a cloud of dust.
 
-The chapter's title on the opening list is reworded from "His own words" so it reads as a question like the others.
+What he promised the Duke:
 
-**The answer**
+> I will make covered chariots, safe and unattackable which, entering among the enemy with their artillery, there is no body of men so great but they would break them. And behind these, infantry could follow quite unhurt and without any hindrance.
+>
+> Richter 1340, point 6
 
-> His words mattered to him as much as his drawings, and on most pages the two work together. What survives is only part of it: about two thirds of the books Melzi gathered are lost.
+The idea is a wooden shell, plated with metal and sloped so that shots glance off, with light cannon all round the rim. Inside, four men turn two cranks that drive the wheels.
 
-**The evidence**
+It cannot move. Look at the open view, ringed in chalk: as drawn, the gears turn the front wheels one way and the back wheels the other. Some writers think the mistake was deliberate, in case the drawing was stolen. Nobody can show that. When a team of engineers built it for a documentary in 2009 they had to correct the gearing first, and then it rolled. Even so it would have been too heavy for anything but flat, dry ground.
 
-His own warning to the reader: "this is to be a collection without order ... for which, O reader! do not blame me, for the subjects are many and memory cannot retain them [all]" (Richter 4)
+### The giant crossbow
 
-**The one thing to do: Read over his shoulder**
+*Drawing: `giant-crossbow`, view `main`.* A printed facsimile of 1894, which is why this sheet is grey. Find the man standing on the carriage, leaning into the trigger: he gives the scale. The bow was to be about 27 yards across, on six wheels.
 
-One page at a time, the visitor watches a real page being written, then reads it. The writing appears through an ink reveal that follows his strokes, driven by the visitor rather than played to them.
+From the same letter:
 
-- **The page starts as blank paper.** The visitor drags along the page, or holds a button on phones, and the ink appears as they move, stopping when they stop.
-- **The order of the strokes is our reconstruction,** and the page says so. We know the direction of the writing, not the moment-by-moment movement of his hand.
-- **The writing runs right to left,** because his did (Richter's preface notes this, along with Vasari's remark that he wrote backwards with the left hand).
-- **A mirror control** flips the page so his hand reads left to right.
-- **The translation** appears beside each block of text as it is finished, with its Richter number.
-- **At any moment** the visitor can jump to the whole page and read it freely. The animation must never hold the text hostage.
+> Where the operation of bombardment should fail, I would contrive catapults, mangonels, trabocchi and other machines of marvellous efficacy and not in common use.
+>
+> Richter 1340, point 8
 
-**Pages**, in order of readiness:
+It was meant to throw stones and bombs, and above all to frighten: a weapon the enemy could see from a long way off. Around it he drew its working parts in close detail: the gear that winds the string back, and the catch that lets it go.
 
-| Page | Richter | Status |
-| --- | --- | --- |
-| The Vitruvian Man, the text above and below the figure | 343 | Text confirmed. Scan on Commons at 2258 x 3070. **Build this one first** |
-| The water sheet, RCIN 912579, water compared to hair | 389 | Text confirmed. Scan on Commons at 2000 x 1514 |
-| A to-do list: RCIN 919070, with "Describe the tongue of the woodpecker and the jaw of the crocodile", "Get hold of a skull", a shopping list, and his passage ending "impeded neither by avarice nor negligence, but only by time" | 819, others to match | Sheet confirmed against the Royal Collection's transcription. Scan on Commons at 1234 x 1772. Match the remaining blocks to Richter at build |
-| A Codex Arundel page | To match | Commons has ff. 174v-175r at 2758 x 2062. Its text still has to be matched to a Richter paragraph |
+It was never built in his lifetime. When the British Army built one from the drawing, they could not make it fire.
 
-**The honest limit:** the Project Gutenberg Richter is English only, with occasional Italian in footnotes, so the first version matches translation to page by block. The 1883 edition on the Internet Archive prints the Italian beside the English, and its scanned text is searchable but noisy. Line-level matching is possible later, with hand correction.
+### The bridge for the Golden Horn
 
-## 5. Sources page
+*Drawing: `golden-horn-bridge`, view `strip`, with chalk marks.* Two pages of a pocket notebook. At the top left, ringed in chalk, a bridge seen from above and from the side: one flat arch, its ends spreading wide where they meet the banks.
 
-Everything the site says, in chapter order, with a link to the page it came from. Every image, with source, licence and credit, generated from the same data as `CREDITS.md`. A short note on what was left out and why. Legends are listed as legends.
+In 1502 the Ottoman Sultan Bayezid II wanted a bridge across the Golden Horn at Constantinople. Leonardo wrote to him, offering one in a single span of 240 metres. Nothing that long existed anywhere.
 
-Behaviour that applies to every page:
+From the letter:
 
-- Works with a keyboard, and every image has a real description.
-- Respects the visitor's reduced-motion setting: the ink reveal becomes a simple fade.
-- All answers and evidence are real text in the page, readable without JavaScript. Only the "one thing to do" needs it.
-- No tracking.
+> I, your subject, have determined how to build the bridge. It will be a masonry bridge as high as a building, and even tall ships will be able to sail under it.
+>
+> His letter to the Sultan, 1502
 
-## 6. Images
+The Sultan did not build it, and the letter lay lost for four hundred years until it was found in 1952. The design itself was sound. In 2019 a team at MIT cut it into 126 blocks at one five-hundredth of full size and stacked them with no mortar. When they took the supports away, it stood, and the spread feet he had drawn kept the banks from pushing it apart. A smaller bridge in timber, built to his drawing, now carries walkers over a road at Ås in Norway.
 
-Every image comes from Wikimedia Commons, following the policy in `CLAUDE.md`, in the largest public-domain file found. All files below are tagged PD-Art unless noted. Each one is recorded in `CREDITS.md` at build, and the site credits the holding institution.
+### The parachute
 
-| Image | Used in | Commons file | Pixels | Holder |
-| --- | --- | --- | --- | --- |
-| The aortic valve, RCIN 919082 | Ch 1 | `Leonardo da Vinci - RCIN 919082, The aortic valve c.1512-13.jpg` | 1253 x 1698 | Royal Collection |
-| Parachute, Codex Atlanticus f. 1058v | Ch 2 | `Leonardo da Vinci - Ambrosiana-Codice-Atlantico-Codex-Atlanticus-f-1058-verso.jpg` | 2000 x 2687 | Biblioteca Ambrosiana |
-| Golden Horn bridge, Manuscript L ff. 65v-66r | Ch 2 | `Leonardo Bridge.jpg` | 786 x 534 | Institut de France |
-| Diving gear, breathing tube on a float, Codex Atlanticus f. 1069r | Ch 2 | `Codex Atlanticus f1069 recto.png` | 4960 x 3560 | Biblioteca Ambrosiana |
-| Aerial screw, Manuscript B f. 83v, whole folio | Ch 2 | `Vis aerienne Luc Viatour.jpg` (photo tagged CC BY-SA by Luc Viatour, approved by Tiago 10 November 2026) | 1683 x 2303 | Institut de France |
-| Armoured vehicle | Ch 2 | `Leonardo da Vinci - 1860,0616.99, Studies of military tank-like machines.jpg` | 2500 x 1794 | British Museum |
-| Giant crossbow, 1894 printed facsimile | Ch 2 | `Reproduction of page from notebook of Leonardo da Vinci showing giant crossbow LCCN2006681087.jpg` (tagged PD-old-70-1923) | 3287 x 4096 | Biblioteca Ambrosiana |
-| Shoulder and neck | Ch 3 | `Leonardo da Vinci - Superficial anatomy of the shoulder and neck (recto) - Google Art Project.jpg` | 3951 x 5671 | Royal Collection |
-| Foetus, RCIN 919102 | Ch 3 | `Leonardo da Vinci - Studies of the foetus in the womb.jpg` | 2289 x 3136 | Royal Collection |
-| Map of Imola, RCIN 912284 | Ch 4 | `Leonardo da Vinci - Plan of Imola - Google Art Project.jpg` | 6164 x 4545 | Royal Collection |
-| The brain, RCIN 919127 | Ch 4 | `Leonardo da Vinci - RCIN 919127, The brain c.1508-9.jpg` | 1637 x 1256 | Royal Collection |
-| Saint Jerome | Ch 5 | `Leonardo da Vinci 008.jpg` (tagged PD-Art-YorckProject) | 2024 x 2822 | Pinacoteca Vaticana |
-| Adoration of the Magi | Ch 5 | `Leonardo da Vinci - Adorazione dei Magi - Google Art Project.jpg` | 3856 x 3656 | Uffizi |
-| Sforza horse, study, RCIN 912358 | Ch 5 | `Leonardo da Vinci - Study for an equestrian monument (recto) - Google Art Project.jpg` | 2760 x 2268 | Royal Collection |
-| The Last Supper | Ch 5 | `Leonardo da Vinci - The Last Supper high res.jpg` | 5381 x 2926 | Santa Maria delle Grazie, Milan |
-| Anatomy treatise, RCIN 919008 verso | Ch 5 | `Leonardo da Vinci - RCIN 919008, Verso The muscles of the shoulder, arm and neck c.1510-11.jpg` | 1567 x 2250 | Royal Collection |
-| Mona Lisa | Ch 5 | `Mona Lisa, by Leonardo da Vinci, from C2RMF.jpg` | 7854 x 11498 | Louvre |
-| Battle of Anghiari, study | Ch 5 | `Leonardo da Vinci - Study of Two Warriors' Heads for the Battle of Anghiari - Google Art Project.jpg` | 3811 x 3920 | Museum of Fine Arts, Budapest |
-| Vitruvian Man | Ch 6 | `Da Vinci Vitruve Luc Viatour.jpg` | 2258 x 3070 | Gallerie dell'Accademia, Venice |
-| Water sheet, RCIN 912579 | Ch 6 | `Leonardo da Vinci - RCIN 912579, Recto Studies of water, and a seated old man.jpg` | 2000 x 1514 | Royal Collection |
-| Codex Arundel page | Ch 6 | `Codex Arundel 263 ff.174v-175r.jpg` | 2758 x 2062 | British Library |
-| *Dimmi* in his hand, pen trial, Codex Atlanticus f. 71r | Opening | `Leonardo da Vinci - Ambrosiana-Codice-Atlantico-Codex-Atlanticus-f-71-recto.jpg` | 2000 x 2741 | Biblioteca Ambrosiana |
-| To-do list, RCIN 919070 verso | Ch 6 | `Leonardo da Vinci - RCIN 919070, Verso Miscellaneous notes and anatomical sketches c.1508-10.jpg` | 1234 x 1772 | Royal Collection |
-| Codex Leicester page | Ch 1 (optional) | `Codex de leicester.jpg` | 558 x 749 | Small use only. The interaction works on his words alone |
+*Drawing: `parachute`, view `strip`, with chalk marks.* Part of a sheet of flying machines. At the right, ringed in chalk, a man hangs from a pyramid of cloth on a square frame. The winged figures to the left are other ideas for flight.
 
-**The diving card.** Codex Atlanticus f. 1069r shows, on the left, a man breathing through a tube held up by a float. His own words describe the same device in Richter 1: "the mouth of the tube through which you breathe is above the water, supported on air sacks or cork". The card crops to that figure and quotes him. It is titled as breathing gear, not as the full diving suit, which is drawn in the Codex Arundel.
+What he wrote here:
 
-**Sizes.** The bridge and the aerial screw are the smallest files, so they appear only at the size of a ledger card, within the 1.5x limit. The Ambrosiana scans are whole sheets, so the parachute card is cropped to the drawing, with the full sheet available on tap.
+> An object offers as much resistance to the air as the air does to the object. You may see that the beating of its wings against the air supports a heavy eagle in the highest and rarest atmosphere. Again you may see the air in motion over the sea, fill the swelling sails and drive heavily laden ships. From these instances, and the reasons given, a man with wings large enough and duly connected might learn to overcome the resistance of the air, and by conquering it, succeed in subjugating it and rising above it.
+>
+> Richter 1126
 
-**Reading aids, not image sources:** Museo Galileo's [Leonardotheka](https://teche.museogalileo.it/leonardo/home/index_en.html) and the British Library's own site.
+That is the whole theory, and it is right: air pushes back. The parachute is the same thought turned upside down. If air can hold up an eagle, a wide enough cloth should slow a falling man.
 
-## 7. Changes to the research
+In July 2000 the British skydiver Adrian Nicholas built one to this drawing and jumped with it. It carried him down safely. By then the parachute had long since been invented again, by people who never saw this sheet.
 
-The open questions in `docs/answers.md`, as they stand after this round. `answers.md` itself has not been edited yet.
+### The aerial screw
 
-| Open question | Result | What the script does |
-| --- | --- | --- |
-| Bissell 2014: what exactly was predicted and shown | **Still open.** The paper is behind a login and a bot check. Europe PMC (PMID 24497340) confirms the title, journal and year, but has no abstract and no open text | Uses its title only. His experiment is sourced from the Royal Collection's note |
-| Bobbin winder and rolling mill | Wikipedia lists them with no citation, right after saying it is "impossible to say with any certainty" which passed into use | **Dropped** |
-| Published nothing in his lifetime | **Not confirmed, and too broad.** Some sixty woodcuts after his drawings were printed in Pacioli's book in 1509 | Says only that the anatomy was never published and the painting book came in 1651, and mentions Pacioli |
-| Adoration abandoned because he left for Milan | The source gives the sequence, not a cause, and records a rival conjecture | States the sequence only |
-| The "ice in Flanders" list | **Found in Richter 1448**, in his wording | Uses Richter |
-| Italian transcriptions in the Gutenberg Richter | **No.** English, with scattered Italian in footnotes. The 1883 edition on the Internet Archive has them | Block-level matching in chapter 6 first |
-| Reuse terms | **Settled** by the image rights policy in `CLAUDE.md` | All images come from Commons (section 6) |
-| Vitruvian Man's Richter paragraph | **343** | Used in chapter 6 |
+*Drawing: `aerial-screw`, view `main`, with chalk marks.* A page of a notebook from the late 1480s. A spiral sail of linen on a mast, standing on a round platform. His notes run beside it and beneath it.
 
-Other corrections:
+The sail was to be linen stiffened with starch, about five metres across. Men standing on the platform, ringed in chalk, would push round the mast to turn it. His notes say that if it were turned fast enough the screw would push against the air and climb, the way a water screw pushes against water. He seems to have tried it with small models.
 
-- **The Petrarch jest.** `answers.md` quotes a different translation ("good with sausages and thrushes"). The site uses Richter 1332, which reads "sausages and with tunny".
-- **New passages found for this script,** all read in the Gutenberg Richter: 1, 3, 4, 11, 343, 389, 723, 796, 987, 988, 990, 1295, 1296, 1332, 1340, 1344, 1347, 1365, 1366, 1448, 1458. Every quotation and paragraph number in this script was checked against that text.
-- **The Italian of the phrase.** Richter's 1883 edition prints *Dimmi se mai fu fatto alcuna cosa*, and gives the manuscript's own spelling as *di mi semmai .. facto alchuna chosa*. Clark and Kemp give slightly different forms. The site uses Richter's. These readings come from the scanned text, so check them against the page image before use.
-- **"Again and again" on the opening.** This rests on Clark and Kemp as quoted on Wikiquote. Check at least one of the books directly before public release.
-- **Paraphrase of the heart notes.** The words quoted on the Royal Collection's page are its own translation, not Richter's, so the site paraphrases them.
+At full size it fails twice. Nothing he had was light and strong enough, and no crew could turn it fast enough. And there is a problem he does not mention: if the men push against the platform to turn the sail, the platform turns the other way. His biographer Walter Isaacson thinks it was devised for a theatrical spectacle, not for flight.
 
-## 8. Order of building, once approved
+In 2022 engineers at the University of Maryland flew a small drone lifted by screws of his shape. With an electric motor, it works. The helicopter itself was reached by other people, by another route.
 
-Each step produces a usable page.
+### The diving gear
 
-1. **The skeleton:** opening, six chapter pages with answers and evidence as plain text, sources page. Already a complete, honest site.
-2. **Chapter 2's ledger.** Simplest interaction, strongest surprise.
-3. **Chapter 4's prophecies.**
-4. **Chapter 5's timeline.**
-5. **Chapter 3's ranking.**
-6. **Chapter 1's Flood argument.**
-7. **Chapter 6's reader on the Vitruvian page.** The riskiest piece, built last, so nothing depends on it. It should be proved on one page before any others are prepared.
-8. **`CREDITS.md` complete, then public release.**
+*Drawing: `diving-gear`, view `strip`, with chalk marks.* The left side of a large sheet of machines. Follow the two chalk rings: at the top a float, at the bottom a man's head, and between them a thin tube running down to his mouth. The mills in the middle belong to other ideas.
 
-## 9. Decisions for Tiago
+What he wrote about it:
 
-1. **The opening. Decided 9 November 2026:** the site opens on "Tell me if anything was ever done".
-2. **Images. Decided 9 November 2026:** the rights policy in `CLAUDE.md` replaces the earlier plan to use old printed reproductions. The real Windsor sheets are back, from Commons (section 6).
-3. **Chapter 6's title. Decided 10 November 2026:** "What did he actually write?" replaces "His own words" so all six read as questions.
-4. **Interactions. Decided 10 November 2026:** chapters 2 and 4 stay as they are. Both are "guess, then reveal", but they feel different: a bet on machines and a riddle.
+> How by a certain machine many may stay some time under water. And how and wherefore I do not describe my method of remaining under water and how long I can remain without eating. And I do not publish nor divulge these, by reason of the evil nature of men, who would use them for assassinations at the bottom of the sea by destroying ships, and sinking them, together with the men in them. Nevertheless I will impart others, which are not dangerous because the mouth of the tube through which you breathe is above the water, supported on air sacks or cork.
+>
+> Richter 1
+
+So there were two devices. This is the harmless one: a breathing tube held up by a float. The other he kept to himself, and said why. When the BBC built a diving suit from his drawings in 2003, it worked, down to a limited depth.
+
+### Why none of it reached anyone
+
+He meant to publish. He planned books on anatomy, on painting and on water, and finished none. Then the pages themselves went astray.
+
+- **1519** He dies, leaving his notebooks to his heir, Francesco Melzi.
+- **1570** Melzi dies, and the notebooks are scattered.
+- **1651** A book on painting, put together from his notes, is printed.
+- **1680** His anatomy is published.
+
+By the time anyone could read the machines, the world had built its own. The Henry Ford museum puts it plainly: his notes "probably did not directly influence or inspire later innovators".
+
+What did last was painting. The way he modelled light changed what other painters did within his lifetime, and the book on painting was read for centuries.
+
+*Sources for this page: R1340, R1126, R1, wikiVehicle, wikiCrossbow, wikiBridge, wikiNicholas, wikiScrew, wikiSci, henryFord, wikiTreatise.*
+
+## Chapter 3: What was he best at, and least good at?
+
+*Address: `/best-and-worst`. Paper: `shoulder-neck`.*
+
+He was best at seeing, and at drawing what he saw. That one gift carried his anatomy and his painting further than anyone had gone. He was weakest at mathematics, at finishing, and at getting his work into anyone else's hands.
+
+This is a judgement, not a settled fact, so what follows is the case for it.
+
+### Best: seeing, and drawing what he saw
+
+*Drawing: `shoulder-neck`, view `strip`.* An old man's head, neck and shoulder with the skin left off, so that every muscle shows. His notes fill the margins. The same body is drawn from other angles further down the sheet.
+
+This is what he could do that nobody else could. The drawing is a portrait and, at the same time, a diagram exact enough to teach from. The Royal Collection, which holds most of his anatomy, says some of these sheets are "remarkably similar in approach to modern medical imagery".
+
+He knew what the drawings cost, and he knew why they were worth more than watching a dissection yourself. In one body you can only follow a few veins before it spoils.
+
+> to obtain a true and perfect knowledge of which I have dissected more than ten human bodies, destroying all the other members, and removing the very minutest particles of the flesh by which these veins are surrounded, without causing them to bleed.
+>
+> Richter 796
+
+By the end of his life the Royal Collection counts perhaps thirty bodies. From them he described the chambers and valves of the heart correctly. A finished book, it says, "would have been the single most important work on anatomy ever written".
+
+He never finished it. The drawings were not published until 1680, when they could no longer change anything. That is the pattern of the whole case: the gift was real, and most of it was wasted.
+
+### Painting: a revolution in very few pictures
+
+The same eye made him the painter other painters copied. But he painted very little. Fewer than twenty surviving paintings can be firmly called his, and some of those he ruined himself by trying new techniques that did not hold. The page on what he left unfinished has the details.
+
+### Worst: mathematics
+
+He revered mathematics and was not good at it. He only began to study it seriously in 1496, in his mid-forties, under Luca Pacioli. His attempts to reduce the human body to fixed proportions failed, because the measurements he took did not fit the theory. He still wrote this at the head of his work:
+
+> Let no man who is not a Mathematician read the elements of my work.
+>
+> Richter 3
+
+### Worst: getting his work to other people
+
+He planned books on anatomy, on painting and on water. None appeared while he lived. The nearest he came to print was some sixty woodcuts made after his drawings, for Pacioli's book of 1509. His book on painting was put together from his notes by others and printed in 1651. The anatomy waited until 1680.
+
+An idea nobody can read does not exist for anyone else. Most of what he worked out had to be worked out again.
+
+### His mistakes, kept visible
+
+*Drawing: `foetus`, view `strip`.* A child in the womb, in ink and red chalk. One of his best-known drawings, and partly wrong.
+
+The womb around the child is not a human one. The Royal Collection notes that it has features of a cow's placenta, which he knew from dissecting animals. He filled in what he had not seen with what he had.
+
+It is the best example of how he worked. Where he had looked, he is hard to fault. Where he had to guess, he guessed from the nearest thing he had actually opened.
+
+### How he ranked himself
+
+When he wrote to the Duke of Milan about 1482 to ask for work, he listed what he could do in ten points. The first nine are bridges, siege engines, mines, guns and armoured wagons. Then, in peacetime, architecture and moving water. Painting comes last of all:
+
+> I can carry out sculpture in marble, bronze or clay, and also in painting whatever may be done, and as well as any other, be he whom he may.
+>
+> Richter 1340
+
+He sold himself as a military engineer. The thing he is remembered for, he mentioned at the end, as an extra.
+
+*Sources for this page: rctAnatomy, R796, britannica, wikiSci, R3, wikiDivina, wikiTreatise, R1340, googleLetter.*
+
+## Chapter 4: What goes unnoticed about him?
+
+*Address: `/unnoticed`. Paper: `imola`.*
+
+The parts that do not fit the poster of the genius inventor: a town map, a wax cast, his lists of things to find out, his temper, and his jokes.
+
+None of them is famous. Together they show the man better than the flying machines do.
+
+### A map you could still use
+
+*Drawing: `imola`, view `main`.* The town of Imola, drawn in 1502, seen from directly above. Every street and block is there, the walls, the moat in blue, the fortress at the lower left, and the river bending past.
+
+Maps of towns at that time were symbolic, with the churches drawn large because they mattered. This one is a measurement. He paced out the streets and took compass bearings, and drew the town as it would look from a height no one could reach.
+
+The Royal Collection, which holds it, says it "may still be used to find one's way around Imola today". The small notes in the margins give directions and distances to other towns:
+
+> Imola, as regards Bologna, is five points from the West, towards the North West, at a distance of 20 miles.
+>
+> Richter 1050
+
+### A sculptor's trick, used on a brain
+
+*Drawing: `brain`, view `strip`.* Studies of the brain, about 1509. On the left a head cut in half. In the middle, the hollow chambers inside the brain, seen from above.
+
+Inside the brain are hollow chambers, and he wanted their real shape. So he borrowed a method from sculpture. He injected molten wax into the chambers and let it set, which gave him a cast of the hollow. It is a casting technique turned into an experiment, and the drawing in the middle of this sheet is what it showed him.
+
+### Things he wanted to know
+
+His notebooks are full of notes to himself. They are not plans for inventions. They are questions, and most have no use at all.
+
+> Describe the tongue of the woodpecker and the jaw of the crocodile.
+>
+> Richter 819
+
+> Ask Benedetto Portinari how the people go on the ice in Flanders.
+>
+> Richter 1448
+
+### His temper
+
+In 1490 a ten-year-old boy called Giacomo came to live in his house. Within two days the boy had stolen from him. Leonardo wrote down what he thought of him:
+
+> Thief, liar, obstinate, glutton.
+>
+> Richter 1458
+
+### His jokes
+
+He was a court entertainer as well as a painter, and fables, jests and riddles fill pages of his notebooks. One is about the poet Petrarch and his love of the laurel, the bay tree:
+
+> If Petrarch was so fond of bay, it was because it is of a good taste in sausages and with tunny.
+>
+> Richter 1332
+
+### Prophecies that are riddles
+
+He also wrote "prophecies": solemn predictions of terrible things, each with an ordinary answer. Read the first one before you read what he meant.
+
+- "Men will speak with each other from the most remote countries, and reply." He meant: Of writing letters from one country to another. (Richter 1296)
+- "Men will walk and not stir, they will talk to those who are not present, and hear those who do not speak." He meant: Of dreaming. (Richter 1295)
+- "The masters of estates will eat their own labourers." He meant: Of oxen, which are eaten. (Richter 1295)
+- "Huge bodies will be seen, devoid of life, carrying, in fierce haste, a multitude of men to the destruction of their lives." He meant: Of ships which sink. (Richter 1295)
+- "Shapes and figures of men and animals will be seen following these animals and men wherever they flee." He meant: Of a man's shadow which moves with him. (Richter 1295)
+
+Most people today read the first one and think of the telephone. He meant letters. People have been reading their own century into Leonardo ever since, which is how a painter who published nothing came to be called the inventor of the modern world.
+
+*Sources for this page: rct912284, natgeo, R1050, rctAnatomy, R819, R1448, R1458, R1332, discovering, R1295, R1296.*
+
+## Chapter 5: Why did he leave so much unfinished?
+
+*Address: `/unfinished`. Paper: `anatomy-treatise`.*
+
+There is no single reason. He moved when his patrons and cities changed. He tried new techniques that failed. He kept finished-looking works for years to improve them. And his curiosity kept pulling him away from the brush.
+
+Some of it was bad luck and some of it was him. The clearest way to see which is to take the works one at a time, in the order he began them.
+
+### About 1480: Saint Jerome
+
+*Painting: `saint-jerome`, view `strip`.* Saint Jerome in the wilderness. Only the head and parts of the body are worked up. The rest is underpaint.
+
+The saint kneels in the desert, and the picture stops at the first layer of brown. Nobody knows why. Later a dealer cut the panel into pieces so that he could sell the head on its own.
+
+### 1481: The Adoration of the Magi
+
+*Painting: `adoration`, view `work`.* The Adoration of the Magi. The whole composition is drawn in, and almost none of it is painted.
+
+A commission from a monastery. He drew the whole scene onto the panel and then left for Milan the following year. The underdrawing is all there is. The commission passed to another painter, Filippino Lippi.
+
+### 1482: The Sforza horse
+
+*Drawing: `sforza-horse`, view `strip`.* A study for the monument, on blue paper. The horse itself no longer exists.
+
+In Milan the Duke wanted a bronze horse in memory of his father. Leonardo worked on it for more than ten years. By 1493 a full-size model in clay was on show. Then war came. In 1494 the seventy tons of bronze set aside for it were sent to make cannon, and in 1499 French soldiers used the clay model for target practice.
+
+In a draft of a letter to the Duke he wrote:
+
+> Of the horse I will say nothing because I know the times.
+>
+> Richter 723
+
+This one was not his fault.
+
+### 1489: The book on anatomy
+
+*Drawing: `anatomy-treatise`, view `strip`.* One sheet of it: the muscles of the shoulder, arm and neck, seen from several sides.
+
+He began to plan a book on the human body in 1489 and worked towards it for the rest of his life. He never called it finished, and it was never published. The Royal Collection gives three reasons: "his perfectionism, his difficulties in reconciling his observations with traditional beliefs, and simple bad luck".
+
+### The 1490s: The Last Supper
+
+*Painting: `last-supper`, view `strip`.* The Last Supper, on the wall of a refectory in Milan. What can be seen today is what is left.
+
+This one he finished. But he did not paint it in fresco, the tested way of painting on a wall. He used tempera on dry plaster instead, and the paint did not hold. By 1517, while he was still alive, it was "beginning to decay". By 1568 the writer Vasari could see only "a glowing stain".
+
+### 1501: a witness
+
+In 1501 a friar, Fra Pietro da Novellara, wrote about him to Isabella d'Este, who wanted a painting from him. He reported that Leonardo's "mathematical studies have so estranged him from painting that he cannot endure to use a brush".
+
+### 1503: The Mona Lisa
+
+*Painting: `mona-lisa`, view `strip`.* The Mona Lisa. A portrait he was paid to paint and never handed over.
+
+He never delivered it to the client. He kept it with him, went on refining it until about 1517, and took it to France. By the measure of the commission, it is an unfinished job.
+
+### 1504: The Battle of Anghiari
+
+*Drawing: `anghiari-study`, view `strip`.* A study for it, in chalk. The painting itself no longer exists.
+
+A battle scene, painted on a wall. Again he would not use fresco. He tried oil paint on the wall, the paint ran, and the charcoal fires he lit to dry it did not save it. He abandoned the wall in 1505. Vasari later painted over what was left.
+
+### What he said about it himself
+
+He did not pretend otherwise. In a draft of a letter to a patron, he blamed money:
+
+> It vexes me greatly that having to earn my living has forced me to interrupt the work and to attend to small matters, instead of following up the work which your Lordship entrusted to me.
+>
+> Richter 1344
+
+And he could see the fault clearly enough in someone else. Of another artist, brought from Florence to do a job:
+
+> with so very much business he will never finish it.
+>
+> Richter 1347
+
+### A legend
+
+There is a famous story that on his deathbed he said he had offended God and mankind by not working at his art as he should have. It comes from Vasari, who wrote it decades later and was not there. Richter, who edited the notebooks, called the scene "demonstrably fictitious". It is a legend, and this site treats it as one.
+
+What he did write, over and over, when he had a new pen to try, was a question.
+
+> Tell me if anything was ever done.
+>
+> Richter 1365
+
+*Sources for this page: wikiJerome, wikiAdoration, wikiHorse, R723, rctAnatomy, cenacolo, records, wikiMona, wikiAnghiari, R1344, R1347, snopes, R1365.*
+
+## Chapter 6: What did he actually write?
+
+*Address: `/his-words`. Paper: `vitruvian-man`.*
+
+A great deal, and it mattered to him as much as the drawings. On most of his pages the two work together: the drawing shows the thing, and the writing says what he made of it.
+
+What survives is only part of it. This page explains how he wrote, then lets you watch one famous page being written and read every word of it.
+
+### Backwards
+
+He wrote with his left hand, from right to left, with every letter reversed. Held up to a mirror, his handwriting reads normally. He left no explanation of why.
+
+He could write the ordinary way when he chose. The draft of his letter asking the Duke of Milan for work is one of the very few of his papers that runs from left to right.
+
+### Without order
+
+He never turned the notes into books. In March 1508, in Florence, he began copying them out into one volume, and opened it with a warning to whoever might read it:
+
+> this is to be a collection without order, taken from many papers which I have copied here, hoping to arrange them later each in its place, according to the subjects of which they may treat. But I believe that before I am at the end of this I shall have to repeat the same things several times; for which, O reader! do not blame me, for the subjects are many and memory cannot retain them all.
+>
+> Richter 4
+
+He did not arrange them later. He says himself that "the intervals are long between one time of writing and the next".
+
+### What survives
+
+The Codex Atlanticus in Milan has about 1,200 sheets. The Royal Collection holds about 600 more. The Codex Arundel, in the British Library, adds 283 leaves. These are what is left. About two thirds of the notebooks his heir gathered after his death are lost.
+
+### One page, written in front of you
+
+This is the page everyone knows for its drawing. Most of it is writing. It starts above the figure and carries on beneath it. Below, the writing is covered: let him write it, and read the English as it comes. The order of the strokes is ours. We know which way his hand travelled, not each movement it made.
+
+*The Vitruvian page, written out: the two blocks of his handwriting appear line by line, right to left, and the English of Richter 343 keeps pace. Text in `src/components/Writing.astro`.*
+
+### What the page says
+
+It is not a drawing of an ideal man with a caption. It is a set of measurements, taken from the Roman architect Vitruvius, with a figure drawn to fit them: a man whose arms reach as wide as he is tall fits a square, and with arms raised and legs apart he fits a circle centred on his navel. The drawing is the proof. The words are the claim.
+
+### Sentences he left lying about
+
+Among the sums and the drawings there are single lines with nothing round them. Richter notes that this one, in the middle of some mathematics, is written in unusually large letters:
+
+> The sun does not move.
+>
+> Richter 886
+
+> As a day well spent procures a happy sleep, so a life well employed procures a happy death.
+>
+> Richter 1173
+
+> Just as iron rusts unless it is used, and water putrifies or, in cold, turns to ice, so our intellect spoils unless it is kept in use.
+>
+> Richter 1177
+
+And the one this site is named for, which he wrote whenever he had a new pen to try:
+
+> Tell me if anything was ever done.
+>
+> Richter 1365
+
+*Sources for this page: RichterPreface, R1340, R4, museoGalileo, wikiArundel, wikiTreatise, R343, R886, R1173, R1177, R1365.*

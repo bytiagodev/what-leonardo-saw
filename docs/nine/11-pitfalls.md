@@ -1,0 +1,88 @@
+# 11. Pitfalls and tools
+
+Things that already went wrong on this project. Each cost a rebuild or a rejection.
+
+## Process
+
+- **Checking only the first screen.** A phase was reported done after one screenshot of the top of the page. The rest was broken. Look at the whole page, at several widths, every time.
+- **Building before planning.** "You are the most advanced model and you don't plan things ahead?" The plan now exists: `09-tasks.md`. Follow it. If it is wrong, change the document first and say why.
+- **Rearranging instead of rewriting.** Tiago asked twice for original content and twice got the previous script reshuffled. The "New" rows in `08-chapters/` are new on purpose.
+- **Answering the last complaint only.** Each rebuild fixed what was just criticised and nothing else. Before a checkpoint, read the rejection table in `01-concept.md` again.
+- **Recommending without reading.** A swap of the diving-gear sheet was recommended without checking that the text already explained the existing sheet. Read the text before proposing a change to an image, and the reverse.
+- **Reporting optimistically.** Say what was not done and what was not checked. Tiago finds out anyway.
+
+## Facts
+
+- **A reference number was invented.** "RCIN 919001" was written as the credit for the shoulder sheet. It was made up. Credits come from the Commons file page and nowhere else.
+- **Unsourced sentences crept into prose.** Every audit found some. The usual kinds: what he "felt" or "wanted", superlatives ("the first", "the only", "the best"), claims of absence ("he never"), and round numbers. Check those four kinds by name.
+- **Legends presented as fact.** The deathbed scene, the test flight, the deliberate error in the vehicle. Each is labelled, once.
+- **Quoting from memory.** Do not. `scripts/research/richter.mjs` exists so that nobody has to.
+- **Three searches of Richter found nothing:** "represent a battle" as a phrase (the passage is Richter 601, "Of the way of representing a battle"), "learning how to die", and "desire to know". Well-known lines of his may not be in Richter's wording, or not in Richter at all. If a famous line cannot be found with `find`, it is not used.
+- **A paragraph can be about something other than its first lines.** Richter 796 opens "I wish to work miracles" and contains the dissection passage further in. Read the whole paragraph.
+
+## Shell and files
+
+- **Never pass JavaScript through `node -e` or a shell heredoc if it contains template literals or apostrophes.** The shell eats them. Builds broke this way several times: `href={}` appeared in generated files. Write a `.mjs` file with the file-writing tool and run that.
+- **Git Bash on Windows turns an argument that starts with a slash into a Windows path.** `node scripts/shoot.mjs out /inventions` becomes a path under `C:/Program Files/Git/`. Pass `inventions` without the slash.
+- **`git clean` deleted uncommitted helper scripts once.** Commit before cleaning. Nothing should exist only on disk.
+- **`originals/` and videos are not in git.** `CLAUDE.md` and `docs/fable-brief.md` are ignored too.
+- **`docs/script.md` is generated.** Edit `src/content/`, then `npm run script`.
+
+## Images
+
+- **`sharp(...).extract().stats()` ignores the crop.** Extract to a buffer first, then take stats from the buffer.
+- **A blur of a one-channel raw image came back with more channels.** Pick the channel explicitly afterwards.
+- **A maximum filter over-estimates the paper.** Estimate paper with a wide blur.
+- **Paper tiles made by mirroring showed a pattern like damask,** and a tile cut from an inked area showed marks. The patch picker now scores for blankness (`blankPatchScored` in `scripts/lib/paper.mjs`). A faint repeat remains at some widths: task 4.
+- **Line detection merged two lines of handwriting into one band.** The fix was to raise the threshold until no band is taller than about 62 pixels at 1440 design width.
+- **Marks in three coordinate systems drifted.** Everything is in original pixels now.
+- **A crop that works at 1440 fails at 390.** Machines became unreadably small on phones. Every moment that zooms needs a look at phone width, and a `phone` rectangle where needed.
+- **Enlarging past 1.5 times native** is a rule break and looks soft. The pen-trial word, the Golden Horn notebook and the Leicester page are the three that tempt it.
+
+## Screenshots
+
+- **Headless Edge returned before the file was written.** `scripts/shoot.mjs` waits for the file size to settle and retries.
+- **Tall phone screenshots failed above about 6000 pixels.** They are capped. Shoot long pages in parts.
+- **A screenshot is not a test of motion.** The written page was checked as four stills and never watched running. Tiago then found it waited for a click and "looks like a bug". Anything that moves must be watched moving, in a visible browser.
+- **A screenshot is not a test of a pointer or a keyboard either.** The pointer bug was never seen because the site was never used with a real mouse.
+
+## Design
+
+- Anything that reads as a gradient, a blur, a soft shadow or a flat colour beside a scan will be rejected. Three attempts died on this.
+- Text on top of a drawing will be rejected, except the title and phrase in the open paper of the opening sheet.
+- Anything side by side will be rejected.
+- A page that takes its colour from a painting will be rejected.
+- A list of links as a first screen will be rejected.
+- Anything scored, guessed or revealed-on-click as the main path will be rejected.
+
+## Tools in the repo
+
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | The site, locally |
+| `npm run build` | Static build into `dist/` |
+| `npm run images` | Fetch originals from Wikimedia Commons into `originals/` (honours an `approved` field for files that need Tiago's approval) |
+| `npm run credits` | Write `CREDITS.md` from the image data |
+| `npm run sheets` | Cut web images and paper tiles from `originals/` into `public/sheets/`, and write `src/data/sheets.generated.json` |
+| `npm run writing` | Blank strips and line bands for handwriting, into `src/data/writing.generated.json` |
+| `npm run script` | Write `docs/script.md` from `src/content/` |
+| `npm run links` | Check every cited source still answers. A few sites refuse automated requests and are reported separately |
+| `node scripts/shoot.mjs <dir> <path> <name> [height] [widths]` | Screenshot a page of the running site with headless Edge. Phone width goes through a 390-pixel frame |
+| `node scripts/contact.mjs` | Join or crop screenshots into one image for review |
+| `node scripts/research/richter.mjs fetch / find / show / clean` | His words. See the top of the file |
+| `node scripts/research/grid.mjs <src> <out> [x y w h] [width]` | Cut a window from a scan with a measuring grid in original pixels |
+
+Things still to write, named in the tasks: `scripts/build-blank.mjs`, order-map building, `src/scripts/draw.js`, the stage script, `viewFor` and its tests.
+
+## Elsewhere on this machine
+
+- `../bozzetto/`: the archived first site and prototypes. Read-only. `src/thread/` (`renderer.js`, `shaders.js`, `timeline.js`) and `dimmi-vitruvian-prototype.zip` hold an earlier stroke-reveal engine in WebGL. Useful to read before task 10. Its structure was a film and must not be copied.
+- `docs/mockups/` in this repo: rejected mock-ups, kept as a record of what not to do.
+
+## Privacy
+
+Tiago's name, email and the project's name do not go into any request to an outside service. When a service wants a contact in the user agent, use a generic one such as `static-site-build/1.0 (non-commercial)`.
+
+## The pointer bug
+
+Not yet diagnosed. Task 1 fills this section in.
