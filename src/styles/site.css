@@ -15,6 +15,11 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
+/* The arrow everywhere, never the text cursor. On Windows the text cursor is drawn by inverting the pixels under it,
+   and on a mid-tone paper (the blue of the Sforza horse sheet) its inverse is almost the same tone: it vanishes.
+   The arrow is white with a black edge and shows on every paper. Links and buttons keep the hand. */
+body { cursor: default; }
+a[href], button, summary, label { cursor: pointer; }
 body { margin: 0; font-family: Fell, 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif; font-size: var(--fs); line-height: 1.5; }
 
 /* Paper: the tone and grain of one sheet. --paper, --paper-tile, --ink and --chalk come from that sheet. */

@@ -85,4 +85,23 @@ Tiago's name, email and the project's name do not go into any request to an outs
 
 ## The pointer bug
 
-Not yet diagnosed. Task 1 fills this section in.
+Tiago: "the mouse disappears often in the pages." Investigated on 14 November 2026 (task 1).
+
+**What was ruled out, by reading every computed style on all eight pages at 1440 wide:** nothing on the site sets `cursor: none`, requests pointer lock, or hides the pointer in script. Every element computed to `auto` or `pointer`. `mix-blend-mode` (on the chalk-mark SVGs, ten on `/inventions`), `mask-image` on the scans, `isolation` on the leaves and the two canvases on `/his-words` cannot hide the system pointer: Windows draws it above the page, and none of them change which pointer is asked for.
+
+**Probable cause: the text cursor, not the page.** With `cursor: auto` the pointer over any text is the I-beam. Windows draws its default I-beam by inverting the pixels beneath it. Over light paper the inverse is dark and it shows. Over a mid-tone paper the inverse is nearly the same tone and the I-beam vanishes, which is worse on a grainy tile, where the pixels under it keep changing. Measured as the gap in luminance between each paper and its inverse (0 to 255):
+
+| Paper | Tone | Gap | Where text sits on it |
+| --- | --- | --- | --- |
+| Sforza horse | `#7392a3` | 26 | The fifth question on the opening; the horse in chapter III |
+| Aortic valve | `#aab5ad` | 101 | The whole of the old "advanced" chapter |
+| Aerial screw | `#d3af6c` | 101 | The aerial screw in chapter I |
+| Most papers | about `#ddd0b8` | 150 or more | Everywhere else |
+
+The pointer is the arrow over images and the I-beam over the column, so a reader moving down a page sees it come and go: "disappears often in the pages".
+
+**Fix:** `body { cursor: default }` with the hand kept on links, buttons, `summary` and `label` (`src/styles/site.css`). The arrow is white with a black edge and shows on every paper. Text can still be selected.
+
+**Not confirmed on Tiago's machine.** It could not be watched here: the build tools have no real Windows pointer, and screenshots do not include it. Question for Tiago: on which page, in which browser, and is it gone now? If it is not, the next suspects are a pointer scheme set in Windows (Settings, Accessibility, Mouse pointer) and "Hide pointer while typing" in the Windows mouse settings, which hides the pointer when keys are used to scroll.
+
+**For the rebuild:** the stage, the rail and the self-drawing canvases must keep the arrow or the hand. Never leave `cursor: auto` over a paper whose gap is under about 120, and never set the cursor from a drawing's colours.
