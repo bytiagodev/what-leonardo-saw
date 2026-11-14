@@ -53,6 +53,19 @@ em, cite, i { font-style: italic; }
 .chalk-choice[aria-pressed='true']::after { opacity: 0.82; }
 .chalk-choice:focus-visible { outline: none; }
 
+/* Held hidden for the moment it takes to open the book at a chapter (Base.astro). */
+html.opening-at body { visibility: hidden; }
+
+/* The book: each chapter opens on its mark, and hands over to the next on a bare leaf with one sentence. */
+.part { display: block; }
+.leaf-mark { padding-block: clamp(4.5em, 14vh, 8em) clamp(1.4em, 4vh, 2.4em); }
+.leaf-mark .numeral { font-style: italic; font-size: 2.6em; line-height: 1; margin-bottom: 0.25em; }
+.leaf-mark .question { margin-bottom: 0.3em; }
+.leaf-mark .where { font-style: italic; opacity: 0.75; margin-bottom: 1.4em; }
+.leaf-mark .answer-more { margin-top: 0.8em; }
+.leaf-hinge { padding-block: clamp(5em, 22vh, 12em); }
+.hinge-line { font-style: italic; font-size: 1.5em; line-height: 1.3; text-wrap: balance; max-width: 26em; }
+
 /* The top line sits over the first leaf. */
 .top { position: absolute; z-index: 5; inset: 0 0 auto 0; display: flex; justify-content: space-between; gap: 1em; padding: 1.1em var(--gutter) 0; font-style: italic; font-size: 0.8em; color: var(--ink); }
 .top a { text-decoration: none; }
@@ -131,12 +144,9 @@ em, cite, i { font-style: italic; }
 .band-link > .col > span { display: block; }
 .band-link .question { font-size: 2.2em; margin: 0.15em 0 0.4em; }
 .band-link .find { font-size: 1.08em; max-width: 30em; }
-.band-link .go { display: inline-block; margin-top: 0.8em; }
 .band-link .drawing { margin-top: 1.2em; }
 .band-link .drawing img { height: clamp(260px, 34vw, 60vh); object-fit: cover; }
 .band-link:hover .question, .band-link:focus-visible .question { text-decoration: underline; text-decoration-color: var(--chalk); text-decoration-thickness: 1.5px; text-underline-offset: 0.14em; }
-.band-link .asked { display: none; color: var(--chalk); }
-.was-read .band-link .asked { display: inline; }
 .colophon { padding-block: 3em; }
 .links { display: flex; gap: 2em; margin-top: 1.6em; font-style: italic; font-size: 0.8em; opacity: 0.8; }
 

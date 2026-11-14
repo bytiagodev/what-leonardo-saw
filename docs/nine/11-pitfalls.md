@@ -102,6 +102,6 @@ The pointer is the arrow over images and the I-beam over the column, so a reader
 
 **Fix:** `body { cursor: default }` with the hand kept on links, buttons, `summary` and `label` (`src/styles/site.css`). The arrow is white with a black edge and shows on every paper. Text can still be selected.
 
-**Not confirmed on Tiago's machine.** It could not be watched here: the build tools have no real Windows pointer, and screenshots do not include it. Question for Tiago: on which page, in which browser, and is it gone now? If it is not, the next suspects are a pointer scheme set in Windows (Settings, Accessibility, Mouse pointer) and "Hide pointer while typing" in the Windows mouse settings, which hides the pointer when keys are used to scroll.
+**Confirmed by Tiago on 14 November 2026:** with the arrow everywhere the pointer no longer disappears.
 
 **For the rebuild:** the stage, the rail and the self-drawing canvases must keep the arrow or the hand. Never leave `cursor: auto` over a paper whose gap is under about 120, and never set the cursor from a drawing's colours.

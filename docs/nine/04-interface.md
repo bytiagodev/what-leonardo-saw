@@ -95,7 +95,7 @@ Three things the reader can do to a sheet. None is needed to follow the story.
 
 ## Pointer and focus
 
-- **The pointer must never disappear.** Tiago reported that "the mouse disappears often in the pages". No `cursor: none` exists in the current CSS, so the cause is unknown. Suspects, in order: large layers with `mix-blend-mode` under the pointer on Windows, the full-width canvas in `Writing.astro`, and fonts or images repainting under a composited layer. Reproduce it with a real mouse on Windows in Chrome and Edge before building anything else, find the cause, and write it into `11-pitfalls.md`.
+- **The pointer must never disappear.** Found in task 1 (`11-pitfalls.md`, "The pointer bug"): the Windows text cursor inverts the pixels under it and vanishes on mid-tone papers. The site uses the arrow everywhere and the hand on anything clickable. Never leave `cursor: auto` over text.
 - Pointer shapes: default over text, pointer over anything clickable, grab and grabbing in the whole-sheet view. Nothing else.
 - Everything clickable has a hit area of at least 44 by 44 pixels on touch screens.
 - Focus order follows reading order. The rail comes after the content in the tab order and has a "skip to rail" link at the top.

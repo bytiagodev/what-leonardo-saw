@@ -9,6 +9,7 @@ const SOURCES = {
   wikiArundel: ['Codex Arundel, Wikipedia', 'https://en.wikipedia.org/wiki/Codex_Arundel'],
   natgeo: ['Leonardo da Vinci transformed mapping from art to science, National Geographic', 'https://www.nationalgeographic.com/history/history-magazine/article/leonardo-da-vinci-transformed-mapping-art-science'],
   discovering: ['Tales, Jests and Fables, Discovering da Vinci', 'https://discoveringdavinci.com/notebooks/subjects/tales-fables.html'],
+  wikiLeonardo: ['Leonardo da Vinci, Wikipedia', 'https://en.wikipedia.org/wiki/Leonardo_da_Vinci'],
   wikiSci: ['Science and inventions of Leonardo da Vinci, Wikipedia', 'https://en.wikipedia.org/wiki/Science_and_inventions_of_Leonardo_da_Vinci'],
   wikiTreatise: ['A Treatise on Painting, Wikipedia', 'https://en.wikipedia.org/wiki/A_Treatise_on_Painting'],
   wikiDivina: ['Divina proportione, Wikipedia', 'https://en.wikipedia.org/wiki/Divina_proportione'],

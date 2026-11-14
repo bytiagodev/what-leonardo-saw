@@ -1,0 +1,165 @@
+---
+// The book: the whole site in one document. The opening, six chapters in the order of his life, each handing
+// over to the next on a bare leaf, then the epilogue. Every address (/, /inventions, ... /after) serves this same
+// document; Base.astro opens it at the right part before the first paint. docs/nine/04-interface.md, "One document".
+import Leaf from './Leaf.astro';
+import SheetLeaf from './SheetLeaf.astro';
+import Note from './Note.astro';
+import Figure from './Figure.astro';
+import Prose from './Prose.astro';
+import Writing from './Writing.astro';
+import { chapters, epilogue, hinges, segments, titles } from '../content/index.js';
+import { opening } from '../content/opening.js';
+import { sheetById, viewOf } from '../data/sheets.js';
+
+// The six questions on the opening, each above its own drawing. Kept until the opening is rebuilt (task 11).
+const bands = chapters.map((c) => ({ ...c, ...opening.bands[c.slug] }));
+
+// Every leaf after the opening, in order, each knowing the paper of the leaf above it so the two can meet.
+let paper = opening.sheet;
+const sections = [...chapters, epilogue].map((part, i, all) => {
+  const leaves = [];
+  leaves.push({ kind: 'mark', paper: part.paper, before: paper });
+  paper = part.paper;
+  for (const seg of segments(part)) { leaves.push(seg); paper = seg.paper; }
+  const next = all[i + 1];
+  if (next && hinges[part.slug]) { leaves.push({ kind: 'hinge', text: hinges[part.slug], paper: next.paper, before: paper }); paper = next.paper; }
+  return { part, leaves };
+});
+const last = paper;
+---
+<section id="opening" class="part" data-part="opening" aria-label="Dimmi">
+  <SheetLeaf sheet={opening.sheet} passage="man" class="hero" credit={false}>
+    <Note sheet={opening.sheet} x={566} y={42} w={410} class="title">
+      <h1 class="wordmark chalk" lang="it">Dimmi</h1>
+    </Note>
+    <Note sheet={opening.sheet} x={736} y={292} w={236} class="phrase">
+      <blockquote>
+        <p class="said">{opening.phrase}</p>
+        <footer class="ref">{opening.phraseRef}</footer>
+      </blockquote>
+    </Note>
+  </SheetLeaf>
+
+  <Leaf sheet={opening.sheet} kind="text" class="intro">
+    <div class="col prose">
+      {opening.looking.map((p) => <p class="answer">{p}</p>)}
+      <blockquote class="his">
+        <p class="words">{opening.wrote}</p>
+        <footer class="ref">{opening.wroteRef}</footer>
+      </blockquote>
+      <p>{opening.after}</p>
+      {opening.sections.map((s) => (
+        <Fragment>
+          <h2 class="heading">{s.h}</h2>
+          {s.p.map((p) => <p set:html={p} />)}
+        </Fragment>
+      ))}
+    </div>
+  </Leaf>
+
+  <div id="questions">
+    {bands.map((b, i) => {
+      const view = viewOf(sheetById(b.sheet), b.view);
+      return (
+        <Leaf sheet={b.sheet} after={i === 0 ? opening.sheet : bands[i - 1].sheet} kind="band">
+          <a class="band-link" href={`/${b.slug}`}>
+            <span class="col">
+              <span class="kicker">{b.numeral}</span>
+              <span class="question">{b.question}</span>
+              <span class="find">{b.find}</span>
+            </span>
+            <span class="drawing sheet">
+              <span class="frame">
+                <img src={view.src} srcset={view.srcset} sizes="100vw" width={view.width} height={view.height} alt={view.alt} loading="lazy" style={`object-position:${view.focus}`} />
+              </span>
+            </span>
+          </a>
+        </Leaf>
+      );
+    })}
+  </div>
+
+  <Leaf sheet={chapters[0].paper} after={bands[bands.length - 1].sheet} kind="hinge">
+    <div class="col"><p class="hinge-line">{hinges.opening}</p></div>
+  </Leaf>
+</section>
+
+{sections.map(({ part, leaves }) => (
+  <section id={part.slug} class="part" data-part={part.slug} aria-labelledby={`q-${part.slug}`}>
+    {leaves.map((leaf) => (
+      <Fragment>
+        {leaf.kind === 'mark' && (
+          <Leaf sheet={leaf.paper} after={leaf.before} kind="mark">
+            <div class="col">
+              {part.numeral && <p class="numeral chalk">{part.numeral}</p>}
+              <h2 class="question" id={`q-${part.slug}`}>{part.question ?? part.title}</h2>
+              {part.where && <p class="where">{part.where}</p>}
+              {part.lede.map((p, i) => <p class={i === 0 ? 'answer' : 'answer-more'}>{p}</p>)}
+            </div>
+          </Leaf>
+        )}
+        {leaf.kind === 'text' && <Leaf sheet={leaf.paper} after={leaf.before} kind="text"><Prose blocks={leaf.blocks} /></Leaf>}
+        {leaf.kind === 'writing' && <Leaf sheet={leaf.paper} after={leaf.before} kind="writing"><Writing /></Leaf>}
+        {(leaf.kind === 'sheet' || leaf.kind === 'plate') && <Figure segment={leaf} />}
+        {leaf.kind === 'hinge' && (
+          <Leaf sheet={leaf.paper} after={leaf.before} kind="hinge">
+            <div class="col"><p class="hinge-line">{leaf.text}</p></div>
+          </Leaf>
+        )}
+      </Fragment>
+    ))}
+  </section>
+))}
+
+<Leaf sheet={last} kind="foot">
+  <div class="col">
+    <nav class="links" aria-label="Site">
+      <a href="/">Begin again</a>
+      <a href="/sources">Sources</a>
+    </nav>
+  </div>
+</Leaf>
+
+<script type="application/json" id="book-titles" set:html={JSON.stringify(titles)} />
+
+<script>
+  // The address follows the reader: /inventions while chapter I is in view, and so on. replaceState, so the back
+  // button does not walk through every chapter scrolled past. Links to a part of the book move within the document
+  // (pushState) instead of loading it again. Reload and back are left to the browser, which restores the place.
+  const parts = [...document.querySelectorAll('.part[data-part]')];
+  const titles = JSON.parse(document.querySelector('#book-titles')?.textContent ?? '{}');
+  const pathOf = (slug) => (slug === 'opening' ? '/' : `/${slug}`);
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  let current = null;
+  const follow = () => {
+    const line = innerHeight * 0.4;
+    let at = parts[0];
+    for (const p of parts) if (p.getBoundingClientRect().top <= line) at = p;
+    // At the very end of the book the last part may never reach the line: it is the part being read.
+    if (innerHeight + scrollY >= document.documentElement.scrollHeight - 8) at = parts[parts.length - 1];
+    const slug = at.dataset.part;
+    if (slug === current) return;
+    current = slug;
+    if (location.pathname.replace(/\/$/, '') !== pathOf(slug).replace(/\/$/, '')) history.replaceState(history.state, '', pathOf(slug));
+    if (titles[slug]) document.title = titles[slug];
+  };
+  let queued = false;
+  addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; follow(); }); } }, { passive: true });
+  addEventListener('load', follow);
+
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[href]');
+    if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const url = new URL(a.href, location.href);
+    if (url.origin !== location.origin || url.hash) return;
+    const slug = url.pathname === '/' ? 'opening' : url.pathname.replace(/^\/|\/$/g, '');
+    const target = document.getElementById(slug);
+    if (!target || !target.classList.contains('part')) return;
+    e.preventDefault();
+    history.pushState(null, '', pathOf(slug));
+    current = null;
+    target.scrollIntoView({ behavior: still ? 'auto' : 'smooth' });
+  });
+</script>

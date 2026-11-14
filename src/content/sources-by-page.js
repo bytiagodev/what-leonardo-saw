@@ -1,4 +1,5 @@
-// Which sources each page rests on. Keys are from src/data/sources.js.
+// Which sources each part of the book rests on, in reading order. Keys are from src/data/sources.js.
+// A chapter's list includes the sources for its mark (place and years) and for the hinge that follows it.
 export const pageSources = {
   "opening": [
     "R1365",
@@ -7,19 +8,8 @@ export const pageSources = {
     "britannica",
     "museoGalileo",
     "wikiTreatise",
-    "RichterPreface"
-  ],
-  "advanced": [
-    "R11",
-    "R12",
-    "R987",
-    "R988",
-    "R990",
-    "smithsonian",
-    "rct919082",
-    "bissell",
-    "rctAnatomy",
-    "wikiSci"
+    "RichterPreface",
+    "wikiLeonardo"
   ],
   "inventions": [
     "R1340",
@@ -32,18 +22,8 @@ export const pageSources = {
     "wikiScrew",
     "wikiSci",
     "henryFord",
-    "wikiTreatise"
-  ],
-  "best-and-worst": [
-    "rctAnatomy",
-    "R796",
-    "britannica",
-    "wikiSci",
-    "R3",
-    "wikiDivina",
     "wikiTreatise",
-    "R1340",
-    "googleLetter"
+    "wikiLeonardo"
   ],
   "unnoticed": [
     "rct912284",
@@ -56,7 +36,8 @@ export const pageSources = {
     "R1332",
     "discovering",
     "R1295",
-    "R1296"
+    "R1296",
+    "wikiLeonardo"
   ],
   "unfinished": [
     "wikiJerome",
@@ -71,7 +52,32 @@ export const pageSources = {
     "R1344",
     "R1347",
     "snopes",
-    "R1365"
+    "R1365",
+    "wikiLeonardo"
+  ],
+  "advanced": [
+    "R11",
+    "R12",
+    "R987",
+    "R988",
+    "R990",
+    "smithsonian",
+    "rct919082",
+    "bissell",
+    "rctAnatomy",
+    "wikiSci",
+    "wikiLeonardo"
+  ],
+  "best-and-worst": [
+    "rctAnatomy",
+    "R796",
+    "britannica",
+    "wikiSci",
+    "R3",
+    "wikiDivina",
+    "wikiTreatise",
+    "R1340",
+    "googleLetter"
   ],
   "his-words": [
     "RichterPreface",
@@ -84,6 +90,9 @@ export const pageSources = {
     "R886",
     "R1173",
     "R1177",
-    "R1365"
-  ]
+    "R1365",
+    "wikiLeonardo",
+    "R1566"
+  ],
+  "after": []
 };

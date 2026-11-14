@@ -3,7 +3,10 @@ import '../styles/site.css';
 import { paperVars } from '../data/sheets.js';
 
 // `paper` names the sheet whose paper the page starts on. `where` is the small line at the top right.
-const { title, description, paper = 'armoured-vehicle', where = '', dark = false } = Astro.props;
+// `at` names the part of the book this address opens at (see Book.astro): the page is held hidden until the
+// document is parsed, moved to that part, then shown, so the reader never sees it scroll from the top.
+// On reload and on back or forward the browser restores the reader's own place instead.
+const { title, description, paper = 'armoured-vehicle', where = '', dark = false, at = '' } = Astro.props;
 ---
 <!doctype html>
 <html lang="en">
@@ -12,7 +15,36 @@ const { title, description, paper = 'armoured-vehicle', where = '', dark = false
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <script is:inline>document.documentElement.classList.add('js'); try { localStorage.setItem('dimmi:' + location.pathname.split('/').join(''), '1'); } catch (e) {}</script>
+    <script is:inline define:vars={{ at }}>
+      var root = document.documentElement;
+      root.classList.add('js');
+      (function () {
+        var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+        var fresh = !nav || nav.type === 'navigate' || nav.type === 'prerender';
+        var hash = decodeURIComponent(location.hash.slice(1));
+        if (!fresh || (!hash && (!at || at === 'opening'))) return;
+        root.classList.add('opening-at');
+        var place = function () {
+          var el = (hash && document.getElementById(hash)) || document.getElementById(at);
+          if (el) window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY);
+          return el;
+        };
+        var moved = false;
+        var show = function () {
+          var el = place();
+          root.classList.remove('opening-at');
+          // The type arrives a moment later and can shift the page: hold the place until the reader moves.
+          var held = function () { if (!moved && el) place(); };
+          addEventListener('wheel', function () { moved = true; }, { once: true, passive: true });
+          addEventListener('touchstart', function () { moved = true; }, { once: true, passive: true });
+          addEventListener('keydown', function () { moved = true; }, { once: true });
+          if (document.fonts) document.fonts.ready.then(held);
+          addEventListener('load', held, { once: true });
+        };
+        document.addEventListener('DOMContentLoaded', show, { once: true });
+        setTimeout(function () { root.classList.remove('opening-at'); }, 3000);
+      })();
+    </script>
     <link rel="preload" href="/fonts/im-fell-double-pica-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/im-fell-double-pica-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin />
   </head>

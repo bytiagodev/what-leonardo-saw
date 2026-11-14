@@ -21,7 +21,7 @@ export const opening = {
       h: 'Dimmi',
       p: [
         '<i>Dimmi</i> is Italian for "tell me". He wrote "Tell me if anything was ever done" again and again in his notebooks, often just to try out a new pen. It is the nearest thing he left to a motto, and it is a question.',
-        'So this site puts six questions to him. Each has its own page, and each page answers from what he drew and what he wrote, with the unflattering parts left in.',
+        'So this is a book of six questions put to him, in the order of his life. Each is answered from what he drew and what he wrote, with the unflattering parts left in.',
       ],
     },
     {

@@ -1,16 +1,17 @@
-# Dimmi: the script, third version
+# Dimmi: the script
 
-Written on 11 November 2026 from his own sheets and his own words, after Tiago rejected the second version as a rearrangement of the first. This file is generated from `src/content/` by `npm run script`: the text below is exactly the text on the site. Edit the content files, not this file.
+The third script (11 November 2026), set in the order of the rebuild brief of 13 November 2026 (`docs/nine/`): one book, the six questions in the order of his life, a sentence handing each chapter to the next, and an epilogue. This file is generated from `src/content/` by `npm run script`: the text below is exactly the text on the site. Edit the content files, not this file.
 
 ## What changed from the earlier scripts
 
-- **Every chapter is an essay with an argument,** read in one column from top to bottom. The earlier versions were a few lines of evidence and a game.
+- **One book, not six pages.** Every address opens the same document at its own chapter, and each chapter ends on a hinge: one sentence that makes the next question necessary.
+- **The order of his life:** inventions (Milan, from 1482), what goes unnoticed, what he left unfinished, how he was so advanced, best and worst, his words, then what happened to the pages.
+- **Every chapter is an essay with an argument,** read in one column from top to bottom.
 - **Every drawing is explained:** what it shows, what he wrote on or about it, what he was trying to do, and whether it works.
-- **No games.** No bets, no ranking, no reveal-the-answer. The only things a visitor operates are the mirror, the whole-sheet view, and the page that is written out in chapter 6.
+- **No games.** No bets, no ranking, no reveal-the-answer.
 - **The opening introduces him** and does not give the answers away.
-- **The hero is a sheet where his drawing and his writing are both in view,** not the pen trial, whose only scan is too small to read.
 - **Paintings are pictures on the page.** A painting never sets the colour of the page.
-- **Sources are on their own page,** linked from the foot of every page.
+- **Sources are on their own page,** linked from the foot.
 
 ## The opening
 
@@ -34,7 +35,7 @@ His pages are like this: a drawing, and beside it, in handwriting that runs back
 
 *Dimmi* is Italian for "tell me". He wrote "Tell me if anything was ever done" again and again in his notebooks, often just to try out a new pen. It is the nearest thing he left to a motto, and it is a question.
 
-So this site puts six questions to him. Each has its own page, and each page answers from what he drew and what he wrote, with the unflattering parts left in.
+So this is a book of six questions put to him, in the order of his life. Each is answered from what he drew and what he wrote, with the unflattering parts left in.
 
 ### Who he was
 
@@ -44,98 +45,25 @@ He planned books and finished none. After he died the notebooks were scattered, 
 
 ### The six questions
 
-Each is shown above its own drawing, with one line on what the page contains. No answers are given here.
+Each is shown above its own drawing, with one line on what the chapter contains. No answers are given here. To be replaced by one paragraph of prose (task 11).
 
-- **How was he so advanced for his time?** An experiment on the heart, an argument about sea shells in the mountains, and the mistakes he could not see past. *(drawing: `aortic-valve`)*
+- **I. Did his inventions help build the things we use today?** Six of his machines, read from the sheets he drew them on: what he wanted each to do, and what happened when someone built it. *(drawing: `armoured-vehicle`)*
 
-- **Did his inventions help build the things we use today?** Six of his machines, read from the sheets he drew them on: what he wanted each to do, and what happened when someone built it. *(drawing: `armoured-vehicle`)*
+- **II. What goes unnoticed about him?** A map, a wax cast, his lists, his temper, his jokes, and five riddles written as prophecies. *(drawing: `imola`)*
 
-- **What was he best at, and least good at?** The case for what he did better than anyone, the case for what he did badly, and how he ranked himself. *(drawing: `shoulder-neck`)*
+- **III. Why did he leave so much unfinished?** Seven works, in the order he began them, and where each one stopped. *(drawing: `sforza-horse`)*
 
-- **What goes unnoticed about him?** A map, a wax cast, his lists, his temper, his jokes, and five riddles written as prophecies. *(drawing: `imola`)*
+- **IV. How was he so advanced for his time?** An experiment on the heart, an argument about sea shells in the mountains, and the mistakes he could not see past. *(drawing: `aortic-valve`)*
 
-- **Why did he leave so much unfinished?** Seven works, in the order he began them, and where each one stopped. *(drawing: `sforza-horse`)*
+- **V. What was he best at, and least good at?** The case for what he did better than anyone, the case for what he did badly, and how he ranked himself. *(drawing: `shoulder-neck`)*
 
-- **What did he actually write?** How he wrote, what survives, and one famous page written out in front of you and read in full. *(drawing: `vitruvian-man`)*
+- **VI. What did he actually write?** How he wrote, what survives, and one famous page written out in front of you and read in full. *(drawing: `vitruvian-man`)*
 
-## Chapter 1: How was he so advanced for his time?
+*Hinge:* At thirty he left Florence for Milan, and wrote the Duke a letter to say what he could do. Almost none of it was painting.
 
-*Address: `/advanced`. Paper: `aortic-valve`.*
+## I. Did his inventions help build the things we use today?
 
-He had no secret knowledge, and he was not ahead in everything. What he had was a habit. He trusted what he could see and test over what the books said, and he drew what he saw more exactly than anyone alive.
-
-Where he could look closely for a long time, he sometimes reached conclusions that took others centuries. Where he could not look, he repeated the mistakes of his age. Two examples show the habit working, on subjects that have nothing else in common: sea shells and the human heart.
-
-### The habit, in his own words
-
-He was not a scholar, and the scholars of his day let him know it. He could not quote the ancient authors the way they did. This is his answer to them.
-
-> Though I may not, like them, be able to quote other authors, I shall rely on that which is much greater and more worthy: on experience, the mistress of their Masters. They go about puffed up and pompous, dressed and decorated with the fruits, not of their own labours, but of those of others.
->
-> Richter 11
-
-And to those who would say he contradicted the authorities:
-
-> my works are the issue of pure and simple experience, who is the one true mistress.
->
-> Richter 12
-
-### Looking: the shells in the mountains
-
-High in the hills of northern Italy, far from any sea, the rock is full of sea shells. Everyone knew this. There were two explanations. One was that Noah's Flood had carried them up there. The other was that they had simply grown in the rock, under the influence of the stars.
-
-He went and looked at them, and then took both explanations apart. He did it the way a detective would, by asking what each story would leave behind if it were true.
-
-If a flood covering the mountains had dropped them, they would lie on the tops. They do not.
-
-> these shells, which always live near the sea-shore, should have been left on the mountains; and not such a little way from the foot of the mountains; nor all at one level, nor in layers upon layers.
->
-> Richter 987
-
-Could the shellfish have climbed, following the water as it rose? He knew how a cockle moves. It ploughs a furrow in the sand and covers, he says, three to four arm's lengths a day. The Flood is said to have lasted forty days.
-
-> this creature, with so slow a motion, could not have travelled from the Adriatic sea as far as Monferrato in Lombardy, which is 250 miles distance, in 40 days.
->
-> Richter 987
-
-And if they had grown in the rock, they would all be alike. Instead he found the old beside the young, the broken beside the whole, crab claws without their bodies, shells with other shells stuck to them, and something almost nobody else would have noticed:
-
-> there are still to be found the traces of the worms which crawled upon them when they were not yet dry.
->
-> Richter 990
-
-He even points out that you can count a shell's age in its rings, as you can in the horns of a bull, so these animals lived for years where they lie. His conclusion is the one a geologist would give now: the hills were once a sea shore, and these are its dead, buried in mud that turned to stone.
-
-Nicolas Steno reached the same conclusion in the mid-1600s and is remembered for it. Leonardo's argument sat unread in a notebook.
-
-### Testing: the valve of the heart
-
-*Drawing: `aortic-valve`, view `top`, with chalk marks.* The top of a sheet on blue paper, about 1512. Down the left, the valve at the root of the aorta, drawn open and closed. In the middle, his notes. The two chalk rings mark steps 2 and 4 of the experiment described below.
-
-About 1512, when he was sixty, he wanted to know how the valve at the root of the aorta closes. Looking at a dead heart could not tell him, because the valve only works when blood is moving through it. So he built an experiment. The Royal Collection, which holds the sheet, sets out what he did.
-
-1. He poured wax into the heart of an ox to get the true shape of the valve and the vessel above it.
-2. From the wax he made a mould, and had a glass model blown from it. The outline of the vessel is at the top right of the sheet, ringed and numbered 2.
-3. He pumped water through the glass with grass seeds in it, so that he could watch how the water moved. Above the valve it curled back on itself in eddies.
-4. He concluded that those eddies press the flaps open and then swing them shut. At the top of the sheet, ringed and numbered 4, he sketched how the flaps would crumple if the eddies were not there.
-
-*Drawing: `aortic-valve`, view `strip`.* Lower on the same sheet: the valve seen from above with its three flaps closed, and a heart.
-
-He was right. In 2014 a study in the *European Heart Journal*, which filmed blood moving in a living heart, was titled: "in vivo 4D-MRI confirms predictions of Leonardo da Vinci".
-
-### Where the habit ran out
-
-The same sheet has a mistake on it. Just below the valve he draws the wall of the heart growing thicker, and the Royal Collection's note marks it as wrong.
-
-More telling is what he never questioned. He worked out how a valve steers blood, but he still believed, as the books taught, that blood was used up by the muscles and that the lungs were there to cool the heart. Those were things he could not watch happening, so he had nothing to set against the books.
-
-That is the honest size of his advantage. He was not a prophet. He was the best observer of his time, and exactly as good as what he could get in front of his eyes.
-
-*Sources for this page: R11, R12, R987, R988, R990, smithsonian, rct919082, bissell, rctAnatomy, wikiSci.*
-
-## Chapter 2: Did his inventions help build the things we use today?
-
-*Address: `/inventions`. Paper: `armoured-vehicle`.*
+*Address: `/inventions`. Paper: `armoured-vehicle`. Milan, at the court of its ruler. 1482 to 1499.*
 
 Mostly no. Some of his machines were sound and some could never have worked, but that is not the reason. The reason is that almost nobody saw them. He finished none of the books he planned, his notebooks were scattered after 1570, and helicopters, parachutes and diving gear were invented again, centuries later, by people who had never seen his pages.
 
@@ -242,73 +170,13 @@ By the time anyone could read the machines, the world had built its own. The Hen
 
 What did last was painting. The way he modelled light changed what other painters did within his lifetime, and the book on painting was read for centuries.
 
-*Sources for this page: R1340, R1126, R1, wikiVehicle, wikiCrossbow, wikiBridge, wikiNicholas, wikiScrew, wikiSci, henryFord, wikiTreatise.*
+*Hinge:* The machines were what he offered the Duke. They are not what fills the notebooks. Turn the same pages and you find a household, and in it a boy.
 
-## Chapter 3: What was he best at, and least good at?
+*Sources for this part: R1340, R1126, R1, wikiVehicle, wikiCrossbow, wikiBridge, wikiNicholas, wikiScrew, wikiSci, henryFord, wikiTreatise, wikiLeonardo.*
 
-*Address: `/best-and-worst`. Paper: `shoulder-neck`.*
+## II. What goes unnoticed about him?
 
-He was best at seeing, and at drawing what he saw. That one gift carried his anatomy and his painting further than anyone had gone. He was weakest at mathematics, at finishing, and at getting his work into anyone else's hands.
-
-This is a judgement, not a settled fact, so what follows is the case for it.
-
-### Best: seeing, and drawing what he saw
-
-*Drawing: `shoulder-neck`, view `strip`.* An old man's head, neck and shoulder with the skin left off, so that every muscle shows. His notes fill the margins. The same body is drawn from other angles further down the sheet.
-
-This is what he could do that nobody else could. The drawing is a portrait and, at the same time, a diagram exact enough to teach from. The Royal Collection, which holds most of his anatomy, says some of these sheets are "remarkably similar in approach to modern medical imagery".
-
-He knew what the drawings cost, and he knew why they were worth more than watching a dissection yourself. In one body you can only follow a few veins before it spoils.
-
-> to obtain a true and perfect knowledge of which I have dissected more than ten human bodies, destroying all the other members, and removing the very minutest particles of the flesh by which these veins are surrounded, without causing them to bleed.
->
-> Richter 796
-
-By the end of his life the Royal Collection counts perhaps thirty bodies. From them he described the chambers and valves of the heart correctly. A finished book, it says, "would have been the single most important work on anatomy ever written".
-
-He never finished it. The drawings were not published until 1680, when they could no longer change anything. That is the pattern of the whole case: the gift was real, and most of it was wasted.
-
-### Painting: a revolution in very few pictures
-
-The same eye made him the painter other painters copied. But he painted very little. Fewer than twenty surviving paintings can be firmly called his, and some of those he ruined himself by trying new techniques that did not hold. The page on what he left unfinished has the details.
-
-### Worst: mathematics
-
-He revered mathematics and was not good at it. He only began to study it seriously in 1496, in his mid-forties, under Luca Pacioli. His attempts to reduce the human body to fixed proportions failed, because the measurements he took did not fit the theory. He still wrote this at the head of his work:
-
-> Let no man who is not a Mathematician read the elements of my work.
->
-> Richter 3
-
-### Worst: getting his work to other people
-
-He planned books on anatomy, on painting and on water. None appeared while he lived. The nearest he came to print was some sixty woodcuts made after his drawings, for Pacioli's book of 1509. His book on painting was put together from his notes by others and printed in 1651. The anatomy waited until 1680.
-
-An idea nobody can read does not exist for anyone else. Most of what he worked out had to be worked out again.
-
-### His mistakes, kept visible
-
-*Drawing: `foetus`, view `strip`.* A child in the womb, in ink and red chalk. One of his best-known drawings, and partly wrong.
-
-The womb around the child is not a human one. The Royal Collection notes that it has features of a cow's placenta, which he knew from dissecting animals. He filled in what he had not seen with what he had.
-
-It is the best example of how he worked. Where he had looked, he is hard to fault. Where he had to guess, he guessed from the nearest thing he had actually opened.
-
-### How he ranked himself
-
-When he wrote to the Duke of Milan about 1482 to ask for work, he listed what he could do in ten points. The first nine are bridges, siege engines, mines, guns and armoured wagons. Then, in peacetime, architecture and moving water. Painting comes last of all:
-
-> I can carry out sculpture in marble, bronze or clay, and also in painting whatever may be done, and as well as any other, be he whom he may.
->
-> Richter 1340
-
-He sold himself as a military engineer. The thing he is remembered for, he mentioned at the end, as an extra.
-
-*Sources for this page: rctAnatomy, R796, britannica, wikiSci, R3, wikiDivina, wikiTreatise, R1340, googleLetter.*
-
-## Chapter 4: What goes unnoticed about him?
-
-*Address: `/unnoticed`. Paper: `imola`.*
+*Address: `/unnoticed`. Paper: `imola`. His own household in Milan, then on the road with Cesare Borgia. 1490 to 1502.*
 
 The parts that do not fit the poster of the genius inventor: a town map, a wax cast, his lists of things to find out, his temper, and his jokes.
 
@@ -372,11 +240,13 @@ He also wrote "prophecies": solemn predictions of terrible things, each with an 
 
 Most people today read the first one and think of the telephone. He meant letters. People have been reading their own century into Leonardo ever since, which is how a painter who published nothing came to be called the inventor of the modern world.
 
-*Sources for this page: rct912284, natgeo, R1050, rctAnatomy, R819, R1448, R1458, R1332, discovering, R1295, R1296.*
+*Hinge:* A man who wanted to know how people skate in Flanders was being paid to finish paintings. His patrons noticed.
 
-## Chapter 5: Why did he leave so much unfinished?
+*Sources for this part: rct912284, natgeo, R1050, rctAnatomy, R819, R1448, R1458, R1332, discovering, R1295, R1296, wikiLeonardo.*
 
-*Address: `/unfinished`. Paper: `anatomy-treatise`.*
+## III. Why did he leave so much unfinished?
+
+*Address: `/unfinished`. Paper: `anatomy-treatise`. Florence and Milan, with paintings owed to both. About 1480 to 1506.*
 
 There is no single reason. He moved when his patrons and cities changed. He tried new techniques that failed. He kept finished-looking works for years to improve them. And his curiosity kept pulling him away from the brush.
 
@@ -460,11 +330,154 @@ What he did write, over and over, when he had a new pen to try, was a question.
 >
 > Richter 1365
 
-*Sources for this page: wikiJerome, wikiAdoration, wikiHorse, R723, rctAnatomy, cenacolo, records, wikiMona, wikiAnghiari, R1344, R1347, snopes, R1365.*
+*Hinge:* In 1501 a friar reported that mathematics had put him off the brush. So what was he doing instead?
 
-## Chapter 6: What did he actually write?
+*Sources for this part: wikiJerome, wikiAdoration, wikiHorse, R723, rctAnatomy, cenacolo, records, wikiMona, wikiAnghiari, R1344, R1347, snopes, R1365, wikiLeonardo.*
 
-*Address: `/his-words`. Paper: `vitruvian-man`.*
+## IV. How was he so advanced for his time?
+
+*Address: `/advanced`. Paper: `aortic-valve`. Florence, Milan and Rome: the years of the dissections. 1506 to 1513.*
+
+He had no secret knowledge, and he was not ahead in everything. What he had was a habit. He trusted what he could see and test over what the books said, and he drew what he saw more exactly than anyone alive.
+
+Where he could look closely for a long time, he sometimes reached conclusions that took others centuries. Where he could not look, he repeated the mistakes of his age. Two examples show the habit working, on subjects that have nothing else in common: sea shells and the human heart.
+
+### The habit, in his own words
+
+He was not a scholar, and the scholars of his day let him know it. He could not quote the ancient authors the way they did. This is his answer to them.
+
+> Though I may not, like them, be able to quote other authors, I shall rely on that which is much greater and more worthy: on experience, the mistress of their Masters. They go about puffed up and pompous, dressed and decorated with the fruits, not of their own labours, but of those of others.
+>
+> Richter 11
+
+And to those who would say he contradicted the authorities:
+
+> my works are the issue of pure and simple experience, who is the one true mistress.
+>
+> Richter 12
+
+### Looking: the shells in the mountains
+
+High in the hills of northern Italy, far from any sea, the rock is full of sea shells. Everyone knew this. There were two explanations. One was that Noah's Flood had carried them up there. The other was that they had simply grown in the rock, under the influence of the stars.
+
+He went and looked at them, and then took both explanations apart. He did it the way a detective would, by asking what each story would leave behind if it were true.
+
+If a flood covering the mountains had dropped them, they would lie on the tops. They do not.
+
+> these shells, which always live near the sea-shore, should have been left on the mountains; and not such a little way from the foot of the mountains; nor all at one level, nor in layers upon layers.
+>
+> Richter 987
+
+Could the shellfish have climbed, following the water as it rose? He knew how a cockle moves. It ploughs a furrow in the sand and covers, he says, three to four arm's lengths a day. The Flood is said to have lasted forty days.
+
+> this creature, with so slow a motion, could not have travelled from the Adriatic sea as far as Monferrato in Lombardy, which is 250 miles distance, in 40 days.
+>
+> Richter 987
+
+And if they had grown in the rock, they would all be alike. Instead he found the old beside the young, the broken beside the whole, crab claws without their bodies, shells with other shells stuck to them, and something almost nobody else would have noticed:
+
+> there are still to be found the traces of the worms which crawled upon them when they were not yet dry.
+>
+> Richter 990
+
+He even points out that you can count a shell's age in its rings, as you can in the horns of a bull, so these animals lived for years where they lie. His conclusion is the one a geologist would give now: the hills were once a sea shore, and these are its dead, buried in mud that turned to stone.
+
+Nicolas Steno reached the same conclusion in the mid-1600s and is remembered for it. Leonardo's argument sat unread in a notebook.
+
+### Testing: the valve of the heart
+
+*Drawing: `aortic-valve`, view `top`, with chalk marks.* The top of a sheet on blue paper, about 1512. Down the left, the valve at the root of the aorta, drawn open and closed. In the middle, his notes. The two chalk rings mark steps 2 and 4 of the experiment described below.
+
+About 1512, when he was sixty, he wanted to know how the valve at the root of the aorta closes. Looking at a dead heart could not tell him, because the valve only works when blood is moving through it. So he built an experiment. The Royal Collection, which holds the sheet, sets out what he did.
+
+1. He poured wax into the heart of an ox to get the true shape of the valve and the vessel above it.
+2. From the wax he made a mould, and had a glass model blown from it. The outline of the vessel is at the top right of the sheet, ringed and numbered 2.
+3. He pumped water through the glass with grass seeds in it, so that he could watch how the water moved. Above the valve it curled back on itself in eddies.
+4. He concluded that those eddies press the flaps open and then swing them shut. At the top of the sheet, ringed and numbered 4, he sketched how the flaps would crumple if the eddies were not there.
+
+*Drawing: `aortic-valve`, view `strip`.* Lower on the same sheet: the valve seen from above with its three flaps closed, and a heart.
+
+He was right. In 2014 a study in the *European Heart Journal*, which filmed blood moving in a living heart, was titled: "in vivo 4D-MRI confirms predictions of Leonardo da Vinci".
+
+### Where the habit ran out
+
+The same sheet has a mistake on it. Just below the valve he draws the wall of the heart growing thicker, and the Royal Collection's note marks it as wrong.
+
+More telling is what he never questioned. He worked out how a valve steers blood, but he still believed, as the books taught, that blood was used up by the muscles and that the lungs were there to cool the heart. Those were things he could not watch happening, so he had nothing to set against the books.
+
+That is the honest size of his advantage. He was not a prophet. He was the best observer of his time, and exactly as good as what he could get in front of his eyes.
+
+*Hinge:* The best observer of his time. That is a large claim, so it should be weighed against what he did badly.
+
+*Sources for this part: R11, R12, R987, R988, R990, smithsonian, rct919082, bissell, rctAnatomy, wikiSci, wikiLeonardo.*
+
+## V. What was he best at, and least good at?
+
+*Address: `/best-and-worst`. Paper: `shoulder-neck`. Looking back over all of it.*
+
+He was best at seeing, and at drawing what he saw. That one gift carried his anatomy and his painting further than anyone had gone. He was weakest at mathematics, at finishing, and at getting his work into anyone else's hands.
+
+This is a judgement, not a settled fact, so what follows is the case for it.
+
+### Best: seeing, and drawing what he saw
+
+*Drawing: `shoulder-neck`, view `strip`.* An old man's head, neck and shoulder with the skin left off, so that every muscle shows. His notes fill the margins. The same body is drawn from other angles further down the sheet.
+
+This is what he could do that nobody else could. The drawing is a portrait and, at the same time, a diagram exact enough to teach from. The Royal Collection, which holds most of his anatomy, says some of these sheets are "remarkably similar in approach to modern medical imagery".
+
+He knew what the drawings cost, and he knew why they were worth more than watching a dissection yourself. In one body you can only follow a few veins before it spoils.
+
+> to obtain a true and perfect knowledge of which I have dissected more than ten human bodies, destroying all the other members, and removing the very minutest particles of the flesh by which these veins are surrounded, without causing them to bleed.
+>
+> Richter 796
+
+By the end of his life the Royal Collection counts perhaps thirty bodies. From them he described the chambers and valves of the heart correctly. A finished book, it says, "would have been the single most important work on anatomy ever written".
+
+He never finished it. The drawings were not published until 1680, when they could no longer change anything. That is the pattern of the whole case: the gift was real, and most of it was wasted.
+
+### Painting: a revolution in very few pictures
+
+The same eye made him the painter other painters copied. But he painted very little. Fewer than twenty surviving paintings can be firmly called his, and some of those he ruined himself by trying new techniques that did not hold. The page on what he left unfinished has the details.
+
+### Worst: mathematics
+
+He revered mathematics and was not good at it. He only began to study it seriously in 1496, in his mid-forties, under Luca Pacioli. His attempts to reduce the human body to fixed proportions failed, because the measurements he took did not fit the theory. He still wrote this at the head of his work:
+
+> Let no man who is not a Mathematician read the elements of my work.
+>
+> Richter 3
+
+### Worst: getting his work to other people
+
+He planned books on anatomy, on painting and on water. None appeared while he lived. The nearest he came to print was some sixty woodcuts made after his drawings, for Pacioli's book of 1509. His book on painting was put together from his notes by others and printed in 1651. The anatomy waited until 1680.
+
+An idea nobody can read does not exist for anyone else. Most of what he worked out had to be worked out again.
+
+### His mistakes, kept visible
+
+*Drawing: `foetus`, view `strip`.* A child in the womb, in ink and red chalk. One of his best-known drawings, and partly wrong.
+
+The womb around the child is not a human one. The Royal Collection notes that it has features of a cow's placenta, which he knew from dissecting animals. He filled in what he had not seen with what he had.
+
+It is the best example of how he worked. Where he had looked, he is hard to fault. Where he had to guess, he guessed from the nearest thing he had actually opened.
+
+### How he ranked himself
+
+When he wrote to the Duke of Milan about 1482 to ask for work, he listed what he could do in ten points. The first nine are bridges, siege engines, mines, guns and armoured wagons. Then, in peacetime, architecture and moving water. Painting comes last of all:
+
+> I can carry out sculpture in marble, bronze or clay, and also in painting whatever may be done, and as well as any other, be he whom he may.
+>
+> Richter 1340
+
+He sold himself as a military engineer. The thing he is remembered for, he mentioned at the end, as an extra.
+
+*Hinge:* The best of him went onto paper that nobody read. It is time to read it.
+
+*Sources for this part: rctAnatomy, R796, britannica, wikiSci, R3, wikiDivina, wikiTreatise, R1340, googleLetter.*
+
+## VI. What did he actually write?
+
+*Address: `/his-words`. Paper: `vitruvian-man`. Rome, then France. 1508 to 1519.*
 
 A great deal, and it mattered to him as much as the drawings. On most of his pages the two work together: the drawing shows the thing, and the writing says what he made of it.
 
@@ -522,4 +535,12 @@ And the one this site is named for, which he wrote whenever he had a new pen to 
 >
 > Richter 1365
 
-*Sources for this page: RichterPreface, R1340, R4, museoGalileo, wikiArundel, wikiTreatise, R343, R886, R1173, R1177, R1365.*
+*Hinge:* He died in France in 1519. He left the pages to a pupil.
+
+*Sources for this part: RichterPreface, R1340, R4, museoGalileo, wikiArundel, wikiTreatise, R343, R886, R1173, R1177, R1365, wikiLeonardo, R1566.*
+
+## Epilogue: What happened to the pages
+
+*Address: `/after`. Paper: `water-sheet`. 1519 to today.*
+
+*Not written yet.*

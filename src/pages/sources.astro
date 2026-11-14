@@ -3,12 +3,12 @@
 // what is told only as a legend, and what was left out. The one page where links are the content.
 import Base from '../layouts/Base.astro';
 import Leaf from '../components/Leaf.astro';
-import { chapters } from '../content/index.js';
+import { parts } from '../content/index.js';
 import { pageSources } from '../content/sources-by-page.js';
 import { images } from '../data/images.js';
 import { source } from '../data/sources.js';
 
-const sections = [{ title: 'The opening', keys: pageSources.opening }, ...chapters.map((c) => ({ title: c.question, keys: pageSources[c.slug] }))];
+const sections = [{ title: 'The opening', keys: pageSources.opening }, ...parts.map((p) => ({ title: p.question ?? p.title, keys: pageSources[p.slug] ?? [] })).filter((s) => s.keys.length)];
 // Richter paragraphs are gathered into one line; other sources are listed one by one.
 const richter = (keys) => keys.filter((k) => /^R\d+$/.test(k)).map((k) => k.slice(1));
 const others = (keys) => keys.filter((k) => !/^R\d+$/.test(k)).map(source);
