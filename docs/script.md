@@ -69,7 +69,13 @@ Mostly no. Some of his machines were sound and some could never have worked, but
 
 To see what the machines were, read them where he drew them. Six of his sheets follow, with what he wrote on them.
 
-### A job application
+### Scene: A job application
+
+*Scene `letter`, text leaf.*
+
+#### A job application
+
+*Moment `letter-who`, view `whole`.*
 
 About 1482 he drafted a letter to Ludovico Sforza, the ruler of Milan, asking for work. He was about thirty. The letter barely mentions painting. It lists ten things he can do, and nine of them are for war.
 
@@ -77,11 +83,25 @@ About 1482 he drafted a letter to Ludovico Sforza, the ruler of Milan, asking fo
 >
 > Richter 1340, point 1
 
+#### letter-offer
+
+*Moment `letter-offer`, view `whole`.*
+
 Several of the machines on this page are that letter, drawn. He ends it by offering to prove any of them: "I am most ready to make the experiment in your park."
 
-### The armoured vehicle
+### Scene: The armoured vehicle
 
-*Drawing: `armoured-vehicle`, view `main`, with chalk marks.* Two machines on one sheet. Above, a chariot with turning scythes. Below, the armoured vehicle drawn twice: on the left with its cover off, showing four wheels and the gears between them; on the right closed, moving and firing in a cloud of dust.
+*Scene `vehicle`, drawing `armoured-vehicle`.*
+
+#### The armoured vehicle
+
+*Moment `vehicle-whole`, view `whole`.*
+
+Two machines on one sheet. Above, a chariot with turning scythes. Below, the armoured vehicle drawn twice: on the left with its cover off, showing four wheels and the gears between them; on the right closed, moving and firing in a cloud of dust.
+
+#### vehicle-promise
+
+*Moment `vehicle-promise`, view `whole`.*
 
 What he promised the Duke:
 
@@ -89,13 +109,41 @@ What he promised the Duke:
 >
 > Richter 1340, point 6
 
-The idea is a wooden shell, plated with metal and sloped so that shots glance off, with light cannon all round the rim. Inside, four men turn two cranks that drive the wheels.
+#### vehicle-closed
 
-It cannot move. Look at the open view, ringed in chalk: as drawn, the gears turn the front wheels one way and the back wheels the other. Some writers think the mistake was deliberate, in case the drawing was stolen. Nobody can show that. When a team of engineers built it for a documentary in 2009 they had to correct the gearing first, and then it rolled. Even so it would have been too heavy for anything but flat, dry ground.
+*Moment `vehicle-closed`, view `whole`.*
 
-### The giant crossbow
+The idea is a wooden shell, plated with metal and sloped so that shots glance off, with light cannon all round the rim.
 
-*Drawing: `giant-crossbow`, view `main`.* A printed facsimile of 1894, which is why this sheet is grey. Find the man standing on the carriage, leaning into the trigger: he gives the scale. The bow was to be about 27 yards across, on six wheels.
+#### vehicle-gears
+
+*Moment `vehicle-gears`, view `whole`.*
+
+Inside, four men turn two cranks that drive the wheels.
+
+It cannot move. Look at the open view, ringed in chalk: as drawn, the gears turn the front wheels one way and the back wheels the other.
+
+#### vehicle-why
+
+*Moment `vehicle-why`, view `whole`.*
+
+Some writers think the mistake was deliberate, in case the drawing was stolen. Nobody can show that.
+
+#### vehicle-built
+
+*Moment `vehicle-built`, view `whole`.*
+
+When a team of engineers built it for a documentary in 2009 they had to correct the gearing first, and then it rolled. Even so it would have been too heavy for anything but flat, dry ground.
+
+### Scene: The giant crossbow
+
+*Scene `bow`, drawing `giant-crossbow`.*
+
+#### The giant crossbow
+
+*Moment `bow-whole`, view `whole`.*
+
+A printed facsimile of 1894, which is why this sheet is grey.
 
 From the same letter:
 
@@ -103,13 +151,45 @@ From the same letter:
 >
 > Richter 1340, point 8
 
-It was meant to throw stones and bombs, and above all to frighten: a weapon the enemy could see from a long way off. Around it he drew its working parts in close detail: the gear that winds the string back, and the catch that lets it go.
+#### bow-man
+
+*Moment `bow-man`, view `whole`.*
+
+Find the man standing on the carriage, leaning into the trigger: he gives the scale. The bow was to be about 27 yards across, on six wheels.
+
+#### bow-parts
+
+*Moment `bow-parts`, view `whole`.*
+
+Around it he drew its working parts in close detail: the gear that winds the string back, and the catch that lets it go.
+
+#### bow-fear
+
+*Moment `bow-fear`, view `whole`.*
+
+It was meant to throw stones and bombs, and above all to frighten: a weapon the enemy could see from a long way off.
 
 It was never built in his lifetime. When the British Army built one from the drawing, they could not make it fire.
 
-### The bridge for the Golden Horn
+### Scene: The bridge for the Golden Horn
 
-*Drawing: `golden-horn-bridge`, view `strip`, with chalk marks.* Two pages of a pocket notebook. At the top left, ringed in chalk, a bridge seen from above and from the side: one flat arch, its ends spreading wide where they meet the banks.
+*Scene `bridge`, drawing `golden-horn-bridge`.*
+
+#### The bridge for the Golden Horn
+
+*Moment `bridge-book`, view `whole`.*
+
+Two pages of a pocket notebook.
+
+#### bridge-ring
+
+*Moment `bridge-ring`, view `whole`.*
+
+At the top left, ringed in chalk, a bridge seen from above and from the side: one flat arch, its ends spreading wide where they meet the banks.
+
+#### bridge-letter
+
+*Moment `bridge-letter`, view `whole`.*
 
 In 1502 the Ottoman Sultan Bayezid II wanted a bridge across the Golden Horn at Constantinople. Leonardo wrote to him, offering one in a single span of 240 metres. Nothing that long existed anywhere.
 
@@ -119,11 +199,31 @@ From the letter:
 >
 > His letter to the Sultan, 1502
 
-The Sultan did not build it, and the letter lay lost for four hundred years until it was found in 1952. The design itself was sound. In 2019 a team at MIT cut it into 126 blocks at one five-hundredth of full size and stacked them with no mortar. When they took the supports away, it stood, and the spread feet he had drawn kept the banks from pushing it apart. A smaller bridge in timber, built to his drawing, now carries walkers over a road at Ås in Norway.
+#### bridge-lost
 
-### The parachute
+*Moment `bridge-lost`, view `whole`.*
 
-*Drawing: `parachute`, view `strip`, with chalk marks.* Part of a sheet of flying machines. At the right, ringed in chalk, a man hangs from a pyramid of cloth on a square frame. The winged figures to the left are other ideas for flight.
+The Sultan did not build it, and the letter lay lost for four hundred years until it was found in 1952.
+
+#### bridge-mit
+
+*Moment `bridge-mit`, view `whole`.*
+
+The design itself was sound. In 2019 a team at MIT cut it into 126 blocks at one five-hundredth of full size and stacked them with no mortar. When they took the supports away, it stood, and the spread feet he had drawn kept the banks from pushing it apart. A smaller bridge in timber, built to his drawing, now carries walkers over a road at Ås in Norway.
+
+### Scene: The parachute
+
+*Scene `chute`, drawing `parachute`.*
+
+#### The parachute
+
+*Moment `chute-sheet`, view `whole`.*
+
+Part of a sheet of flying machines. At the right, ringed in chalk, a man hangs from a pyramid of cloth on a square frame. The winged figures to the left are other ideas for flight.
+
+#### chute-theory
+
+*Moment `chute-theory`, view `whole`.*
 
 What he wrote here:
 
@@ -131,23 +231,67 @@ What he wrote here:
 >
 > Richter 1126
 
-That is the whole theory, and it is right: air pushes back. The parachute is the same thought turned upside down. If air can hold up an eagle, a wide enough cloth should slow a falling man.
+That is the whole theory, and it is right: air pushes back.
+
+#### chute-man
+
+*Moment `chute-man`, view `whole`.*
+
+The parachute is the same thought turned upside down. If air can hold up an eagle, a wide enough cloth should slow a falling man.
+
+#### chute-jump
+
+*Moment `chute-jump`, view `whole`.*
 
 In July 2000 the British skydiver Adrian Nicholas built one to this drawing and jumped with it. It carried him down safely. By then the parachute had long since been invented again, by people who never saw this sheet.
 
-### The aerial screw
+### Scene: The aerial screw
 
-*Drawing: `aerial-screw`, view `main`, with chalk marks.* A page of a notebook from the late 1480s. A spiral sail of linen on a mast, standing on a round platform. His notes run beside it and beneath it.
+*Scene `screw`, drawing `aerial-screw`.*
 
-The sail was to be linen stiffened with starch, about five metres across. Men standing on the platform, ringed in chalk, would push round the mast to turn it. His notes say that if it were turned fast enough the screw would push against the air and climb, the way a water screw pushes against water. He seems to have tried it with small models.
+#### The aerial screw
 
-At full size it fails twice. Nothing he had was light and strong enough, and no crew could turn it fast enough. And there is a problem he does not mention: if the men push against the platform to turn the sail, the platform turns the other way. His biographer Walter Isaacson thinks it was devised for a theatrical spectacle, not for flight.
+*Moment `screw-page`, view `whole`.*
+
+A page of a notebook from the late 1480s. A spiral sail of linen on a mast, standing on a round platform. His notes run beside it and beneath it.
+
+#### screw-sail
+
+*Moment `screw-sail`, view `whole`.*
+
+The sail was to be linen stiffened with starch, about five metres across.
+
+His notes say that if it were turned fast enough the screw would push against the air and climb, the way a water screw pushes against water. He seems to have tried it with small models.
+
+#### screw-men
+
+*Moment `screw-men`, view `whole`.*
+
+Men standing on the platform, ringed in chalk, would push round the mast to turn it.
+
+At full size it fails twice. Nothing he had was light and strong enough, and no crew could turn it fast enough. And there is a problem he does not mention: if the men push against the platform to turn the sail, the platform turns the other way.
+
+#### screw-theatre
+
+*Moment `screw-theatre`, view `whole`.*
+
+His biographer Walter Isaacson thinks it was devised for a theatrical spectacle, not for flight.
 
 In 2022 engineers at the University of Maryland flew a small drone lifted by screws of his shape. With an electric motor, it works. The helicopter itself was reached by other people, by another route.
 
-### The diving gear
+### Scene: The diving gear
 
-*Drawing: `diving-gear`, view `strip`, with chalk marks.* The left side of a large sheet of machines. Follow the two chalk rings: at the top a float, at the bottom a man's head, and between them a thin tube running down to his mouth. The mills in the middle belong to other ideas.
+*Scene `dive`, drawing `diving-gear`.*
+
+#### The diving gear
+
+*Moment `dive-sheet`, view `whole`.*
+
+The left side of a large sheet of machines. Follow the two chalk rings: at the top a float, at the bottom a man's head, and between them a thin tube running down to his mouth. The mills in the middle belong to other ideas.
+
+#### dive-head
+
+*Moment `dive-head`, view `whole`.*
 
 What he wrote about it:
 
@@ -155,18 +299,40 @@ What he wrote about it:
 >
 > Richter 1
 
+#### dive-secret
+
+*Moment `dive-secret`, view `whole`.*
+
 So there were two devices. This is the harmless one: a breathing tube held up by a float. The other he kept to himself, and said why. When the BBC built a diving suit from his drawings in 2003, it worked, down to a limited depth.
 
-### Why none of it reached anyone
+### Scene: Why none of it reached anyone
+
+*Scene `reach`, text leaf.*
+
+#### Why none of it reached anyone
+
+*Moment `reach-books`, view `whole`.*
 
 He meant to publish. He planned books on anatomy, on painting and on water, and finished none. Then the pages themselves went astray.
+
+#### reach-dates
+
+*Moment `reach-dates`, view `whole`.*
 
 - **1519** He dies, leaving his notebooks to his heir, Francesco Melzi.
 - **1570** Melzi dies, and the notebooks are scattered.
 - **1651** A book on painting, put together from his notes, is printed.
 - **1680** His anatomy is published.
 
+#### reach-ford
+
+*Moment `reach-ford`, view `whole`.*
+
 By the time anyone could read the machines, the world had built its own. The Henry Ford museum puts it plainly: his notes "probably did not directly influence or inspire later innovators".
+
+#### reach-paint
+
+*Moment `reach-paint`, view `whole`.*
 
 What did last was painting. The way he modelled light changed what other painters did within his lifetime, and the book on painting was read for centuries.
 
@@ -182,37 +348,13 @@ The parts that do not fit the poster of the genius inventor: a town map, a wax c
 
 None of them is famous. Together they show the man better than the flying machines do.
 
-### A map you could still use
+### Scene: His temper
 
-*Drawing: `imola`, view `main`.* The town of Imola, drawn in 1502, seen from directly above. Every street and block is there, the walls, the moat in blue, the fortress at the lower left, and the river bending past.
+*Scene `boy`, text leaf.*
 
-Maps of towns at that time were symbolic, with the churches drawn large because they mattered. This one is a measurement. He paced out the streets and took compass bearings, and drew the town as it would look from a height no one could reach.
+#### His temper
 
-The Royal Collection, which holds it, says it "may still be used to find one's way around Imola today". The small notes in the margins give directions and distances to other towns:
-
-> Imola, as regards Bologna, is five points from the West, towards the North West, at a distance of 20 miles.
->
-> Richter 1050
-
-### A sculptor's trick, used on a brain
-
-*Drawing: `brain`, view `strip`.* Studies of the brain, about 1509. On the left a head cut in half. In the middle, the hollow chambers inside the brain, seen from above.
-
-Inside the brain are hollow chambers, and he wanted their real shape. So he borrowed a method from sculpture. He injected molten wax into the chambers and let it set, which gave him a cast of the hollow. It is a casting technique turned into an experiment, and the drawing in the middle of this sheet is what it showed him.
-
-### Things he wanted to know
-
-His notebooks are full of notes to himself. They are not plans for inventions. They are questions, and most have no use at all.
-
-> Describe the tongue of the woodpecker and the jaw of the crocodile.
->
-> Richter 819
-
-> Ask Benedetto Portinari how the people go on the ice in Flanders.
->
-> Richter 1448
-
-### His temper
+*Moment `boy-four-words`, view `whole`.*
 
 In 1490 a ten-year-old boy called Giacomo came to live in his house. Within two days the boy had stolen from him. Leonardo wrote down what he thought of him:
 
@@ -220,17 +362,37 @@ In 1490 a ten-year-old boy called Giacomo came to live in his house. Within two 
 >
 > Richter 1458
 
-### His jokes
+### Scene: His jokes
+
+*Scene `court`, text leaf.*
+
+#### His jokes
+
+*Moment `court-job`, view `whole`.*
 
 He was a court entertainer as well as a painter, and fables, jests and riddles fill pages of his notebooks. One is about the poet Petrarch and his love of the laurel, the bay tree:
+
+#### court-petrarch
+
+*Moment `court-petrarch`, view `whole`.*
 
 > If Petrarch was so fond of bay, it was because it is of a good taste in sausages and with tunny.
 >
 > Richter 1332
 
-### Prophecies that are riddles
+### Scene: Prophecies that are riddles
+
+*Scene `prophecy`, text leaf.*
+
+#### Prophecies that are riddles
+
+*Moment `prophecy-what`, view `whole`.*
 
 He also wrote "prophecies": solemn predictions of terrible things, each with an ordinary answer. Read the first one before you read what he meant.
+
+#### prophecy-five
+
+*Moment `prophecy-five`, view `whole`.*
 
 - "Men will speak with each other from the most remote countries, and reply." He meant: Of writing letters from one country to another. (Richter 1296)
 - "Men will walk and not stir, they will talk to those who are not present, and hear those who do not speak." He meant: Of dreaming. (Richter 1295)
@@ -238,7 +400,69 @@ He also wrote "prophecies": solemn predictions of terrible things, each with an 
 - "Huge bodies will be seen, devoid of life, carrying, in fierce haste, a multitude of men to the destruction of their lives." He meant: Of ships which sink. (Richter 1295)
 - "Shapes and figures of men and animals will be seen following these animals and men wherever they flee." He meant: Of a man's shadow which moves with him. (Richter 1295)
 
+#### prophecy-telephone
+
+*Moment `prophecy-telephone`, view `whole`.*
+
 Most people today read the first one and think of the telephone. He meant letters. People have been reading their own century into Leonardo ever since, which is how a painter who published nothing came to be called the inventor of the modern world.
+
+### Scene: Things he wanted to know
+
+*Scene `list`, text leaf.*
+
+#### Things he wanted to know
+
+*Moment `list-what`, view `whole`.*
+
+His notebooks are full of notes to himself. They are not plans for inventions. They are questions, and most have no use at all.
+
+#### list-woodpecker
+
+*Moment `list-woodpecker`, view `whole`.*
+
+> Describe the tongue of the woodpecker and the jaw of the crocodile.
+>
+> Richter 819
+
+#### list-milan
+
+*Moment `list-milan`, view `whole`.*
+
+> Ask Benedetto Portinari how the people go on the ice in Flanders.
+>
+> Richter 1448
+
+### Scene: A map you could still use
+
+*Scene `map`, drawing `imola`.*
+
+#### A map you could still use
+
+*Moment `map-whole`, view `whole`.*
+
+The town of Imola, drawn in 1502, seen from directly above. Every street and block is there, the walls, the moat in blue, the fortress at the lower left, and the river bending past.
+
+#### map-town
+
+*Moment `map-town`, view `whole`.*
+
+Maps of towns at that time were symbolic, with the churches drawn large because they mattered. This one is a measurement. He paced out the streets and took compass bearings, and drew the town as it would look from a height no one could reach.
+
+#### map-note
+
+*Moment `map-note`, view `whole`.*
+
+The small notes in the margins give directions and distances to other towns:
+
+> Imola, as regards Bologna, is five points from the West, towards the North West, at a distance of 20 miles.
+>
+> Richter 1050
+
+#### map-use
+
+*Moment `map-use`, view `whole`.*
+
+The Royal Collection, which holds it, says it "may still be used to find one's way around Imola today".
 
 *Hinge:* A man who wanted to know how people skate in Flanders was being paid to finish paintings. His patrons noticed.
 
@@ -252,23 +476,73 @@ There is no single reason. He moved when his patrons and cities changed. He trie
 
 Some of it was bad luck and some of it was him. The clearest way to see which is to take the works one at a time, in the order he began them.
 
-### About 1480: Saint Jerome
+### Scene: Saint Jerome
 
-*Painting: `saint-jerome`, view `strip`.* Saint Jerome in the wilderness. Only the head and parts of the body are worked up. The rest is underpaint.
+*Scene `jerome`, painting `saint-jerome`.*
 
-The saint kneels in the desert, and the picture stops at the first layer of brown. Nobody knows why. Later a dealer cut the panel into pieces so that he could sell the head on its own.
+#### About 1480: Saint Jerome
 
-### 1481: The Adoration of the Magi
+*Moment `jerome-whole`, view `whole`.*
 
-*Painting: `adoration`, view `work`.* The Adoration of the Magi. The whole composition is drawn in, and almost none of it is painted.
+Saint Jerome in the wilderness. Only the head and parts of the body are worked up. The rest is underpaint.
 
-A commission from a monastery. He drew the whole scene onto the panel and then left for Milan the following year. The underdrawing is all there is. The commission passed to another painter, Filippino Lippi.
+The saint kneels in the desert, and the picture stops at the first layer of brown.
 
-### 1482: The Sforza horse
+#### jerome-bare
 
-*Drawing: `sforza-horse`, view `strip`.* A study for the monument, on blue paper. The horse itself no longer exists.
+*Moment `jerome-bare`, view `whole`.*
 
-In Milan the Duke wanted a bronze horse in memory of his father. Leonardo worked on it for more than ten years. By 1493 a full-size model in clay was on show. Then war came. In 1494 the seventy tons of bronze set aside for it were sent to make cannon, and in 1499 French soldiers used the clay model for target practice.
+Nobody knows why.
+
+#### jerome-cut
+
+*Moment `jerome-cut`, view `whole`.*
+
+Later a dealer cut the panel into pieces so that he could sell the head on its own.
+
+### Scene: The Adoration of the Magi
+
+*Scene `adoration`, painting `adoration`.*
+
+#### 1481: The Adoration of the Magi
+
+*Moment `adoration-whole`, view `whole`.*
+
+The Adoration of the Magi. The whole composition is drawn in, and almost none of it is painted.
+
+A commission from a monastery. He drew the whole scene onto the panel and then left for Milan the following year.
+
+#### adoration-left
+
+*Moment `adoration-left`, view `whole`.*
+
+The underdrawing is all there is. The commission passed to another painter, Filippino Lippi.
+
+### Scene: The Sforza horse
+
+*Scene `horse`, drawing `sforza-horse`.*
+
+#### 1482: The Sforza horse
+
+*Moment `horse-study`, view `whole`.*
+
+A study for the monument, on blue paper. The horse itself no longer exists.
+
+#### horse-ten-years
+
+*Moment `horse-ten-years`, view `whole`.*
+
+In Milan the Duke wanted a bronze horse in memory of his father. Leonardo worked on it for more than ten years. By 1493 a full-size model in clay was on show.
+
+#### horse-war
+
+*Moment `horse-war`, view `whole`.*
+
+Then war came. In 1494 the seventy tons of bronze set aside for it were sent to make cannon, and in 1499 French soldiers used the clay model for target practice.
+
+#### horse-words
+
+*Moment `horse-words`, view `whole`.*
 
 In a draft of a letter to the Duke he wrote:
 
@@ -278,35 +552,99 @@ In a draft of a letter to the Duke he wrote:
 
 This one was not his fault.
 
-### 1489: The book on anatomy
+### Scene: The book on anatomy
 
-*Drawing: `anatomy-treatise`, view `strip`.* One sheet of it: the muscles of the shoulder, arm and neck, seen from several sides.
+*Scene `book`, drawing `anatomy-treatise`.*
 
-He began to plan a book on the human body in 1489 and worked towards it for the rest of his life. He never called it finished, and it was never published. The Royal Collection gives three reasons: "his perfectionism, his difficulties in reconciling his observations with traditional beliefs, and simple bad luck".
+#### 1489: The book on anatomy
 
-### The 1490s: The Last Supper
+*Moment `book-sheet`, view `whole`.*
 
-*Painting: `last-supper`, view `strip`.* The Last Supper, on the wall of a refectory in Milan. What can be seen today is what is left.
+One sheet of it: the muscles of the shoulder, arm and neck, seen from several sides.
 
-This one he finished. But he did not paint it in fresco, the tested way of painting on a wall. He used tempera on dry plaster instead, and the paint did not hold. By 1517, while he was still alive, it was "beginning to decay". By 1568 the writer Vasari could see only "a glowing stain".
+#### book-plan
 
-### 1501: a witness
+*Moment `book-plan`, view `whole`.*
 
-In 1501 a friar, Fra Pietro da Novellara, wrote about him to Isabella d'Este, who wanted a painting from him. He reported that Leonardo's "mathematical studies have so estranged him from painting that he cannot endure to use a brush".
+He began to plan a book on the human body in 1489 and worked towards it for the rest of his life.
 
-### 1503: The Mona Lisa
+#### book-never
 
-*Painting: `mona-lisa`, view `strip`.* The Mona Lisa. A portrait he was paid to paint and never handed over.
+*Moment `book-never`, view `whole`.*
 
-He never delivered it to the client. He kept it with him, went on refining it until about 1517, and took it to France. By the measure of the commission, it is an unfinished job.
+He never called it finished, and it was never published. The Royal Collection gives three reasons: "his perfectionism, his difficulties in reconciling his observations with traditional beliefs, and simple bad luck".
 
-### 1504: The Battle of Anghiari
+### Scene: The Last Supper
 
-*Drawing: `anghiari-study`, view `strip`.* A study for it, in chalk. The painting itself no longer exists.
+*Scene `supper`, painting `last-supper`.*
+
+#### The 1490s: The Last Supper
+
+*Moment `supper-whole`, view `whole`.*
+
+The Last Supper, on the wall of a refectory in Milan. What can be seen today is what is left.
+
+This one he finished.
+
+#### supper-how
+
+*Moment `supper-how`, view `whole`.*
+
+But he did not paint it in fresco, the tested way of painting on a wall. He used tempera on dry plaster instead, and the paint did not hold.
+
+#### supper-loss
+
+*Moment `supper-loss`, view `whole`.*
+
+By 1517, while he was still alive, it was "beginning to decay". By 1568 the writer Vasari could see only "a glowing stain".
+
+### Scene: The Mona Lisa
+
+*Scene `lisa`, painting `mona-lisa`.*
+
+#### 1503: The Mona Lisa
+
+*Moment `lisa-whole`, view `whole`.*
+
+The Mona Lisa. A portrait he was paid to paint and never handed over.
+
+He never delivered it to the client.
+
+#### lisa-face
+
+*Moment `lisa-face`, view `whole`.*
+
+He kept it with him, went on refining it until about 1517, and took it to France.
+
+#### lisa-job
+
+*Moment `lisa-job`, view `whole`.*
+
+By the measure of the commission, it is an unfinished job.
+
+### Scene: The Battle of Anghiari
+
+*Scene `anghiari`, drawing `anghiari-study`.*
+
+#### 1504: The Battle of Anghiari
+
+*Moment `anghiari-study`, view `whole`.*
+
+A study for it, in chalk. The painting itself no longer exists.
+
+#### anghiari-wall
+
+*Moment `anghiari-wall`, view `whole`.*
 
 A battle scene, painted on a wall. Again he would not use fresco. He tried oil paint on the wall, the paint ran, and the charcoal fires he lit to dry it did not save it. He abandoned the wall in 1505. Vasari later painted over what was left.
 
-### What he said about it himself
+### Scene: What he said about it himself
+
+*Scene `said`, text leaf.*
+
+#### What he said about it himself
+
+*Moment `said-money`, view `whole`.*
 
 He did not pretend otherwise. In a draft of a letter to a patron, he blamed money:
 
@@ -314,21 +652,41 @@ He did not pretend otherwise. In a draft of a letter to a patron, he blamed mone
 >
 > Richter 1344
 
+#### said-other
+
+*Moment `said-other`, view `whole`.*
+
 And he could see the fault clearly enough in someone else. Of another artist, brought from Florence to do a job:
 
 > with so very much business he will never finish it.
 >
 > Richter 1347
 
-### A legend
+#### A legend
+
+*Moment `said-legend`, view `whole`.*
 
 There is a famous story that on his deathbed he said he had offended God and mankind by not working at his art as he should have. It comes from Vasari, who wrote it decades later and was not there. Richter, who edited the notebooks, called the scene "demonstrably fictitious". It is a legend, and this site treats it as one.
+
+#### said-phrase
+
+*Moment `said-phrase`, view `whole`.*
 
 What he did write, over and over, when he had a new pen to try, was a question.
 
 > Tell me if anything was ever done.
 >
 > Richter 1365
+
+### Scene: A witness
+
+*Scene `witness`, text leaf.*
+
+#### 1501: a witness
+
+*Moment `witness`, view `whole`.*
+
+In 1501 a friar, Fra Pietro da Novellara, wrote about him to Isabella d'Este, who wanted a painting from him. He reported that Leonardo's "mathematical studies have so estranged him from painting that he cannot endure to use a brush".
 
 *Hinge:* In 1501 a friar reported that mathematics had put him off the brush. So what was he doing instead?
 
@@ -342,13 +700,27 @@ He had no secret knowledge, and he was not ahead in everything. What he had was 
 
 Where he could look closely for a long time, he sometimes reached conclusions that took others centuries. Where he could not look, he repeated the mistakes of his age. Two examples show the habit working, on subjects that have nothing else in common: sea shells and the human heart.
 
-### The habit, in his own words
+### Scene: The habit, in his own words
+
+*Scene `habit`, text leaf.*
+
+#### The habit, in his own words
+
+*Moment `habit-scholars`, view `whole`.*
 
 He was not a scholar, and the scholars of his day let him know it. He could not quote the ancient authors the way they did. This is his answer to them.
+
+#### habit-11
+
+*Moment `habit-11`, view `whole`.*
 
 > Though I may not, like them, be able to quote other authors, I shall rely on that which is much greater and more worthy: on experience, the mistress of their Masters. They go about puffed up and pompous, dressed and decorated with the fruits, not of their own labours, but of those of others.
 >
 > Richter 11
+
+#### habit-12
+
+*Moment `habit-12`, view `whole`.*
 
 And to those who would say he contradicted the authorities:
 
@@ -356,11 +728,25 @@ And to those who would say he contradicted the authorities:
 >
 > Richter 12
 
-### Looking: the shells in the mountains
+### Scene: The shells in the mountains
+
+*Scene `shells`, text leaf.*
+
+#### Looking: the shells in the mountains
+
+*Moment `shells-fact`, view `whole`.*
 
 High in the hills of northern Italy, far from any sea, the rock is full of sea shells. Everyone knew this. There were two explanations. One was that Noah's Flood had carried them up there. The other was that they had simply grown in the rock, under the influence of the stars.
 
+#### shells-method
+
+*Moment `shells-method`, view `whole`.*
+
 He went and looked at them, and then took both explanations apart. He did it the way a detective would, by asking what each story would leave behind if it were true.
+
+#### shells-tops
+
+*Moment `shells-tops`, view `whole`.*
 
 If a flood covering the mountains had dropped them, they would lie on the tops. They do not.
 
@@ -368,11 +754,19 @@ If a flood covering the mountains had dropped them, they would lie on the tops. 
 >
 > Richter 987
 
+#### shells-cockle
+
+*Moment `shells-cockle`, view `whole`.*
+
 Could the shellfish have climbed, following the water as it rose? He knew how a cockle moves. It ploughs a furrow in the sand and covers, he says, three to four arm's lengths a day. The Flood is said to have lasted forty days.
 
 > this creature, with so slow a motion, could not have travelled from the Adriatic sea as far as Monferrato in Lombardy, which is 250 miles distance, in 40 days.
 >
 > Richter 987
+
+#### shells-worms
+
+*Moment `shells-worms`, view `whole`.*
 
 And if they had grown in the rock, they would all be alike. Instead he found the old beside the young, the broken beside the whole, crab claws without their bodies, shells with other shells stuck to them, and something almost nobody else would have noticed:
 
@@ -380,30 +774,131 @@ And if they had grown in the rock, they would all be alike. Instead he found the
 >
 > Richter 990
 
+#### shells-rings
+
+*Moment `shells-rings`, view `whole`.*
+
 He even points out that you can count a shell's age in its rings, as you can in the horns of a bull, so these animals lived for years where they lie. His conclusion is the one a geologist would give now: the hills were once a sea shore, and these are its dead, buried in mud that turned to stone.
+
+#### shells-steno
+
+*Moment `shells-steno`, view `whole`.*
 
 Nicolas Steno reached the same conclusion in the mid-1600s and is remembered for it. Leonardo's argument sat unread in a notebook.
 
-### Testing: the valve of the heart
+### Scene: The brain
 
-*Drawing: `aortic-valve`, view `top`, with chalk marks.* The top of a sheet on blue paper, about 1512. Down the left, the valve at the root of the aorta, drawn open and closed. In the middle, his notes. The two chalk rings mark steps 2 and 4 of the experiment described below.
+*Scene `brain`, drawing `brain`.*
+
+#### A sculptor's trick, used on a brain
+
+*Moment `brain-sheet`, view `whole`.*
+
+Studies of the brain, about 1509. On the left a head cut in half. In the middle, the hollow chambers inside the brain, seen from above.
+
+#### brain-problem
+
+*Moment `brain-problem`, view `whole`.*
+
+Inside the brain are hollow chambers, and he wanted their real shape.
+
+#### brain-wax
+
+*Moment `brain-wax`, view `whole`.*
+
+So he borrowed a method from sculpture. He injected molten wax into the chambers and let it set, which gave him a cast of the hollow.
+
+#### brain-result
+
+*Moment `brain-result`, view `whole`.*
+
+It is a casting technique turned into an experiment, and the drawing in the middle of this sheet is what it showed him.
+
+### Scene: The valve of the heart
+
+*Scene `heart`, drawing `aortic-valve`.*
+
+#### Testing: the valve of the heart
+
+*Moment `heart-sheet`, view `whole`.*
+
+The top of a sheet on blue paper, about 1512. Down the left, the valve at the root of the aorta, drawn open and closed. In the middle, his notes. The two chalk rings mark steps 2 and 4 of the experiment described below.
+
+#### heart-question
+
+*Moment `heart-question`, view `whole`.*
 
 About 1512, when he was sixty, he wanted to know how the valve at the root of the aorta closes. Looking at a dead heart could not tell him, because the valve only works when blood is moving through it. So he built an experiment. The Royal Collection, which holds the sheet, sets out what he did.
 
+#### heart-1
+
+*Moment `heart-1`, view `whole`.*
+
 1. He poured wax into the heart of an ox to get the true shape of the valve and the vessel above it.
+
+#### heart-2
+
+*Moment `heart-2`, view `whole`.*
+
 2. From the wax he made a mould, and had a glass model blown from it. The outline of the vessel is at the top right of the sheet, ringed and numbered 2.
+
+#### heart-3
+
+*Moment `heart-3`, view `whole`.*
+
 3. He pumped water through the glass with grass seeds in it, so that he could watch how the water moved. Above the valve it curled back on itself in eddies.
+
+#### heart-4
+
+*Moment `heart-4`, view `whole`.*
+
 4. He concluded that those eddies press the flaps open and then swing them shut. At the top of the sheet, ringed and numbered 4, he sketched how the flaps would crumple if the eddies were not there.
 
-*Drawing: `aortic-valve`, view `strip`.* Lower on the same sheet: the valve seen from above with its three flaps closed, and a heart.
+#### heart-above
+
+*Moment `heart-above`, view `whole`.*
+
+Lower on the same sheet: the valve seen from above with its three flaps closed, and a heart.
+
+#### heart-right
+
+*Moment `heart-right`, view `whole`.*
 
 He was right. In 2014 a study in the *European Heart Journal*, which filmed blood moving in a living heart, was titled: "in vivo 4D-MRI confirms predictions of Leonardo da Vinci".
 
-### Where the habit ran out
+#### Where the habit ran out
+
+*Moment `limit-wall`, view `whole`.*
 
 The same sheet has a mistake on it. Just below the valve he draws the wall of the heart growing thicker, and the Royal Collection's note marks it as wrong.
 
+#### limit-blood
+
+*Moment `limit-blood`, view `whole`.*
+
 More telling is what he never questioned. He worked out how a valve steers blood, but he still believed, as the books taught, that blood was used up by the muscles and that the lungs were there to cool the heart. Those were things he could not watch happening, so he had nothing to set against the books.
+
+### Scene: The sun does not move
+
+*Scene `sun`, text leaf.*
+
+#### limit-sun
+
+*Moment `limit-sun`, view `whole`.*
+
+Among the sums and the drawings there are single lines with nothing round them. Richter notes that this one, in the middle of some mathematics, is written in unusually large letters:
+
+> The sun does not move.
+>
+> Richter 886
+
+### Scene: The honest size of it
+
+*Scene `verdict`, text leaf.*
+
+#### advanced-verdict
+
+*Moment `advanced-verdict`, view `whole`.*
 
 That is the honest size of his advantage. He was not a prophet. He was the best observer of his time, and exactly as good as what he could get in front of his eyes.
 
@@ -419,11 +914,37 @@ He was best at seeing, and at drawing what he saw. That one gift carried his ana
 
 This is a judgement, not a settled fact, so what follows is the case for it.
 
-### Best: seeing, and drawing what he saw
+### Scene: Best: seeing
 
-*Drawing: `shoulder-neck`, view `strip`.* An old man's head, neck and shoulder with the skin left off, so that every muscle shows. His notes fill the margins. The same body is drawn from other angles further down the sheet.
+*Scene `see`, drawing `shoulder-neck`.*
 
-This is what he could do that nobody else could. The drawing is a portrait and, at the same time, a diagram exact enough to teach from. The Royal Collection, which holds most of his anatomy, says some of these sheets are "remarkably similar in approach to modern medical imagery".
+#### Best: seeing, and drawing what he saw
+
+*Moment `see-sheet`, view `whole`.*
+
+An old man's head, neck and shoulder with the skin left off, so that every muscle shows. His notes fill the margins.
+
+#### see-both
+
+*Moment `see-both`, view `whole`.*
+
+This is what he could do that nobody else could. The drawing is a portrait and, at the same time, a diagram exact enough to teach from.
+
+#### see-turns
+
+*Moment `see-turns`, view `whole`.*
+
+The same body is drawn from other angles further down the sheet.
+
+#### see-modern
+
+*Moment `see-modern`, view `whole`.*
+
+The Royal Collection, which holds most of his anatomy, says some of these sheets are "remarkably similar in approach to modern medical imagery".
+
+#### see-cost
+
+*Moment `see-cost`, view `whole`.*
 
 He knew what the drawings cost, and he knew why they were worth more than watching a dissection yourself. In one body you can only follow a few veins before it spoils.
 
@@ -431,43 +952,115 @@ He knew what the drawings cost, and he knew why they were worth more than watchi
 >
 > Richter 796
 
+#### see-thirty
+
+*Moment `see-thirty`, view `whole`.*
+
 By the end of his life the Royal Collection counts perhaps thirty bodies. From them he described the chambers and valves of the heart correctly. A finished book, it says, "would have been the single most important work on anatomy ever written".
+
+#### see-wasted
+
+*Moment `see-wasted`, view `whole`.*
 
 He never finished it. The drawings were not published until 1680, when they could no longer change anything. That is the pattern of the whole case: the gift was real, and most of it was wasted.
 
-### Painting: a revolution in very few pictures
+### Scene: Painting
+
+*Scene `painting`, text leaf.*
+
+#### Painting: a revolution in very few pictures
+
+*Moment `paint-few`, view `whole`.*
 
 The same eye made him the painter other painters copied. But he painted very little. Fewer than twenty surviving paintings can be firmly called his, and some of those he ruined himself by trying new techniques that did not hold. The page on what he left unfinished has the details.
 
-### Worst: mathematics
+### Scene: Worst: mathematics
 
-He revered mathematics and was not good at it. He only began to study it seriously in 1496, in his mid-forties, under Luca Pacioli. His attempts to reduce the human body to fixed proportions failed, because the measurements he took did not fit the theory. He still wrote this at the head of his work:
+*Scene `math`, text leaf.*
+
+#### Worst: mathematics
+
+*Moment `math-late`, view `whole`.*
+
+He revered mathematics and was not good at it. He only began to study it seriously in 1496, in his mid-forties, under Luca Pacioli.
+
+#### math-body
+
+*Moment `math-body`, view `whole`.*
+
+His attempts to reduce the human body to fixed proportions failed, because the measurements he took did not fit the theory.
+
+#### math-motto
+
+*Moment `math-motto`, view `whole`.*
+
+He still wrote this at the head of his work:
 
 > Let no man who is not a Mathematician read the elements of my work.
 >
 > Richter 3
 
-### Worst: getting his work to other people
+### Scene: His mistakes, kept visible
 
-He planned books on anatomy, on painting and on water. None appeared while he lived. The nearest he came to print was some sixty woodcuts made after his drawings, for Pacioli's book of 1509. His book on painting was put together from his notes by others and printed in 1651. The anatomy waited until 1680.
+*Scene `foetus`, drawing `foetus`.*
 
-An idea nobody can read does not exist for anyone else. Most of what he worked out had to be worked out again.
+#### His mistakes, kept visible
 
-### His mistakes, kept visible
+*Moment `foetus-sheet`, view `whole`.*
 
-*Drawing: `foetus`, view `strip`.* A child in the womb, in ink and red chalk. One of his best-known drawings, and partly wrong.
+A child in the womb, in ink and red chalk. One of his best-known drawings, and partly wrong.
+
+#### foetus-wall
+
+*Moment `foetus-wall`, view `whole`.*
 
 The womb around the child is not a human one. The Royal Collection notes that it has features of a cow's placenta, which he knew from dissecting animals. He filled in what he had not seen with what he had.
 
+#### foetus-method
+
+*Moment `foetus-method`, view `whole`.*
+
 It is the best example of how he worked. Where he had looked, he is hard to fault. Where he had to guess, he guessed from the nearest thing he had actually opened.
 
-### How he ranked himself
+### Scene: Worst: getting his work to other people
+
+*Scene `unread`, text leaf.*
+
+#### Worst: getting his work to other people
+
+*Moment `reach-none`, view `whole`.*
+
+He planned books on anatomy, on painting and on water. None appeared while he lived. The nearest he came to print was some sixty woodcuts made after his drawings, for Pacioli's book of 1509.
+
+#### reach-late
+
+*Moment `reach-late`, view `whole`.*
+
+His book on painting was put together from his notes by others and printed in 1651. The anatomy waited until 1680.
+
+#### reach-line
+
+*Moment `reach-line`, view `whole`.*
+
+An idea nobody can read does not exist for anyone else. Most of what he worked out had to be worked out again.
+
+### Scene: How he ranked himself
+
+*Scene `ranked`, text leaf.*
+
+#### How he ranked himself
+
+*Moment `rank-list`, view `whole`.*
 
 When he wrote to the Duke of Milan about 1482 to ask for work, he listed what he could do in ten points. The first nine are bridges, siege engines, mines, guns and armoured wagons. Then, in peacetime, architecture and moving water. Painting comes last of all:
 
 > I can carry out sculpture in marble, bronze or clay, and also in painting whatever may be done, and as well as any other, be he whom he may.
 >
 > Richter 1340
+
+#### rank-end
+
+*Moment `rank-end`, view `whole`.*
 
 He sold himself as a military engineer. The thing he is remembered for, he mentioned at the end, as an extra.
 
@@ -483,13 +1076,29 @@ A great deal, and it mattered to him as much as the drawings. On most of his pag
 
 What survives is only part of it. This page explains how he wrote, then lets you watch one famous page being written and read every word of it.
 
-### Backwards
+### Scene: Backwards
+
+*Scene `back`, drawing `vitruvian-man`.*
+
+#### Backwards
+
+*Moment `back-block`, view `whole`.*
 
 He wrote with his left hand, from right to left, with every letter reversed. Held up to a mirror, his handwriting reads normally. He left no explanation of why.
 
+#### back-ordinary
+
+*Moment `back-ordinary`, view `whole`.*
+
 He could write the ordinary way when he chose. The draft of his letter asking the Duke of Milan for work is one of the very few of his papers that runs from left to right.
 
-### Without order
+### Scene: Without order
+
+*Scene `order`, text leaf.*
+
+#### Without order
+
+*Moment `order-1508`, view `whole`.*
 
 He never turned the notes into books. In March 1508, in Florence, he began copying them out into one volume, and opened it with a warning to whoever might read it:
 
@@ -497,29 +1106,41 @@ He never turned the notes into books. In March 1508, in Florence, he began copyi
 >
 > Richter 4
 
+#### order-never
+
+*Moment `order-never`, view `whole`.*
+
 He did not arrange them later. He says himself that "the intervals are long between one time of writing and the next".
 
-### What survives
+### Scene: One page, read whole
 
-The Codex Atlanticus in Milan has about 1,200 sheets. The Royal Collection holds about 600 more. The Codex Arundel, in the British Library, adds 283 leaves. These are what is left. About two thirds of the notebooks his heir gathered after his death are lost.
+*Scene `page`, text leaf.*
 
-### One page, written in front of you
+#### One page, written in front of you
+
+*Moment `page-known`, view `whole`.*
 
 This is the page everyone knows for its drawing. Most of it is writing. It starts above the figure and carries on beneath it. Below, the writing is covered: let him write it, and read the English as it comes. The order of the strokes is ours. We know which way his hand travelled, not each movement it made.
 
+#### page-written
+
+*Moment `page-written`, view `whole`.*
+
 *The Vitruvian page, written out: the two blocks of his handwriting appear line by line, right to left, and the English of Richter 343 keeps pace. Text in `src/components/Writing.astro`.*
 
-### What the page says
+#### What the page says
+
+*Moment `page-says`, view `whole`.*
 
 It is not a drawing of an ideal man with a caption. It is a set of measurements, taken from the Roman architect Vitruvius, with a figure drawn to fit them: a man whose arms reach as wide as he is tall fits a square, and with arms raised and legs apart he fits a circle centred on his navel. The drawing is the proof. The words are the claim.
 
-### Sentences he left lying about
+### Scene: Sentences he left lying about
 
-Among the sums and the drawings there are single lines with nothing round them. Richter notes that this one, in the middle of some mathematics, is written in unusually large letters:
+*Scene `kinds`, text leaf.*
 
-> The sun does not move.
->
-> Richter 886
+#### Sentences he left lying about
+
+*Moment `kinds-life`, view `whole`.*
 
 > As a day well spent procures a happy sleep, so a life well employed procures a happy death.
 >
@@ -528,6 +1149,24 @@ Among the sums and the drawings there are single lines with nothing round them. 
 > Just as iron rusts unless it is used, and water putrifies or, in cold, turns to ice, so our intellect spoils unless it is kept in use.
 >
 > Richter 1177
+
+### Scene: What survives
+
+*Scene `survives`, text leaf.*
+
+#### What survives
+
+*Moment `survives`, view `whole`.*
+
+The Codex Atlanticus in Milan has about 1,200 sheets. The Royal Collection holds about 600 more. The Codex Arundel, in the British Library, adds 283 leaves. These are what is left. About two thirds of the notebooks his heir gathered after his death are lost.
+
+### Scene: The last pages
+
+*Scene `last`, text leaf.*
+
+#### last-phrase
+
+*Moment `last-phrase`, view `whole`.*
 
 And the one this site is named for, which he wrote whenever he had a new pen to try:
 

@@ -1,0 +1,45 @@
+---
+// A scene: one of his sheets pinned on the stage while the moments about it pass beneath, one at a time.
+// The stage is sticky inside the scene, so it pins with no script and releases when the last moment has gone by.
+// A plate (a painting) sits on the stage as a picture with its own edges, on the chapter's paper.
+// A scene with neither is a text leaf: its moments are read in the column with no stage.
+// docs/nine/05-engine-stage.md. The view is the whole sheet until the camera (task 5); no marks yet (task 6).
+import Leaf from './Leaf.astro';
+import Prose from './Prose.astro';
+import Writing from './Writing.astro';
+import { sheetById } from '../data/sheets.js';
+
+const { scene, paper, before } = Astro.props;
+const id = scene.sheet ?? scene.plate;
+const sheet = id ? sheetById(id) : null;
+// The whole sheet: its `main` window where one is built, otherwise the full scan.
+const view = sheet ? (sheet.views.main ?? sheet.views.whole) : null;
+const kind = scene.sheet ? 'scene' : scene.plate ? 'scene plate' : 'text';
+---
+{sheet ? (
+  <Leaf sheet={paper} after={before} kind={kind} data-scene={scene.scene} data-sheet={id}>
+    <div class="stage">
+      <img class="stage-img" src={view.src} srcset={view.srcset} sizes={scene.plate ? '(min-width: 900px) 60vw, 100vw' : '100vw'} width={view.width} height={view.height} alt={view.alt} loading="lazy" decoding="async" />
+    </div>
+    <div class="col prose moments">
+      {scene.moments.map((m) => (
+        <article class="moment" id={`m-${m.id}`}>
+          {m.title && <h3 class="heading">{m.title}</h3>}
+          <Prose blocks={m.text} bare />
+        </article>
+      ))}
+      <p class="credit">{sheet.credit}. <a href={`/sheet/${sheet.id}`}>See the whole sheet</a></p>
+    </div>
+  </Leaf>
+) : (
+  <Leaf sheet={paper} after={before} kind="text" data-scene={scene.scene}>
+    {scene.moments.map((m) => m.text.some((b) => b.writing) ? (
+      <div class="moment moment-wide" id={`m-${m.id}`}><Writing /></div>
+    ) : (
+      <article class="col prose moment" id={`m-${m.id}`}>
+        {m.title && <h3 class="heading">{m.title}</h3>}
+        <Prose blocks={m.text} bare />
+      </article>
+    ))}
+  </Leaf>
+)}

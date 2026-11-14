@@ -39,17 +39,23 @@ say(`*Hinge:* ${hinges.opening}`);
 for (const c of [...chapters, epilogue]) {
   say(c.numeral ? `## ${c.numeral}. ${c.question}` : `## Epilogue: ${c.title}`);
   say(`*Address: \`/${c.slug}\`. Paper: \`${c.paper}\`.${c.where ? ` ${c.where}.` : ''}*`);
-  if (!c.blocks.length) say('*Not written yet.*');
+  if (!c.scenes.length) say('*Not written yet.*');
   for (const p of c.lede) say(p);
-  for (const b of c.blocks) {
-    if (b.h) say(`### ${b.h}`);
-    if (b.p) say(plain(b.p));
-    if (b.q) say(...(b.lead ? [b.lead, ''] : []), `> ${b.q}`, '>', `> ${b.ref}`);
-    if (b.sheet || b.plate) say(`*${b.sheet ? 'Drawing' : 'Painting'}: \`${b.sheet ?? b.plate}\`, view \`${b.view ?? 'strip'}\`${b.marks ? ', with chalk marks' : ''}.* ${b.caption}`);
-    if (b.steps) say(...b.steps.map((s, i) => `${i + 1}. ${s}`));
-    if (b.dates) say(...b.dates.map(([y, w]) => `- **${y}** ${w}`));
-    if (b.riddles) say(...b.riddles.map((r) => `- "${r.q}" He meant: ${r.a} (${r.ref})`));
-    if (b.writing) say('*The Vitruvian page, written out: the two blocks of his handwriting appear line by line, right to left, and the English of Richter 343 keeps pace. Text in `src/components/Writing.astro`.*');
+  for (const s of c.scenes) {
+    const stage = s.sheet ? `drawing \`${s.sheet}\`` : s.plate ? `painting \`${s.plate}\`` : 'text leaf';
+    say(`### Scene: ${s.name}`, '', `*Scene \`${s.scene}\`, ${stage}.*`);
+    for (const m of s.moments) {
+      say(`#### ${m.title ?? m.id}`, '', `*Moment \`${m.id}\`, view \`${typeof m.view === 'string' ? m.view : JSON.stringify(m.view)}\`.*`);
+      for (const b of m.text) {
+        if (b.p) say(plain(b.p));
+        if (b.q) say(...(b.lead ? [b.lead, ''] : []), `> ${b.q}`, '>', `> ${b.ref}`);
+        if (b.step) say(`${b.step[0]}. ${b.step[1]}`);
+        if (b.steps) say(...b.steps.map((t, i) => `${i + 1}. ${t}`));
+        if (b.dates) say(...b.dates.map(([y, w]) => `- **${y}** ${w}`));
+        if (b.riddles) say(...b.riddles.map((r) => `- "${r.q}" He meant: ${r.a} (${r.ref})`));
+        if (b.writing) say('*The Vitruvian page, written out: the two blocks of his handwriting appear line by line, right to left, and the English of Richter 343 keeps pace. Text in `src/components/Writing.astro`.*');
+      }
+    }
   }
   if (hinges[c.slug] && c !== epilogue) say(`*Hinge:* ${hinges[c.slug]}`);
   if (pageSources[c.slug]?.length) say(`*Sources for this part: ${pageSources[c.slug].join(', ')}.*`);

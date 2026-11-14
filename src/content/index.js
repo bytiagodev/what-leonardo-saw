@@ -47,32 +47,13 @@ export const parts = [...chapters, epilogue];
 export const bookTitle = 'Dimmi: six honest questions about Leonardo da Vinci';
 export const titles = Object.fromEntries([['opening', bookTitle], ...parts.map((p) => [p.slug, `${p.question ?? p.title} | Dimmi`])]);
 
-// A page is a run of text on one paper, broken by drawings. A sheet changes the paper for what follows it.
-// A plate (a painting) does not: paintings are shown as pictures on the page, never as its ground.
-export function segments(chapter) {
-  const out = [];
-  let paper = chapter.paper;
-  let run = null;
-  for (const block of chapter.blocks) {
-    if (block.sheet || block.plate) {
-      // A subhead directly above a drawing belongs to it, and moves onto the drawing's paper with it.
-      let heading = null;
-      if (run && run.blocks.length && run.blocks[run.blocks.length - 1].h) {
-        heading = run.blocks.pop().h;
-        if (!run.blocks.length) out.pop();
-      }
-      run = null;
-      const before = paper;
-      if (block.sheet) paper = block.sheet;
-      out.push({ kind: block.sheet ? 'sheet' : 'plate', paper, before, block, heading });
-    } else if (block.writing) {
-      // The page written out is a part of its own, between the paragraphs that introduce it and those that follow.
-      run = null;
-      out.push({ kind: 'writing', paper, before: paper });
-    } else {
-      if (!run) { run = { kind: 'text', paper, before: paper, blocks: [] }; out.push(run); }
-      run.blocks.push(block);
-    }
-  }
-  return out;
+// The paper each scene sits on. A drawing's scene is on that sheet's own paper. A painting is a picture on the
+// chapter's paper, never its ground, and a text scene is on the chapter's paper too.
+export function paperOf(chapter, scene) {
+  return scene.sheet ?? chapter.paper;
+}
+
+// Every moment in the book, in reading order, with the part and scene it belongs to.
+export function moments() {
+  return parts.flatMap((part) => part.scenes.flatMap((scene) => scene.moments.map((m) => ({ ...m, part: part.slug, scene: scene.scene }))));
 }

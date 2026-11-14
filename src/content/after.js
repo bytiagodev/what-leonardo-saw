@@ -7,5 +7,5 @@ export default {
   title: 'What happened to the pages',
   where: '1519 to today',
   lede: [],
-  blocks: [],
+  scenes: [],
 };

@@ -1,9 +1,11 @@
 ---
 // A run of text in the reading column: one column, read top to bottom, on every screen.
-// Block kinds: h (subhead), p (paragraph), q (his words), steps, dates, riddles.
-const { blocks } = Astro.props;
+// Block kinds: h (subhead), p (paragraph), q (his words), step (one numbered step), steps, dates, riddles.
+// `bare` renders the blocks alone, for a moment that already sits inside the column.
+const { blocks, bare = false } = Astro.props;
+const Wrap = bare ? Fragment : 'div';
 ---
-<div class="col prose">
+<Wrap {...(bare ? {} : { class: 'col prose' })}>
   {blocks.map((b) => (
     <Fragment>
       {b.h && <h2 class="heading">{b.h}</h2>}
@@ -15,6 +17,7 @@ const { blocks } = Astro.props;
           <footer class="ref">{b.ref}</footer>
         </blockquote>
       )}
+      {b.step && <ol class="steps"><li><b class="chalk">{b.step[0]}</b><span>{b.step[1]}</span></li></ol>}
       {b.steps && <ol class="steps">{b.steps.map((s, i) => <li><b class="chalk">{i + 1}</b><span>{s}</span></li>)}</ol>}
       {b.dates && <ol class="dates">{b.dates.map(([year, what]) => <li><b class="chalk">{year}</b><span>{what}</span></li>)}</ol>}
       {b.riddles && (
@@ -29,4 +32,4 @@ const { blocks } = Astro.props;
       )}
     </Fragment>
   ))}
-</div>
+</Wrap>

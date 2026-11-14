@@ -66,6 +66,29 @@ html.opening-at body { visibility: hidden; }
 .leaf-hinge { padding-block: clamp(5em, 22vh, 12em); }
 .hinge-line { font-style: italic; font-size: 1.5em; line-height: 1.3; text-wrap: balance; max-width: 26em; }
 
+/* A scene: his sheet pinned on the stage while its moments pass beneath (docs/nine/05-engine-stage.md).
+   The stage is sticky inside its scene, so it pins with no script and releases when the scene ends.
+   Its ground is opaque paper, so text passing under it disappears cleanly. No ancestor of .stage may set overflow
+   or a transform, or sticky stops working. */
+:root { --stage-h: clamp(340px, 62svh, 680px); --reading-h: calc(100svh - var(--stage-h)); }
+.leaf-scene { padding-bottom: clamp(2em, 8vh, 5em); }
+.stage { position: sticky; top: 0; z-index: 2; height: var(--stage-h); overflow: hidden;
+  background: var(--paper) var(--paper-tile); background-size: var(--paper-size) auto; }
+.stage-img { display: block; width: 100%; height: 100%; object-fit: cover; }
+/* A painting is a picture on the page, with its own edges and a thin drawn rule. It never fills the ground. */
+.plate .stage { display: flex; align-items: center; justify-content: center; padding: clamp(14px, 3vh, 28px) var(--gutter); }
+.plate .stage-img { width: auto; height: auto; max-width: 100%; max-height: 100%; object-fit: contain;
+  outline: 1px solid color-mix(in srgb, var(--ink) 45%, transparent); outline-offset: 6px; }
+/* Each moment fills the reading area under the stage, so one is read at a time; its text sits in the top third. */
+.leaf-scene .moment { min-height: var(--reading-h); padding-top: clamp(1.4em, 6vh, 3.4em); padding-bottom: 1.2em; }
+.leaf-scene .moment:last-of-type { min-height: calc(var(--reading-h) * 0.7); }
+.leaf-scene .credit { margin-top: 0; }
+.moment > * + * { margin-top: 0.85em; }
+.moment > .heading:first-child { margin-top: 0; }
+.leaf-text .moment + .moment { margin-top: 1.6em; }
+.leaf-text .moment > .heading { margin-top: 1.3em; }
+.moment-wide { width: 100%; }
+
 /* The top line sits over the first leaf. */
 .top { position: absolute; z-index: 5; inset: 0 0 auto 0; display: flex; justify-content: space-between; gap: 1em; padding: 1.1em var(--gutter) 0; font-style: italic; font-size: 0.8em; color: var(--ink); }
 .top a { text-decoration: none; }
@@ -193,6 +216,7 @@ th { font-style: italic; }
           mask-composite: intersect; }
 
 @media (max-width: 899px) {
+  :root { --stage-h: 46svh; }
   .question { font-size: 1.85em; }
   .answer { font-size: 1.14em; }
   .heading { font-size: 1.36em; }
