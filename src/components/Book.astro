@@ -120,6 +120,7 @@ const last = paper;
 <script type="application/json" id="book-titles" set:html={JSON.stringify(titles)} />
 
 <script>
+  import '../scripts/paper.js';
   // The address follows the reader: /inventions while chapter I is in view, and so on. replaceState, so the back
   // button does not walk through every chapter scrolled past. Links to a part of the book move within the document
   // (pushState) instead of loading it again. Reload and back are left to the browser, which restores the place.

@@ -24,9 +24,11 @@ const { title, description, paper = 'armoured-vehicle', where = '', dark = false
         var hash = decodeURIComponent(location.hash.slice(1));
         if (!fresh || (!hash && (!at || at === 'opening'))) return;
         root.classList.add('opening-at');
+        var placedY = -1;
         var place = function () {
           var el = (hash && document.getElementById(hash)) || document.getElementById(at);
           if (el) window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY);
+          placedY = window.scrollY;
           return el;
         };
         var moved = false;
@@ -34,7 +36,8 @@ const { title, description, paper = 'armoured-vehicle', where = '', dark = false
           var el = place();
           root.classList.remove('opening-at');
           // The type arrives a moment later and can shift the page: hold the place until the reader moves.
-          var held = function () { if (!moved && el) place(); };
+          // Any way of moving counts, the scrollbar included: if the page is no longer where it was put, it was moved.
+          var held = function () { if (Math.abs(window.scrollY - placedY) > 2) moved = true; if (!moved && el) place(); };
           addEventListener('wheel', function () { moved = true; }, { once: true, passive: true });
           addEventListener('touchstart', function () { moved = true; }, { once: true, passive: true });
           addEventListener('keydown', function () { moved = true; }, { once: true });

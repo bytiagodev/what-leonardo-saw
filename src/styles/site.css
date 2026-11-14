@@ -9,8 +9,8 @@
   --gutter: clamp(22px, 5.8vw, 132px);
   --fs: clamp(1.16rem, 0.74rem + 0.72vw, 1.5rem);
   --measure: 35em;
-  /* A paper tile is 1024 px of sheet at the 1440 design width. It scales with the page, as the sheets do. */
-  --paper-size: max(71.11vw, 560px);
+  /* A paper tile is 2048 px of sheet at the 1440 design width (one tile pixel per CSS pixel there). It scales with the page, as the sheets do. */
+  --paper-size: max(142.22vw, 1120px);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -74,7 +74,16 @@ html.opening-at body { visibility: hidden; }
 .leaf-scene { padding-bottom: clamp(2em, 8vh, 5em); }
 .stage { position: sticky; top: 0; z-index: 2; height: var(--stage-h); overflow: hidden;
   background: var(--paper) var(--paper-tile); background-size: var(--paper-size) auto; }
+/* The tint: a flat layer of colour over the tile, set by src/scripts/paper.js when the paper at the stage's lower
+   edge differs from the tile's tone. Stage and leaf take it together, so they stay one paper. */
+.leaf-scene, .leaf-scene .stage { background-image: linear-gradient(var(--tint, transparent), var(--tint, transparent)), var(--paper-tile); background-size: auto, var(--paper-size) auto; }
 .stage-img { display: block; width: 100%; height: 100%; object-fit: cover; }
+/* The dissolve: over the lowest 14% of the stage the sheet thins into the stage's own paper, which is the same tile
+   as the leaf below. The tile has the sheet's paper tone (scripts/lib/paper.mjs, sheetTone), so it reads as paper
+   meeting paper. Only the image is masked; the stage stays opaque. Paintings keep their edges and are not masked. */
+.leaf-scene:not(.plate) .stage-img {
+  -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 86%, rgba(0,0,0,.6) 92%, rgba(0,0,0,.18) 97%, transparent 100%);
+          mask-image: linear-gradient(to bottom, #000 0, #000 86%, rgba(0,0,0,.6) 92%, rgba(0,0,0,.18) 97%, transparent 100%); }
 /* A painting is a picture on the page, with its own edges and a thin drawn rule. It never fills the ground. */
 .plate .stage { display: flex; align-items: center; justify-content: center; padding: clamp(14px, 3vh, 28px) var(--gutter); }
 .plate .stage-img { width: auto; height: auto; max-width: 100%; max-height: 100%; object-fit: contain;

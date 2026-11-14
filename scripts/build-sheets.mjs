@@ -9,7 +9,7 @@ import sharp from 'sharp';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { blankPatchScored, hex, paperTile, paperTone } from './lib/paper.mjs';
+import { blankPatchScored, hex, paperTile, paperTone, sheetTone } from './lib/paper.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const out = join(root, 'public/sheets');
@@ -18,6 +18,7 @@ mkdirSync(out, { recursive: true });
 
 const BASE = 1440;      // design width of a sheet leaf, in CSS pixels
 const MAX_ZOOM = 1.5;   // house rule: never show a scan above 1.5x its native resolution
+const STAGE_H = 558;    // the stage's height at the 1440 by 900 reference screen (62% of 900)
 const SIZES = [800, 1440, 2200];
 const WHOLE_SIZES = [800, 1600];
 
@@ -64,8 +65,19 @@ for (const s of sheets) {
     const found = await blankPatchScored(src, win, Math.round(unit / scale));
     if (found.score <= 8.5 || unit === 36) patch = found.patch;
   }
-  // The tone is the colour of that empty patch, so his ink does not darken the paper around the sheet.
-  const tone = s.tone ? s.tone.match(/[0-9a-f]{2}/gi).map((h) => parseInt(h, 16)) : await paperTone(src, s.toneFrom ?? patch);
+  // The tone. A drawing with a `main` window takes the colour of the paper where the stage dissolves into the page:
+  // the lowest 16% of the main window as the stage shows it whole (fitted to cover a 1440 by 558 stage, centred),
+  // with the ink left out. Then the fade is paper meeting paper of the same tone, with no band. A sheet with no
+  // `main` (the paintings, which never set the ground) takes the colour of its empty patch. `tone` overrides both.
+  const stageCrop = (w) => {
+    const aspect = BASE / STAGE_H;
+    if (w.width / w.height > aspect) { const cw = Math.round(w.height * aspect); return { left: w.left + Math.round((w.width - cw) / 2), top: w.top, width: cw, height: w.height }; }
+    const ch = Math.round(w.width / aspect);
+    return { left: w.left, top: w.top + Math.round((w.height - ch) / 2), width: w.width, height: ch };
+  };
+  const tone = s.tone ? s.tone.match(/[0-9a-f]{2}/gi).map((h) => parseInt(h, 16))
+    : s.views.main ? await sheetTone(src, stageCrop(s.views.main.window ?? whole), { edge: true })
+    : await paperTone(src, s.toneFrom ?? patch);
   await paperTile(src, patch, scale, tone, join(out, `${s.id}-paper.jpg`), s.grain ?? 1);
 
   const main = views.main;

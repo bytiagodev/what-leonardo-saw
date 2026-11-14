@@ -1,4 +1,44 @@
 {
+  "water-sheet": {
+    "id": "water-sheet",
+    "image": "water-sheet",
+    "credit": "Royal Collection, RCIN 912579",
+    "dark": false,
+    "ink": "#33271a",
+    "chalk": "#9c3a22",
+    "tone": "#dfccb3",
+    "paper": "/sheets/water-sheet-paper.jpg",
+    "height": 1041,
+    "views": {
+      "main": {
+        "src": "/sheets/water-sheet-main-1440.jpg",
+        "srcset": "/sheets/water-sheet-main-800.jpg 800w, /sheets/water-sheet-main-1440.jpg 1440w, /sheets/water-sheet-main-1770.jpg 1770w",
+        "width": 1770,
+        "height": 1280,
+        "maxWidth": 2655,
+        "alt": "A sheet by Leonardo. On the left an old man sits with his chin resting on his hand. On the right, four studies of water curling into eddies as it flows past a board, with a note in mirror writing beneath them.",
+        "focus": "50% 50%"
+      },
+      "man": {
+        "src": "/sheets/water-sheet-man-800.jpg",
+        "srcset": "/sheets/water-sheet-man-800.jpg 800w",
+        "width": 800,
+        "height": 900,
+        "maxWidth": 1200,
+        "alt": "An old man sitting with his chin resting on his hand, drawn in pen.",
+        "focus": "50% 50%"
+      },
+      "whole": {
+        "src": "/sheets/water-sheet-whole-1600.jpg",
+        "srcset": "/sheets/water-sheet-whole-800.jpg 800w, /sheets/water-sheet-whole-1600.jpg 1600w",
+        "width": 2000,
+        "height": 1514,
+        "maxWidth": 3000,
+        "alt": "A sheet by Leonardo. On the left an old man sits with his chin resting on his hand. On the right, four studies of water curling into eddies as it flows past a board, with a note in mirror writing beneath them.",
+        "focus": "50% 50%"
+      }
+    }
+  },
   "dimmi-pen-trial": {
     "id": "dimmi-pen-trial",
     "image": "dimmi-pen-trial",
@@ -6,7 +46,7 @@
     "dark": false,
     "ink": "#3a2714",
     "chalk": "#9c3a22",
-    "tone": "#e7d6b8",
+    "tone": "#e3d0ad",
     "paper": "/sheets/dimmi-pen-trial-paper.jpg",
     "height": 881,
     "views": {
@@ -46,7 +86,7 @@
     "dark": false,
     "ink": "#3f2713",
     "chalk": "#9c3a22",
-    "tone": "#d8c7b5",
+    "tone": "#d6c3af",
     "paper": "/sheets/armoured-vehicle-paper.jpg",
     "height": 1008,
     "views": {
@@ -104,10 +144,19 @@
     "dark": false,
     "ink": "#2b2a2c",
     "chalk": "#8f2f1c",
-    "tone": "#aab5ad",
+    "tone": "#b7beb9",
     "paper": "/sheets/aortic-valve-paper.jpg",
-    "height": null,
+    "height": 2003,
     "views": {
+      "main": {
+        "src": "/sheets/aortic-valve-main-1150.jpg",
+        "srcset": "/sheets/aortic-valve-main-800.jpg 800w, /sheets/aortic-valve-main-1150.jpg 1150w",
+        "width": 1150,
+        "height": 1600,
+        "maxWidth": 1725,
+        "alt": "Leonardo's drawings of the aortic valve on blue paper, with his notes around them.",
+        "focus": "50% 50%"
+      },
       "strip": {
         "src": "/sheets/aortic-valve-strip-1180.jpg",
         "srcset": "/sheets/aortic-valve-strip-800.jpg 800w, /sheets/aortic-valve-strip-1180.jpg 1180w",
@@ -144,10 +193,19 @@
     "dark": false,
     "ink": "#3a2a18",
     "chalk": "#9c3a22",
-    "tone": "#e4d8c1",
+    "tone": "#e1d5c5",
     "paper": "/sheets/shoulder-neck-paper.jpg",
-    "height": null,
+    "height": 2186,
     "views": {
+      "main": {
+        "src": "/sheets/shoulder-neck-main-1440.jpg",
+        "srcset": "/sheets/shoulder-neck-main-800.jpg 800w, /sheets/shoulder-neck-main-1440.jpg 1440w, /sheets/shoulder-neck-main-2200.jpg 2200w",
+        "width": 3609,
+        "height": 5479,
+        "maxWidth": 5414,
+        "alt": "Leonardo's drawing of an old man's head, neck and shoulder, showing the muscles under the skin.",
+        "focus": "50% 50%"
+      },
       "strip": {
         "src": "/sheets/shoulder-neck-strip-1440.jpg",
         "srcset": "/sheets/shoulder-neck-strip-800.jpg 800w, /sheets/shoulder-neck-strip-1440.jpg 1440w, /sheets/shoulder-neck-strip-2200.jpg 2200w",
@@ -175,7 +233,7 @@
     "dark": false,
     "ink": "#3a2714",
     "chalk": "#9c3a22",
-    "tone": "#c3bcb1",
+    "tone": "#cac0ac",
     "paper": "/sheets/imola-paper.jpg",
     "height": 953,
     "views": {
@@ -264,10 +322,19 @@
     "dark": false,
     "ink": "#3a2108",
     "chalk": "#86280f",
-    "tone": "#e7c990",
+    "tone": "#cfb277",
     "paper": "/sheets/vitruvian-man-paper.jpg",
-    "height": null,
+    "height": 1945,
     "views": {
+      "main": {
+        "src": "/sheets/vitruvian-man-main-1440.jpg",
+        "srcset": "/sheets/vitruvian-man-main-800.jpg 800w, /sheets/vitruvian-man-main-1440.jpg 1440w, /sheets/vitruvian-man-main-2140.jpg 2140w",
+        "width": 2140,
+        "height": 2890,
+        "maxWidth": 3210,
+        "alt": "The Vitruvian Man: the head, chest and outstretched arms of the figure inside a circle and a square.",
+        "focus": "50% 50%"
+      },
       "strip": {
         "src": "/sheets/vitruvian-man-strip-1440.jpg",
         "srcset": "/sheets/vitruvian-man-strip-800.jpg 800w, /sheets/vitruvian-man-strip-1440.jpg 1440w, /sheets/vitruvian-man-strip-1950.jpg 1950w",
@@ -322,10 +389,19 @@
     "dark": false,
     "ink": "#3a2714",
     "chalk": "#9c3a22",
-    "tone": "#e7d5b7",
+    "tone": "#e9d5b4",
     "paper": "/sheets/parachute-paper.jpg",
-    "height": null,
+    "height": 1955,
     "views": {
+      "main": {
+        "src": "/sheets/parachute-main-1440.jpg",
+        "srcset": "/sheets/parachute-main-800.jpg 800w, /sheets/parachute-main-1440.jpg 1440w, /sheets/parachute-main-1917.jpg 1917w",
+        "width": 1917,
+        "height": 2603,
+        "maxWidth": 2876,
+        "alt": "Part of a sheet of flying machine sketches by Leonardo. At the right a man hangs from a pyramid-shaped parachute, with his note written beside it.",
+        "focus": "50% 50%"
+      },
       "strip": {
         "src": "/sheets/parachute-strip-1340.jpg",
         "srcset": "/sheets/parachute-strip-800.jpg 800w, /sheets/parachute-strip-1340.jpg 1340w",
@@ -362,10 +438,19 @@
     "dark": false,
     "ink": "#3a2412",
     "chalk": "#9c3a22",
-    "tone": "#fdf5ce",
+    "tone": "#fdf7d4",
     "paper": "/sheets/golden-horn-bridge-paper.jpg",
-    "height": null,
+    "height": 965,
     "views": {
+      "main": {
+        "src": "/sheets/golden-horn-bridge-main-764.jpg",
+        "srcset": "/sheets/golden-horn-bridge-main-764.jpg 764w",
+        "width": 764,
+        "height": 512,
+        "maxWidth": 1146,
+        "alt": "Two small notebook pages by Leonardo. At the top left, a single-span bridge seen from above and from the side.",
+        "focus": "50% 50%"
+      },
       "strip": {
         "src": "/sheets/golden-horn-bridge-strip-770.jpg",
         "srcset": "/sheets/golden-horn-bridge-strip-770.jpg 770w",
@@ -402,10 +487,19 @@
     "dark": false,
     "ink": "#33291a",
     "chalk": "#93361f",
-    "tone": "#cebc8b",
+    "tone": "#c8b787",
     "paper": "/sheets/diving-gear-paper.jpg",
-    "height": null,
+    "height": 1010,
     "views": {
+      "main": {
+        "src": "/sheets/diving-gear-main-1440.jpg",
+        "srcset": "/sheets/diving-gear-main-800.jpg 800w, /sheets/diving-gear-main-1440.jpg 1440w, /sheets/diving-gear-main-2200.jpg 2200w",
+        "width": 4596,
+        "height": 3224,
+        "maxWidth": 6894,
+        "alt": "The left side of a sheet of machines by Leonardo. At the far left a thin tube runs down from a floating disc to the mouth of a bearded man.",
+        "focus": "50% 50%"
+      },
       "strip": {
         "src": "/sheets/diving-gear-strip-1440.jpg",
         "srcset": "/sheets/diving-gear-strip-800.jpg 800w, /sheets/diving-gear-strip-1440.jpg 1440w, /sheets/diving-gear-strip-1920.jpg 1920w",
@@ -440,9 +534,9 @@
     "image": "aerial-screw",
     "credit": "Manuscript B, f. 83v. Institut de France, Paris. Photo: Luc Viatour",
     "dark": false,
-    "ink": "#3a2108",
+    "ink": "#2a1a08",
     "chalk": "#86280f",
-    "tone": "#d3af6c",
+    "tone": "#c9a35f",
     "paper": "/sheets/aerial-screw-paper.jpg",
     "height": 891,
     "views": {
@@ -482,7 +576,7 @@
     "dark": false,
     "ink": "#1d1b19",
     "chalk": "#8f2f1c",
-    "tone": "#c5c5c5",
+    "tone": "#ababab",
     "paper": "/sheets/giant-crossbow-paper.jpg",
     "height": 1121,
     "views": {
@@ -522,10 +616,19 @@
     "dark": false,
     "ink": "#33291c",
     "chalk": "#93361f",
-    "tone": "#d0c7b2",
+    "tone": "#d7d1c1",
     "paper": "/sheets/brain-paper.jpg",
-    "height": null,
+    "height": 1118,
     "views": {
+      "main": {
+        "src": "/sheets/brain-main-1440.jpg",
+        "srcset": "/sheets/brain-main-800.jpg 800w, /sheets/brain-main-1440.jpg 1440w, /sheets/brain-main-1550.jpg 1550w",
+        "width": 1550,
+        "height": 1203,
+        "maxWidth": 2325,
+        "alt": "Leonardo's drawings of the brain: a head cut in half, and the hollow chambers inside the brain shown from above.",
+        "focus": "50% 50%"
+      },
       "strip": {
         "src": "/sheets/brain-strip-1440.jpg",
         "srcset": "/sheets/brain-strip-800.jpg 800w, /sheets/brain-strip-1440.jpg 1440w, /sheets/brain-strip-1560.jpg 1560w",
@@ -553,10 +656,19 @@
     "dark": false,
     "ink": "#33271a",
     "chalk": "#93361f",
-    "tone": "#dbd7d2",
+    "tone": "#dbd4cb",
     "paper": "/sheets/foetus-paper.jpg",
-    "height": null,
+    "height": 2075,
     "views": {
+      "main": {
+        "src": "/sheets/foetus-main-1440.jpg",
+        "srcset": "/sheets/foetus-main-800.jpg 800w, /sheets/foetus-main-1440.jpg 1440w, /sheets/foetus-main-2102.jpg 2102w",
+        "width": 2102,
+        "height": 3029,
+        "maxWidth": 3153,
+        "alt": "Leonardo's drawing of a foetus curled inside an opened womb, in ink and red chalk, with smaller studies and notes around it.",
+        "focus": "50% 50%"
+      },
       "strip": {
         "src": "/sheets/foetus-strip-1440.jpg",
         "srcset": "/sheets/foetus-strip-800.jpg 800w, /sheets/foetus-strip-1440.jpg 1440w, /sheets/foetus-strip-2200.jpg 2200w",
@@ -613,12 +725,21 @@
     "image": "sforza-horse",
     "credit": "Royal Collection, RCIN 912358",
     "dark": false,
-    "ink": "#22262b",
+    "ink": "#111417",
     "chalk": "#8f2f1c",
-    "tone": "#7392a3",
+    "tone": "#7695a6",
     "paper": "/sheets/sforza-horse-paper.jpg",
-    "height": null,
+    "height": 1174,
     "views": {
+      "main": {
+        "src": "/sheets/sforza-horse-main-1440.jpg",
+        "srcset": "/sheets/sforza-horse-main-800.jpg 800w, /sheets/sforza-horse-main-1440.jpg 1440w, /sheets/sforza-horse-main-2200.jpg 2200w",
+        "width": 2659,
+        "height": 2167,
+        "maxWidth": 3989,
+        "alt": "A study for the Sforza monument on blue paper: a rearing horse with a rider, drawn in metalpoint.",
+        "focus": "50% 50%"
+      },
       "strip": {
         "src": "/sheets/sforza-horse-strip-1440.jpg",
         "srcset": "/sheets/sforza-horse-strip-800.jpg 800w, /sheets/sforza-horse-strip-1440.jpg 1440w, /sheets/sforza-horse-strip-2200.jpg 2200w",
@@ -677,10 +798,19 @@
     "dark": false,
     "ink": "#33271a",
     "chalk": "#93361f",
-    "tone": "#dbd6c4",
+    "tone": "#d6cebc",
     "paper": "/sheets/anatomy-treatise-paper.jpg",
-    "height": null,
+    "height": 2018,
     "views": {
+      "main": {
+        "src": "/sheets/anatomy-treatise-main-1440.jpg",
+        "srcset": "/sheets/anatomy-treatise-main-800.jpg 800w, /sheets/anatomy-treatise-main-1440.jpg 1440w, /sheets/anatomy-treatise-main-1502.jpg 1502w",
+        "width": 1502,
+        "height": 2105,
+        "maxWidth": 2253,
+        "alt": "Leonardo's drawings of the muscles of the shoulder, arm and neck, shown from several angles, with notes between them.",
+        "focus": "50% 50%"
+      },
       "strip": {
         "src": "/sheets/anatomy-treatise-strip-1440.jpg",
         "srcset": "/sheets/anatomy-treatise-strip-800.jpg 800w, /sheets/anatomy-treatise-strip-1440.jpg 1440w, /sheets/anatomy-treatise-strip-1567.jpg 1567w",
@@ -739,10 +869,19 @@
     "dark": false,
     "ink": "#2e241a",
     "chalk": "#93361f",
-    "tone": "#e9ded0",
+    "tone": "#e3d3c0",
     "paper": "/sheets/anghiari-study-paper.jpg",
-    "height": null,
+    "height": 1390,
     "views": {
+      "main": {
+        "src": "/sheets/anghiari-study-main-1440.jpg",
+        "srcset": "/sheets/anghiari-study-main-800.jpg 800w, /sheets/anghiari-study-main-1440.jpg 1440w, /sheets/anghiari-study-main-2200.jpg 2200w",
+        "width": 3480,
+        "height": 3360,
+        "maxWidth": 5220,
+        "alt": "A chalk study for the Battle of Anghiari: the head of a warrior shouting, with a second head in profile beside it.",
+        "focus": "50% 50%"
+      },
       "strip": {
         "src": "/sheets/anghiari-study-strip-1440.jpg",
         "srcset": "/sheets/anghiari-study-strip-800.jpg 800w, /sheets/anghiari-study-strip-1440.jpg 1440w, /sheets/anghiari-study-strip-2200.jpg 2200w",
@@ -759,46 +898,6 @@
         "height": 3920,
         "maxWidth": 5717,
         "alt": "A chalk study for the Battle of Anghiari: the head of a warrior shouting, with a second head in profile beside it.",
-        "focus": "50% 50%"
-      }
-    }
-  },
-  "water-sheet": {
-    "id": "water-sheet",
-    "image": "water-sheet",
-    "credit": "Royal Collection, RCIN 912579",
-    "dark": false,
-    "ink": "#33271a",
-    "chalk": "#9c3a22",
-    "tone": "#e2ceb4",
-    "paper": "/sheets/water-sheet-paper.jpg",
-    "height": 1041,
-    "views": {
-      "main": {
-        "src": "/sheets/water-sheet-main-1440.jpg",
-        "srcset": "/sheets/water-sheet-main-800.jpg 800w, /sheets/water-sheet-main-1440.jpg 1440w, /sheets/water-sheet-main-1770.jpg 1770w",
-        "width": 1770,
-        "height": 1280,
-        "maxWidth": 2655,
-        "alt": "A sheet by Leonardo. On the left an old man sits with his chin resting on his hand. On the right, four studies of water curling into eddies as it flows past a board, with a note in mirror writing beneath them.",
-        "focus": "50% 50%"
-      },
-      "man": {
-        "src": "/sheets/water-sheet-man-800.jpg",
-        "srcset": "/sheets/water-sheet-man-800.jpg 800w",
-        "width": 800,
-        "height": 900,
-        "maxWidth": 1200,
-        "alt": "An old man sitting with his chin resting on his hand, drawn in pen.",
-        "focus": "50% 50%"
-      },
-      "whole": {
-        "src": "/sheets/water-sheet-whole-1600.jpg",
-        "srcset": "/sheets/water-sheet-whole-800.jpg 800w, /sheets/water-sheet-whole-1600.jpg 1600w",
-        "width": 2000,
-        "height": 1514,
-        "maxWidth": 3000,
-        "alt": "A sheet by Leonardo. On the left an old man sits with his chin resting on his hand. On the right, four studies of water curling into eddies as it flows past a board, with a note in mirror writing beneath them.",
         "focus": "50% 50%"
       }
     }

@@ -106,6 +106,15 @@
     "ink": "#2b2a2c",
     "chalk": "#8f2f1c",
     "views": {
+      "main": {
+        "window": {
+          "left": 60,
+          "top": 45,
+          "width": 1150,
+          "height": 1600
+        },
+        "alt": "Leonardo's drawings of the aortic valve on blue paper, with his notes around them."
+      },
       "strip": {
         "window": {
           "left": 36,
@@ -135,6 +144,15 @@
     "ink": "#3a2a18",
     "chalk": "#9c3a22",
     "views": {
+      "main": {
+        "window": {
+          "left": 165,
+          "top": 99,
+          "width": 3609,
+          "height": 5479
+        },
+        "alt": "Leonardo's drawing of an old man's head, neck and shoulder, showing the muscles under the skin."
+      },
       "strip": {
         "window": {
           "left": 600,
@@ -184,13 +202,7 @@
         "alt": "The centre of Leonardo's map of Imola: every street and block of the walled town, coloured in ochre and red."
       }
     },
-    "paperFrom": "main",
-    "toneFrom": {
-      "left": 150,
-      "top": 300,
-      "width": 650,
-      "height": 900
-    }
+    "paperFrom": "main"
   },
   {
     "id": "adoration",
@@ -231,6 +243,15 @@
     "ink": "#3a2108",
     "chalk": "#86280f",
     "views": {
+      "main": {
+        "window": {
+          "left": 60,
+          "top": 50,
+          "width": 2140,
+          "height": 2890
+        },
+        "alt": "The Vitruvian Man: the head, chest and outstretched arms of the figure inside a circle and a square."
+      },
       "strip": {
         "window": {
           "left": 150,
@@ -269,8 +290,7 @@
         "alt": "The scale and the writing below the Vitruvian Man: one short line, then nine lines in Leonardo's mirror script."
       }
     },
-    "paperFrom": "figure",
-    "tone": "e7c990"
+    "paperFrom": "figure"
   },
   {
     "id": "parachute",
@@ -280,6 +300,15 @@
     "chalk": "#9c3a22",
     "paperFrom": "strip",
     "views": {
+      "main": {
+        "window": {
+          "left": 40,
+          "top": 40,
+          "width": 1917,
+          "height": 2603
+        },
+        "alt": "Part of a sheet of flying machine sketches by Leonardo. At the right a man hangs from a pyramid-shaped parachute, with his note written beside it."
+      },
       "strip": {
         "window": {
           "left": 560,
@@ -309,6 +338,15 @@
     "chalk": "#9c3a22",
     "paperFrom": "strip",
     "views": {
+      "main": {
+        "window": {
+          "left": 10,
+          "top": 10,
+          "width": 764,
+          "height": 512
+        },
+        "alt": "Two small notebook pages by Leonardo. At the top left, a single-span bridge seen from above and from the side."
+      },
       "strip": {
         "window": {
           "left": 8,
@@ -337,6 +375,15 @@
     "chalk": "#93361f",
     "paperFrom": "strip",
     "views": {
+      "main": {
+        "window": {
+          "left": 165,
+          "top": 190,
+          "width": 4596,
+          "height": 3224
+        },
+        "alt": "The left side of a sheet of machines by Leonardo. At the far left a thin tube runs down from a floating disc to the mouth of a bearded man."
+      },
       "strip": {
         "window": {
           "left": 80,
@@ -362,7 +409,7 @@
     "id": "aerial-screw",
     "image": "aerial-screw",
     "credit": "Manuscript B, f. 83v. Institut de France, Paris. Photo: Luc Viatour",
-    "ink": "#3a2108",
+    "ink": "#2a1a08",
     "chalk": "#86280f",
     "views": {
       "main": {
@@ -420,6 +467,15 @@
     "chalk": "#93361f",
     "paperFrom": "strip",
     "views": {
+      "main": {
+        "window": {
+          "left": 44,
+          "top": 25,
+          "width": 1550,
+          "height": 1203
+        },
+        "alt": "Leonardo's drawings of the brain: a head cut in half, and the hollow chambers inside the brain shown from above."
+      },
       "strip": {
         "window": {
           "left": 40,
@@ -440,6 +496,15 @@
     "chalk": "#93361f",
     "paperFrom": "strip",
     "views": {
+      "main": {
+        "window": {
+          "left": 95,
+          "top": 57,
+          "width": 2102,
+          "height": 3029
+        },
+        "alt": "Leonardo's drawing of a foetus curled inside an opened womb, in ink and red chalk, with smaller studies and notes around it."
+      },
       "strip": {
         "window": {
           "left": 40,
@@ -479,10 +544,19 @@
     "id": "sforza-horse",
     "image": "sforza-horse",
     "credit": "Royal Collection, RCIN 912358",
-    "ink": "#22262b",
+    "ink": "#111417",
     "chalk": "#8f2f1c",
     "paperFrom": "strip",
     "views": {
+      "main": {
+        "window": {
+          "left": 46,
+          "top": 46,
+          "width": 2659,
+          "height": 2167
+        },
+        "alt": "A study for the Sforza monument on blue paper: a rearing horse with a rider, drawn in metalpoint."
+      },
       "strip": {
         "window": {
           "left": 0,
@@ -525,6 +599,15 @@
     "chalk": "#93361f",
     "paperFrom": "strip",
     "views": {
+      "main": {
+        "window": {
+          "left": 31,
+          "top": 73,
+          "width": 1502,
+          "height": 2105
+        },
+        "alt": "Leonardo's drawings of the muscles of the shoulder, arm and neck, shown from several angles, with notes between them."
+      },
       "strip": {
         "window": {
           "left": 0,
@@ -567,6 +650,15 @@
     "chalk": "#93361f",
     "paperFrom": "strip",
     "views": {
+      "main": {
+        "window": {
+          "left": 150,
+          "top": 150,
+          "width": 3480,
+          "height": 3360
+        },
+        "alt": "A chalk study for the Battle of Anghiari: the head of a warrior shouting, with a second head in profile beside it."
+      },
       "strip": {
         "window": {
           "left": 150,
