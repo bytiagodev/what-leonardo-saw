@@ -13,6 +13,7 @@ import Leaf from './Leaf.astro';
 import Prose from './Prose.astro';
 import Writing from './Writing.astro';
 import { sheetById } from '../data/sheets.js';
+import { markPath, drawTime } from '../scripts/marks.js';
 
 const { scene, paper, before } = Astro.props;
 const id = scene.sheet ?? scene.plate;
@@ -21,6 +22,10 @@ const stage = sheet?.stage;
 const first = stage?.files[Math.min(1, stage.files.length - 1)];
 const kind = scene.sheet ? 'scene' : scene.plate ? 'scene plate' : 'text';
 const rect = (v) => (typeof v === 'object' && v ? `${v.x} ${v.y} ${v.w} ${v.h}` : v ?? 'whole');
+// Every chalk mark of the scene, drawn once in the mark layer; each moment names the marks it shows: its own and
+// those it keeps from earlier moments (docs/nine/05-engine-stage.md, "Data").
+const marks = scene.moments.flatMap((m) => m.marks ?? []);
+const shows = (m) => [...(m.marks ?? []).map((k) => k.id), ...(m.keep ?? [])].join(' ');
 const camVars = stage && `--scan-w:${stage.scan.w}px;--scan-h:${stage.scan.h}px;--mx:${stage.main.x}px;--my:${stage.main.y}px;--mw:${stage.main.w}px;--mh:${stage.main.h}px`;
 ---
 {sheet ? (
@@ -29,12 +34,17 @@ const camVars = stage && `--scan-w:${stage.scan.w}px;--scan-h:${stage.scan.h}px;
       <div class="stage-view">
         <div class="stage-cam" style={camVars}>
           <img class="stage-img" src={first.src} srcset={stage.files.map((f) => `${f.src} ${f.w}w`).join(', ')} sizes={scene.plate ? '(min-width: 900px) 60vw, 100vw' : '100vw'} width={stage.main.w} height={stage.main.h} alt={sheet.views.main?.alt ?? sheet.views.whole.alt} loading="lazy" decoding="async" />
+          {marks.length > 0 && (
+            <svg class="stage-marks" viewBox={`0 0 ${stage.scan.w} ${stage.scan.h}`} aria-hidden="true">
+              {marks.map((k) => <path d={markPath(k)} data-mark={k.id} data-time={drawTime(k)} pathLength="1" />)}
+            </svg>
+          )}
         </div>
       </div>
     </div>
     <div class="col prose moments">
       {scene.moments.map((m) => (
-        <article class="moment" id={`m-${m.id}`} data-view={rect(m.view)} data-phone={m.phone ? rect(m.phone) : undefined}>
+        <article class="moment" id={`m-${m.id}`} data-view={rect(m.view)} data-phone={m.phone ? rect(m.phone) : undefined} data-marks={shows(m) || undefined}>
           {m.title && <h3 class="heading">{m.title}</h3>}
           <Prose blocks={m.text} bare />
         </article>

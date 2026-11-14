@@ -86,6 +86,12 @@ html.opening-at body { visibility: hidden; }
 .camera .stage-cam { position: absolute; left: 0; top: 0; width: var(--scan-w); height: var(--scan-h); transform-origin: 0 0; }
 .camera .stage-img { position: absolute; left: var(--mx); top: var(--my); width: var(--mw); height: var(--mh); max-width: none; object-fit: fill; }
 .camera.near .stage-cam { will-change: transform; }
+/* Chalk marks: paths in the scan's original pixels, moving with it. The stroke keeps its width on screen at every
+   zoom (non-scaling-stroke). Each path is drawn by running its dash from 1 to 0 (src/scripts/stage.js). */
+.stage-marks { position: absolute; left: 0; top: 0; width: var(--scan-w); height: var(--scan-h); overflow: visible; pointer-events: none; mix-blend-mode: multiply; }
+.stage:not(.camera) .stage-marks { display: none; }
+.stage-marks path { fill: none; stroke: var(--chalk); stroke-width: 3.5px; stroke-linecap: round; stroke-linejoin: round;
+  vector-effect: non-scaling-stroke; stroke-dasharray: 1 1; stroke-dashoffset: 1; stroke-opacity: 0.8; opacity: 0; }
 /* The dissolve: over the lowest 14% of the stage the sheet thins into the stage's own paper, which is the same tile
    as the leaf below. The tile has the sheet's paper tone (scripts/lib/paper.mjs, sheetTone, and src/scripts/paper.js),
    so it reads as paper meeting paper. Only the view is masked; the stage stays opaque. Paintings keep their edges. */
@@ -235,6 +241,7 @@ th { font-style: italic; }
 
 @media (max-width: 899px) {
   :root { --stage-h: 46svh; }
+  .stage-marks path { stroke-width: 2.5px; }
   .question { font-size: 1.85em; }
   .answer { font-size: 1.14em; }
   .heading { font-size: 1.36em; }

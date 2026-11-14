@@ -67,7 +67,8 @@ Three files are fetched but unused: `todo-list` (Royal Collection RCIN 919070 ve
 
 - **What it is:** British Museum 1860,0616.99. Above, a chariot with turning scythes. Below, the armoured vehicle twice: left with its cover off showing four wheels and gears, right closed, moving and firing in dust.
 - **Windows (measured):** `main` 140, 125, 2100, 1470. `closed` 1180, 860, 880, 640. `open` 150, 980, 760, 560. `strip` 140, 780, 2100, 770.
-- **Mark (converted, check):** ring round the gears of the open view, centre 522, 1207, radii 324 by 152.
+- **Mark (measured, task 6):** ring round the open vehicle, centre 515, 1222, radii 350 by 178, turned minus 3. The open vehicle spans x 210 to 825, y 1080 to 1365; the converted ring (522, 1207, 324 by 152) sat on the hull.
+- **Views (measured, task 5 and 6):** closed 1260, 930, 800, 420. Open, with room for its ring, 140, 1010, 750, 420.
 - **To measure:** the scythed chariot; the cannon round the rim of the closed view; any handwriting on the sheet.
 - **Do not claim** what the writing on this sheet says unless the British Museum's catalogue entry is opened and gives it.
 
@@ -105,7 +106,9 @@ Three files are fetched but unused: `todo-list` (Royal Collection RCIN 919070 ve
 
 - **What it is:** Codex Atlanticus f. 1069r. A large sheet of machines. At the far left a thin tube runs from a floating disc down to the mouth of a bearded man.
 - **Windows (measured):** `strip` 80, 760, 1920, 1560. `near` 80, 820, 640, 1480.
-- **Marks (converted, check):** the float, ring centre 203, 928, radii 128 by 70, turned minus 4. The man's head, ring centre 430, 2014, radii 200 by 184.
+- **Marks (measured, task 6):** the float, ring centre 205, 962, radii 138 by 64, turned minus 4 (the disc spans x 100 to 310, y 925 to 1000; the converted ring sat on the word above it). The man's head, ring centre 380, 2045, radii 250 by 210, turned minus 2 (the head spans x 160 to 595, y 1855 to 2230; the converted ring cut through the face).
+- **Views (measured, task 5 and 6):** the float 40, 800, 320, 230. The head 120, 1820, 520, 450, and on phones 100, 1800, 580, 500. The tube runs down x about 190 from y 925 to 2005. `main` was widened to 75, 190, 4686, 3224 so the float is inside it.
+- **Limit:** on a wide stage the left column cannot be shown larger than about 0.3 times, so the two rings of the first moment are small there.
 - **A natural move:** start on the float, travel down the tube, arrive at the head. This is the best single camera move on the site. Measure three or four points along the tube.
 - **Do not swap this sheet.** A change to f. 909v was recommended once and reverted: the text explains this one.
 

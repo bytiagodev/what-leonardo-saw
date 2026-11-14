@@ -25,7 +25,9 @@ class Stage {
     this.img = leaf.querySelector('.stage-img');
     this.main = parseRect(this.el.dataset.main);
     this.files = JSON.parse(this.el.dataset.files);
-    this.moments = [...leaf.querySelectorAll('.moment')].map((el) => ({ el, view: parseRect(el.dataset.view), phone: el.dataset.phone ? parseRect(el.dataset.phone) : null }));
+    this.moments = [...leaf.querySelectorAll('.moment')].map((el) => ({ el, view: parseRect(el.dataset.view), phone: el.dataset.phone ? parseRect(el.dataset.phone) : null, marks: (el.dataset.marks ?? '').split(' ').filter(Boolean) }));
+    // The chalk marks of the scene, by id. `on` says whether the mark should be showing.
+    this.marks = new Map([...leaf.querySelectorAll('.stage-marks path')].map((el) => [el.dataset.mark, { el, time: Number(el.dataset.time), on: false, anim: null }]));
     this.active = -1;
     this.view = null;
     this.anim = null;
@@ -77,6 +79,7 @@ class Stage {
     this.anim?.cancel();
     this.cam.style.transform = Stage.css(this.view);
     this.el.classList.add('camera');
+    this.setMarks(i, 0, true);
   }
 
   go(i) {
@@ -87,7 +90,7 @@ class Stage {
     this.view = to;
     this.anim?.cancel();
     this.cam.style.transform = Stage.css(to);
-    if (still || !from) return;
+    if (still || !from) { this.setMarks(i, 0, !from); return; }
     // Duration: 900ms plus 0.25ms per screen pixel travelled, capped at 1400ms (docs/nine/03-design.md, "Motion").
     const stage = this.size();
     const a = centreOf(from, stage), b = centreOf(to, stage);
@@ -101,6 +104,47 @@ class Stage {
     }
     frames.push({ transform: Stage.css(to) });
     this.anim = this.cam.animate(frames, { duration, easing: EASE });
+    // A new mark begins 200ms before the view arrives, so it finishes as the eye lands. On a hold it begins at once.
+    const moved = Math.abs(from.s - to.s) > 1e-3 || Math.abs(from.tx - to.tx) > 0.5 || Math.abs(from.ty - to.ty) > 0.5;
+    this.setMarks(i, moved ? Math.max(0, duration - 200) : 0, false);
+  }
+
+  // Show the marks moment i names (its own and those it keeps) and take the rest away. `now` sets them with no
+  // drawing, for the first view and after a resize. A mark already showing is left alone, so a kept mark stays.
+  setMarks(i, delay, now) {
+    const want = new Set(this.moments[i]?.marks ?? []);
+    for (const [id, m] of this.marks) {
+      const show = want.has(id);
+      if (now) {
+        m.anim?.cancel();
+        m.on = show;
+        m.el.style.opacity = show ? '1' : '0';
+        m.el.style.strokeDashoffset = show ? '0' : '1';
+        continue;
+      }
+      if (show && !m.on) this.draw(m, delay);
+      if (!show && m.on) this.erase(m);
+    }
+  }
+
+  draw(m, delay) {
+    m.anim?.cancel();
+    m.on = true;
+    m.el.style.opacity = '1';
+    m.el.style.strokeDashoffset = '0';
+    // With reduced motion a mark appears whole, with a 150ms fade.
+    m.anim = still
+      ? m.el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 150, fill: 'backwards' })
+      : m.el.animate([{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], { duration: m.time, delay, easing: 'ease-in-out', fill: 'backwards' });
+  }
+
+  erase(m) {
+    m.anim?.cancel();
+    m.on = false;
+    m.el.style.opacity = '0';
+    const anim = m.el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: still ? 150 : 300 });
+    m.anim = anim;
+    anim.onfinish = () => { if (!m.on) m.el.style.strokeDashoffset = '1'; };
   }
 
   // The view on screen now, mid-move included, read from the computed transform.

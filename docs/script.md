@@ -117,7 +117,7 @@ The idea is a wooden shell, plated with metal and sloped so that shots glance of
 
 #### vehicle-gears
 
-*Moment `vehicle-gears`, view `{"x":170,"y":1030,"w":650,"h":360}`.*
+*Moment `vehicle-gears`, view `{"x":140,"y":1010,"w":750,"h":420}`.*
 
 Inside, four men turn two cranks that drive the wheels.
 
@@ -291,7 +291,7 @@ The left side of a large sheet of machines. Follow the two chalk rings: at the t
 
 #### dive-head
 
-*Moment `dive-head`, view `{"x":140,"y":1820,"w":520,"h":440}`.*
+*Moment `dive-head`, view `{"x":120,"y":1820,"w":520,"h":450}`.*
 
 What he wrote about it:
 
