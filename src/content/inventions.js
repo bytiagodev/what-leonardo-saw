@@ -56,10 +56,10 @@ export default {
           { p: 'A printed facsimile of 1894, which is why this sheet is grey.' },
           { q: 'Where the operation of bombardment should fail, I would contrive catapults, mangonels, trabocchi and other machines of marvellous efficacy and not in common use.', ref: 'Richter 1340, point 8', lead: 'From the same letter:' },
         ] },
-        { id: 'bow-man', view: 'whole', text: [
+        { id: 'bow-man', view: { x: 1700, y: 2600, w: 900, h: 700 }, marks: [{ id: 'man', ring: { cx: 2142, cy: 2938, rx: 95, ry: 140, turn: -4 } }], text: [
           { p: 'Find the man standing on the carriage, leaning into the trigger: he gives the scale. The bow was to be about 27 yards across, on six wheels.' },
         ] },
-        { id: 'bow-parts', view: 'whole', text: [
+        { id: 'bow-parts', view: { x: 500, y: 2850, w: 2300, h: 720 }, text: [
           { p: 'Around it he drew its working parts in close detail: the gear that winds the string back, and the catch that lets it go.' },
         ] },
         { id: 'bow-fear', view: 'whole', text: [
@@ -74,17 +74,17 @@ export default {
         { id: 'bridge-book', title: 'The bridge for the Golden Horn', view: 'whole', text: [
           { p: 'Two pages of a pocket notebook.' },
         ] },
-        { id: 'bridge-ring', view: 'whole', text: [
+        { id: 'bridge-ring', view: { x: 10, y: 10, w: 420, h: 270 }, marks: [{ id: 'bridge', ring: { cx: 210, cy: 160, rx: 195, ry: 108, turn: -2 } }], text: [
           { p: 'At the top left, ringed in chalk, a bridge seen from above and from the side: one flat arch, its ends spreading wide where they meet the banks.' },
         ] },
-        { id: 'bridge-letter', view: 'whole', text: [
+        { id: 'bridge-letter', view: 'hold', keep: ['bridge'], text: [
           { p: 'In 1502 the Ottoman Sultan Bayezid II wanted a bridge across the Golden Horn at Constantinople. Leonardo wrote to him, offering one in a single span of 240 metres. Nothing that long existed anywhere.' },
           { q: 'I, your subject, have determined how to build the bridge. It will be a masonry bridge as high as a building, and even tall ships will be able to sail under it.', ref: 'His letter to the Sultan, 1502', lead: 'From the letter:' },
         ] },
-        { id: 'bridge-lost', view: 'whole', text: [
+        { id: 'bridge-lost', view: 'hold', keep: ['bridge'], text: [
           { p: 'The Sultan did not build it, and the letter lay lost for four hundred years until it was found in 1952.' },
         ] },
-        { id: 'bridge-mit', view: 'whole', text: [
+        { id: 'bridge-mit', view: 'hold', keep: ['bridge'], text: [
           { p: 'The design itself was sound. In 2019 a team at MIT cut it into 126 blocks at one five-hundredth of full size and stacked them with no mortar. When they took the supports away, it stood, and the spread feet he had drawn kept the banks from pushing it apart. A smaller bridge in timber, built to his drawing, now carries walkers over a road at Ås in Norway.' },
         ] },
       ],
@@ -92,17 +92,17 @@ export default {
     {
       scene: 'chute', sheet: 'parachute', name: 'The parachute',
       moments: [
-        { id: 'chute-sheet', title: 'The parachute', view: 'whole', text: [
+        { id: 'chute-sheet', title: 'The parachute', view: { x: 560, y: 560, w: 1340, h: 640 }, marks: [{ id: 'chute', ring: { cx: 1652, cy: 845, rx: 165, ry: 235, turn: -2 } }], text: [
           { p: 'Part of a sheet of flying machines. At the right, ringed in chalk, a man hangs from a pyramid of cloth on a square frame. The winged figures to the left are other ideas for flight.' },
         ] },
-        { id: 'chute-theory', view: 'whole', text: [
+        { id: 'chute-theory', view: 'hold', keep: ['chute'], text: [
           { q: 'An object offers as much resistance to the air as the air does to the object. You may see that the beating of its wings against the air supports a heavy eagle in the highest and rarest atmosphere. Again you may see the air in motion over the sea, fill the swelling sails and drive heavily laden ships. From these instances, and the reasons given, a man with wings large enough and duly connected might learn to overcome the resistance of the air, and by conquering it, succeed in subjugating it and rising above it.', ref: 'Richter 1126', lead: 'What he wrote here:' },
           { p: 'That is the whole theory, and it is right: air pushes back.' },
         ] },
-        { id: 'chute-man', view: 'whole', text: [
+        { id: 'chute-man', view: { x: 1040, y: 620, w: 860, h: 560 }, keep: ['chute'], text: [
           { p: 'The parachute is the same thought turned upside down. If air can hold up an eagle, a wide enough cloth should slow a falling man.' },
         ] },
-        { id: 'chute-jump', view: 'whole', text: [
+        { id: 'chute-jump', view: 'hold', keep: ['chute'], text: [
           { p: 'In July 2000 the British skydiver Adrian Nicholas built one to this drawing and jumped with it. It carried him down safely. By then the parachute had long since been invented again, by people who never saw this sheet.' },
         ] },
       ],
@@ -113,11 +113,11 @@ export default {
         { id: 'screw-page', title: 'The aerial screw', view: 'whole', text: [
           { p: 'A page of a notebook from the late 1480s. A spiral sail of linen on a mast, standing on a round platform. His notes run beside it and beneath it.' },
         ] },
-        { id: 'screw-sail', view: 'whole', text: [
+        { id: 'screw-sail', view: { x: 640, y: 960, w: 680, h: 320 }, text: [
           { p: 'The sail was to be linen stiffened with starch, about five metres across.' },
           { p: 'His notes say that if it were turned fast enough the screw would push against the air and climb, the way a water screw pushes against water. He seems to have tried it with small models.' },
         ] },
-        { id: 'screw-men', view: 'whole', text: [
+        { id: 'screw-men', view: { x: 660, y: 1180, w: 620, h: 300 }, marks: [{ id: 'platform', ring: { cx: 972, cy: 1376, rx: 190, ry: 60, turn: -3 } }], text: [
           { p: 'Men standing on the platform, ringed in chalk, would push round the mast to turn it.' },
           { p: 'At full size it fails twice. Nothing he had was light and strong enough, and no crew could turn it fast enough. And there is a problem he does not mention: if the men push against the platform to turn the sail, the platform turns the other way.' },
         ] },

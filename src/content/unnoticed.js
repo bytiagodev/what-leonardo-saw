@@ -70,10 +70,10 @@ export default {
         { id: 'map-whole', title: 'A map you could still use', view: 'whole', text: [
           { p: 'The town of Imola, drawn in 1502, seen from directly above. Every street and block is there, the walls, the moat in blue, the fortress at the lower left, and the river bending past.' },
         ] },
-        { id: 'map-town', view: 'whole', text: [
+        { id: 'map-town', view: { x: 2300, y: 1500, w: 1800, h: 1050 }, text: [
           { p: 'Maps of towns at that time were symbolic, with the churches drawn large because they mattered. This one is a measurement. He paced out the streets and took compass bearings, and drew the town as it would look from a height no one could reach.' },
         ] },
-        { id: 'map-note', view: 'whole', text: [
+        { id: 'map-note', view: 'hold', text: [
           { p: 'The small notes in the margins give directions and distances to other towns:' },
           { q: 'Imola, as regards Bologna, is five points from the West, towards the North West, at a distance of 20 miles.', ref: 'Richter 1050' },
         ] },

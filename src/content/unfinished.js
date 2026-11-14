@@ -18,7 +18,7 @@ export default {
           { p: 'Saint Jerome in the wilderness. Only the head and parts of the body are worked up. The rest is underpaint.' },
           { p: 'The saint kneels in the desert, and the picture stops at the first layer of brown.' },
         ] },
-        { id: 'jerome-bare', view: 'whole', text: [
+        { id: 'jerome-bare', view: { x: 900, y: 1900, w: 1000, h: 700 }, text: [
           { p: 'Nobody knows why.' },
         ] },
         { id: 'jerome-cut', view: 'whole', text: [
@@ -33,7 +33,7 @@ export default {
           { p: 'The Adoration of the Magi. The whole composition is drawn in, and almost none of it is painted.' },
           { p: 'A commission from a monastery. He drew the whole scene onto the panel and then left for Milan the following year.' },
         ] },
-        { id: 'adoration-left', view: 'whole', text: [
+        { id: 'adoration-left', view: { x: 450, y: 450, w: 1900, h: 1050 }, text: [
           { p: 'The underdrawing is all there is. The commission passed to another painter, Filippino Lippi.' },
         ] },
       ],
@@ -41,16 +41,16 @@ export default {
     {
       scene: 'horse', sheet: 'sforza-horse', name: 'The Sforza horse',
       moments: [
-        { id: 'horse-study', title: '1482: The Sforza horse', view: 'whole', text: [
+        { id: 'horse-study', title: '1482: The Sforza horse', view: { x: 275, y: 90, w: 2370, h: 1300 }, text: [
           { p: 'A study for the monument, on blue paper. The horse itself no longer exists.' },
         ] },
-        { id: 'horse-ten-years', view: 'whole', text: [
+        { id: 'horse-ten-years', view: 'hold', text: [
           { p: 'In Milan the Duke wanted a bronze horse in memory of his father. Leonardo worked on it for more than ten years. By 1493 a full-size model in clay was on show.' },
         ] },
-        { id: 'horse-war', view: 'whole', text: [
+        { id: 'horse-war', view: 'hold', text: [
           { p: 'Then war came. In 1494 the seventy tons of bronze set aside for it were sent to make cannon, and in 1499 French soldiers used the clay model for target practice.' },
         ] },
-        { id: 'horse-words', view: 'whole', text: [
+        { id: 'horse-words', view: 'hold', text: [
           { q: 'Of the horse I will say nothing because I know the times.', ref: 'Richter 723', lead: 'In a draft of a letter to the Duke he wrote:' },
           { p: 'This one was not his fault.' },
         ] },
@@ -62,7 +62,7 @@ export default {
         { id: 'book-sheet', title: '1489: The book on anatomy', view: 'whole', text: [
           { p: 'One sheet of it: the muscles of the shoulder, arm and neck, seen from several sides.' },
         ] },
-        { id: 'book-plan', view: 'whole', text: [
+        { id: 'book-plan', view: 'hold', text: [
           { p: 'He began to plan a book on the human body in 1489 and worked towards it for the rest of his life.' },
         ] },
         { id: 'book-never', view: 'whole', text: [
@@ -77,10 +77,10 @@ export default {
           { p: 'The Last Supper, on the wall of a refectory in Milan. What can be seen today is what is left.' },
           { p: 'This one he finished.' },
         ] },
-        { id: 'supper-how', view: 'whole', text: [
+        { id: 'supper-how', view: 'hold', text: [
           { p: 'But he did not paint it in fresco, the tested way of painting on a wall. He used tempera on dry plaster instead, and the paint did not hold.' },
         ] },
-        { id: 'supper-loss', view: 'whole', text: [
+        { id: 'supper-loss', view: { x: 150, y: 2380, w: 1900, h: 520 }, phone: { x: 150, y: 2420, w: 700, h: 450 }, text: [
           { p: 'By 1517, while he was still alive, it was "beginning to decay". By 1568 the writer Vasari could see only "a glowing stain".' },
         ] },
       ],
@@ -92,7 +92,7 @@ export default {
           { p: 'The Mona Lisa. A portrait he was paid to paint and never handed over.' },
           { p: 'He never delivered it to the client.' },
         ] },
-        { id: 'lisa-face', view: 'whole', text: [
+        { id: 'lisa-face', view: { x: 2800, y: 1600, w: 1900, h: 2200 }, text: [
           { p: 'He kept it with him, went on refining it until about 1517, and took it to France.' },
         ] },
         { id: 'lisa-job', view: 'whole', text: [
@@ -106,7 +106,7 @@ export default {
         { id: 'anghiari-study', title: '1504: The Battle of Anghiari', view: 'whole', text: [
           { p: 'A study for it, in chalk. The painting itself no longer exists.' },
         ] },
-        { id: 'anghiari-wall', view: 'whole', text: [
+        { id: 'anghiari-wall', view: 'hold', text: [
           { p: 'A battle scene, painted on a wall. Again he would not use fresco. He tried oil paint on the wall, the paint ran, and the charcoal fires he lit to dry it did not save it. He abandoned the wall in 1505. Vasari later painted over what was left.' },
         ] },
       ],

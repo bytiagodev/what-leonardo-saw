@@ -180,6 +180,44 @@ Three files are fetched but unused: `todo-list` (Royal Collection RCIN 919070 ve
 - **His words:** Richter 343. Checked, and already split into pieces that match the lines.
 - **To measure:** the navel (centre of the circle), the span of the arms against the square, the scale bar under the figure.
 
+## Measured in task 7 (14 November 2026)
+
+Read off grids cut with `scripts/research/grid.mjs`, in original pixels, `x, y, width, height`. Views are what the camera fits for a moment; marks are drawn in chalk. The content files hold the same numbers.
+
+| Sheet | Item | Measured | Used by |
+| --- | --- | --- | --- |
+| `giant-crossbow` | The man on the carriage | spans 2095 to 2190, 2835 to 3040; ring 2142, 2938, radii 95 by 140 | `bow-man`, view 1700, 2600, 900, 700 |
+| `giant-crossbow` | Working parts across the foot | view 500, 2850, 2300, 720 | `bow-parts`. Not marked: which drawing is the catch is not in a source opened |
+| `golden-horn-bridge` | The bridge, plan and elevation | spans 20 to 393, 65 to 250; ring 210, 160, radii 195 by 108 | `bridge-ring`, view 10, 10, 420, 270 |
+| `parachute` | The pyramid and the man | spans 1530 to 1775, 660 to 1025; ring 1652, 845, radii 165 by 235 (the converted ring sat 30 pixels high) | `chute-sheet`, views `strip` and `near` |
+| `aerial-screw` | The sail | 640, 960, 680, 320 | `screw-sail` |
+| `aerial-screw` | The platform | spans 820 to 1122, 1347 to 1403; ring 972, 1376, radii 190 by 60 | `screw-men`, view 660, 1180, 620, 300 |
+| `imola` | The streets of the town | 2300, 1500, 1800, 1050 | `map-town` (the old `town` window is no closer than the whole map on a wide stage) |
+| `saint-jerome` | The head | about 995 to 1332, 506 to 826 | not used yet (`jerome-head` is new text) |
+| `saint-jerome` | Bare ground below the figure | 900, 1900, 1000, 700 | `jerome-bare` |
+| `adoration` | Background in underdrawing only | 450, 450, 1900, 1050 | `adoration-left` |
+| `sforza-horse` | Head and rider, for the opening view (the whole sheet on a wide stage shows only the legs) | 275, 90, 2370, 1300 | `horse-study` |
+| `last-supper` | Lower left, where the paint has gone | 150, 2380, 1900, 520; phones 150, 2420, 700, 450 | `supper-loss` |
+| `mona-lisa` | The face | 2800, 1600, 1900, 2200 | `lisa-face` |
+| `brain` | The middle drawing, chambers from above | view 660, 90, 560, 640; ring round the chambers 928, 423, radii 178 by 162 | `brain-problem`, `brain-wax` |
+| `aortic-valve` | `main` window | moved to 60, 15, 1150, 1630 so the top sketches are inside it | |
+| `aortic-valve` | Valves down the left | 60, 30, 330, 800; step 1 numeral at 290, 255 | `heart-question`, `heart-1` |
+| `aortic-valve` | Vessel of the glass model, step 2 | spans 908 to 1138, 63 to 501; ring 1022, 290, radii 150 by 250; numeral at 868, 150 | `heart-2` |
+| `aortic-valve` | Sketches of crumpled flaps, step 4 | ring 615, 100, radii 180 by 62; numeral at 400, 115 | `heart-4`, view 420, 20, 440, 200; phones 370, 20, 520, 210 |
+| `aortic-valve` | Valve from above and the heart | 40, 430, 1160, 460 | `heart-above` |
+| `shoulder-neck` | The head | 1500, 100, 950, 780 | `see-both` |
+| `shoulder-neck` | The lower views | 165, 3400, 3609, 1500 | `see-turns` |
+| `foetus` | The child in the womb | 60, 760, 1400, 1340 | `foetus-sheet` |
+| `vitruvian-man` | The writing above the figure | 60, 60, 2140, 420; phones, the line starts, 1500, 60, 700, 420 | `back-block` |
+
+Not pointed at, because no opened source says which part it is: the heart wall the Royal Collection marks as wrong (`limit-wall` holds the view), the cow's placenta in the womb (`foetus-wall` holds), the Imola margin note for Richter 1050 (`map-note` holds), the scythed chariot.
+
+**The three unused files.** All three are tagged public domain on Commons.
+- `codex-leicester`: "Scan d'une page du Codex de Leicester", 558 by 749. Too small for the stage. Not added. The shells scene stays a text leaf.
+- `todo-list`: RCIN 919070 verso, titled "Miscellaneous notes and anatomical sketches c.1508-10", no further description. Mirror writing with small anatomical sketches down the right; the lower left corner is torn away. Added to `data/sheets.json` with `main` 20, 20, 1195, 1735. Not placed: no opened source says the lines chapter II needs (Richter 819, 1448) are on this sheet.
+- `codex-arundel`: Arundel MS 263, ff. 174v to 175r. Two facing pages: writing, a row of small drawings of devices down the middle, a diagram of circles at top right, a stain at lower right. Added with `main` 75, 60, 2620, 1950. Not placed yet (chapter VI, scene 6.4).
+
+
 ## Adding the three unused files
 
 For each of `todo-list`, `codex-leicester`, `codex-arundel`:

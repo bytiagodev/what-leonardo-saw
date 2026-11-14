@@ -109,9 +109,9 @@
       "main": {
         "window": {
           "left": 60,
-          "top": 45,
+          "top": 15,
           "width": 1150,
-          "height": 1600
+          "height": 1630
         },
         "alt": "Leonardo's drawings of the aortic valve on blue paper, with his notes around them."
       },
@@ -670,5 +670,41 @@
         "focus": "40% 40%"
       }
     }
+  },
+  {
+    "id": "todo-list",
+    "image": "todo-list",
+    "credit": "Royal Collection, RCIN 919070 verso",
+    "views": {
+      "main": {
+        "window": {
+          "left": 20,
+          "top": 20,
+          "width": 1195,
+          "height": 1735
+        },
+        "alt": "A sheet of his notes in mirror writing, with small anatomical sketches of branching vessels down the right. The lower left corner is torn away."
+      }
+    },
+    "ink": "#33271a",
+    "chalk": "#9c3a22"
+  },
+  {
+    "id": "codex-arundel",
+    "image": "codex-arundel",
+    "credit": "British Library, Arundel MS 263, ff. 174v to 175r",
+    "views": {
+      "main": {
+        "window": {
+          "left": 75,
+          "top": 60,
+          "width": 2620,
+          "height": 1950
+        },
+        "alt": "Two facing pages of a notebook: columns of mirror writing, a row of small drawings of devices down the middle, a diagram of circles at the top right, and a stain at the lower right."
+      }
+    },
+    "ink": "#33271a",
+    "chalk": "#9c3a22"
   }
 ]

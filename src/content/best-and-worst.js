@@ -13,26 +13,26 @@ export default {
     {
       scene: 'see', sheet: 'shoulder-neck', name: 'Best: seeing',
       moments: [
-        { id: 'see-sheet', title: 'Best: seeing, and drawing what he saw', view: 'whole', text: [
+        { id: 'see-sheet', title: 'Best: seeing, and drawing what he saw', view: { x: 700, y: 100, w: 2400, h: 2100 }, text: [
           { p: 'An old man\'s head, neck and shoulder with the skin left off, so that every muscle shows. His notes fill the margins.' },
         ] },
-        { id: 'see-both', view: 'whole', text: [
+        { id: 'see-both', view: { x: 1500, y: 100, w: 950, h: 780 }, text: [
           { p: 'This is what he could do that nobody else could. The drawing is a portrait and, at the same time, a diagram exact enough to teach from.' },
         ] },
-        { id: 'see-turns', view: 'whole', text: [
+        { id: 'see-turns', view: { x: 165, y: 3400, w: 3609, h: 1500 }, text: [
           { p: 'The same body is drawn from other angles further down the sheet.' },
         ] },
         { id: 'see-modern', view: 'whole', text: [
           { p: 'The Royal Collection, which holds most of his anatomy, says some of these sheets are "remarkably similar in approach to modern medical imagery".' },
         ] },
-        { id: 'see-cost', view: 'whole', text: [
+        { id: 'see-cost', view: 'hold', text: [
           { p: 'He knew what the drawings cost, and he knew why they were worth more than watching a dissection yourself. In one body you can only follow a few veins before it spoils.' },
           { q: 'to obtain a true and perfect knowledge of which I have dissected more than ten human bodies, destroying all the other members, and removing the very minutest particles of the flesh by which these veins are surrounded, without causing them to bleed.', ref: 'Richter 796' },
         ] },
-        { id: 'see-thirty', view: 'whole', text: [
+        { id: 'see-thirty', view: 'hold', text: [
           { p: 'By the end of his life the Royal Collection counts perhaps thirty bodies. From them he described the chambers and valves of the heart correctly. A finished book, it says, "would have been the single most important work on anatomy ever written".' },
         ] },
-        { id: 'see-wasted', view: 'whole', text: [
+        { id: 'see-wasted', view: 'hold', text: [
           { p: 'He never finished it. The drawings were not published until 1680, when they could no longer change anything. That is the pattern of the whole case: the gift was real, and most of it was wasted.' },
         ] },
       ],
@@ -63,10 +63,10 @@ export default {
     {
       scene: 'foetus', sheet: 'foetus', name: 'His mistakes, kept visible',
       moments: [
-        { id: 'foetus-sheet', title: 'His mistakes, kept visible', view: 'whole', text: [
+        { id: 'foetus-sheet', title: 'His mistakes, kept visible', view: { x: 60, y: 760, w: 1400, h: 1340 }, text: [
           { p: 'A child in the womb, in ink and red chalk. One of his best-known drawings, and partly wrong.' },
         ] },
-        { id: 'foetus-wall', view: 'whole', text: [
+        { id: 'foetus-wall', view: 'hold', text: [
           { p: 'The womb around the child is not a human one. The Royal Collection notes that it has features of a cow\'s placenta, which he knew from dissecting animals. He filled in what he had not seen with what he had.' },
         ] },
         { id: 'foetus-method', view: 'whole', text: [

@@ -98,11 +98,19 @@ html.opening-at body { visibility: hidden; }
 .leaf-scene:not(.plate) .stage-view {
   -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 86%, rgba(0,0,0,.6) 92%, rgba(0,0,0,.18) 97%, transparent 100%);
           mask-image: linear-gradient(to bottom, #000 0, #000 86%, rgba(0,0,0,.6) 92%, rgba(0,0,0,.18) 97%, transparent 100%); }
-/* A painting is a picture on the page, with its own edges and a thin drawn rule. It never fills the ground. */
-.plate .stage-view { display: flex; align-items: center; justify-content: center; padding: clamp(14px, 3vh, 28px) var(--gutter); }
-.plate .stage-cam { display: contents; }
-.plate .stage-img { width: auto; height: auto; max-width: 100%; max-height: 100%; object-fit: contain;
+/* A painting is a picture on the page, with its own edges and a thin drawn rule. It opens whole, on paper, and fills
+   the stage only when the view moves in. With the camera the rule is drawn in the mark layer (.frame); without it,
+   the picture is simply contained. */
+.plate .stage:not(.camera) .stage-view { display: flex; align-items: center; justify-content: center; padding: clamp(14px, 3vh, 28px) var(--gutter); }
+.plate .stage:not(.camera) .stage-cam { display: contents; }
+.plate .stage:not(.camera) .stage-img { width: auto; height: auto; max-width: 100%; max-height: 100%; object-fit: contain;
   outline: 1px solid color-mix(in srgb, var(--ink) 45%, transparent); outline-offset: 6px; }
+/* With the camera a painting is clipped to a box inset from the stage, and src/scripts/stage.js keeps a rule round
+   the part of it in view, 6px out on the paper. */
+.plate .stage.camera .stage-view { inset: clamp(14px, 3.2vh, 30px) clamp(14px, 4vw, 56px); }
+.plate-rule { position: absolute; border: 1px solid color-mix(in srgb, var(--ink) 45%, transparent); pointer-events: none; }
+.stage:not(.camera) .plate-rule { display: none; }
+.stage-marks text { fill: var(--chalk); fill-opacity: 0.85; font: italic 78px Fell, serif; opacity: 0; }
 /* Each moment fills the reading area under the stage, so one is read at a time; its text sits in the top third. */
 .leaf-scene .moment { min-height: var(--reading-h); padding-top: clamp(1.4em, 6vh, 3.4em); padding-bottom: 1.2em; scroll-margin-top: var(--stage-h); }
 .leaf-scene .moment:last-of-type { min-height: calc(var(--reading-h) * 0.7); }

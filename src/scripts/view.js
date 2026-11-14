@@ -14,13 +14,15 @@
 
 export const CAP = 1.5;
 
-export function viewFor(stage, main, rect, { cap = CAP, fade = 0.14 } = {}) {
+export function viewFor(stage, main, rect, { cap = CAP, fade = 0.14, cover: covers = true } = {}) {
   const SW = stage.w, SH = stage.h;
   // 1. The scale at which the rectangle just fits in the stage above the dissolve.
   let s = Math.min(SW / rect.w, (SH * (1 - fade)) / rect.h);
   // 2 and 3. The sheet's window always covers the stage, unless covering it would break the cap: then the sheet
-  // is simply smaller than the stage and paper shows round it. The cap always wins.
-  const cover = Math.max(SW / main.w, SH / main.h);
+  // is simply smaller than the stage and paper shows round it. The cap always wins. A painting (`cover: false`)
+  // need not cover: it is shown whole as a picture with paper round it, and only fills the stage when the view
+  // moves in.
+  const cover = covers ? Math.max(SW / main.w, SH / main.h) : 0;
   s = Math.min(Math.max(s, cover), cap);
   // 4. Centre the rectangle, vertically in the part of the stage above the dissolve.
   let tx = SW / 2 - (rect.x + rect.w / 2) * s;

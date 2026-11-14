@@ -15,10 +15,10 @@ export default {
     {
       scene: 'back', sheet: 'vitruvian-man', name: 'Backwards',
       moments: [
-        { id: 'back-block', title: 'Backwards', view: 'whole', text: [
+        { id: 'back-block', title: 'Backwards', view: { x: 60, y: 60, w: 2140, h: 420 }, phone: { x: 1500, y: 60, w: 700, h: 420 }, text: [
           { p: 'He wrote with his left hand, from right to left, with every letter reversed. Held up to a mirror, his handwriting reads normally. He left no explanation of why.' },
         ] },
-        { id: 'back-ordinary', view: 'whole', text: [
+        { id: 'back-ordinary', view: 'hold', text: [
           { p: 'He could write the ordinary way when he chose. The draft of his letter asking the Duke of Milan for work is one of the very few of his papers that runs from left to right.' },
         ] },
       ],

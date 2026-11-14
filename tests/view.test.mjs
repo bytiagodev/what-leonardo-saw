@@ -69,6 +69,19 @@ test('a scan smaller than the stage is centred at the cap, with paper round it',
   near(tl.y, 900 - br.y, 'centred down');
 });
 
+test('a painting is shown whole with paper round it, and its edges never come inside when the view moves in', () => {
+  // The Mona Lisa: 7854 x 11498 on a 1440 x 558 stage, with a margin round the whole picture.
+  const pic = { x: 0, y: 0, w: 7854, h: 11498 };
+  const m = 0.06 * 11498;
+  const whole = viewFor(stage, pic, { x: -m, y: -m, w: 7854 + 2 * m, h: 11498 + 2 * m }, { cover: false });
+  assert.ok(11498 * whole.s < 558 * 0.86, 'the whole picture fits above the dissolve');
+  const tl = onScreen(whole, 0, 0), br = onScreen(whole, 7854, 11498);
+  near(tl.x, 1440 - br.x, 'centred across');
+  const face = viewFor(stage, pic, { x: 2800, y: 1600, w: 1900, h: 2200 }, { cover: false });
+  const a = onScreen(face, 0, 0);
+  assert.ok(a.x <= 1e-6 || onScreen(face, 7854, 0).x <= 1440, 'no picture edge pulled inside unless the picture is narrower than the stage');
+});
+
 test('union holds both rectangles', () => {
   assert.deepEqual(union({ x: 40, y: 800, w: 320, h: 230 }, { x: 140, y: 1820, w: 520, h: 440 }), { x: 40, y: 800, w: 620, h: 1460 });
 });

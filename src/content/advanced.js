@@ -61,13 +61,13 @@ export default {
         { id: 'brain-sheet', title: 'A sculptor\'s trick, used on a brain', view: 'whole', text: [
           { p: 'Studies of the brain, about 1509. On the left a head cut in half. In the middle, the hollow chambers inside the brain, seen from above.' },
         ] },
-        { id: 'brain-problem', view: 'whole', text: [
+        { id: 'brain-problem', view: { x: 660, y: 90, w: 560, h: 640 }, text: [
           { p: 'Inside the brain are hollow chambers, and he wanted their real shape.' },
         ] },
-        { id: 'brain-wax', view: 'whole', text: [
+        { id: 'brain-wax', view: { x: 660, y: 90, w: 560, h: 640 }, marks: [{ id: 'chambers', ring: { cx: 928, cy: 423, rx: 178, ry: 162, turn: -3 } }], text: [
           { p: 'So he borrowed a method from sculpture. He injected molten wax into the chambers and let it set, which gave him a cast of the hollow.' },
         ] },
-        { id: 'brain-result', view: 'whole', text: [
+        { id: 'brain-result', view: 'hold', keep: ['chambers'], text: [
           { p: 'It is a casting technique turned into an experiment, and the drawing in the middle of this sheet is what it showed him.' },
         ] },
       ],
@@ -75,31 +75,31 @@ export default {
     {
       scene: 'heart', sheet: 'aortic-valve', name: 'The valve of the heart',
       moments: [
-        { id: 'heart-sheet', title: 'Testing: the valve of the heart', view: 'whole', text: [
+        { id: 'heart-sheet', title: 'Testing: the valve of the heart', view: { x: 60, y: 15, w: 1150, h: 560 }, text: [
           { p: 'The top of a sheet on blue paper, about 1512. Down the left, the valve at the root of the aorta, drawn open and closed. In the middle, his notes. The two chalk rings mark steps 2 and 4 of the experiment described below.' },
         ] },
-        { id: 'heart-question', view: 'whole', text: [
+        { id: 'heart-question', view: { x: 60, y: 30, w: 330, h: 800 }, text: [
           { p: 'About 1512, when he was sixty, he wanted to know how the valve at the root of the aorta closes. Looking at a dead heart could not tell him, because the valve only works when blood is moving through it. So he built an experiment. The Royal Collection, which holds the sheet, sets out what he did.' },
         ] },
-        { id: 'heart-1', view: 'whole', text: [
+        { id: 'heart-1', view: { x: 60, y: 15, w: 400, h: 420 }, marks: [{ id: 'n1', numeral: { x: 290, y: 255, n: 1 } }], text: [
           { step: [1, 'He poured wax into the heart of an ox to get the true shape of the valve and the vessel above it.'] },
         ] },
-        { id: 'heart-2', view: 'whole', text: [
+        { id: 'heart-2', view: { x: 840, y: 40, w: 360, h: 520 }, keep: ['n1'], marks: [{ id: 'vessel', ring: { cx: 1022, cy: 290, rx: 150, ry: 250, turn: -3 } }, { id: 'n2', numeral: { x: 868, y: 150, n: 2 } }], text: [
           { step: [2, 'From the wax he made a mould, and had a glass model blown from it. The outline of the vessel is at the top right of the sheet, ringed and numbered 2.'] },
         ] },
-        { id: 'heart-3', view: 'whole', text: [
+        { id: 'heart-3', view: 'hold', keep: ['n1', 'vessel', 'n2'], text: [
           { step: [3, 'He pumped water through the glass with grass seeds in it, so that he could watch how the water moved. Above the valve it curled back on itself in eddies.'] },
         ] },
-        { id: 'heart-4', view: 'whole', text: [
+        { id: 'heart-4', view: { x: 420, y: 20, w: 440, h: 200 }, phone: { x: 370, y: 20, w: 520, h: 210 }, keep: ['n1', 'vessel', 'n2'], marks: [{ id: 'crumple', ring: { cx: 615, cy: 100, rx: 180, ry: 62, turn: -2 } }, { id: 'n4', numeral: { x: 400, y: 115, n: 4 } }], text: [
           { step: [4, 'He concluded that those eddies press the flaps open and then swing them shut. At the top of the sheet, ringed and numbered 4, he sketched how the flaps would crumple if the eddies were not there.'] },
         ] },
-        { id: 'heart-above', view: 'whole', text: [
+        { id: 'heart-above', view: { x: 40, y: 430, w: 1160, h: 460 }, text: [
           { p: 'Lower on the same sheet: the valve seen from above with its three flaps closed, and a heart.' },
         ] },
         { id: 'heart-right', view: 'whole', text: [
           { p: 'He was right. In 2014 a study in the <i>European Heart Journal</i>, which filmed blood moving in a living heart, was titled: "in vivo 4D-MRI confirms predictions of Leonardo da Vinci".' },
         ] },
-        { id: 'limit-wall', title: 'Where the habit ran out', view: 'whole', text: [
+        { id: 'limit-wall', title: 'Where the habit ran out', view: 'hold', text: [
           { p: 'The same sheet has a mistake on it. Just below the valve he draws the wall of the heart growing thicker, and the Royal Collection\'s note marks it as wrong.' },
         ] },
         { id: 'limit-blood', view: 'whole', text: [

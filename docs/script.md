@@ -153,13 +153,13 @@ From the same letter:
 
 #### bow-man
 
-*Moment `bow-man`, view `whole`.*
+*Moment `bow-man`, view `{"x":1700,"y":2600,"w":900,"h":700}`.*
 
 Find the man standing on the carriage, leaning into the trigger: he gives the scale. The bow was to be about 27 yards across, on six wheels.
 
 #### bow-parts
 
-*Moment `bow-parts`, view `whole`.*
+*Moment `bow-parts`, view `{"x":500,"y":2850,"w":2300,"h":720}`.*
 
 Around it he drew its working parts in close detail: the gear that winds the string back, and the catch that lets it go.
 
@@ -183,13 +183,13 @@ Two pages of a pocket notebook.
 
 #### bridge-ring
 
-*Moment `bridge-ring`, view `whole`.*
+*Moment `bridge-ring`, view `{"x":10,"y":10,"w":420,"h":270}`.*
 
 At the top left, ringed in chalk, a bridge seen from above and from the side: one flat arch, its ends spreading wide where they meet the banks.
 
 #### bridge-letter
 
-*Moment `bridge-letter`, view `whole`.*
+*Moment `bridge-letter`, view `hold`.*
 
 In 1502 the Ottoman Sultan Bayezid II wanted a bridge across the Golden Horn at Constantinople. Leonardo wrote to him, offering one in a single span of 240 metres. Nothing that long existed anywhere.
 
@@ -201,13 +201,13 @@ From the letter:
 
 #### bridge-lost
 
-*Moment `bridge-lost`, view `whole`.*
+*Moment `bridge-lost`, view `hold`.*
 
 The Sultan did not build it, and the letter lay lost for four hundred years until it was found in 1952.
 
 #### bridge-mit
 
-*Moment `bridge-mit`, view `whole`.*
+*Moment `bridge-mit`, view `hold`.*
 
 The design itself was sound. In 2019 a team at MIT cut it into 126 blocks at one five-hundredth of full size and stacked them with no mortar. When they took the supports away, it stood, and the spread feet he had drawn kept the banks from pushing it apart. A smaller bridge in timber, built to his drawing, now carries walkers over a road at Ås in Norway.
 
@@ -217,13 +217,13 @@ The design itself was sound. In 2019 a team at MIT cut it into 126 blocks at one
 
 #### The parachute
 
-*Moment `chute-sheet`, view `whole`.*
+*Moment `chute-sheet`, view `{"x":560,"y":560,"w":1340,"h":640}`.*
 
 Part of a sheet of flying machines. At the right, ringed in chalk, a man hangs from a pyramid of cloth on a square frame. The winged figures to the left are other ideas for flight.
 
 #### chute-theory
 
-*Moment `chute-theory`, view `whole`.*
+*Moment `chute-theory`, view `hold`.*
 
 What he wrote here:
 
@@ -235,13 +235,13 @@ That is the whole theory, and it is right: air pushes back.
 
 #### chute-man
 
-*Moment `chute-man`, view `whole`.*
+*Moment `chute-man`, view `{"x":1040,"y":620,"w":860,"h":560}`.*
 
 The parachute is the same thought turned upside down. If air can hold up an eagle, a wide enough cloth should slow a falling man.
 
 #### chute-jump
 
-*Moment `chute-jump`, view `whole`.*
+*Moment `chute-jump`, view `hold`.*
 
 In July 2000 the British skydiver Adrian Nicholas built one to this drawing and jumped with it. It carried him down safely. By then the parachute had long since been invented again, by people who never saw this sheet.
 
@@ -257,7 +257,7 @@ A page of a notebook from the late 1480s. A spiral sail of linen on a mast, stan
 
 #### screw-sail
 
-*Moment `screw-sail`, view `whole`.*
+*Moment `screw-sail`, view `{"x":640,"y":960,"w":680,"h":320}`.*
 
 The sail was to be linen stiffened with starch, about five metres across.
 
@@ -265,7 +265,7 @@ His notes say that if it were turned fast enough the screw would push against th
 
 #### screw-men
 
-*Moment `screw-men`, view `whole`.*
+*Moment `screw-men`, view `{"x":660,"y":1180,"w":620,"h":300}`.*
 
 Men standing on the platform, ringed in chalk, would push round the mast to turn it.
 
@@ -444,13 +444,13 @@ The town of Imola, drawn in 1502, seen from directly above. Every street and blo
 
 #### map-town
 
-*Moment `map-town`, view `whole`.*
+*Moment `map-town`, view `{"x":2300,"y":1500,"w":1800,"h":1050}`.*
 
 Maps of towns at that time were symbolic, with the churches drawn large because they mattered. This one is a measurement. He paced out the streets and took compass bearings, and drew the town as it would look from a height no one could reach.
 
 #### map-note
 
-*Moment `map-note`, view `whole`.*
+*Moment `map-note`, view `hold`.*
 
 The small notes in the margins give directions and distances to other towns:
 
@@ -490,7 +490,7 @@ The saint kneels in the desert, and the picture stops at the first layer of brow
 
 #### jerome-bare
 
-*Moment `jerome-bare`, view `whole`.*
+*Moment `jerome-bare`, view `{"x":900,"y":1900,"w":1000,"h":700}`.*
 
 Nobody knows why.
 
@@ -514,7 +514,7 @@ A commission from a monastery. He drew the whole scene onto the panel and then l
 
 #### adoration-left
 
-*Moment `adoration-left`, view `whole`.*
+*Moment `adoration-left`, view `{"x":450,"y":450,"w":1900,"h":1050}`.*
 
 The underdrawing is all there is. The commission passed to another painter, Filippino Lippi.
 
@@ -524,25 +524,25 @@ The underdrawing is all there is. The commission passed to another painter, Fili
 
 #### 1482: The Sforza horse
 
-*Moment `horse-study`, view `whole`.*
+*Moment `horse-study`, view `{"x":275,"y":90,"w":2370,"h":1300}`.*
 
 A study for the monument, on blue paper. The horse itself no longer exists.
 
 #### horse-ten-years
 
-*Moment `horse-ten-years`, view `whole`.*
+*Moment `horse-ten-years`, view `hold`.*
 
 In Milan the Duke wanted a bronze horse in memory of his father. Leonardo worked on it for more than ten years. By 1493 a full-size model in clay was on show.
 
 #### horse-war
 
-*Moment `horse-war`, view `whole`.*
+*Moment `horse-war`, view `hold`.*
 
 Then war came. In 1494 the seventy tons of bronze set aside for it were sent to make cannon, and in 1499 French soldiers used the clay model for target practice.
 
 #### horse-words
 
-*Moment `horse-words`, view `whole`.*
+*Moment `horse-words`, view `hold`.*
 
 In a draft of a letter to the Duke he wrote:
 
@@ -564,7 +564,7 @@ One sheet of it: the muscles of the shoulder, arm and neck, seen from several si
 
 #### book-plan
 
-*Moment `book-plan`, view `whole`.*
+*Moment `book-plan`, view `hold`.*
 
 He began to plan a book on the human body in 1489 and worked towards it for the rest of his life.
 
@@ -588,13 +588,13 @@ This one he finished.
 
 #### supper-how
 
-*Moment `supper-how`, view `whole`.*
+*Moment `supper-how`, view `hold`.*
 
 But he did not paint it in fresco, the tested way of painting on a wall. He used tempera on dry plaster instead, and the paint did not hold.
 
 #### supper-loss
 
-*Moment `supper-loss`, view `whole`.*
+*Moment `supper-loss`, view `{"x":150,"y":2380,"w":1900,"h":520}`.*
 
 By 1517, while he was still alive, it was "beginning to decay". By 1568 the writer Vasari could see only "a glowing stain".
 
@@ -612,7 +612,7 @@ He never delivered it to the client.
 
 #### lisa-face
 
-*Moment `lisa-face`, view `whole`.*
+*Moment `lisa-face`, view `{"x":2800,"y":1600,"w":1900,"h":2200}`.*
 
 He kept it with him, went on refining it until about 1517, and took it to France.
 
@@ -634,7 +634,7 @@ A study for it, in chalk. The painting itself no longer exists.
 
 #### anghiari-wall
 
-*Moment `anghiari-wall`, view `whole`.*
+*Moment `anghiari-wall`, view `hold`.*
 
 A battle scene, painted on a wall. Again he would not use fresco. He tried oil paint on the wall, the paint ran, and the charcoal fires he lit to dry it did not save it. He abandoned the wall in 1505. Vasari later painted over what was left.
 
@@ -798,19 +798,19 @@ Studies of the brain, about 1509. On the left a head cut in half. In the middle,
 
 #### brain-problem
 
-*Moment `brain-problem`, view `whole`.*
+*Moment `brain-problem`, view `{"x":660,"y":90,"w":560,"h":640}`.*
 
 Inside the brain are hollow chambers, and he wanted their real shape.
 
 #### brain-wax
 
-*Moment `brain-wax`, view `whole`.*
+*Moment `brain-wax`, view `{"x":660,"y":90,"w":560,"h":640}`.*
 
 So he borrowed a method from sculpture. He injected molten wax into the chambers and let it set, which gave him a cast of the hollow.
 
 #### brain-result
 
-*Moment `brain-result`, view `whole`.*
+*Moment `brain-result`, view `hold`.*
 
 It is a casting technique turned into an experiment, and the drawing in the middle of this sheet is what it showed him.
 
@@ -820,43 +820,43 @@ It is a casting technique turned into an experiment, and the drawing in the midd
 
 #### Testing: the valve of the heart
 
-*Moment `heart-sheet`, view `whole`.*
+*Moment `heart-sheet`, view `{"x":60,"y":15,"w":1150,"h":560}`.*
 
 The top of a sheet on blue paper, about 1512. Down the left, the valve at the root of the aorta, drawn open and closed. In the middle, his notes. The two chalk rings mark steps 2 and 4 of the experiment described below.
 
 #### heart-question
 
-*Moment `heart-question`, view `whole`.*
+*Moment `heart-question`, view `{"x":60,"y":30,"w":330,"h":800}`.*
 
 About 1512, when he was sixty, he wanted to know how the valve at the root of the aorta closes. Looking at a dead heart could not tell him, because the valve only works when blood is moving through it. So he built an experiment. The Royal Collection, which holds the sheet, sets out what he did.
 
 #### heart-1
 
-*Moment `heart-1`, view `whole`.*
+*Moment `heart-1`, view `{"x":60,"y":15,"w":400,"h":420}`.*
 
 1. He poured wax into the heart of an ox to get the true shape of the valve and the vessel above it.
 
 #### heart-2
 
-*Moment `heart-2`, view `whole`.*
+*Moment `heart-2`, view `{"x":840,"y":40,"w":360,"h":520}`.*
 
 2. From the wax he made a mould, and had a glass model blown from it. The outline of the vessel is at the top right of the sheet, ringed and numbered 2.
 
 #### heart-3
 
-*Moment `heart-3`, view `whole`.*
+*Moment `heart-3`, view `hold`.*
 
 3. He pumped water through the glass with grass seeds in it, so that he could watch how the water moved. Above the valve it curled back on itself in eddies.
 
 #### heart-4
 
-*Moment `heart-4`, view `whole`.*
+*Moment `heart-4`, view `{"x":420,"y":20,"w":440,"h":200}`.*
 
 4. He concluded that those eddies press the flaps open and then swing them shut. At the top of the sheet, ringed and numbered 4, he sketched how the flaps would crumple if the eddies were not there.
 
 #### heart-above
 
-*Moment `heart-above`, view `whole`.*
+*Moment `heart-above`, view `{"x":40,"y":430,"w":1160,"h":460}`.*
 
 Lower on the same sheet: the valve seen from above with its three flaps closed, and a heart.
 
@@ -868,7 +868,7 @@ He was right. In 2014 a study in the *European Heart Journal*, which filmed bloo
 
 #### Where the habit ran out
 
-*Moment `limit-wall`, view `whole`.*
+*Moment `limit-wall`, view `hold`.*
 
 The same sheet has a mistake on it. Just below the valve he draws the wall of the heart growing thicker, and the Royal Collection's note marks it as wrong.
 
@@ -920,19 +920,19 @@ This is a judgement, not a settled fact, so what follows is the case for it.
 
 #### Best: seeing, and drawing what he saw
 
-*Moment `see-sheet`, view `whole`.*
+*Moment `see-sheet`, view `{"x":700,"y":100,"w":2400,"h":2100}`.*
 
 An old man's head, neck and shoulder with the skin left off, so that every muscle shows. His notes fill the margins.
 
 #### see-both
 
-*Moment `see-both`, view `whole`.*
+*Moment `see-both`, view `{"x":1500,"y":100,"w":950,"h":780}`.*
 
 This is what he could do that nobody else could. The drawing is a portrait and, at the same time, a diagram exact enough to teach from.
 
 #### see-turns
 
-*Moment `see-turns`, view `whole`.*
+*Moment `see-turns`, view `{"x":165,"y":3400,"w":3609,"h":1500}`.*
 
 The same body is drawn from other angles further down the sheet.
 
@@ -944,7 +944,7 @@ The Royal Collection, which holds most of his anatomy, says some of these sheets
 
 #### see-cost
 
-*Moment `see-cost`, view `whole`.*
+*Moment `see-cost`, view `hold`.*
 
 He knew what the drawings cost, and he knew why they were worth more than watching a dissection yourself. In one body you can only follow a few veins before it spoils.
 
@@ -954,13 +954,13 @@ He knew what the drawings cost, and he knew why they were worth more than watchi
 
 #### see-thirty
 
-*Moment `see-thirty`, view `whole`.*
+*Moment `see-thirty`, view `hold`.*
 
 By the end of his life the Royal Collection counts perhaps thirty bodies. From them he described the chambers and valves of the heart correctly. A finished book, it says, "would have been the single most important work on anatomy ever written".
 
 #### see-wasted
 
-*Moment `see-wasted`, view `whole`.*
+*Moment `see-wasted`, view `hold`.*
 
 He never finished it. The drawings were not published until 1680, when they could no longer change anything. That is the pattern of the whole case: the gift was real, and most of it was wasted.
 
@@ -1006,13 +1006,13 @@ He still wrote this at the head of his work:
 
 #### His mistakes, kept visible
 
-*Moment `foetus-sheet`, view `whole`.*
+*Moment `foetus-sheet`, view `{"x":60,"y":760,"w":1400,"h":1340}`.*
 
 A child in the womb, in ink and red chalk. One of his best-known drawings, and partly wrong.
 
 #### foetus-wall
 
-*Moment `foetus-wall`, view `whole`.*
+*Moment `foetus-wall`, view `hold`.*
 
 The womb around the child is not a human one. The Royal Collection notes that it has features of a cow's placenta, which he knew from dissecting animals. He filled in what he had not seen with what he had.
 
@@ -1082,13 +1082,13 @@ What survives is only part of it. This page explains how he wrote, then lets you
 
 #### Backwards
 
-*Moment `back-block`, view `whole`.*
+*Moment `back-block`, view `{"x":60,"y":60,"w":2140,"h":420}`.*
 
 He wrote with his left hand, from right to left, with every letter reversed. Held up to a mirror, his handwriting reads normally. He left no explanation of why.
 
 #### back-ordinary
 
-*Moment `back-ordinary`, view `whole`.*
+*Moment `back-ordinary`, view `hold`.*
 
 He could write the ordinary way when he chose. The draft of his letter asking the Duke of Milan for work is one of the very few of his papers that runs from left to right.
 

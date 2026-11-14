@@ -36,7 +36,9 @@ const camVars = stage && `--scan-w:${stage.scan.w}px;--scan-h:${stage.scan.h}px;
           <img class="stage-img" src={first.src} srcset={stage.files.map((f) => `${f.src} ${f.w}w`).join(', ')} sizes={scene.plate ? '(min-width: 900px) 60vw, 100vw' : '100vw'} width={stage.main.w} height={stage.main.h} alt={sheet.views.main?.alt ?? sheet.views.whole.alt} loading="lazy" decoding="async" />
           {marks.length > 0 && (
             <svg class="stage-marks" viewBox={`0 0 ${stage.scan.w} ${stage.scan.h}`} aria-hidden="true">
-              {marks.map((k) => <path d={markPath(k)} data-mark={k.id} data-time={drawTime(k)} pathLength="1" />)}
+              {marks.map((k) => k.numeral
+                ? <text x={k.numeral.x} y={k.numeral.y} data-mark={k.id} data-time="350">{k.numeral.n}</text>
+                : <path d={markPath(k)} data-mark={k.id} data-time={drawTime(k)} pathLength="1" />)}
             </svg>
           )}
         </div>

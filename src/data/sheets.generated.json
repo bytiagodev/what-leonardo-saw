@@ -216,13 +216,13 @@
     "chalk": "#8f2f1c",
     "tone": "#b7beb9",
     "paper": "/sheets/aortic-valve-paper.jpg",
-    "height": 2003,
+    "height": 2041,
     "views": {
       "main": {
         "src": "/sheets/aortic-valve-main-1150.jpg",
         "srcset": "/sheets/aortic-valve-main-800.jpg 800w, /sheets/aortic-valve-main-1150.jpg 1150w",
         "width": 1150,
-        "height": 1600,
+        "height": 1630,
         "maxWidth": 1725,
         "alt": "Leonardo's drawings of the aortic valve on blue paper, with his notes around them.",
         "focus": "50% 50%"
@@ -262,9 +262,9 @@
       },
       "main": {
         "x": 60,
-        "y": 45,
+        "y": 15,
         "w": 1150,
-        "h": 1600
+        "h": 1630
       },
       "files": [
         {
@@ -1404,6 +1404,112 @@
         {
           "w": 3200,
           "src": "/sheets/anghiari-study-stage-3200.jpg"
+        }
+      ]
+    }
+  },
+  "todo-list": {
+    "id": "todo-list",
+    "image": "todo-list",
+    "credit": "Royal Collection, RCIN 919070 verso",
+    "dark": false,
+    "ink": "#33271a",
+    "chalk": "#9c3a22",
+    "tone": "#dedac9",
+    "paper": "/sheets/todo-list-paper.jpg",
+    "height": 2091,
+    "views": {
+      "main": {
+        "src": "/sheets/todo-list-main-1195.jpg",
+        "srcset": "/sheets/todo-list-main-800.jpg 800w, /sheets/todo-list-main-1195.jpg 1195w",
+        "width": 1195,
+        "height": 1735,
+        "maxWidth": 1793,
+        "alt": "A sheet of his notes in mirror writing, with small anatomical sketches of branching vessels down the right. The lower left corner is torn away.",
+        "focus": "50% 50%"
+      },
+      "whole": {
+        "src": "/sheets/todo-list-whole-1234.jpg",
+        "srcset": "/sheets/todo-list-whole-800.jpg 800w, /sheets/todo-list-whole-1234.jpg 1234w",
+        "width": 1234,
+        "height": 1772,
+        "maxWidth": 1851,
+        "alt": "A sheet of his notes in mirror writing, with small anatomical sketches of branching vessels down the right. The lower left corner is torn away.",
+        "focus": "50% 50%"
+      }
+    },
+    "stage": {
+      "scan": {
+        "w": 1234,
+        "h": 1772
+      },
+      "main": {
+        "x": 20,
+        "y": 20,
+        "w": 1195,
+        "h": 1735
+      },
+      "files": [
+        {
+          "w": 1195,
+          "src": "/sheets/todo-list-stage-1195.jpg"
+        }
+      ]
+    }
+  },
+  "codex-arundel": {
+    "id": "codex-arundel",
+    "image": "codex-arundel",
+    "credit": "British Library, Arundel MS 263, ff. 174v to 175r",
+    "dark": false,
+    "ink": "#33271a",
+    "chalk": "#9c3a22",
+    "tone": "#dbd8cf",
+    "paper": "/sheets/codex-arundel-paper.jpg",
+    "height": 1072,
+    "views": {
+      "main": {
+        "src": "/sheets/codex-arundel-main-1440.jpg",
+        "srcset": "/sheets/codex-arundel-main-800.jpg 800w, /sheets/codex-arundel-main-1440.jpg 1440w, /sheets/codex-arundel-main-2200.jpg 2200w",
+        "width": 2620,
+        "height": 1950,
+        "maxWidth": 3930,
+        "alt": "Two facing pages of a notebook: columns of mirror writing, a row of small drawings of devices down the middle, a diagram of circles at the top right, and a stain at the lower right.",
+        "focus": "50% 50%"
+      },
+      "whole": {
+        "src": "/sheets/codex-arundel-whole-1600.jpg",
+        "srcset": "/sheets/codex-arundel-whole-800.jpg 800w, /sheets/codex-arundel-whole-1600.jpg 1600w",
+        "width": 2758,
+        "height": 2062,
+        "maxWidth": 4137,
+        "alt": "Two facing pages of a notebook: columns of mirror writing, a row of small drawings of devices down the middle, a diagram of circles at the top right, and a stain at the lower right.",
+        "focus": "50% 50%"
+      }
+    },
+    "stage": {
+      "scan": {
+        "w": 2758,
+        "h": 2062
+      },
+      "main": {
+        "x": 75,
+        "y": 60,
+        "w": 2620,
+        "h": 1950
+      },
+      "files": [
+        {
+          "w": 1200,
+          "src": "/sheets/codex-arundel-stage-1200.jpg"
+        },
+        {
+          "w": 2000,
+          "src": "/sheets/codex-arundel-stage-2000.jpg"
+        },
+        {
+          "w": 2620,
+          "src": "/sheets/codex-arundel-stage-2620.jpg"
         }
       ]
     }

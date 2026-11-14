@@ -50,8 +50,9 @@ export function markPath(mark) {
     return `M ${x1} ${y1} Q ${r1((x1 + x2) / 2)} ${r1((y1 + y2) / 2 + sag)} ${x2} ${y2}`;
   }
   if (mark.tick) {
-    const { x, y } = mark.tick;
-    return `M ${x - 18} ${y - 6} L ${x} ${y + 10} L ${x + 30} ${y - 26}`;
+    // A short check, `size` times 48 original pixels wide.
+    const { x, y, size = 1 } = mark.tick, k = size;
+    return `M ${x - 18 * k} ${y - 6 * k} L ${x} ${y + 10 * k} L ${x + 30 * k} ${y - 26 * k}`;
   }
   throw new Error(`Mark ${mark.id} has no shape`);
 }
