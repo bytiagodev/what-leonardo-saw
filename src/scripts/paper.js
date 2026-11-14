@@ -6,22 +6,32 @@
 // together. The fade then always runs from paper to the same paper. Without JavaScript the tile alone is used.
 // docs/nine/03-design.md, "Paper": a difference over 3 levels shows as a band.
 
+import { viewFor } from './view.js';
+
 const ALPHA = 0.35; // strength of the tint layer; the grain beneath keeps 65% of its contrast
 
 const hex = (h) => h.trim().replace('#', '').match(/../g).map((x) => parseInt(x, 16));
 
-// The paper colour of the strip of the image under the lowest 16% of the stage, with ink and specks left out
-// (pixels between the 50th and 95th percentile of brightness), as scripts/lib/paper.mjs measures it.
+// The paper colour of the strip of the sheet under the lowest 16% of the stage, in the whole view the camera opens
+// on (src/scripts/view.js), with ink and specks left out (pixels between the 50th and 95th percentile of
+// brightness), as scripts/lib/paper.mjs measures it. The tint is set once per scene for that view, so the page's
+// paper does not shift while the camera moves.
 async function edgePaper(stage, img) {
   const raw = new Image();
   raw.src = img.currentSrc || img.src;
   await raw.decode();
-  const SW = stage.clientWidth, SH = stage.clientHeight, iw = raw.naturalWidth, ih = raw.naturalHeight;
-  const s = Math.max(SW / iw, SH / ih), ox = (SW - iw * s) / 2, oy = (SH - ih * s) / 2;
+  const [mx, my, mw, mh] = stage.dataset.main.split(' ').map(Number);
+  const main = { x: mx, y: my, w: mw, h: mh };
+  const SW = stage.clientWidth, SH = stage.clientHeight;
+  const v = viewFor({ w: SW, h: SH }, main, main);
+  // The strip in original pixels, kept inside the window, then in the file's pixels.
+  const X0 = Math.max(mx, -v.tx / v.s), X1 = Math.min(mx + mw, (SW - v.tx) / v.s);
+  const Y0 = Math.max(my, (SH * 0.84 - v.ty) / v.s), Y1 = Math.min(my + mh, (SH - v.ty) / v.s);
+  const k = raw.naturalWidth / mw;
   const c = document.createElement('canvas');
   c.width = 400; c.height = 60;
   const g = c.getContext('2d', { willReadFrequently: true });
-  g.drawImage(raw, -ox / s, (SH * 0.84 - oy) / s, SW / s, (SH * 0.16) / s, 0, 0, 400, 60);
+  g.drawImage(raw, (X0 - mx) * k, (Y0 - my) * k, (X1 - X0) * k, (Y1 - Y0) * k, 0, 0, 400, 60);
   const d = g.getImageData(0, 0, 400, 60).data, px = [];
   for (let i = 0; i < d.length; i += 4) px.push([d[i], d[i + 1], d[i + 2], 0.2126 * d[i] + 0.7152 * d[i + 1] + 0.0722 * d[i + 2]]);
   px.sort((a, b) => a[3] - b[3]);

@@ -27,7 +27,10 @@ const { title, description, paper = 'armoured-vehicle', where = '', dark = false
         var placedY = -1;
         var place = function () {
           var el = (hash && document.getElementById(hash)) || document.getElementById(at);
-          if (el) window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY);
+          // A moment under a pinned sheet is placed just below the stage, where it is read.
+          var scene = el && el.classList.contains('moment') && el.closest('.leaf-scene');
+          var stage = scene && scene.querySelector('.stage');
+          if (el) window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - (stage ? stage.offsetHeight : 0));
           placedY = window.scrollY;
           return el;
         };

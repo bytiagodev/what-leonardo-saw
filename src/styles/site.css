@@ -77,19 +77,28 @@ html.opening-at body { visibility: hidden; }
 /* The tint: a flat layer of colour over the tile, set by src/scripts/paper.js when the paper at the stage's lower
    edge differs from the tile's tone. Stage and leaf take it together, so they stay one paper. */
 .leaf-scene, .leaf-scene .stage { background-image: linear-gradient(var(--tint, transparent), var(--tint, transparent)), var(--paper-tile); background-size: auto, var(--paper-size) auto; }
+/* The view: what the stage shows. Without the camera the image simply covers it. */
+.stage-view { position: absolute; inset: 0; overflow: hidden; }
+.stage-cam { width: 100%; height: 100%; }
 .stage-img { display: block; width: 100%; height: 100%; object-fit: cover; }
+/* The camera (src/scripts/stage.js): .stage-cam is the scan at its original size, the main window's image sits at its
+   own place inside it, and only .stage-cam is transformed: translate, then scale, from its top left corner. */
+.camera .stage-cam { position: absolute; left: 0; top: 0; width: var(--scan-w); height: var(--scan-h); transform-origin: 0 0; }
+.camera .stage-img { position: absolute; left: var(--mx); top: var(--my); width: var(--mw); height: var(--mh); max-width: none; object-fit: fill; }
+.camera.near .stage-cam { will-change: transform; }
 /* The dissolve: over the lowest 14% of the stage the sheet thins into the stage's own paper, which is the same tile
-   as the leaf below. The tile has the sheet's paper tone (scripts/lib/paper.mjs, sheetTone), so it reads as paper
-   meeting paper. Only the image is masked; the stage stays opaque. Paintings keep their edges and are not masked. */
-.leaf-scene:not(.plate) .stage-img {
+   as the leaf below. The tile has the sheet's paper tone (scripts/lib/paper.mjs, sheetTone, and src/scripts/paper.js),
+   so it reads as paper meeting paper. Only the view is masked; the stage stays opaque. Paintings keep their edges. */
+.leaf-scene:not(.plate) .stage-view {
   -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 86%, rgba(0,0,0,.6) 92%, rgba(0,0,0,.18) 97%, transparent 100%);
           mask-image: linear-gradient(to bottom, #000 0, #000 86%, rgba(0,0,0,.6) 92%, rgba(0,0,0,.18) 97%, transparent 100%); }
 /* A painting is a picture on the page, with its own edges and a thin drawn rule. It never fills the ground. */
-.plate .stage { display: flex; align-items: center; justify-content: center; padding: clamp(14px, 3vh, 28px) var(--gutter); }
+.plate .stage-view { display: flex; align-items: center; justify-content: center; padding: clamp(14px, 3vh, 28px) var(--gutter); }
+.plate .stage-cam { display: contents; }
 .plate .stage-img { width: auto; height: auto; max-width: 100%; max-height: 100%; object-fit: contain;
   outline: 1px solid color-mix(in srgb, var(--ink) 45%, transparent); outline-offset: 6px; }
 /* Each moment fills the reading area under the stage, so one is read at a time; its text sits in the top third. */
-.leaf-scene .moment { min-height: var(--reading-h); padding-top: clamp(1.4em, 6vh, 3.4em); padding-bottom: 1.2em; }
+.leaf-scene .moment { min-height: var(--reading-h); padding-top: clamp(1.4em, 6vh, 3.4em); padding-bottom: 1.2em; scroll-margin-top: var(--stage-h); }
 .leaf-scene .moment:last-of-type { min-height: calc(var(--reading-h) * 0.7); }
 .leaf-scene .credit { margin-top: 0; }
 .moment > * + * { margin-top: 0.85em; }

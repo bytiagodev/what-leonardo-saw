@@ -101,7 +101,7 @@ Two machines on one sheet. Above, a chariot with turning scythes. Below, the arm
 
 #### vehicle-promise
 
-*Moment `vehicle-promise`, view `whole`.*
+*Moment `vehicle-promise`, view `hold`.*
 
 What he promised the Duke:
 
@@ -111,13 +111,13 @@ What he promised the Duke:
 
 #### vehicle-closed
 
-*Moment `vehicle-closed`, view `whole`.*
+*Moment `vehicle-closed`, view `{"x":1260,"y":930,"w":800,"h":420}`.*
 
 The idea is a wooden shell, plated with metal and sloped so that shots glance off, with light cannon all round the rim.
 
 #### vehicle-gears
 
-*Moment `vehicle-gears`, view `whole`.*
+*Moment `vehicle-gears`, view `{"x":170,"y":1030,"w":650,"h":360}`.*
 
 Inside, four men turn two cranks that drive the wheels.
 
@@ -125,7 +125,7 @@ It cannot move. Look at the open view, ringed in chalk: as drawn, the gears turn
 
 #### vehicle-why
 
-*Moment `vehicle-why`, view `whole`.*
+*Moment `vehicle-why`, view `hold`.*
 
 Some writers think the mistake was deliberate, in case the drawing was stolen. Nobody can show that.
 
@@ -285,13 +285,13 @@ In 2022 engineers at the University of Maryland flew a small drone lifted by scr
 
 #### The diving gear
 
-*Moment `dive-sheet`, view `whole`.*
+*Moment `dive-sheet`, view `{"x":80,"y":760,"w":1920,"h":1560}`.*
 
 The left side of a large sheet of machines. Follow the two chalk rings: at the top a float, at the bottom a man's head, and between them a thin tube running down to his mouth. The mills in the middle belong to other ideas.
 
 #### dive-head
 
-*Moment `dive-head`, view `whole`.*
+*Moment `dive-head`, view `{"x":140,"y":1820,"w":520,"h":440}`.*
 
 What he wrote about it:
 
@@ -301,7 +301,7 @@ What he wrote about it:
 
 #### dive-secret
 
-*Moment `dive-secret`, view `whole`.*
+*Moment `dive-secret`, view `{"x":40,"y":800,"w":320,"h":230}`.*
 
 So there were two devices. This is the harmless one: a breathing tube held up by a float. The other he kept to himself, and said why. When the BBC built a diving suit from his drawings in 2003, it worked, down to a limited depth.
 

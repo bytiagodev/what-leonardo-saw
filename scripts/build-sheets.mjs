@@ -21,6 +21,7 @@ const MAX_ZOOM = 1.5;   // house rule: never show a scan above 1.5x its native r
 const STAGE_H = 558;    // the stage's height at the 1440 by 900 reference screen (62% of 900)
 const SIZES = [800, 1440, 2200];
 const WHOLE_SIZES = [800, 1600];
+const STAGE_SIZES = [1200, 2000, 3200]; // the stage image of each sheet's main window (docs/nine/05-engine-stage.md)
 
 const sheets = JSON.parse(readFileSync(join(root, 'data/sheets.json'), 'utf8'));
 const only = process.argv.slice(2);
@@ -53,6 +54,19 @@ for (const s of sheets) {
       focus: v.focus ?? '50% 50%',
     };
   }
+
+  // The stage: the sheet's main window (inside its own edges) at up to three widths, never above native. The camera
+  // lays it out in original pixels and picks the smallest file that holds the closest view on that screen.
+  const mainWin = s.views.main?.window ?? whole;
+  const stageWidths = [...new Set(STAGE_SIZES.map((w) => Math.min(w, mainWin.width)))];
+  for (const w of stageWidths) {
+    await sharp(src, { limitInputPixels: false }).extract(mainWin).resize({ width: w }).jpeg({ quality: 76, mozjpeg: true }).toFile(join(out, `${s.id}-stage-${w}.jpg`));
+  }
+  const stage = {
+    scan: { w: meta.width, h: meta.height },
+    main: { x: mainWin.left, y: mainWin.top, w: mainWin.width, h: mainWin.height },
+    files: stageWidths.map((w) => ({ w, src: `/sheets/${s.id}-stage-${w}.jpg` })),
+  };
 
   // Paper: tone and grain from the main view, or the view the sheet names.
   const from = s.views[s.paperFrom ?? 'main'] ?? Object.values(s.views)[0];
@@ -93,6 +107,7 @@ for (const s of sheets) {
     // The height of the main view when it is drawn 1440 wide: notes on a sheet leaf are placed against this.
     height: main ? Math.round(main.height * (BASE / main.width)) : null,
     views,
+    stage,
   };
   console.log(`${s.id}: ${Object.keys(views).join(', ')}; paper ${hex(tone)}`);
 }

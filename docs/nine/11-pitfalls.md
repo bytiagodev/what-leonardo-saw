@@ -109,3 +109,11 @@ The pointer is the arrow over images and the I-beam over the column, so a reader
 **Confirmed by Tiago on 14 November 2026:** with the arrow everywhere the pointer no longer disappears.
 
 **For the rebuild:** the stage, the rail and the self-drawing canvases must keep the arrow or the hand. Never leave `cursor: auto` over a paper whose gap is under about 120, and never set the cursor from a drawing's colours.
+
+## The camera (task 5)
+
+- **A link to a moment landed under the stage.** The browser's own jump to `#m-<id>` runs after any script and puts the moment at the very top, behind the pinned sheet. The fix is CSS, not script: `scroll-margin-top: var(--stage-h)` on every moment under a stage. Links, reload and `scrollIntoView` then all place the moment just below the stage, where it is read.
+- **Headless Edge shoots a blank page at a chapter address.** The page is held hidden until it has moved to the chapter (`Base.astro`), and the screenshot is taken before that. Use the in-app browser for screenshots of moments, and join them with a script.
+- **On a wide stage the height decides the zoom.** A 1440 by 558 stage fits a rectangle by its height long before its width, so a rectangle drawn round a whole machine with margin barely moves the view. Draw view rectangles tight round the thing named, and check the scale they give.
+- **A thing at the sheet's edge cannot be centred.** The camera never shows beyond the `main` window, so the diving gear's float sits at the far left of the stage at 1440. Point at it with a mark rather than widening the window past the sheet's torn edge.
+- **The file sets the cap as well as the scan.** A 3200 pixel file of a 4686 pixel window can be shown at most at 1.02 times, not 1.5. `capFor` in `src/scripts/view.js`.

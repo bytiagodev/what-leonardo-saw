@@ -3,7 +3,12 @@
 // The stage is sticky inside the scene, so it pins with no script and releases when the last moment has gone by.
 // A plate (a painting) sits on the stage as a picture with its own edges, on the chapter's paper.
 // A scene with neither is a text leaf: its moments are read in the column with no stage.
-// docs/nine/05-engine-stage.md. The view is the whole sheet until the camera (task 5); no marks yet (task 6).
+// docs/nine/05-engine-stage.md.
+//
+// The camera (src/scripts/stage.js): .stage-cam is the scan at its original pixel size, holding the main window's
+// image at its own place in it. Only .stage-cam is transformed. Each moment carries the rectangle of the sheet it is
+// about (`data-view`, original pixels, or 'whole' or 'hold'), and an optional tighter one for phones (`data-phone`).
+// Without JavaScript the image simply covers the stage.
 import Leaf from './Leaf.astro';
 import Prose from './Prose.astro';
 import Writing from './Writing.astro';
@@ -12,18 +17,24 @@ import { sheetById } from '../data/sheets.js';
 const { scene, paper, before } = Astro.props;
 const id = scene.sheet ?? scene.plate;
 const sheet = id ? sheetById(id) : null;
-// The whole sheet: its `main` window where one is built, otherwise the full scan.
-const view = sheet ? (sheet.views.main ?? sheet.views.whole) : null;
+const stage = sheet?.stage;
+const first = stage?.files[Math.min(1, stage.files.length - 1)];
 const kind = scene.sheet ? 'scene' : scene.plate ? 'scene plate' : 'text';
+const rect = (v) => (typeof v === 'object' && v ? `${v.x} ${v.y} ${v.w} ${v.h}` : v ?? 'whole');
+const camVars = stage && `--scan-w:${stage.scan.w}px;--scan-h:${stage.scan.h}px;--mx:${stage.main.x}px;--my:${stage.main.y}px;--mw:${stage.main.w}px;--mh:${stage.main.h}px`;
 ---
 {sheet ? (
   <Leaf sheet={paper} after={before} kind={kind} data-scene={scene.scene} data-sheet={id}>
-    <div class="stage">
-      <img class="stage-img" src={view.src} srcset={view.srcset} sizes={scene.plate ? '(min-width: 900px) 60vw, 100vw' : '100vw'} width={view.width} height={view.height} alt={view.alt} loading="lazy" decoding="async" />
+    <div class="stage" data-scan={`${stage.scan.w} ${stage.scan.h}`} data-main={rect(stage.main)} data-files={JSON.stringify(stage.files)}>
+      <div class="stage-view">
+        <div class="stage-cam" style={camVars}>
+          <img class="stage-img" src={first.src} srcset={stage.files.map((f) => `${f.src} ${f.w}w`).join(', ')} sizes={scene.plate ? '(min-width: 900px) 60vw, 100vw' : '100vw'} width={stage.main.w} height={stage.main.h} alt={sheet.views.main?.alt ?? sheet.views.whole.alt} loading="lazy" decoding="async" />
+        </div>
+      </div>
     </div>
     <div class="col prose moments">
       {scene.moments.map((m) => (
-        <article class="moment" id={`m-${m.id}`}>
+        <article class="moment" id={`m-${m.id}`} data-view={rect(m.view)} data-phone={m.phone ? rect(m.phone) : undefined}>
           {m.title && <h3 class="heading">{m.title}</h3>}
           <Prose blocks={m.text} bare />
         </article>

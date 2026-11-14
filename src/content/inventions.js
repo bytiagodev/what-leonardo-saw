@@ -30,17 +30,17 @@ export default {
         { id: 'vehicle-whole', title: 'The armoured vehicle', view: 'whole', text: [
           { p: 'Two machines on one sheet. Above, a chariot with turning scythes. Below, the armoured vehicle drawn twice: on the left with its cover off, showing four wheels and the gears between them; on the right closed, moving and firing in a cloud of dust.' },
         ] },
-        { id: 'vehicle-promise', view: 'whole', text: [
+        { id: 'vehicle-promise', view: 'hold', text: [
           { q: 'I will make covered chariots, safe and unattackable which, entering among the enemy with their artillery, there is no body of men so great but they would break them. And behind these, infantry could follow quite unhurt and without any hindrance.', ref: 'Richter 1340, point 6', lead: 'What he promised the Duke:' },
         ] },
-        { id: 'vehicle-closed', view: 'whole', text: [
+        { id: 'vehicle-closed', view: { x: 1260, y: 930, w: 800, h: 420 }, phone: { x: 1080, y: 920, w: 920, h: 480 }, text: [
           { p: 'The idea is a wooden shell, plated with metal and sloped so that shots glance off, with light cannon all round the rim.' },
         ] },
-        { id: 'vehicle-gears', view: 'whole', text: [
+        { id: 'vehicle-gears', view: { x: 170, y: 1030, w: 650, h: 360 }, phone: { x: 190, y: 1060, w: 640, h: 320 }, text: [
           { p: 'Inside, four men turn two cranks that drive the wheels.' },
           { p: 'It cannot move. Look at the open view, ringed in chalk: as drawn, the gears turn the front wheels one way and the back wheels the other.' },
         ] },
-        { id: 'vehicle-why', view: 'whole', text: [
+        { id: 'vehicle-why', view: 'hold', text: [
           { p: 'Some writers think the mistake was deliberate, in case the drawing was stolen. Nobody can show that.' },
         ] },
         { id: 'vehicle-built', view: 'whole', text: [
@@ -129,13 +129,13 @@ export default {
     {
       scene: 'dive', sheet: 'diving-gear', name: 'The diving gear',
       moments: [
-        { id: 'dive-sheet', title: 'The diving gear', view: 'whole', text: [
+        { id: 'dive-sheet', title: 'The diving gear', view: { x: 80, y: 760, w: 1920, h: 1560 }, phone: { x: 60, y: 800, w: 700, h: 1480 }, text: [
           { p: 'The left side of a large sheet of machines. Follow the two chalk rings: at the top a float, at the bottom a man\'s head, and between them a thin tube running down to his mouth. The mills in the middle belong to other ideas.' },
         ] },
-        { id: 'dive-head', view: 'whole', text: [
+        { id: 'dive-head', view: { x: 140, y: 1820, w: 520, h: 440 }, text: [
           { q: 'How by a certain machine many may stay some time under water. And how and wherefore I do not describe my method of remaining under water and how long I can remain without eating. And I do not publish nor divulge these, by reason of the evil nature of men, who would use them for assassinations at the bottom of the sea by destroying ships, and sinking them, together with the men in them. Nevertheless I will impart others, which are not dangerous because the mouth of the tube through which you breathe is above the water, supported on air sacks or cork.', ref: 'Richter 1', lead: 'What he wrote about it:' },
         ] },
-        { id: 'dive-secret', view: 'whole', text: [
+        { id: 'dive-secret', view: { x: 40, y: 800, w: 320, h: 230 }, text: [
           { p: 'So there were two devices. This is the harmless one: a breathing tube held up by a float. The other he kept to himself, and said why. When the BBC built a diving suit from his drawings in 2003, it worked, down to a limited depth.' },
         ] },
       ],

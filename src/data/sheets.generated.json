@@ -37,6 +37,28 @@
         "alt": "A sheet by Leonardo. On the left an old man sits with his chin resting on his hand. On the right, four studies of water curling into eddies as it flows past a board, with a note in mirror writing beneath them.",
         "focus": "50% 50%"
       }
+    },
+    "stage": {
+      "scan": {
+        "w": 2000,
+        "h": 1514
+      },
+      "main": {
+        "x": 100,
+        "y": 115,
+        "w": 1770,
+        "h": 1280
+      },
+      "files": [
+        {
+          "w": 1200,
+          "src": "/sheets/water-sheet-stage-1200.jpg"
+        },
+        {
+          "w": 1770,
+          "src": "/sheets/water-sheet-stage-1770.jpg"
+        }
+      ]
     }
   },
   "dimmi-pen-trial": {
@@ -77,6 +99,28 @@
         "alt": "A sheet of sketches by Leonardo: two ladders, a knot pattern and parts of machines. Above one ladder is a small word in his mirror writing.",
         "focus": "50% 50%"
       }
+    },
+    "stage": {
+      "scan": {
+        "w": 2000,
+        "h": 2741
+      },
+      "main": {
+        "x": 600,
+        "y": 620,
+        "w": 1340,
+        "h": 820
+      },
+      "files": [
+        {
+          "w": 1200,
+          "src": "/sheets/dimmi-pen-trial-stage-1200.jpg"
+        },
+        {
+          "w": 1340,
+          "src": "/sheets/dimmi-pen-trial-stage-1340.jpg"
+        }
+      ]
     }
   },
   "armoured-vehicle": {
@@ -135,6 +179,32 @@
         "alt": "Leonardo's sheet of war machines: a scythed chariot above, and below it an armoured vehicle shown open, with its gears, and closed, moving in a cloud of dust.",
         "focus": "50% 50%"
       }
+    },
+    "stage": {
+      "scan": {
+        "w": 2500,
+        "h": 1794
+      },
+      "main": {
+        "x": 140,
+        "y": 125,
+        "w": 2100,
+        "h": 1470
+      },
+      "files": [
+        {
+          "w": 1200,
+          "src": "/sheets/armoured-vehicle-stage-1200.jpg"
+        },
+        {
+          "w": 2000,
+          "src": "/sheets/armoured-vehicle-stage-2000.jpg"
+        },
+        {
+          "w": 2100,
+          "src": "/sheets/armoured-vehicle-stage-2100.jpg"
+        }
+      ]
     }
   },
   "aortic-valve": {
@@ -184,6 +254,24 @@
         "alt": "Leonardo's drawings of the aortic valve on blue paper, with his notes around them.",
         "focus": "50% 50%"
       }
+    },
+    "stage": {
+      "scan": {
+        "w": 1253,
+        "h": 1698
+      },
+      "main": {
+        "x": 60,
+        "y": 45,
+        "w": 1150,
+        "h": 1600
+      },
+      "files": [
+        {
+          "w": 1150,
+          "src": "/sheets/aortic-valve-stage-1150.jpg"
+        }
+      ]
     }
   },
   "shoulder-neck": {
@@ -224,6 +312,32 @@
         "alt": "Leonardo's drawing of an old man's head, neck and shoulder, showing the muscles under the skin.",
         "focus": "50% 50%"
       }
+    },
+    "stage": {
+      "scan": {
+        "w": 3951,
+        "h": 5671
+      },
+      "main": {
+        "x": 165,
+        "y": 99,
+        "w": 3609,
+        "h": 5479
+      },
+      "files": [
+        {
+          "w": 1200,
+          "src": "/sheets/shoulder-neck-stage-1200.jpg"
+        },
+        {
+          "w": 2000,
+          "src": "/sheets/shoulder-neck-stage-2000.jpg"
+        },
+        {
+          "w": 3200,
+          "src": "/sheets/shoulder-neck-stage-3200.jpg"
+        }
+      ]
     }
   },
   "imola": {
@@ -273,6 +387,32 @@
         "alt": "Leonardo's map of the town of Imola, drawn from above inside a circle.",
         "focus": "50% 50%"
       }
+    },
+    "stage": {
+      "scan": {
+        "w": 6164,
+        "h": 4545
+      },
+      "main": {
+        "x": 60,
+        "y": 120,
+        "w": 6044,
+        "h": 4000
+      },
+      "files": [
+        {
+          "w": 1200,
+          "src": "/sheets/imola-stage-1200.jpg"
+        },
+        {
+          "w": 2000,
+          "src": "/sheets/imola-stage-2000.jpg"
+        },
+        {
+          "w": 3200,
+          "src": "/sheets/imola-stage-3200.jpg"
+        }
+      ]
     }
   },
   "adoration": {
@@ -313,6 +453,32 @@
         "alt": "The unfinished Adoration of the Magi: the Virgin and Child in brown underpaint, surrounded by kneeling figures.",
         "focus": "50% 50%"
       }
+    },
+    "stage": {
+      "scan": {
+        "w": 3856,
+        "h": 3656
+      },
+      "main": {
+        "x": 0,
+        "y": 0,
+        "w": 3856,
+        "h": 3656
+      },
+      "files": [
+        {
+          "w": 1200,
+          "src": "/sheets/adoration-stage-1200.jpg"
+        },
+        {
+          "w": 2000,
+          "src": "/sheets/adoration-stage-2000.jpg"
+        },
+        {
+          "w": 3200,
+          "src": "/sheets/adoration-stage-3200.jpg"
+        }
+      ]
     }
   },
   "vitruvian-man": {
@@ -380,6 +546,32 @@
         "alt": "The Vitruvian Man: the head, chest and outstretched arms of the figure inside a circle and a square.",
         "focus": "50% 50%"
       }
+    },
+    "stage": {
+      "scan": {
+        "w": 2258,
+        "h": 3070
+      },
+      "main": {
+        "x": 60,
+        "y": 50,
+        "w": 2140,
+        "h": 2890
+      },
+      "files": [
+        {
+          "w": 1200,
+          "src": "/sheets/vitruvian-man-stage-1200.jpg"
+        },
+        {
+          "w": 2000,
+          "src": "/sheets/vitruvian-man-stage-2000.jpg"
+        },
+        {
+          "w": 2140,
+          "src": "/sheets/vitruvian-man-stage-2140.jpg"
+        }
+      ]
     }
   },
   "parachute": {
@@ -429,6 +621,28 @@
         "alt": "Part of a sheet of flying machine sketches by Leonardo. At the right a man hangs from a pyramid-shaped parachute, with his note written beside it.",
         "focus": "50% 50%"
       }
+    },
+    "stage": {
+      "scan": {
+        "w": 2000,
+        "h": 2687
+      },
+      "main": {
+        "x": 40,
+        "y": 40,
+        "w": 1917,
+        "h": 2603
+      },
+      "files": [
+        {
+          "w": 1200,
+          "src": "/sheets/parachute-stage-1200.jpg"
+        },
+        {
+          "w": 1917,
+          "src": "/sheets/parachute-stage-1917.jpg"
+        }
+      ]
     }
   },
   "golden-horn-bridge": {
@@ -478,6 +692,24 @@
         "alt": "Two small notebook pages by Leonardo. At the top left, a single-span bridge seen from above and from the side.",
         "focus": "50% 50%"
       }
+    },
+    "stage": {
+      "scan": {
+        "w": 786,
+        "h": 534
+      },
+      "main": {
+        "x": 10,
+        "y": 10,
+        "w": 764,
+        "h": 512
+      },
+      "files": [
+        {
+          "w": 764,
+          "src": "/sheets/golden-horn-bridge-stage-764.jpg"
+        }
+      ]
     }
   },
   "diving-gear": {
@@ -489,14 +721,14 @@
     "chalk": "#93361f",
     "tone": "#c8b787",
     "paper": "/sheets/diving-gear-paper.jpg",
-    "height": 1010,
+    "height": 991,
     "views": {
       "main": {
         "src": "/sheets/diving-gear-main-1440.jpg",
         "srcset": "/sheets/diving-gear-main-800.jpg 800w, /sheets/diving-gear-main-1440.jpg 1440w, /sheets/diving-gear-main-2200.jpg 2200w",
-        "width": 4596,
+        "width": 4686,
         "height": 3224,
-        "maxWidth": 6894,
+        "maxWidth": 7029,
         "alt": "The left side of a sheet of machines by Leonardo. At the far left a thin tube runs down from a floating disc to the mouth of a bearded man.",
         "focus": "50% 50%"
       },
@@ -527,6 +759,32 @@
         "alt": "The left side of a sheet of machines by Leonardo. At the far left a thin tube runs down from a floating disc to the mouth of a bearded man.",
         "focus": "50% 50%"
       }
+    },
+    "stage": {
+      "scan": {
+        "w": 4960,
+        "h": 3560
+      },
+      "main": {
+        "x": 75,
+        "y": 190,
+        "w": 4686,
+        "h": 3224
+      },
+      "files": [
+        {
+          "w": 1200,
+          "src": "/sheets/diving-gear-stage-1200.jpg"
+        },
+        {
+          "w": 2000,
+          "src": "/sheets/diving-gear-stage-2000.jpg"
+        },
+        {
+          "w": 3200,
+          "src": "/sheets/diving-gear-stage-3200.jpg"
+        }
+      ]
     }
   },
   "aerial-screw": {
@@ -567,6 +825,28 @@
         "alt": "A notebook page by Leonardo: the aerial screw, a spiral sail above a round platform, with his notes beside and below it.",
         "focus": "50% 50%"
       }
+    },
+    "stage": {
+      "scan": {
+        "w": 1683,
+        "h": 2303
+      },
+      "main": {
+        "x": 70,
+        "y": 620,
+        "w": 1551,
+        "h": 960
+      },
+      "files": [
+        {
+          "w": 1200,
+          "src": "/sheets/aerial-screw-stage-1200.jpg"
+        },
+        {
+          "w": 1551,
+          "src": "/sheets/aerial-screw-stage-1551.jpg"
+        }
+      ]
     }
   },
   "giant-crossbow": {
@@ -607,6 +887,32 @@
         "alt": "A printed facsimile of the giant crossbow by Leonardo: a huge bow on a wheeled carriage, with a man standing on it for scale.",
         "focus": "50% 50%"
       }
+    },
+    "stage": {
+      "scan": {
+        "w": 3287,
+        "h": 4096
+      },
+      "main": {
+        "x": 420,
+        "y": 1760,
+        "w": 2440,
+        "h": 1900
+      },
+      "files": [
+        {
+          "w": 1200,
+          "src": "/sheets/giant-crossbow-stage-1200.jpg"
+        },
+        {
+          "w": 2000,
+          "src": "/sheets/giant-crossbow-stage-2000.jpg"
+        },
+        {
+          "w": 2440,
+          "src": "/sheets/giant-crossbow-stage-2440.jpg"
+        }
+      ]
     }
   },
   "brain": {
@@ -647,6 +953,28 @@
         "alt": "Leonardo's drawings of the brain: a head cut in half, and the hollow chambers inside the brain shown from above.",
         "focus": "50% 50%"
       }
+    },
+    "stage": {
+      "scan": {
+        "w": 1637,
+        "h": 1256
+      },
+      "main": {
+        "x": 44,
+        "y": 25,
+        "w": 1550,
+        "h": 1203
+      },
+      "files": [
+        {
+          "w": 1200,
+          "src": "/sheets/brain-stage-1200.jpg"
+        },
+        {
+          "w": 1550,
+          "src": "/sheets/brain-stage-1550.jpg"
+        }
+      ]
     }
   },
   "foetus": {
@@ -687,6 +1015,32 @@
         "alt": "Leonardo's drawing of a foetus curled inside an opened womb, in ink and red chalk, with smaller studies and notes around it.",
         "focus": "50% 50%"
       }
+    },
+    "stage": {
+      "scan": {
+        "w": 2289,
+        "h": 3136
+      },
+      "main": {
+        "x": 95,
+        "y": 57,
+        "w": 2102,
+        "h": 3029
+      },
+      "files": [
+        {
+          "w": 1200,
+          "src": "/sheets/foetus-stage-1200.jpg"
+        },
+        {
+          "w": 2000,
+          "src": "/sheets/foetus-stage-2000.jpg"
+        },
+        {
+          "w": 2102,
+          "src": "/sheets/foetus-stage-2102.jpg"
+        }
+      ]
     }
   },
   "saint-jerome": {
@@ -718,6 +1072,32 @@
         "alt": "Saint Jerome in the Wilderness, unfinished: the saint kneeling, drawn in brown underpaint with only parts of the picture worked up.",
         "focus": "50% 50%"
       }
+    },
+    "stage": {
+      "scan": {
+        "w": 2024,
+        "h": 2822
+      },
+      "main": {
+        "x": 0,
+        "y": 0,
+        "w": 2024,
+        "h": 2822
+      },
+      "files": [
+        {
+          "w": 1200,
+          "src": "/sheets/saint-jerome-stage-1200.jpg"
+        },
+        {
+          "w": 2000,
+          "src": "/sheets/saint-jerome-stage-2000.jpg"
+        },
+        {
+          "w": 2024,
+          "src": "/sheets/saint-jerome-stage-2024.jpg"
+        }
+      ]
     }
   },
   "sforza-horse": {
@@ -758,6 +1138,32 @@
         "alt": "A study for the Sforza monument on blue paper: a rearing horse with a rider, drawn in metalpoint.",
         "focus": "50% 50%"
       }
+    },
+    "stage": {
+      "scan": {
+        "w": 2760,
+        "h": 2268
+      },
+      "main": {
+        "x": 46,
+        "y": 46,
+        "w": 2659,
+        "h": 2167
+      },
+      "files": [
+        {
+          "w": 1200,
+          "src": "/sheets/sforza-horse-stage-1200.jpg"
+        },
+        {
+          "w": 2000,
+          "src": "/sheets/sforza-horse-stage-2000.jpg"
+        },
+        {
+          "w": 2659,
+          "src": "/sheets/sforza-horse-stage-2659.jpg"
+        }
+      ]
     }
   },
   "last-supper": {
@@ -789,6 +1195,32 @@
         "alt": "The Last Supper: Christ at the centre of a long table with the twelve apostles in groups of three, the paint visibly worn and flaked.",
         "focus": "50% 50%"
       }
+    },
+    "stage": {
+      "scan": {
+        "w": 5381,
+        "h": 2926
+      },
+      "main": {
+        "x": 0,
+        "y": 0,
+        "w": 5381,
+        "h": 2926
+      },
+      "files": [
+        {
+          "w": 1200,
+          "src": "/sheets/last-supper-stage-1200.jpg"
+        },
+        {
+          "w": 2000,
+          "src": "/sheets/last-supper-stage-2000.jpg"
+        },
+        {
+          "w": 3200,
+          "src": "/sheets/last-supper-stage-3200.jpg"
+        }
+      ]
     }
   },
   "anatomy-treatise": {
@@ -829,6 +1261,28 @@
         "alt": "Leonardo's drawings of the muscles of the shoulder, arm and neck, shown from several angles, with notes between them.",
         "focus": "50% 50%"
       }
+    },
+    "stage": {
+      "scan": {
+        "w": 1567,
+        "h": 2250
+      },
+      "main": {
+        "x": 31,
+        "y": 73,
+        "w": 1502,
+        "h": 2105
+      },
+      "files": [
+        {
+          "w": 1200,
+          "src": "/sheets/anatomy-treatise-stage-1200.jpg"
+        },
+        {
+          "w": 1502,
+          "src": "/sheets/anatomy-treatise-stage-1502.jpg"
+        }
+      ]
     }
   },
   "mona-lisa": {
@@ -860,6 +1314,32 @@
         "alt": "The Mona Lisa: her face and the hazy landscape of rocks, water and a winding road behind her.",
         "focus": "50% 50%"
       }
+    },
+    "stage": {
+      "scan": {
+        "w": 7854,
+        "h": 11498
+      },
+      "main": {
+        "x": 0,
+        "y": 0,
+        "w": 7854,
+        "h": 11498
+      },
+      "files": [
+        {
+          "w": 1200,
+          "src": "/sheets/mona-lisa-stage-1200.jpg"
+        },
+        {
+          "w": 2000,
+          "src": "/sheets/mona-lisa-stage-2000.jpg"
+        },
+        {
+          "w": 3200,
+          "src": "/sheets/mona-lisa-stage-3200.jpg"
+        }
+      ]
     }
   },
   "anghiari-study": {
@@ -900,6 +1380,32 @@
         "alt": "A chalk study for the Battle of Anghiari: the head of a warrior shouting, with a second head in profile beside it.",
         "focus": "50% 50%"
       }
+    },
+    "stage": {
+      "scan": {
+        "w": 3811,
+        "h": 3920
+      },
+      "main": {
+        "x": 150,
+        "y": 150,
+        "w": 3480,
+        "h": 3360
+      },
+      "files": [
+        {
+          "w": 1200,
+          "src": "/sheets/anghiari-study-stage-1200.jpg"
+        },
+        {
+          "w": 2000,
+          "src": "/sheets/anghiari-study-stage-2000.jpg"
+        },
+        {
+          "w": 3200,
+          "src": "/sheets/anghiari-study-stage-3200.jpg"
+        }
+      ]
     }
   }
 }
