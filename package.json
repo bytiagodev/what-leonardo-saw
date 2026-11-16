@@ -12,7 +12,8 @@
     "writing": "node scripts/build-writing.mjs",
     "links": "node scripts/check-links.mjs",
     "script": "node scripts/export-script.mjs",
-    "test": "node --test tests/*.test.mjs"
+    "test": "node --test tests/*.test.mjs",
+    "blank": "node scripts/build-blank.mjs"
   },
   "dependencies": {
     "astro": "^7.4.8"

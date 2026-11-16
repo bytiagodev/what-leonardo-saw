@@ -24,7 +24,8 @@
         },
         "alt": "An old man sitting with his chin resting on his hand, drawn in pen."
       }
-    }
+    },
+    "blank": "inpaint"
   },
   {
     "id": "dimmi-pen-trial",
@@ -51,7 +52,8 @@
         },
         "alt": "A small word in mirror writing above a sketch of a ladder."
       }
-    }
+    },
+    "blank": "inpaint"
   },
   {
     "id": "armoured-vehicle",
@@ -97,7 +99,8 @@
         "alt": "Leonardo's armoured vehicle, drawn open with its gears and closed, moving in a cloud of dust.",
         "focus": "60% 50%"
       }
-    }
+    },
+    "blank": "inpaint"
   },
   {
     "id": "aortic-valve",
@@ -135,7 +138,9 @@
         "alt": "The top of Leonardo's sheet on the aortic valve, on blue paper: small drawings of the valve down the left, a block of his notes in the middle, and the outline of a glass vessel at the right."
       }
     },
-    "paperFrom": "strip"
+    "paperFrom": "strip",
+    "blank": "inpaint",
+    "inkChannel": "min"
   },
   {
     "id": "shoulder-neck",
@@ -164,7 +169,8 @@
         "focus": "55% 40%"
       }
     },
-    "paperFrom": "strip"
+    "paperFrom": "strip",
+    "blank": "inpaint"
   },
   {
     "id": "imola",
@@ -202,7 +208,8 @@
         "alt": "The centre of Leonardo's map of Imola: every street and block of the walled town, coloured in ochre and red."
       }
     },
-    "paperFrom": "main"
+    "paperFrom": "main",
+    "blank": "none"
   },
   {
     "id": "adoration",
@@ -234,7 +241,8 @@
         "focus": "50% 45%"
       }
     },
-    "paperFrom": "strip"
+    "paperFrom": "strip",
+    "blank": "none"
   },
   {
     "id": "vitruvian-man",
@@ -290,7 +298,9 @@
         "alt": "The scale and the writing below the Vitruvian Man: one short line, then nine lines in Leonardo's mirror script."
       }
     },
-    "paperFrom": "figure"
+    "paperFrom": "figure",
+    "blank": "inpaint",
+    "inkFloor": 7
   },
   {
     "id": "parachute",
@@ -328,7 +338,8 @@
         "alt": "Leonardo's sketch of a man hanging from a pyramid-shaped parachute, with his note written beside it."
       }
     },
-    "grain": 0.45
+    "grain": 0.45,
+    "blank": "inpaint"
   },
   {
     "id": "golden-horn-bridge",
@@ -365,7 +376,8 @@
         },
         "alt": "Leonardo's drawing of a single-span bridge, seen from above and from the side."
       }
-    }
+    },
+    "blank": "inpaint"
   },
   {
     "id": "diving-gear",
@@ -403,7 +415,8 @@
         },
         "alt": "A floating disc at the top, a thin tube running down from it, and at the bottom the head of a bearded man with the tube at his mouth."
       }
-    }
+    },
+    "blank": "inpaint"
   },
   {
     "id": "aerial-screw",
@@ -430,7 +443,8 @@
         },
         "alt": "Leonardo's aerial screw: a spiral sail on a mast above a round platform."
       }
-    }
+    },
+    "blank": "inpaint"
   },
   {
     "id": "giant-crossbow",
@@ -457,7 +471,8 @@
         },
         "alt": "The giant crossbow: a huge bow on a wheeled carriage, with a man standing on it for scale."
       }
-    }
+    },
+    "blank": "none"
   },
   {
     "id": "brain",
@@ -486,7 +501,8 @@
         "alt": "Leonardo's drawings of the brain: a head cut in half, and the hollow chambers inside the brain shown from above.",
         "focus": "55% 50%"
       }
-    }
+    },
+    "blank": "inpaint"
   },
   {
     "id": "foetus",
@@ -516,7 +532,8 @@
         "focus": "30% 50%"
       }
     },
-    "grain": 0.5
+    "grain": 0.5,
+    "blank": "inpaint"
   },
   {
     "id": "saint-jerome",
@@ -538,7 +555,8 @@
         "alt": "Saint Jerome in the Wilderness, unfinished: the saint kneeling, drawn in brown underpaint with only parts of the picture worked up.",
         "focus": "60% 40%"
       }
-    }
+    },
+    "blank": "none"
   },
   {
     "id": "sforza-horse",
@@ -567,7 +585,9 @@
         "alt": "A study for the Sforza monument on blue paper: a rearing horse with a rider, drawn in metalpoint.",
         "focus": "50% 40%"
       }
-    }
+    },
+    "blank": "inpaint",
+    "inkChannel": "min"
   },
   {
     "id": "last-supper",
@@ -589,7 +609,8 @@
         "alt": "The Last Supper: Christ at the centre of a long table with the twelve apostles in groups of three, the paint visibly worn and flaked.",
         "focus": "50% 50%"
       }
-    }
+    },
+    "blank": "none"
   },
   {
     "id": "anatomy-treatise",
@@ -618,7 +639,8 @@
         "alt": "Leonardo's drawings of the muscles of the shoulder, arm and neck, shown from several angles, with notes between them.",
         "focus": "50% 50%"
       }
-    }
+    },
+    "blank": "inpaint"
   },
   {
     "id": "mona-lisa",
@@ -640,7 +662,8 @@
         "alt": "The Mona Lisa: her face and the hazy landscape of rocks, water and a winding road behind her.",
         "focus": "50% 40%"
       }
-    }
+    },
+    "blank": "none"
   },
   {
     "id": "anghiari-study",
@@ -669,7 +692,8 @@
         "alt": "A chalk study for the Battle of Anghiari: the head of a warrior shouting, with a second head in profile beside it.",
         "focus": "40% 40%"
       }
-    }
+    },
+    "blank": "inpaint"
   },
   {
     "id": "todo-list",
@@ -687,7 +711,8 @@
       }
     },
     "ink": "#33271a",
-    "chalk": "#9c3a22"
+    "chalk": "#9c3a22",
+    "blank": "inpaint"
   },
   {
     "id": "codex-arundel",
@@ -705,6 +730,7 @@
       }
     },
     "ink": "#33271a",
-    "chalk": "#9c3a22"
+    "chalk": "#9c3a22",
+    "blank": "inpaint"
   }
 ]
