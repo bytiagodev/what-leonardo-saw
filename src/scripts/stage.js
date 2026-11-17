@@ -7,11 +7,19 @@
 // edges, and a thin rule follows the part of the picture in view, 6 pixels out on the paper. Whole, it frames the
 // painting; moved in, it frames the close-up, so a painting never runs to the edge of the stage.
 import { viewFor, capFor, union, centreOf, CAP } from './view.js';
+import { play, canDraw, textureCap } from './draw.js';
 
 const EASE = 'cubic-bezier(0.22, 0.61, 0.36, 1)';
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const dev = import.meta.env?.DEV;
 const PHONE = 768;
+
+// The sheet draws itself (docs/nine/06-engine-drawing.md, "When it runs"). Once per sheet per visit, kept in
+// sessionStorage; never with reduced motion. ?draw=0.4 freezes every sheet at 40% for screenshots, ?draw=0 at blank.
+const forced = (() => { const v = new URLSearchParams(location.search).get('draw'); return v === null ? null : Math.min(1, Math.max(0, Number(v) || 0)); })();
+const DRAWN = 'dimmi:drawn';
+const drawn = new Set((() => { try { return JSON.parse(sessionStorage.getItem(DRAWN) ?? '[]'); } catch { return []; } })());
+const remember = (k) => { drawn.add(k); try { sessionStorage.setItem(DRAWN, JSON.stringify([...drawn])); } catch {} };
 
 const inflate = (r, k) => { const m = k * Math.max(r.w, r.h); return { x: r.x - m, y: r.y - m, w: r.w + 2 * m, h: r.h + 2 * m }; };
 
@@ -38,7 +46,10 @@ class Stage {
       this.rule.setAttribute('aria-hidden', 'true');
       this.el.appendChild(this.rule);
     }
-    this.moments = [...leaf.querySelectorAll('.moment')].map((el) => ({ el, view: parseRect(el.dataset.view), phone: el.dataset.phone ? parseRect(el.dataset.phone) : null, marks: (el.dataset.marks ?? '').split(' ').filter(Boolean) }));
+    this.moments = [...leaf.querySelectorAll('.moment')].map((el) => ({ el, view: parseRect(el.dataset.view), phone: el.dataset.phone ? parseRect(el.dataset.phone) : null, marks: (el.dataset.marks ?? '').split(' ').filter(Boolean), draw: el.dataset.draw != null ? Number(el.dataset.draw) : null, pieces: [...el.querySelectorAll('.piece')] }));
+    this.drawing = this.el.dataset.draw ? JSON.parse(this.el.dataset.draw) : null;
+    this.ink = null;
+    this.inkState = null;
     // The chalk marks of the scene, by id. `on` says whether the mark should be showing.
     this.marks = new Map([...leaf.querySelectorAll('.stage-marks [data-mark]')].map((el) => [el.dataset.mark, { el, time: Number(el.dataset.time), on: false, anim: null }]));
     this.active = -1;
@@ -126,6 +137,7 @@ class Stage {
 
   go(i) {
     if (i === this.active) return;
+    this.inkMoment(this.active, i);
     const from = this.current();
     const to = this.target(i);
     this.active = i;
@@ -155,7 +167,10 @@ class Stage {
   // Show the marks moment i names (its own and those it keeps) and take the rest away. `now` sets them with no
   // drawing, for the first view and after a resize. A mark already showing is left alone, so a kept mark stays.
   setMarks(i, delay, now) {
-    const want = new Set(this.moments[i]?.marks ?? []);
+    // While an unpaced sheet is blank or drawing, its marks wait: a ring round bare paper points at nothing. They are
+    // drawn when the sheet is (endInk).
+    const held = !this.drawing?.paced && ['wait', 'ready', 'running', 'frozen'].includes(this.inkState);
+    const want = new Set(held ? [] : this.moments[i]?.marks ?? []);
     for (const [id, m] of this.marks) {
       const show = want.has(id);
       if (now) {
@@ -192,6 +207,106 @@ class Stage {
     anim.onfinish = () => { if (!m.on) m.el.style.strokeDashoffset = '1'; };
   }
 
+  // How far a paced scene's drawing has gone once moment i is read: the furthest `draw` up to it.
+  drawTarget(i) {
+    let t = 0;
+    for (let k = 0; k <= i && k < this.moments.length; k++) if (this.moments[k].draw != null) t = Math.max(t, this.moments[k].draw);
+    return t;
+  }
+
+  // The blank for the view the sheet draws in (the moment the reader is on), within the texture cap. Not the size of
+  // the closest view, as the stage image is: the blank is paper, and it is gone once the sheet is drawn, so it is
+  // fetched as small as that first view allows.
+  blankFile(i) {
+    const v = viewFor(this.size(), this.main, this.rects()[Math.max(0, i)], { ...this.opts, cap: this.cap });
+    const need = this.main.w * v.s * (devicePixelRatio || 1);
+    const list = this.drawing.blank.filter((f) => f.w <= textureCap());
+    const pool = list.length ? list : this.drawing.blank.slice(0, 1);
+    return (pool.find((f) => f.w >= need) ?? pool[pool.length - 1]).src;
+  }
+
+  // Lay the blank over the sheet before the reader reaches it. Not when the sheet was drawn earlier in this visit,
+  // with reduced motion, without WebGL, or when the reader arrives past the first moment of an unpaced scene.
+  prepareInk(i) {
+    const c = this.drawing;
+    if (!c || this.inkState !== null) return;
+    if (!canDraw() || (forced === null && (still || drawn.has(c.key) || (i > 0 && !c.paced)))) { this.inkState = 'off'; return; }
+    this.el.classList.add('ink-wait');
+    this.inkState = 'wait';
+    this.setMarks(i, 0, true);
+    const from = c.paced && i > 0 ? this.drawTarget(i - 1) : 0;
+    this.img.loading = 'eager';
+    this.img.fetchPriority = 'high';
+    const p = play(this.cam, { blank: this.blankFile(i), order: c.order, from, after: this.img, under: this.img, onframe: (t) => this.pace(t) });
+    this.ink = p;
+    p.finished.then(() => this.endInk(p));
+    p.ready.then((ok) => {
+      if (!ok || this.ink !== p) return;
+      if (forced !== null) { p.seek(forced); this.inkState = 'frozen'; } else this.inkState = 'ready';
+      this.leaf.classList.toggle('pacing', !!c.paced);
+      this.pace(p.t);
+      // The canvas comes in over the paper, and only then is the image beneath it shown.
+      const cv = this.cam.querySelector('.stage-ink');
+      const show = () => { if (this.ink === p) this.el.classList.remove('ink-wait'); };
+      if (cv) cv.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 250 }).finished.then(show, show); else show();
+      this.trigger();
+    });
+  }
+
+  endInk(p) {
+    if (this.ink !== p) return;
+    this.ink = null;
+    clearTimeout(this.inkTimer);
+    this.inkTimer = 0;
+    // The files did not come in time, or WebGL failed: the sheet is simply there, and stays so for this visit.
+    // Taken away before it ran (the reader left first): it may be laid again when the reader comes back.
+    this.inkState = p.failed ? 'off' : this.inkState === 'wait' || this.inkState === 'ready' ? null : 'done';
+    this.el.classList.remove('ink-wait');
+    this.leaf.classList.remove('pacing');
+    if (this.view) this.setMarks(this.active, 0, false);
+  }
+
+  // Start drawing when the stage is pinned and at least 60% of it is on screen. If the reader gets there before the
+  // blank has loaded, it has 2.5 seconds more; after that the sheet is simply there (never a reader left on blank paper).
+  trigger() {
+    if (this.inkState !== 'ready' && this.inkState !== 'wait') return;
+    const r = this.el.getBoundingClientRect();
+    const seen = Math.min(r.bottom, innerHeight) - Math.max(r.top, 0);
+    if (r.top > 1 || seen < 0.6 * r.height) return;
+    if (this.inkState === 'wait') {
+      const p = this.ink;
+      if (!this.inkTimer) this.inkTimer = setTimeout(() => { if (this.ink === p && this.inkState === 'wait') p.fail(); }, 2500);
+      return;
+    }
+    this.inkState = 'running';
+    remember(this.drawing.key);
+    const c = this.drawing, p = this.ink, i = Math.max(0, this.active);
+    if (c.paced) { const to = this.drawTarget(i); if (to > p.t) p.to(to, (to - p.t) * c.time); }
+    else if (i > 0) p.skip(400);
+    else p.to(1, c.time);
+  }
+
+  // The reader moved from moment a to moment b while the sheet was drawing. Unpaced: finish in 400ms. Paced: go on to
+  // the new moment's point at the same pace, or in 400ms if the reader jumped past a moment.
+  inkMoment(a, b) {
+    if (this.inkState !== 'running') return;
+    const c = this.drawing, p = this.ink;
+    if (!c.paced) { if (b > 0) p.skip(400); return; }
+    const to = this.drawTarget(b);
+    if (to > p.t) p.to(to, b - a > 1 ? 400 : (to - p.t) * c.time);
+  }
+
+  // His words keep pace with his hand: in a paced scene each piece of a moment's English appears when its share of
+  // that moment's writing is done.
+  pace(t) {
+    if (!this.drawing?.paced) return;
+    this.moments.forEach((m, k) => {
+      if (!m.pieces.length) return;
+      const a = k > 0 ? this.drawTarget(k - 1) : 0, b = m.draw ?? a;
+      m.pieces.forEach((el, j) => el.classList.toggle('shown', t >= a + (b - a) * (j + 1) / m.pieces.length - 1e-4));
+    });
+  }
+
   // The view on screen now, mid-move included, read from the computed transform.
   current() {
     if (!this.view) return null;
@@ -222,9 +337,15 @@ function update() {
   for (const st of stages) {
     const close = near(st);
     st.el.classList.toggle('near', close);
-    if (!close) continue;
-    if (!st.view) { st.place(activeOf(st)); continue; }
-    st.go(activeOf(st));
+    if (!close) {
+      // Out of reach the sheet is simply there: a drawing the reader left is finished, a waiting blank is taken off.
+      if (st.ink && st.inkState !== 'frozen') st.ink.destroy();
+      continue;
+    }
+    if (!st.view) st.place(activeOf(st));
+    else st.go(activeOf(st));
+    st.prepareInk(st.active);
+    st.trigger();
   }
 }
 

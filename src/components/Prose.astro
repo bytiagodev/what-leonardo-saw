@@ -2,8 +2,10 @@
 // A run of text in the reading column: one column, read top to bottom, on every screen.
 // Block kinds: h (subhead), p (paragraph), q (his words), step (one numbered step), steps, dates, riddles.
 // `bare` renders the blocks alone, for a moment that already sits inside the column.
+// A `paced` quote is cut at sentence ends and semicolons, so each piece can appear as its handwriting is written.
 const { blocks, bare = false } = Astro.props;
 const Wrap = bare ? Fragment : 'div';
+const pieces = (text) => text.match(/[^.;]+[.;]?s*/g);
 ---
 <Wrap {...(bare ? {} : { class: 'col prose' })}>
   {blocks.map((b) => (
@@ -13,7 +15,7 @@ const Wrap = bare ? Fragment : 'div';
       {b.q && (
         <blockquote class="his">
           {b.lead && <p class="lead">{b.lead}</p>}
-          <p class="words">{b.q}</p>
+          <p class="words">{b.paced ? pieces(b.q).map((t) => <span class="piece">{t}</span>) : b.q}</p>
           <footer class="ref">{b.ref}</footer>
         </blockquote>
       )}

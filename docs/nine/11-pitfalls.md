@@ -135,3 +135,20 @@ The pointer is the arrow over images and the I-beam over the column, so a reader
 - **Spreading big arrays into Math.min or Math.max overflows the stack.** Use a loop.
 - **A stain's edge reads as ink and draws itself in.** The grey stain on the pen-trial sheet has a hard border that passes the ink threshold, so it appeared halfway through like a stroke. A `draw` region with `"as": "paper"` (share 0) puts everything whose centre falls in it on the sheet from the start.
 - **Stills before the player:** `npm run order -- --stills id` simulates the shader and writes 25, 50 and 75% frames to `tmp/order/`.
+
+## The player (task 10)
+
+- **Test it in a browser that is drawing frames.** The in-app browser pane, when hidden, runs no requestAnimationFrame at all, so nothing ever plays. The checks were run in Edge driven by puppeteer-core (installed in a scratch folder, not in the project): headless with SwiftShader for stills, headed with the GPU for timing. SwiftShader's frame times are not a guide to 60 frames a second.
+- **img.decode() can wait forever in a background tab.** Resolve on load, or race it with a timeout.
+- **Every leaf's paper tile at once starved the sheets.** The whole book is one document, so a cold load fetched about 1.5 MB of tiles before the sheet the reader was on. Tiles are now added within two screens (`.papered`, src/scripts/paper.js).
+- **The 2.5 second limit starts when the reader reaches the sheet,** not when fetching starts two screens earlier. A failed load stops its downloads and leaves the sheet as it is for the visit; it is not retried (a retry loop hid the scan again and again).
+- **The player waits for the scan beneath it too.** Uncovering ink over an image that has not arrived shows bare paper. The scan is also decoded before the drawing starts, or its first paint is a long frame in the middle of it.
+- **Decode off the main thread.** Loading the blank and order as <img> and uploading them decoded them on the main thread mid-draw (150 to 250ms frames). fetch, then createImageBitmap with colorSpaceConversion 'none' (a colour profile would move the order values), and UNPACK_COLORSPACE_CONVERSION_WEBGL off.
+- **Freeing a WebGL context costs tens of milliseconds.** Remove the canvas at once; delete the textures and lose the context in an idle callback.
+- **A blank only needs the size of the first view,** not of the closest view the camera will reach: it is paper, and it is gone once the sheet is drawn.
+- **Order maps are lossless WebP:** half the size of PNG (3.8 MB for all, against 6.9), and exact.
+- **Time 0 means there from the start,** so the player begins just past the edge (t = 0.012). Otherwise a `paper` region is covered on the first moment.
+- **A ring round bare paper points at nothing.** An unpaced sheet's chalk marks wait until it is drawn.
+- **Another order of the same sheet needs its own blank.** Chapter VI's order (`orders.words` in data/sheets.json) keeps the figure: with the sheet's own blank, the inpainted paper is lighter than the scan and showed as a straight band where the figure's paper met the writing's. build-blank makes `<id>-<name>-blank-*.jpg` that keeps the `paper` regions as scanned.
+- **Measured, task 10:** Fast 4G (9 Mbit/s), cold load, arriving from two screens above at 1500px a second: 12 of 13 sheets draw, no flash, frame gaps under 60ms on the GPU but one of 124ms on foetus; shoulder-neck (the largest files) falls back to the finished sheet. Slow 4G (1.6 Mbit/s) at reading pace: 4 of 13 draw, the rest fall back with no flash; the scans themselves often have not arrived 4 seconds after the reader. Both belong to task 23: the stage image is the size of the closest view from the start.
+- **Load cost of the one document:** the first layout of the whole book is about 90ms, and the chapter follower in Book.astro reads positions after the stages have written, forcing a second layout of about 50ms. One long frame at load. Task 23.

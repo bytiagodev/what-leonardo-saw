@@ -53,7 +53,6 @@ for (const c of [...chapters, epilogue]) {
         if (b.steps) say(...b.steps.map((t, i) => `${i + 1}. ${t}`));
         if (b.dates) say(...b.dates.map(([y, w]) => `- **${y}** ${w}`));
         if (b.riddles) say(...b.riddles.map((r) => `- "${r.q}" He meant: ${r.a} (${r.ref})`));
-        if (b.writing) say('*The Vitruvian page, written out: the two blocks of his handwriting appear line by line, right to left, and the English of Richter 343 keeps pace. Text in `src/components/Writing.astro`.*');
       }
     }
   }

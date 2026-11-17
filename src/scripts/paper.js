@@ -79,6 +79,14 @@ async function match(leaf) {
   }
 }
 
+// A leaf's paper tile is fetched only when the leaf comes within two screens. The whole book is one document, and
+// every tile at once (about 1.5 MB) held up the sheets the reader was actually looking at. Until then the leaf has
+// the flat tone of its paper (site.css), which the reader never sees.
+const papers = new IntersectionObserver((entries) => {
+  for (const e of entries) if (e.isIntersecting) { papers.unobserve(e.target); e.target.classList.add('papered'); }
+}, { rootMargin: '200% 0px' });
+document.querySelectorAll('.leaf').forEach((l) => papers.observe(l));
+
 const leaves = [...document.querySelectorAll('.leaf-scene:not(.plate)')];
 // Each leaf is measured as its image arrives, and again whenever the stage changes shape.
 const seen = new IntersectionObserver((entries) => {

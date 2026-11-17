@@ -11,9 +11,10 @@
 // Without JavaScript the image simply covers the stage.
 import Leaf from './Leaf.astro';
 import Prose from './Prose.astro';
-import Writing from './Writing.astro';
 import { sheetById } from '../data/sheets.js';
 import { markPath, drawTime } from '../scripts/marks.js';
+import blanks from '../data/blank.generated.json';
+import orders from '../data/order.generated.json';
 
 const { scene, paper, before } = Astro.props;
 const id = scene.sheet ?? scene.plate;
@@ -26,11 +27,19 @@ const rect = (v) => (typeof v === 'object' && v ? `${v.x} ${v.y} ${v.w} ${v.h}` 
 // those it keeps from earlier moments (docs/nine/05-engine-stage.md, "Data").
 const marks = scene.moments.flatMap((m) => m.marks ?? []);
 const shows = (m) => [...(m.marks ?? []).map((k) => k.id), ...(m.keep ?? [])].join(' ');
+// The sheet draws itself (src/scripts/draw.js) when it has a blank and an order map: the sheet's own, or a named
+// order the scene asks for. A scene whose moments say how far the drawing goes (`draw`) is paced by them and runs
+// once per visit for itself; any other runs once per sheet per visit.
+const orderKey = scene.order ? `${id}:${scene.order}` : id;
+const paced = scene.moments.some((m) => m.draw != null);
+const drawing = scene.sheet && blanks[orderKey]?.files?.length && orders[orderKey]
+  ? JSON.stringify({ key: paced ? `${id}/${scene.scene}` : id, blank: blanks[orderKey].files, order: orders[orderKey].src, time: scene.drawTime ?? 3000, paced })
+  : undefined;
 const camVars = stage && `--scan-w:${stage.scan.w}px;--scan-h:${stage.scan.h}px;--mx:${stage.main.x}px;--my:${stage.main.y}px;--mw:${stage.main.w}px;--mh:${stage.main.h}px`;
 ---
 {sheet ? (
   <Leaf sheet={paper} after={before} kind={kind} data-scene={scene.scene} data-sheet={id}>
-    <div class="stage" data-scan={`${stage.scan.w} ${stage.scan.h}`} data-main={rect(stage.main)} data-files={JSON.stringify(stage.files)}>
+    <div class="stage" data-scan={`${stage.scan.w} ${stage.scan.h}`} data-main={rect(stage.main)} data-files={JSON.stringify(stage.files)} data-draw={drawing}>
       <div class="stage-view">
         <div class="stage-cam" style={camVars}>
           <img class="stage-img" src={first.src} srcset={stage.files.map((f) => `${f.src} ${f.w}w`).join(', ')} sizes={scene.plate ? '(min-width: 900px) 60vw, 100vw' : '100vw'} width={stage.main.w} height={stage.main.h} alt={sheet.views.main?.alt ?? sheet.views.whole.alt} loading="lazy" decoding="async" />
@@ -46,7 +55,7 @@ const camVars = stage && `--scan-w:${stage.scan.w}px;--scan-h:${stage.scan.h}px;
     </div>
     <div class="col prose moments">
       {scene.moments.map((m) => (
-        <article class="moment" id={`m-${m.id}`} data-view={rect(m.view)} data-phone={m.phone ? rect(m.phone) : undefined} data-marks={shows(m) || undefined}>
+        <article class="moment" id={`m-${m.id}`} data-view={rect(m.view)} data-phone={m.phone ? rect(m.phone) : undefined} data-marks={shows(m) || undefined} data-draw={m.draw}>
           {m.title && <h3 class="heading">{m.title}</h3>}
           <Prose blocks={m.text} bare />
         </article>
@@ -56,9 +65,7 @@ const camVars = stage && `--scan-w:${stage.scan.w}px;--scan-h:${stage.scan.h}px;
   </Leaf>
 ) : (
   <Leaf sheet={paper} after={before} kind="text" data-scene={scene.scene}>
-    {scene.moments.map((m) => m.text.some((b) => b.writing) ? (
-      <div class="moment moment-wide" id={`m-${m.id}`}><Writing /></div>
-    ) : (
+    {scene.moments.map((m) => (
       <article class="col prose moment" id={`m-${m.id}`}>
         {m.title && <h3 class="heading">{m.title}</h3>}
         <Prose blocks={m.text} bare />

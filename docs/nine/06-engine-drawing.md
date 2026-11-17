@@ -13,7 +13,7 @@ Nobody recorded the order in which he drew anything. What is known is that he wa
 ## What exists already
 
 - `scripts/build-writing.mjs` makes a blank-paper version of a strip of handwriting and finds the line bands. Ink is found as "darker than a wide blur of the strip". Ink pixels are filled from the blur of the surrounding paper, normalised, with noise added.
-- `src/components/Writing.astro` lays the blank over the real strip on a canvas and clears it line by line, right to left, with a soft leading edge. `?write=0.4` in the address freezes it at 40% for screenshots.
+- `src/components/Writing.astro` laid the blank over the real strip on a canvas and cleared it line by line. Removed in task 10: the page is now a scene on the player, and `?write=` went with it (`?draw=` replaces it).
 - It works on light pages of handwriting. It was only ever applied to the Vitruvian page.
 - In the `bozzetto` folder (a sibling of this repo), `src/thread/` and `dimmi-vitruvian-prototype.zip` hold an earlier prototype's ink engine: `renderer.js`, `shaders.js`, `timeline.js`. It revealed strokes along their direction with a WebGL shader. Read it for ideas before writing the player. Do not copy its structure: it was built as a film that the reader watched, and that was rejected.
 
@@ -25,7 +25,7 @@ Three files per sheet, made at build time, and one small WebGL player.
 | --- | --- |
 | `<id>-full-<w>.jpg` | The scan, as now |
 | `<id>-blank-<w>.jpg` | The same scan with his ink taken out: stains, foxing and paper tone left in |
-| `<id>-order-<w>.png` | An 8-bit greyscale image. Each pixel's value is when that pixel appears: 0 first, 254 last, 255 never (bare paper) |
+| `<id>-order.webp` | An 8-bit greyscale image, lossless WebP (half the size of PNG; lossy would flicker). Each pixel's value is when that pixel appears: 0 first, 254 last, 255 never (bare paper) |
 
 The player draws the blank image over the real one, and makes the blank transparent wherever `order < time`. As time runs from 0 to 1 the ink appears in the order the map says. The real image underneath is an ordinary `<img>`, so if anything fails the reader sees the finished sheet.
 

@@ -80,7 +80,7 @@ function pushPull(rgb, wt, w, h) {
   return colour;
 }
 
-async function blankOf(s) {
+async function blankOf(s, keep = [], name = s.id) {
   const st = generated[s.id]?.stage;
   if (!st) throw new Error(`${s.id}: no stage record. Run npm run sheets first.`);
   const src = original(s.image);
@@ -88,6 +88,13 @@ async function blankOf(s) {
   const { data, rgb, w, h, n } = await loadWindow(src, st.main, W);
   // Steps 1 and 2: the ink and the weight (scripts/lib/ink.mjs, shared with the order maps).
   const { L, wt } = await inkAndWeight(s, rgb, w, h, W);
+  // A named order may keep part of the sheet as it is (its `paper` regions): there the blank is the scan itself.
+  const k0 = w / st.main.w;
+  for (const g of keep) {
+    const x0 = Math.max(0, Math.round((g.rect[0] - st.main.x) * k0)), y0 = Math.max(0, Math.round((g.rect[1] - st.main.y) * k0));
+    const x1 = Math.min(w, Math.round((g.rect[0] + g.rect[2] - st.main.x) * k0)), y1 = Math.min(h, Math.round((g.rect[1] + g.rect[3] - st.main.y) * k0));
+    for (let y = y0; y < y1; y++) wt.fill(1, y * w + x0, y * w + x1);
+  }
   const filled = pushPull(rgb, wt, w, h);
 
   // Grain: the filled areas are too smooth. The sheet's own paper tile (scripts/lib/paper.mjs) is its paper grain
@@ -131,7 +138,7 @@ async function blankOf(s) {
   // Write at every stage width.
   const files = [];
   for (const f of st.files) {
-    const file = `${s.id}-blank-${f.w}.jpg`;
+    const file = `${name}-blank-${f.w}.jpg`;
     await sharp(finalBuf, { raw: { width: w, height: h, channels: 3 } }).resize({ width: f.w }).jpeg({ quality: 80, mozjpeg: true }).toFile(join(out, file));
     files.push({ w: f.w, src: `/sheets/${file}` });
   }
@@ -150,8 +157,11 @@ async function blankOf(s) {
 for (const s of sheets) {
   if (only.length && !only.includes(s.id)) continue;
   if (!s.blank || s.blank === 'none') { if (s.blank === 'none') done[s.id] = { method: 'none', files: [] }; continue; }
-  const t = Date.now();
-  done[s.id] = await blankOf(s);
-  console.log(`${s.id}: ${s.blank}, ${done[s.id].files.map((f) => f.w).join(', ')} wide, ${((Date.now() - t) / 1000).toFixed(1)}s`);
+  // The sheet's own blank, then one for each named order whose `paper` regions keep part of the sheet as scanned.
+  for (const [key, keep, name] of [[s.id, [], s.id], ...Object.entries(s.orders ?? {}).map(([k, d]) => [`${s.id}:${k}`, d.filter((g) => g.as === 'paper'), `${s.id}-${k}`])]) {
+    const t = Date.now();
+    done[key] = await blankOf(s, keep, name);
+    console.log(`${key}: ${s.blank}, ${done[key].files.map((f) => f.w).join(', ')} wide, ${((Date.now() - t) / 1000).toFixed(1)}s`);
+  }
 }
 writeFileSync(record, JSON.stringify(done, null, 2) + '\n');

@@ -77,6 +77,8 @@ html.opening-at body { visibility: hidden; }
 /* The tint: a flat layer of colour over the tile, set by src/scripts/paper.js when the paper at the stage's lower
    edge differs from the tile's tone. Stage and leaf take it together, so they stay one paper. */
 .leaf-scene, .leaf-scene .stage { background-image: linear-gradient(var(--tint, transparent), var(--tint, transparent)), var(--paper-tile); background-size: auto, var(--paper-size) auto; }
+/* A leaf far from the reader has its flat tone only; src/scripts/paper.js adds the tile within two screens. */
+.js .leaf:not(.papered), .js .leaf:not(.papered) .stage { background-image: none; }
 /* The view: what the stage shows. Without the camera the image simply covers it. */
 .stage-view { position: absolute; inset: 0; overflow: hidden; }
 .stage-cam { width: 100%; height: 100%; }
@@ -213,23 +215,15 @@ html.opening-at body { visibility: hidden; }
 .leaf-foot .next:hover .question { text-decoration: underline; text-decoration-color: var(--chalk); text-decoration-thickness: 1.5px; text-underline-offset: 0.16em; }
 .leaf-foot .links { margin-top: 2.6em; }
 
-/* One page, written in front of you. */
-.writing { padding-top: 1.2em; }
-.write-controls { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.5em 1.6em; font-size: 1.12em; padding-bottom: 1.2em; }
-.write-block .frame { overflow: hidden; }
-.write-block canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block;
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0, rgba(0,0,0,.55) 5%, #000 13%, #000 88%, rgba(0,0,0,.55) 95%, transparent 100%), linear-gradient(to right, transparent 0, #000 3%, #000 97%, transparent 100%);
-  -webkit-mask-composite: source-in;
-          mask-image: linear-gradient(to bottom, transparent 0, rgba(0,0,0,.55) 5%, #000 13%, #000 88%, rgba(0,0,0,.55) 95%, transparent 100%), linear-gradient(to right, transparent 0, #000 3%, #000 97%, transparent 100%);
-          mask-composite: intersect; }
-.writing.mirrored .write-block .frame { transform: scaleX(-1); }
-.english { padding-block: 0.8em 1.6em; }
-.english .words { margin-top: 0.3em; font-size: 1.1em; }
-.english .ref { margin-top: 0.5em; }
-.js .english .piece { opacity: 0.16; }
-.js .writing.live .english .piece { transition: opacity 0.5s; }
-.js .english .piece.shown { opacity: 1; }
-html:not(.js) .write-controls { display: none; }
+/* The sheet draws itself (src/scripts/draw.js): a canvas holding the blank lies over the image, in the camera layer.
+   Until its first frame is ready the image is hidden, so the finished sheet never flashes before the blank. */
+.stage-ink { position: absolute; left: var(--mx); top: var(--my); width: var(--mw); height: var(--mh); display: block; pointer-events: none; }
+.stage.ink-wait .stage-img { visibility: hidden; }
+/* His words in a scene that writes itself: each piece of the English appears when its handwriting is written. */
+.pacing .piece:not(.shown) { visibility: hidden; }
+.pacing .piece.shown { animation: piece-in 0.4s ease-out; }
+@keyframes piece-in { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .pacing .piece.shown { animation: none; } }
 
 /* Sources: the one page where links are the content. A whole sheet on its own page. */
 .sources section + section { margin-top: 2.2em; }

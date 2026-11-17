@@ -1,7 +1,9 @@
 // Chapter VI. What did he actually write?
 // Scenes and moments built from the third script's text, in the order of docs/nine/08-chapters/6-his-words.md:
 // how he wrote, without order, one page read whole, what else is in there, what survives, the last pages.
-// The `writing` block is the Vitruvian page written out (src/components/Writing.astro), until the player (task 10).
+// The page scene writes the Vitruvian page with the player (src/scripts/draw.js): `order: 'words'` is an order of the
+// sheet in which the figure is there from the start and only the writing is written. A moment's `draw` is how far the
+// writing has gone once it is read; a `paced` quote appears piece by piece as its handwriting is written.
 // The line "The sun does not move" moved to chapter IV.
 
 export default {
@@ -36,12 +38,17 @@ export default {
       ],
     },
     {
-      scene: 'page', name: 'One page, read whole',
+      scene: 'page', sheet: 'vitruvian-man', name: 'One page, read whole', order: 'words', drawTime: 20000,
       moments: [
-        { id: 'page-known', title: 'One page, written in front of you', view: 'whole', text: [
-          { p: 'This is the page everyone knows for its drawing. Most of it is writing. It starts above the figure and carries on beneath it. Below, the writing is covered: let him write it, and read the English as it comes. The order of the strokes is ours. We know which way his hand travelled, not each movement it made.' },
+        { id: 'page-known', title: 'One page, written in front of you', view: 'whole', draw: 0, text: [
+          { p: 'This is the page everyone knows for its drawing. Most of it is writing. It starts above the figure and carries on beneath it. Here the writing is taken off and written again, with the English as it comes. The order of the strokes is ours. We know which way his hand travelled, not each movement it made.' },
         ] },
-        { id: 'page-written', view: 'whole', text: [{ writing: true }] },
+        { id: 'page-above', view: { x: 60, y: 70, w: 2140, h: 400 }, draw: 7 / 18, text: [
+          { lead: 'Above the figure', q: "Vitruvius, the architect, says in his work on architecture that the measurements of the human body are distributed by Nature as follows: that is that 4 fingers make 1 palm, and 4 palms make 1 foot, 6 palms make 1 cubit; 4 cubits make a man's height. And 4 cubits make one pace and 24 palms make a man; and these measures he used in his buildings. If you open your legs so much as to decrease your height 1/14 and spread and raise your arms till your middle fingers touch the level of the top of your head you must know that the centre of the outspread limbs will be in the navel and the space between the legs will be an equilateral triangle.", ref: 'Richter 343', paced: true },
+        ] },
+        { id: 'page-below', view: { x: 60, y: 2290, w: 2140, h: 700 }, draw: 1, text: [
+          { lead: 'Below the figure', q: "The length of a man's outspread arms is equal to his height. From the roots of the hair to the bottom of the chin is the tenth of a man's height; from the bottom of the chin to the top of his head is one eighth of his height; from the top of the breast to the top of his head will be one sixth of a man. From the top of the breast to the roots of the hair will be the seventh part of the whole man. From the nipples to the top of the head will be the fourth part of a man. The greatest width of the shoulders contains in itself the fourth part of the man. From the elbow to the tip of the hand will be the fifth part of a man; and from the elbow to the angle of the armpit will be the eighth part of the man. The whole hand will be the tenth part of the man; the beginning of the genitals marks the middle of the man. The foot is the seventh part of the man. From the sole of the foot to below the knee will be the fourth part of the man. From below the knee to the beginning of the genitals will be the fourth part of the man. The distance from the bottom of the chin to the nose and from the roots of the hair to the eyebrows is, in each case the same, and like the ear, a third of the face.", ref: 'Richter 343', paced: true },
+        ] },
         { id: 'page-says', title: 'What the page says', view: 'whole', text: [
           { p: 'It is not a drawing of an ideal man with a caption. It is a set of measurements, taken from the Roman architect Vitruvius, with a figure drawn to fit them: a man whose arms reach as wide as he is tall fits a square, and with arms raised and legs apart he fits a circle centred on his navel. The drawing is the proof. The words are the claim.' },
         ] },

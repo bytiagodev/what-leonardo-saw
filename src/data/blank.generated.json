@@ -263,5 +263,22 @@
         "src": "/sheets/codex-arundel-blank-2620.jpg"
       }
     ]
+  },
+  "vitruvian-man:words": {
+    "method": "inpaint",
+    "files": [
+      {
+        "w": 1200,
+        "src": "/sheets/vitruvian-man-words-blank-1200.jpg"
+      },
+      {
+        "w": 2000,
+        "src": "/sheets/vitruvian-man-words-blank-2000.jpg"
+      },
+      {
+        "w": 2140,
+        "src": "/sheets/vitruvian-man-words-blank-2140.jpg"
+      }
+    ]
   }
 }

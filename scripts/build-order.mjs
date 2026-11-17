@@ -6,9 +6,11 @@
 //
 // An order map is an 8-bit greyscale PNG at half the width of the sheet's largest stage image, cut from the same
 // main window. Each value is when that pixel appears: 0 first, 254 last, 255 never (paper the blank leaves exactly
-// as scanned). Written to public/sheets/<id>-order.png; records in src/data/order.generated.json.
+// as scanned). Written to public/sheets/<id>-order.webp (lossless: half the size of
+// PNG, and exact, which a lossy file would not be: its artefacts would flicker); records in src/data/order.generated.json.
 //
-// The order comes from regions listed by hand, in drawing order, as `draw` in data/sheets.json:
+// The order comes from regions listed by hand, in drawing order, as `draw` in data/sheets.json (and, for a scene that
+// needs another order of the same sheet, as a named entry of `orders`):
 //   { "rect": [x, y, w, h], "as": "drawing" | "writing", "angle": degrees, "share": fraction of the time }
 //   "as": "paper" (share 0) marks a stain or tear the ink pass picks up: it is on the sheet from the start.
 // rect is in original pixels; angle is the direction the drawing travels across the region (0 left to right,
@@ -192,7 +194,7 @@ function writeRegion(pieces, ink, w, r, bandMax) {
   return times;
 }
 
-async function orderOf(s) {
+async function orderOf(s, draw, name) {
   const st = generated[s.id].stage;
   const W = st.files[st.files.length - 1].w;
   const { rgb, w: fw, h: fh, data } = await loadWindow(original(s.image), st.main, W);
@@ -200,11 +202,11 @@ async function orderOf(s) {
   const inkH = halve(full.ink, fw, fh, false), wtH = halve(full.wt, fw, fh, true);
   const w = inkH.w, h = inkH.h, n = w * h, ink = inkH.p, wt = wtH.p;
   const k = w / st.main.w; // original pixels to map pixels
-  const regions = (s.draw ?? [{ rect: [st.main.x, st.main.y, st.main.w, st.main.h], as: 'drawing', angle: 90, share: 1 }]).map((g) => ({
+  const regions = (draw ?? [{ rect: [st.main.x, st.main.y, st.main.w, st.main.h], as: 'drawing', angle: 90, share: 1 }]).map((g) => ({
     ...g, r: { x: Math.round((g.rect[0] - st.main.x) * k), y: Math.round((g.rect[1] - st.main.y) * k), w: Math.round(g.rect[2] * k), h: Math.round(g.rect[3] * k) },
   }));
   const total = regions.reduce((a, g) => a + g.share, 0);
-  if (Math.abs(total - 1) > 0.01) throw new Error(`${s.id}: draw shares add up to ${total}, not 1`);
+  if (Math.abs(total - 1) > 0.01) throw new Error(`${name}: draw shares add up to ${total}, not 1`);
 
   // Strokes: ink above 0.35, found once over the whole sheet. Each belongs whole to one region, by its centre:
   // the smallest region that holds the centre, or the nearest region. So no stroke is cut along a region's edge.
@@ -269,12 +271,13 @@ async function orderOf(s) {
     for (let ddy = -1; ddy <= 1; ddy++) for (let ddx = -1; ddx <= 1; ddx++) { const v = map[i + ddy * w + ddx]; if (v !== 255) { s1 += v; c++; } }
     soft[i] = Math.round(s1 / c);
   }
-  const file = `${s.id}-order.png`;
-  await sharp(Buffer.from(soft), { raw: { width: w, height: h, channels: 1 } }).png({ compressionLevel: 9 }).toFile(join(out, file));
+  const file = `${name}-order.webp`;
+  await sharp(Buffer.from(soft), { raw: { width: w, height: h, channels: 1 } }).webp({ lossless: true, effort: 6 }).toFile(join(out, file));
 
   if (stills) {
     // The reveal as the player will draw it: the blank where the order is still ahead of t, the scan elsewhere.
-    const blankFile = join(root, 'public', blanks[s.id].files[blanks[s.id].files.length - 1].src);
+    const bk = blanks[name.replace(`${s.id}-`, `${s.id}:`)] ?? blanks[s.id];
+    const blankFile = join(root, 'public', bk.files[bk.files.length - 1].src);
     const blank = await sharp(blankFile).resize(fw, fh).removeAlpha().raw().toBuffer();
     const big = await sharp(Buffer.from(soft), { raw: { width: w, height: h, channels: 1 } }).resize(fw, fh, { kernel: 'linear' }).raw().toBuffer({ resolveWithObject: true });
     const ch = big.info.channels;
@@ -290,7 +293,7 @@ async function orderOf(s) {
     }
     const fh2 = frames[0].info.height;
     await sharp({ create: { width: 600 * 3 + 24, height: fh2, channels: 3, background: '#666' } })
-      .composite(frames.map((fr, i) => ({ input: fr.data, left: i * 612, top: 0 }))).jpeg({ quality: 85 }).toFile(join(stillsDir, `${s.id}-stills.jpg`));
+      .composite(frames.map((fr, i) => ({ input: fr.data, left: i * 612, top: 0 }))).jpeg({ quality: 85 }).toFile(join(stillsDir, `${name}-stills.jpg`));
   }
   return { src: `/sheets/${file}`, w, h };
 }
@@ -298,8 +301,12 @@ async function orderOf(s) {
 for (const s of sheets) {
   if (only.length && !only.includes(s.id)) continue;
   if (!['inpaint', 'tile'].includes(s.blank)) continue;
-  const t = Date.now();
-  done[s.id] = await orderOf(s);
-  console.log(`${s.id}: ${done[s.id].w} x ${done[s.id].h}, ${(s.draw ?? [1]).length} region(s), ${((Date.now() - t) / 1000).toFixed(1)}s`);
+  // The sheet's own order, then any other order a scene asks for (`orders` in data/sheets.json, by name), written
+  // as <id>-<name>-order.png and recorded as "<id>:<name>".
+  for (const [key, draw, name] of [[s.id, s.draw, s.id], ...Object.entries(s.orders ?? {}).map(([k, d]) => [`${s.id}:${k}`, d, `${s.id}-${k}`])]) {
+    const t = Date.now();
+    done[key] = await orderOf(s, draw, name);
+    console.log(`${key}: ${done[key].w} x ${done[key].h}, ${(draw ?? [1]).length} region(s), ${((Date.now() - t) / 1000).toFixed(1)}s`);
+  }
 }
 writeFileSync(record, JSON.stringify(done, null, 2) + '\n');

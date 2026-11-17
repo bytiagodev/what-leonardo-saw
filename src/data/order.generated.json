@@ -1,87 +1,92 @@
 {
   "water-sheet": {
-    "src": "/sheets/water-sheet-order.png",
+    "src": "/sheets/water-sheet-order.webp",
     "w": 885,
     "h": 640
   },
   "armoured-vehicle": {
-    "src": "/sheets/armoured-vehicle-order.png",
+    "src": "/sheets/armoured-vehicle-order.webp",
     "w": 1050,
     "h": 735
   },
   "vitruvian-man": {
-    "src": "/sheets/vitruvian-man-order.png",
+    "src": "/sheets/vitruvian-man-order.webp",
     "w": 1070,
     "h": 1445
   },
   "dimmi-pen-trial": {
-    "src": "/sheets/dimmi-pen-trial-order.png",
+    "src": "/sheets/dimmi-pen-trial-order.webp",
     "w": 670,
     "h": 410
   },
   "aortic-valve": {
-    "src": "/sheets/aortic-valve-order.png",
+    "src": "/sheets/aortic-valve-order.webp",
     "w": 575,
     "h": 815
   },
   "shoulder-neck": {
-    "src": "/sheets/shoulder-neck-order.png",
+    "src": "/sheets/shoulder-neck-order.webp",
     "w": 1600,
     "h": 2429
   },
   "parachute": {
-    "src": "/sheets/parachute-order.png",
+    "src": "/sheets/parachute-order.webp",
     "w": 959,
     "h": 1302
   },
   "golden-horn-bridge": {
-    "src": "/sheets/golden-horn-bridge-order.png",
+    "src": "/sheets/golden-horn-bridge-order.webp",
     "w": 382,
     "h": 256
   },
   "diving-gear": {
-    "src": "/sheets/diving-gear-order.png",
+    "src": "/sheets/diving-gear-order.webp",
     "w": 1600,
     "h": 1101
   },
   "aerial-screw": {
-    "src": "/sheets/aerial-screw-order.png",
+    "src": "/sheets/aerial-screw-order.webp",
     "w": 776,
     "h": 480
   },
   "brain": {
-    "src": "/sheets/brain-order.png",
+    "src": "/sheets/brain-order.webp",
     "w": 775,
     "h": 602
   },
   "foetus": {
-    "src": "/sheets/foetus-order.png",
+    "src": "/sheets/foetus-order.webp",
     "w": 1051,
     "h": 1515
   },
   "sforza-horse": {
-    "src": "/sheets/sforza-horse-order.png",
+    "src": "/sheets/sforza-horse-order.webp",
     "w": 1330,
     "h": 1084
   },
   "anatomy-treatise": {
-    "src": "/sheets/anatomy-treatise-order.png",
+    "src": "/sheets/anatomy-treatise-order.webp",
     "w": 751,
     "h": 1053
   },
   "anghiari-study": {
-    "src": "/sheets/anghiari-study-order.png",
+    "src": "/sheets/anghiari-study-order.webp",
     "w": 1600,
     "h": 1545
   },
   "todo-list": {
-    "src": "/sheets/todo-list-order.png",
+    "src": "/sheets/todo-list-order.webp",
     "w": 598,
     "h": 868
   },
   "codex-arundel": {
-    "src": "/sheets/codex-arundel-order.png",
+    "src": "/sheets/codex-arundel-order.webp",
     "w": 1310,
     "h": 975
+  },
+  "vitruvian-man:words": {
+    "src": "/sheets/vitruvian-man-words-order.webp",
+    "w": 1070,
+    "h": 1445
   }
 }
