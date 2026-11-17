@@ -25,7 +25,41 @@
         "alt": "An old man sitting with his chin resting on his hand, drawn in pen."
       }
     },
-    "blank": "inpaint"
+    "blank": "inpaint",
+    "draw": [
+      {
+        "rect": [
+          150,
+          115,
+          860,
+          1280
+        ],
+        "as": "drawing",
+        "angle": 90,
+        "share": 0.45
+      },
+      {
+        "rect": [
+          1180,
+          140,
+          690,
+          860
+        ],
+        "as": "drawing",
+        "angle": 90,
+        "share": 0.33
+      },
+      {
+        "rect": [
+          1020,
+          990,
+          850,
+          410
+        ],
+        "as": "writing",
+        "share": 0.22
+      }
+    ]
   },
   {
     "id": "dimmi-pen-trial",
@@ -53,7 +87,30 @@
         "alt": "A small word in mirror writing above a sketch of a ladder."
       }
     },
-    "blank": "inpaint"
+    "blank": "inpaint",
+    "draw": [
+      {
+        "rect": [
+          600,
+          620,
+          1340,
+          820
+        ],
+        "as": "drawing",
+        "angle": 90,
+        "share": 1
+      },
+      {
+        "rect": [
+          1250,
+          780,
+          240,
+          350
+        ],
+        "as": "paper",
+        "share": 0
+      }
+    ]
   },
   {
     "id": "armoured-vehicle",
@@ -100,7 +157,103 @@
         "focus": "60% 50%"
       }
     },
-    "blank": "inpaint"
+    "blank": "inpaint",
+    "draw": [
+      {
+        "rect": [
+          180,
+          130,
+          2050,
+          560
+        ],
+        "as": "drawing",
+        "angle": 180,
+        "share": 0.42
+      },
+      {
+        "rect": [
+          1200,
+          670,
+          850,
+          110
+        ],
+        "as": "writing",
+        "share": 0.06
+      },
+      {
+        "rect": [
+          300,
+          990,
+          550,
+          60
+        ],
+        "as": "writing",
+        "share": 0.05
+      },
+      {
+        "rect": [
+          150,
+          1040,
+          760,
+          350
+        ],
+        "as": "drawing",
+        "angle": 180,
+        "share": 0.15
+      },
+      {
+        "rect": [
+          1300,
+          950,
+          700,
+          60
+        ],
+        "as": "writing",
+        "share": 0.03
+      },
+      {
+        "rect": [
+          1060,
+          900,
+          960,
+          520
+        ],
+        "as": "drawing",
+        "angle": 180,
+        "share": 0.15
+      },
+      {
+        "rect": [
+          140,
+          1400,
+          720,
+          100
+        ],
+        "as": "writing",
+        "share": 0.05
+      },
+      {
+        "rect": [
+          1760,
+          1370,
+          420,
+          100
+        ],
+        "as": "writing",
+        "share": 0.04
+      },
+      {
+        "rect": [
+          2150,
+          640,
+          100,
+          860
+        ],
+        "as": "drawing",
+        "angle": 90,
+        "share": 0.05
+      }
+    ]
   },
   {
     "id": "aortic-valve",
@@ -140,7 +293,73 @@
     },
     "paperFrom": "strip",
     "blank": "inpaint",
-    "inkChannel": "min"
+    "inkChannel": "min",
+    "draw": [
+      {
+        "rect": [
+          60,
+          30,
+          300,
+          800
+        ],
+        "as": "drawing",
+        "angle": 90,
+        "share": 0.2
+      },
+      {
+        "rect": [
+          420,
+          20,
+          450,
+          180
+        ],
+        "as": "drawing",
+        "angle": 90,
+        "share": 0.05
+      },
+      {
+        "rect": [
+          840,
+          40,
+          360,
+          520
+        ],
+        "as": "drawing",
+        "angle": 90,
+        "share": 0.1
+      },
+      {
+        "rect": [
+          300,
+          180,
+          560,
+          500
+        ],
+        "as": "writing",
+        "share": 0.15
+      },
+      {
+        "rect": [
+          840,
+          700,
+          370,
+          800
+        ],
+        "as": "drawing",
+        "angle": 90,
+        "share": 0.15
+      },
+      {
+        "rect": [
+          60,
+          800,
+          780,
+          845
+        ],
+        "as": "writing",
+        "share": 0.35
+      }
+    ]
   },
   {
     "id": "shoulder-neck",
@@ -170,7 +389,94 @@
       }
     },
     "paperFrom": "strip",
-    "blank": "inpaint"
+    "blank": "inpaint",
+    "draw": [
+      {
+        "rect": [
+          700,
+          99,
+          2400,
+          2100
+        ],
+        "as": "drawing",
+        "angle": 90,
+        "share": 0.35
+      },
+      {
+        "rect": [
+          500,
+          1400,
+          800,
+          1700
+        ],
+        "as": "drawing",
+        "angle": 90,
+        "share": 0.1
+      },
+      {
+        "rect": [
+          1800,
+          2200,
+          900,
+          1700
+        ],
+        "as": "drawing",
+        "angle": 90,
+        "share": 0.12
+      },
+      {
+        "rect": [
+          165,
+          3400,
+          1800,
+          1500
+        ],
+        "as": "drawing",
+        "angle": 90,
+        "share": 0.12
+      },
+      {
+        "rect": [
+          1800,
+          3500,
+          1500,
+          1400
+        ],
+        "as": "drawing",
+        "angle": 90,
+        "share": 0.12
+      },
+      {
+        "rect": [
+          165,
+          99,
+          700,
+          1600
+        ],
+        "as": "writing",
+        "share": 0.05
+      },
+      {
+        "rect": [
+          2900,
+          1100,
+          900,
+          3000
+        ],
+        "as": "writing",
+        "share": 0.07
+      },
+      {
+        "rect": [
+          700,
+          4900,
+          2500,
+          678
+        ],
+        "as": "writing",
+        "share": 0.07
+      }
+    ]
   },
   {
     "id": "imola",
@@ -300,7 +606,40 @@
     },
     "paperFrom": "figure",
     "blank": "inpaint",
-    "inkFloor": 7
+    "inkFloor": 7,
+    "draw": [
+      {
+        "rect": [
+          60,
+          50,
+          2140,
+          430
+        ],
+        "as": "writing",
+        "share": 0.2
+      },
+      {
+        "rect": [
+          60,
+          470,
+          2140,
+          1820
+        ],
+        "as": "drawing",
+        "angle": 90,
+        "share": 0.45
+      },
+      {
+        "rect": [
+          60,
+          2290,
+          2140,
+          650
+        ],
+        "as": "writing",
+        "share": 0.35
+      }
+    ]
   },
   {
     "id": "parachute",
@@ -339,7 +678,62 @@
       }
     },
     "grain": 0.45,
-    "blank": "inpaint"
+    "blank": "inpaint",
+    "draw": [
+      {
+        "rect": [
+          40,
+          40,
+          1917,
+          520
+        ],
+        "as": "writing",
+        "share": 0.2
+      },
+      {
+        "rect": [
+          1500,
+          620,
+          350,
+          450
+        ],
+        "as": "drawing",
+        "angle": 90,
+        "share": 0.1
+      },
+      {
+        "rect": [
+          40,
+          560,
+          1917,
+          1100
+        ],
+        "as": "drawing",
+        "angle": 180,
+        "share": 0.35
+      },
+      {
+        "rect": [
+          400,
+          1660,
+          800,
+          983
+        ],
+        "as": "writing",
+        "share": 0.2
+      },
+      {
+        "rect": [
+          900,
+          1650,
+          1057,
+          993
+        ],
+        "as": "drawing",
+        "angle": 180,
+        "share": 0.15
+      }
+    ]
   },
   {
     "id": "golden-horn-bridge",
@@ -377,7 +771,62 @@
         "alt": "Leonardo's drawing of a single-span bridge, seen from above and from the side."
       }
     },
-    "blank": "inpaint"
+    "blank": "inpaint",
+    "draw": [
+      {
+        "rect": [
+          20,
+          60,
+          380,
+          200
+        ],
+        "as": "drawing",
+        "angle": 90,
+        "share": 0.3
+      },
+      {
+        "rect": [
+          20,
+          270,
+          370,
+          140
+        ],
+        "as": "writing",
+        "share": 0.15
+      },
+      {
+        "rect": [
+          20,
+          400,
+          380,
+          110
+        ],
+        "as": "drawing",
+        "angle": 90,
+        "share": 0.1
+      },
+      {
+        "rect": [
+          400,
+          20,
+          370,
+          290
+        ],
+        "as": "writing",
+        "share": 0.25
+      },
+      {
+        "rect": [
+          400,
+          300,
+          370,
+          220
+        ],
+        "as": "drawing",
+        "angle": 90,
+        "share": 0.2
+      }
+    ]
   },
   {
     "id": "diving-gear",
@@ -416,7 +865,31 @@
         "alt": "A floating disc at the top, a thin tube running down from it, and at the bottom the head of a bearded man with the tube at his mouth."
       }
     },
-    "blank": "inpaint"
+    "blank": "inpaint",
+    "draw": [
+      {
+        "rect": [
+          75,
+          760,
+          700,
+          1600
+        ],
+        "as": "drawing",
+        "angle": 90,
+        "share": 0.25
+      },
+      {
+        "rect": [
+          75,
+          190,
+          4686,
+          3224
+        ],
+        "as": "drawing",
+        "angle": 180,
+        "share": 0.75
+      }
+    ]
   },
   {
     "id": "aerial-screw",
@@ -444,7 +917,50 @@
         "alt": "Leonardo's aerial screw: a spiral sail on a mast above a round platform."
       }
     },
-    "blank": "inpaint"
+    "blank": "inpaint",
+    "draw": [
+      {
+        "rect": [
+          640,
+          960,
+          680,
+          460
+        ],
+        "as": "drawing",
+        "angle": 90,
+        "share": 0.45
+      },
+      {
+        "rect": [
+          70,
+          1100,
+          600,
+          220
+        ],
+        "as": "writing",
+        "share": 0.15
+      },
+      {
+        "rect": [
+          70,
+          620,
+          1551,
+          340
+        ],
+        "as": "writing",
+        "share": 0.2
+      },
+      {
+        "rect": [
+          70,
+          1400,
+          1551,
+          180
+        ],
+        "as": "writing",
+        "share": 0.2
+      }
+    ]
   },
   {
     "id": "giant-crossbow",
@@ -502,7 +1018,83 @@
         "focus": "55% 50%"
       }
     },
-    "blank": "inpaint"
+    "blank": "inpaint",
+    "draw": [
+      {
+        "rect": [
+          660,
+          90,
+          560,
+          640
+        ],
+        "as": "drawing",
+        "angle": 90,
+        "share": 0.25
+      },
+      {
+        "rect": [
+          60,
+          100,
+          520,
+          400
+        ],
+        "as": "drawing",
+        "angle": 90,
+        "share": 0.15
+      },
+      {
+        "rect": [
+          330,
+          640,
+          600,
+          588
+        ],
+        "as": "drawing",
+        "angle": 90,
+        "share": 0.2
+      },
+      {
+        "rect": [
+          1300,
+          620,
+          250,
+          400
+        ],
+        "as": "drawing",
+        "angle": 90,
+        "share": 0.05
+      },
+      {
+        "rect": [
+          280,
+          40,
+          360,
+          450
+        ],
+        "as": "writing",
+        "share": 0.1
+      },
+      {
+        "rect": [
+          60,
+          450,
+          400,
+          180
+        ],
+        "as": "writing",
+        "share": 0.1
+      },
+      {
+        "rect": [
+          930,
+          950,
+          620,
+          250
+        ],
+        "as": "writing",
+        "share": 0.15
+      }
+    ]
   },
   {
     "id": "foetus",
@@ -533,7 +1125,62 @@
       }
     },
     "grain": 0.5,
-    "blank": "inpaint"
+    "blank": "inpaint",
+    "draw": [
+      {
+        "rect": [
+          60,
+          760,
+          1400,
+          1340
+        ],
+        "as": "drawing",
+        "angle": 90,
+        "share": 0.35
+      },
+      {
+        "rect": [
+          1100,
+          150,
+          1000,
+          800
+        ],
+        "as": "drawing",
+        "angle": 90,
+        "share": 0.15
+      },
+      {
+        "rect": [
+          1450,
+          1200,
+          700,
+          1400
+        ],
+        "as": "drawing",
+        "angle": 90,
+        "share": 0.15
+      },
+      {
+        "rect": [
+          300,
+          57,
+          1300,
+          700
+        ],
+        "as": "writing",
+        "share": 0.1
+      },
+      {
+        "rect": [
+          95,
+          2100,
+          2102,
+          986
+        ],
+        "as": "writing",
+        "share": 0.25
+      }
+    ]
   },
   {
     "id": "saint-jerome",
@@ -587,7 +1234,20 @@
       }
     },
     "blank": "inpaint",
-    "inkChannel": "min"
+    "inkChannel": "min",
+    "draw": [
+      {
+        "rect": [
+          46,
+          46,
+          2659,
+          2167
+        ],
+        "as": "drawing",
+        "angle": 90,
+        "share": 1
+      }
+    ]
   },
   {
     "id": "last-supper",
@@ -640,7 +1300,41 @@
         "focus": "50% 50%"
       }
     },
-    "blank": "inpaint"
+    "blank": "inpaint",
+    "draw": [
+      {
+        "rect": [
+          100,
+          150,
+          1300,
+          450
+        ],
+        "as": "drawing",
+        "angle": 90,
+        "share": 0.15
+      },
+      {
+        "rect": [
+          31,
+          550,
+          1502,
+          1300
+        ],
+        "as": "drawing",
+        "angle": 180,
+        "share": 0.55
+      },
+      {
+        "rect": [
+          31,
+          73,
+          1502,
+          2105
+        ],
+        "as": "writing",
+        "share": 0.3
+      }
+    ]
   },
   {
     "id": "mona-lisa",
@@ -693,7 +1387,20 @@
         "focus": "40% 40%"
       }
     },
-    "blank": "inpaint"
+    "blank": "inpaint",
+    "draw": [
+      {
+        "rect": [
+          150,
+          150,
+          3480,
+          3360
+        ],
+        "as": "drawing",
+        "angle": 90,
+        "share": 1
+      }
+    ]
   },
   {
     "id": "todo-list",
@@ -712,7 +1419,30 @@
     },
     "ink": "#33271a",
     "chalk": "#9c3a22",
-    "blank": "inpaint"
+    "blank": "inpaint",
+    "draw": [
+      {
+        "rect": [
+          750,
+          150,
+          450,
+          1000
+        ],
+        "as": "drawing",
+        "angle": 90,
+        "share": 0.2
+      },
+      {
+        "rect": [
+          20,
+          20,
+          1195,
+          1735
+        ],
+        "as": "writing",
+        "share": 0.8
+      }
+    ]
   },
   {
     "id": "codex-arundel",
@@ -731,6 +1461,40 @@
     },
     "ink": "#33271a",
     "chalk": "#9c3a22",
-    "blank": "inpaint"
+    "blank": "inpaint",
+    "draw": [
+      {
+        "rect": [
+          1300,
+          250,
+          700,
+          1700
+        ],
+        "as": "drawing",
+        "angle": 90,
+        "share": 0.3
+      },
+      {
+        "rect": [
+          2200,
+          60,
+          400,
+          350
+        ],
+        "as": "drawing",
+        "angle": 90,
+        "share": 0.05
+      },
+      {
+        "rect": [
+          75,
+          60,
+          2620,
+          1950
+        ],
+        "as": "writing",
+        "share": 0.65
+      }
+    ]
   }
 ]

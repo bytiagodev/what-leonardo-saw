@@ -18,6 +18,7 @@
 import sharp from 'sharp';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
+import { blurPlane, inkAndWeight, loadWindow } from './lib/ink.mjs';
 import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -33,32 +34,6 @@ const generated = JSON.parse(readFileSync(join(root, 'src/data/sheets.generated.
 const done = existsSync(record) ? JSON.parse(readFileSync(record, 'utf8')) : {};
 const original = (id) => ['.jpg', '.png'].map((ext) => join(root, 'originals', id + ext)).find(existsSync);
 if (debug) mkdirSync(debugDir, { recursive: true });
-
-// One plane blurred with a gaussian. Sharp can hand back more than one channel for a one-channel input, so the
-// first channel is picked out explicitly (docs/nine/11-pitfalls.md).
-async function blurPlane(plane, w, h, sigma) {
-  const bytes = Buffer.from(Uint8Array.from(plane, (v) => Math.max(0, Math.min(255, Math.round(v)))));
-  const { data, info } = await sharp(bytes, { raw: { width: w, height: h, channels: 1 } }).blur(Math.max(0.3, sigma)).raw().toBuffer({ resolveWithObject: true });
-  const res = new Float32Array(w * h);
-  for (let i = 0; i < res.length; i++) res[i] = data[i * info.channels];
-  return res;
-}
-
-// The largest value within r pixels, separable: grows the ink mask so its soft edge and halo count as ink.
-function grow(mask, w, h, r) {
-  const tmp = new Float32Array(mask.length), res = new Float32Array(mask.length);
-  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
-    let m = 0;
-    for (let k = Math.max(0, x - r); k <= Math.min(w - 1, x + r); k++) m = Math.max(m, mask[y * w + k]);
-    tmp[y * w + x] = m;
-  }
-  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
-    let m = 0;
-    for (let k = Math.max(0, y - r); k <= Math.min(h - 1, y + r); k++) m = Math.max(m, tmp[k * w + x]);
-    res[y * w + x] = m;
-  }
-  return res;
-}
 
 // Pyramid inpainting (push-pull). `rgb` is three planes, `wt` the weight of each pixel (1 on clean paper, 0 on ink).
 // Push: halve again and again, each parent the weighted mean of its four children, until every pixel has weight.
@@ -109,27 +84,10 @@ async function blankOf(s) {
   const st = generated[s.id]?.stage;
   if (!st) throw new Error(`${s.id}: no stage record. Run npm run sheets first.`);
   const src = original(s.image);
-  const win = { left: st.main.x, top: st.main.y, width: st.main.w, height: st.main.h };
   const W = st.files[st.files.length - 1].w;
-  const { data, info } = await sharp(src, { limitInputPixels: false }).extract(win).resize({ width: W }).removeAlpha().raw().toBuffer({ resolveWithObject: true });
-  const w = info.width, h = info.height, n = w * h;
-  const rgb = [0, 1, 2].map((k) => { const p = new Float32Array(n); for (let i = 0; i < n; i++) p[i] = data[i * 3 + k]; return p; });
-
-  // Step 1: the ink. Lightness (or the darkest channel, on blue paper) against a wide blur of the paper round it.
-  const L = new Float32Array(n);
-  for (let i = 0; i < n; i++) L[i] = s.inkChannel === 'min' ? Math.min(rgb[0][i], rgb[1][i], rgb[2][i]) : 0.299 * rgb[0][i] + 0.587 * rgb[1][i] + 0.114 * rgb[2][i];
-  const paper = await blurPlane(L, w, h, w * 0.03 / 2);
-  const t0 = s.inkFloor ?? 3, t1 = s.inkCeil ?? 22;
-  const ink = new Float32Array(n);
-  for (let i = 0; i < n; i++) ink[i] = Math.max(0, Math.min(1, (paper[i] - L[i] - t0) / (t1 - t0)));
-
-  // Step 2: the weight, 0 on ink and on a border round it, 1 on clean paper. Inside dense hatching the small gaps
-  // between lines are not clean paper (the ink has darkened them), and filling from them leaves a ghost of the
-  // drawing. So wherever ink is dense, the weight is 0 too, and the fill comes from the real paper outside.
-  const r = Math.max(1, Math.round((s.inkGrow ?? 4) * W / 2000));
-  const grown = grow(ink.map((v) => (v > 0.04 ? Math.min(1, v * 3) : 0)), w, h, r);
-  const density = await blurPlane(ink.map((v) => v * 255), w, h, (s.inkDensity ?? 16) * W / 2000);
-  const wt = grown.map((v, i) => (1 - v) * Math.max(0, 1 - (density[i] / 255) * 10));
+  const { data, rgb, w, h, n } = await loadWindow(src, st.main, W);
+  // Steps 1 and 2: the ink and the weight (scripts/lib/ink.mjs, shared with the order maps).
+  const { L, wt } = await inkAndWeight(s, rgb, w, h, W);
   const filled = pushPull(rgb, wt, w, h);
 
   // Grain: the filled areas are too smooth. The sheet's own paper tile (scripts/lib/paper.mjs) is its paper grain

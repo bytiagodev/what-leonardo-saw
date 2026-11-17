@@ -1,0 +1,87 @@
+{
+  "water-sheet": {
+    "src": "/sheets/water-sheet-order.png",
+    "w": 885,
+    "h": 640
+  },
+  "armoured-vehicle": {
+    "src": "/sheets/armoured-vehicle-order.png",
+    "w": 1050,
+    "h": 735
+  },
+  "vitruvian-man": {
+    "src": "/sheets/vitruvian-man-order.png",
+    "w": 1070,
+    "h": 1445
+  },
+  "dimmi-pen-trial": {
+    "src": "/sheets/dimmi-pen-trial-order.png",
+    "w": 670,
+    "h": 410
+  },
+  "aortic-valve": {
+    "src": "/sheets/aortic-valve-order.png",
+    "w": 575,
+    "h": 815
+  },
+  "shoulder-neck": {
+    "src": "/sheets/shoulder-neck-order.png",
+    "w": 1600,
+    "h": 2429
+  },
+  "parachute": {
+    "src": "/sheets/parachute-order.png",
+    "w": 959,
+    "h": 1302
+  },
+  "golden-horn-bridge": {
+    "src": "/sheets/golden-horn-bridge-order.png",
+    "w": 382,
+    "h": 256
+  },
+  "diving-gear": {
+    "src": "/sheets/diving-gear-order.png",
+    "w": 1600,
+    "h": 1101
+  },
+  "aerial-screw": {
+    "src": "/sheets/aerial-screw-order.png",
+    "w": 776,
+    "h": 480
+  },
+  "brain": {
+    "src": "/sheets/brain-order.png",
+    "w": 775,
+    "h": 602
+  },
+  "foetus": {
+    "src": "/sheets/foetus-order.png",
+    "w": 1051,
+    "h": 1515
+  },
+  "sforza-horse": {
+    "src": "/sheets/sforza-horse-order.png",
+    "w": 1330,
+    "h": 1084
+  },
+  "anatomy-treatise": {
+    "src": "/sheets/anatomy-treatise-order.png",
+    "w": 751,
+    "h": 1053
+  },
+  "anghiari-study": {
+    "src": "/sheets/anghiari-study-order.png",
+    "w": 1600,
+    "h": 1545
+  },
+  "todo-list": {
+    "src": "/sheets/todo-list-order.png",
+    "w": 598,
+    "h": 868
+  },
+  "codex-arundel": {
+    "src": "/sheets/codex-arundel-order.png",
+    "w": 1310,
+    "h": 975
+  }
+}

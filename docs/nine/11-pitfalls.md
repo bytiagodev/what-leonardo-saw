@@ -127,3 +127,11 @@ The pointer is the arrow over images and the I-beam over the column, so a reader
 - **Inpainting alone looks blurred.** Where most of a sheet is filled (Vitruvian Man, with a speckled paper the floor counts as ink) the result was a smooth gradient, which reads as blur. Grain now comes from the sheet's own paper tile at the strength measured on its clean paper, and Vitruvian Man has `inkFloor` 7.
 - **Wash and colour stay.** Brown wash (the anatomy sheet's shoulders) is not ink and stays in the blank as staining, which the brief allows. Imola's town is coloured wash inside a drawn circle: its blank kept a clean disc that read as designed, so Imola is `blank: 'none'` and fades up.
 - **Methods:** every drawing is `inpaint`; the four paintings and the printed crossbow are `none`; Imola is `none`. No sheet needed `tile`. Debug masks and comparisons: `npm run blank -- --debug`, into `tmp/blank/`.
+
+## Order maps (task 9)
+
+- **A stroke cut by a region's edge shows a straight wipe.** Assigning each pixel to the region holding it split strokes along the rectangles (the water studies' tails ran into the note's rectangle). Strokes are now found once over the whole sheet and each belongs whole to one region, by its centre; where rectangles overlap, the smaller holds it.
+- **Cutting a big stroke into cells shows little squares.** Vitruvian Man's figure, circle and square are one connected stroke; cut into 24-pixel cells, the cells appeared one by one as blocks. A stroke bigger than 3% of its region now grows along itself from its upper right end, by distance measured inside the stroke, so it draws like several pens following the lines.
+- **Spreading big arrays into Math.min or Math.max overflows the stack.** Use a loop.
+- **A stain's edge reads as ink and draws itself in.** The grey stain on the pen-trial sheet has a hard border that passes the ink threshold, so it appeared halfway through like a stroke. A `draw` region with `"as": "paper"` (share 0) puts everything whose centre falls in it on the sheet from the start.
+- **Stills before the player:** `npm run order -- --stills id` simulates the shader and writes 25, 50 and 75% frames to `tmp/order/`.
