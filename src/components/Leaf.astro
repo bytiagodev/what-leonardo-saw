@@ -3,10 +3,10 @@
 // `after` names the sheet whose paper the leaf above is on, so that paper can fade into this one.
 import { paperVars, sheetById } from '../data/sheets.js';
 
-const { sheet, after, kind = 'text', class: className = '', ...rest } = Astro.props;
+const { sheet, after, kind = 'text', class: className = '', style = '', ...rest } = Astro.props;
 const paper = sheetById(sheet);
 const prev = after && after !== sheet ? `;--prev:${sheetById(after).tone}` : '';
 ---
-<section class:list={['leaf', `leaf-${kind}`, { dark: paper.dark }, className]} style={paperVars(sheet) + prev} {...rest}>
+<section class:list={['leaf', `leaf-${kind}`, { dark: paper.dark }, className]} style={paperVars(sheet) + prev + (style ? `;${style}` : '')} {...rest}>
   <slot />
 </section>

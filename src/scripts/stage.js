@@ -36,10 +36,20 @@ class Stage {
     this.cam = leaf.querySelector('.stage-cam');
     this.img = leaf.querySelector('.stage-img');
     this.main = parseRect(this.el.dataset.main);
+    // The part of the sheet the camera may show: the main window, or a tighter one a scene sets (`window`), where the
+    // scan's own edge or its mount runs just inside the main window.
+    this.win = this.el.dataset.window ? parseRect(this.el.dataset.window) : this.main;
     this.files = JSON.parse(this.el.dataset.files);
     this.plate = leaf.classList.contains('plate');
     this.box = leaf.querySelector('.stage-view');
-    this.opts = this.plate ? { cover: false, fade: 0 } : { cover: true };
+    // The share of the stage's foot where the sheet dissolves into the paper (site.css, --stage-fade).
+    this.fade = this.el.dataset.fade ? Number(this.el.dataset.fade) : 0.14;
+    this.opts = this.plate ? { cover: false, fade: 0 } : { cover: true, fade: this.fade };
+    // The opening (docs/nine/08-chapters/0-opening.md): until the reader moves, the stage is the height of the screen
+    // and shows `hero.view` (moment -1). Its sticky top is negative, so once the reader moves it scrolls up and pins
+    // with only its lower part on screen, at the normal stage height: the moments are framed in that lower part.
+    this.hero = this.el.dataset.hero ? JSON.parse(this.el.dataset.hero) : null;
+    this.hands = [...leaf.querySelectorAll('.hand')];
     if (this.plate) {
       this.rule = document.createElement('div');
       this.rule.className = 'plate-rule';
@@ -57,8 +67,27 @@ class Stage {
     this.anim = null;
   }
 
-  // The area the camera works in: the whole stage for a drawing, the inset box for a painting.
-  size() { return this.plate ? { w: this.box.clientWidth, h: this.box.clientHeight } : { w: this.el.clientWidth, h: this.el.clientHeight }; }
+  // The area the camera works in: the whole stage for a drawing, the inset box for a painting. For the opening's
+  // stage at moment i: the whole stage while it fills the screen (i = -1), its lower, pinned part after.
+  size(i = this.active) {
+    if (this.plate) return { w: this.box.clientWidth, h: this.box.clientHeight };
+    const w = this.el.clientWidth, h = this.el.clientHeight;
+    if (!this.hero || i < 0) return { w, h };
+    return { w, h: h - this.lift() };
+  }
+
+  // How far the opening's stage reaches above the screen once pinned: minus its sticky top.
+  lift() { return this.hero ? Math.max(0, -parseFloat(getComputedStyle(this.el).top) || 0) : 0; }
+
+  // The rectangle moment i is about, the box it is framed in, and the dissolve under it. Moment -1 is the opening's
+  // full screen: on a wide screen the stage's foot is the screen's edge until the reader moves, so nothing dissolves.
+  frameOf(i) {
+    if (i < 0 && this.hero) {
+      const tall = this.lift() > 0;
+      return { rect: this.hero.view, box: this.size(-1), fade: tall ? 0 : this.fade, top: 0 };
+    }
+    return { rect: this.rects()[Math.max(0, i)], box: this.size(Math.max(0, i)), fade: this.opts.fade, top: this.lift() };
+  }
 
   // The rule round the part of the painting in view, for a view v.
   frame(v) {
@@ -87,7 +116,7 @@ class Stage {
   rects() {
     const phone = innerWidth < PHONE;
     // A painting's whole view leaves a margin of paper round the picture.
-    const whole = this.plate ? inflate(this.main, 0.02) : this.main;
+    const whole = this.plate ? inflate(this.main, 0.02) : this.win;
     let last = whole;
     return this.moments.map((m) => {
       const r = (phone && m.phone) || m.view;
@@ -99,7 +128,8 @@ class Stage {
 
   // The pixels of the sheet's main window that moment i's view puts on this screen.
   need(i) {
-    const v = viewFor(this.size(), this.main, this.rects()[Math.max(0, i)], { ...this.opts, cap: this.cap });
+    const f = this.frameOf(i);
+    const v = viewFor(f.box, this.win, f.rect, { ...this.opts, fade: f.fade, cap: this.cap });
     return this.main.w * v.s * (devicePixelRatio || 1);
   }
 
@@ -111,8 +141,9 @@ class Stage {
   // that holds the view the reader is on, which on a slow connection is the difference between a sheet that draws and
   // one that never arrives, and is raised to `full` afterwards (upgrade). It never goes down.
   pickFile(i) {
-    const stage = this.size();
-    const most = Math.max(...this.rects().map((r) => viewFor(stage, this.main, r, this.opts).s));
+    const all = this.moments.map((m, k) => k);
+    if (this.hero) all.push(-1);
+    const most = Math.max(...all.map((k) => { const f = this.frameOf(k); return viewFor(f.box, this.win, f.rect, { ...this.opts, fade: f.fade }).s; }));
     this.full = this.files.find((f) => f.w >= this.main.w * most * (devicePixelRatio || 1)) ?? this.files[this.files.length - 1];
     this.cap = capFor(this.full.w, this.main.w);
     const first = this.files.find((f) => f.w >= this.need(i)) ?? this.full;
@@ -144,10 +175,12 @@ class Stage {
   }
 
   target(i) {
-    const rect = this.rects()[i];
-    const v = viewFor(this.size(), this.main, rect, { ...this.opts, cap: this.cap });
+    const f = this.frameOf(i);
+    const v = viewFor(f.box, this.win, f.rect, { ...this.opts, fade: f.fade, cap: this.cap });
+    // The opening's full screen hangs from the top of its rectangle (the title's paper) rather than centring it.
+    if (i < 0 && this.hero) v.ty = Math.max(f.box.h - (this.win.y + this.win.h) * v.s, Math.min(v.ty, -f.rect.y * v.s));
     if (dev && v.s > CAP + 1e-6) console.error(`Stage ${this.leaf.dataset.sheet}: scale ${v.s.toFixed(3)} is above the ${CAP} cap`);
-    return { ...v, rect };
+    return { ...v, ty: v.ty + f.top, rect: f.rect };
   }
 
   static css(v) { return `translate(${v.tx}px, ${v.ty}px) scale(${v.s})`; }
@@ -162,6 +195,7 @@ class Stage {
     this.anim?.cancel();
     this.cam.style.transform = Stage.css(this.view);
     this.el.classList.add('camera');
+    this.el.classList.toggle('full', i < 0);
     this.frame(this.view);
     this.setMarks(i, 0, true);
   }
@@ -174,19 +208,21 @@ class Stage {
     const to = this.target(i);
     this.active = i;
     this.view = to;
+    this.el.classList.toggle('full', i < 0);
     this.anim?.cancel();
     this.cam.style.transform = Stage.css(to);
     if (still || !from) { this.frame(to); this.setMarks(i, 0, !from); return; }
     // Duration: 900ms plus 0.25ms per screen pixel travelled, capped at 1400ms (docs/nine/03-design.md, "Motion").
-    const stage = this.size();
+    const stage = this.size(i);
     const a = centreOf(from, stage), b = centreOf(to, stage);
     const travel = Math.hypot((a.x - b.x) * Math.max(from.s, to.s), (a.y - b.y) * Math.max(from.s, to.s));
     const duration = Math.min(1400, 900 + 0.25 * travel);
     const frames = [{ transform: Stage.css(from) }];
     // A long way at high zoom rushes past: pull back to show both places, then go in.
     if (travel > 1.5 * stage.w && from.rect && to.rect) {
-      const mid = viewFor(stage, this.main, union(from.rect, to.rect), { ...this.opts, cap: this.cap });
-      frames.push({ transform: Stage.css(mid), offset: 0.45 });
+      const f = this.frameOf(i);
+      const mid = viewFor(f.box, this.win, union(from.rect, to.rect), { ...this.opts, fade: f.fade, cap: this.cap });
+      frames.push({ transform: Stage.css({ ...mid, ty: mid.ty + f.top }), offset: 0.45 });
     }
     frames.push({ transform: Stage.css(to) });
     this.anim = this.cam.animate(frames, { duration, easing: EASE });
@@ -264,7 +300,12 @@ class Stage {
   prepareInk(i) {
     const c = this.drawing;
     if (!c || this.inkState !== null) return;
-    if (!canDraw() || (forced === null && (still || drawn.has(c.key) || (i > 0 && !c.paced)))) { this.inkState = 'off'; return; }
+    if (!canDraw() || (forced === null && (still || drawn.has(c.key) || (i > 0 && !c.paced)))) {
+      this.inkState = 'off';
+      this.el.classList.remove('ink-wait');
+      this.emit('off');
+      return;
+    }
     this.el.classList.add('ink-wait');
     this.inkState = 'wait';
     this.setMarks(i, 0, true);
@@ -299,7 +340,47 @@ class Stage {
     this.el.classList.remove('ink-wait');
     this.leaf.classList.remove('pacing');
     if (this.view) this.setMarks(this.active, 0, false);
+    this.emit(this.inkState === 'done' ? 'done' : 'off');
     schedule();
+  }
+
+  // Tells the page what the sheet's drawing is doing: 'running', 'done', or 'off' (it will not draw, or it gave up).
+  // The opening (src/scripts/opening.js) times its title from it.
+  emit(state) { this.leaf.dispatchEvent(new CustomEvent('dimmi:ink', { detail: { state, hurried: !!this.hurried } })); }
+
+  // The reader moved, pressed a key or tapped while the opening was drawing: finish in 400ms, never make them wait.
+  hurry() {
+    if (this.hurried) return;
+    if (this.inkState === 'running') { this.hurried = true; this.ink.skip(400); }
+    else if (this.inkState === 'wait' || this.inkState === 'ready') this.hurried = true;
+  }
+
+  // A block of his handwriting turned round in place, and back (docs/nine/04-interface.md, "Mirror and read"): the
+  // same pixels, mirrored, inside the block's own rectangle, in 400ms. Under it while it turns lies the same part of
+  // the blank sheet, so the reader sees paper, not the ink twice. Not before the sheet has been drawn.
+  turn(h) {
+    if (['wait', 'ready', 'running'].includes(this.inkState)) return;
+    const face = h.querySelector('.hand-face'), under = h.querySelector('.hand-under');
+    const on = h.getAttribute('aria-pressed') !== 'true';
+    if (on) {
+      const x = parseFloat(h.style.left), y = parseFloat(h.style.top);
+      const pos = `${this.main.x - x}px ${this.main.y - y}px`, size = `${this.main.w}px ${this.main.h}px`;
+      face.style.backgroundImage = `url("${this.img.currentSrc || this.img.src}")`;
+      for (const el of [face, under]) { el.style.backgroundPosition = pos; el.style.backgroundSize = size; }
+      const blank = this.blankFor();
+      if (blank) under.style.backgroundImage = `url("${blank}")`;
+    }
+    h.setAttribute('aria-pressed', String(on));
+    h.classList.add('turned');
+    face.getAnimations().forEach((a) => a.cancel());
+    const a = face.animate([{ transform: `rotateY(${on ? 0 : 180}deg)` }, { transform: `rotateY(${on ? 180 : 0}deg)` }], { duration: still ? 0 : 400, easing: EASE, fill: 'forwards' });
+    a.finished.then(() => { if (!on && h.getAttribute('aria-pressed') === 'false') { h.classList.remove('turned'); a.cancel(); } }, () => {});
+  }
+
+  // The blank of this sheet at a size the browser has most likely fetched already (the one the drawing used).
+  blankFor() {
+    if (!this.drawing) return null;
+    try { return this.inkFiles(Math.max(0, this.active)).blank; } catch { return this.drawing.blank[0]?.src ?? null; }
   }
 
   // Start drawing when the stage is pinned and at least 60% of it is on screen. If the reader gets there before the
@@ -309,7 +390,7 @@ class Stage {
     if (this.inkState !== 'ready' && this.inkState !== 'wait') return;
     const r = this.el.getBoundingClientRect();
     const seen = Math.min(r.bottom, innerHeight) - Math.max(r.top, 0);
-    if (r.top > 1 || seen < 0.6 * r.height) return;
+    if (r.top > 1 || seen < 0.6 * (r.height - (this.active < 0 ? 0 : this.lift()))) return;
     if (this.inkState === 'wait') {
       const p = this.ink;
       if (this.inkTimer || this.scanWait === p) return;
@@ -328,9 +409,12 @@ class Stage {
     this.inkState = 'running';
     remember(this.drawing.key);
     const c = this.drawing, p = this.ink, i = Math.max(0, this.active);
+    // The opening's sheet stays blank for 0.4s before the first stroke, and finishes at once if the reader has
+    // already moved, pressed or tapped.
     if (c.paced) { const to = this.drawTarget(i); if (to > p.t) p.to(to, (to - p.t) * c.time); }
-    else if (i > 0) p.skip(400);
-    else p.to(1, c.time);
+    else if (i > 0 || this.hurried || (c.hero && this.active >= 0)) p.skip(400);
+    else p.to(1, c.time, c.hero ? 400 : 0);
+    this.emit('running');
   }
 
   // The reader moved from moment a to moment b while the sheet was drawing. Unpaced: finish in 400ms. Paced: go on to
@@ -338,7 +422,7 @@ class Stage {
   inkMoment(a, b) {
     if (this.inkState !== 'running') return;
     const c = this.drawing, p = this.ink;
-    if (!c.paced) { if (b > 0) p.skip(400); return; }
+    if (!c.paced) { if (b > 0 || (c.hero && b >= 0)) { this.hurried = !!c.hero || this.hurried; p.skip(400); } return; }
     const to = this.drawTarget(b);
     if (to > p.t) p.to(to, b - a > 1 ? 400 : (to - p.t) * c.time);
   }
@@ -365,9 +449,11 @@ class Stage {
 
 const stages = [...document.querySelectorAll('.leaf-scene')].filter((l) => l.querySelector('.stage-cam')).map((l) => new Stage(l));
 
-// The active moment of a stage, from the reading line. Before the scene pins, its first moment.
+// The active moment of a stage, from the reading line. Before the scene pins, its first moment. The opening's stage is
+// at moment -1, the full screen, until the reader has moved at all.
 function activeOf(st) {
-  const stageH = st.el.clientHeight;
+  if (st.hero && st.leaf.getBoundingClientRect().top > -2) return -1;
+  const stageH = st.el.clientHeight - st.lift();
   const line = stageH + (innerHeight - stageH) * 0.3;
   let i = 0;
   st.moments.forEach((m, k) => { if (m.el.getBoundingClientRect().top <= line) i = k; });
@@ -424,6 +510,22 @@ addEventListener('resize', () => {
   timer = setTimeout(() => { for (const st of stages) if (st.view) st.place(activeOf(st)); update(); }, 100);
 });
 
+// His handwriting turns round on a tap, a click, Enter or Space (it is a button), or M while it is on the stage.
+for (const st of stages) for (const h of st.hands) {
+  h.addEventListener('click', () => st.turn(h));
+  // The blank under a turning block is fetched before the first turn, when the reader comes near it.
+  const warm = () => { const b = st.blankFor(); if (b) new Image().src = b; };
+  h.addEventListener('pointerenter', warm, { once: true });
+  h.addEventListener('focus', warm, { once: true });
+}
+addEventListener('keydown', (e) => {
+  if (e.key !== 'm' && e.key !== 'M') return;
+  if (e.ctrlKey || e.metaKey || e.altKey || e.target.closest?.('input, textarea, select, [contenteditable]')) return;
+  const st = stages.find((s) => s.hands.length && s.el.classList.contains('near') && s.el.getBoundingClientRect().bottom > 0 && s.el.getBoundingClientRect().top <= 1);
+  if (st) st.turn(st.hands[0]);
+});
+
 update();
 // For screenshots and tests: the stage of a scene, by its sheet id.
 window.__stages = stages;
+export { stages };

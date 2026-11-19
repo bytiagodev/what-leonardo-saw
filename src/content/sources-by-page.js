@@ -2,8 +2,13 @@
 // A chapter's list includes the sources for its mark (place and years) and for the hinge that follows it.
 export const pageSources = {
   "opening": [
-    "R1365",
+    "rct912579",
     "R389",
+    "R1360",
+    "R1365",
+    "R1366",
+    "R1368",
+    "R1363",
     "wikiquote",
     "britannica",
     "museoGalileo",

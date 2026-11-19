@@ -8,7 +8,8 @@
 //                                                  host: the element the canvas goes in (.stage-cam), just after
 //                                                  `after` (the image), so the chalk marks stay above it
 //   await p.ready                                  true once the first frame is on screen, false if it never will be
-//   p.to(target, ms)                               run t to target over ms, linearly, from wherever it is
+//   p.to(target, ms, delay = 0)                    run t to target over ms, linearly, from wherever it is,
+//                                                  starting after `delay` ms (the opening's blank paper first)
 //   p.skip(ms = 400)                               finish from wherever it is
 //   p.seek(t)                                      set t at once
 //   p.finished                                     resolves when t reaches the end and the canvas is gone
@@ -113,7 +114,7 @@ export function play(host, { blank, order, from = 0, after = null, under = null,
   const tick = (now) => {
     raf = 0;
     if (gone || !run) return;
-    const k = run.ms > 0 ? Math.min(1, (now - run.start) / run.ms) : 1;
+    const k = run.ms > 0 ? Math.min(1, Math.max(0, (now - run.start) / run.ms)) : now >= run.start ? 1 : 0;
     t = run.from + (run.to - run.from) * k;
     render();
     if (k < 1) { raf = requestAnimationFrame(tick); return; }
@@ -121,9 +122,9 @@ export function play(host, { blank, order, from = 0, after = null, under = null,
     if (t >= END) destroy();
   };
 
-  const to = (target, ms) => {
+  const to = (target, ms, delay = 0) => {
     target = Math.min(END, Math.max(t, target >= 1 ? END : target));
-    run = { from: t, to: target, ms: Math.max(0, ms), start: performance.now() };
+    run = { from: t, to: target, ms: Math.max(0, ms), start: performance.now() + delay };
     if (!raf && !gone) raf = requestAnimationFrame(tick);
   };
 

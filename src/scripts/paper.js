@@ -22,7 +22,8 @@ async function edgePaper(stage, img) {
   await raw.decode();
   const [mx, my, mw, mh] = stage.dataset.main.split(' ').map(Number);
   const main = { x: mx, y: my, w: mw, h: mh };
-  const SW = stage.clientWidth, SH = stage.clientHeight;
+  // The opening's stage reaches above the screen once pinned: its lower part is the stage the reader sees.
+  const SW = stage.clientWidth, SH = stage.clientHeight + Math.min(0, parseFloat(getComputedStyle(stage).top) || 0);
   const v = viewFor({ w: SW, h: SH }, main, main);
   // The strip in original pixels, kept inside the window, then in the file's pixels.
   const X0 = Math.max(mx, -v.tx / v.s), X1 = Math.min(mx + mw, (SW - v.tx) / v.s);

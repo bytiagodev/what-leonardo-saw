@@ -97,9 +97,12 @@ html.opening-at body { visibility: hidden; }
 /* The dissolve: over the lowest 14% of the stage the sheet thins into the stage's own paper, which is the same tile
    as the leaf below. The tile has the sheet's paper tone (scripts/lib/paper.mjs, sheetTone, and src/scripts/paper.js),
    so it reads as paper meeting paper. Only the view is masked; the stage stays opaque. Paintings keep their edges. */
-.leaf-scene:not(.plate) .stage-view {
-  -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 86%, rgba(0,0,0,.6) 92%, rgba(0,0,0,.18) 97%, transparent 100%);
-          mask-image: linear-gradient(to bottom, #000 0, #000 86%, rgba(0,0,0,.6) 92%, rgba(0,0,0,.18) 97%, transparent 100%); }
+/* Its depth is --fade, 14% of the stage unless the scene sets --stage-fade (the opening: 8%, since its note runs to
+   the sheet's lower edge). Registered, so it can change smoothly. */
+@property --fade { syntax: '<percentage>'; inherits: true; initial-value: 14%; }
+.leaf-scene:not(.plate) .stage-view { --fade: var(--stage-fade, 14%); transition: --fade 0.6s ease;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 calc(100% - var(--fade)), rgba(0,0,0,.6) calc(100% - var(--fade) * 0.571), rgba(0,0,0,.18) calc(100% - var(--fade) * 0.214), transparent 100%);
+          mask-image: linear-gradient(to bottom, #000 0, #000 calc(100% - var(--fade)), rgba(0,0,0,.6) calc(100% - var(--fade) * 0.571), rgba(0,0,0,.18) calc(100% - var(--fade) * 0.214), transparent 100%); }
 /* A painting is a picture on the page, with its own edges and a thin drawn rule. It opens whole, on paper, and fills
    the stage only when the view moves in. With the camera the rule is drawn in the mark layer (.frame); without it,
    the picture is simply contained. */
@@ -182,29 +185,62 @@ html.opening-at body { visibility: hidden; }
 .credit { font-size: 0.8em; font-style: italic; opacity: 0.72; }
 .credit a { text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); }
 
-/* A sheet leaf with our words written in its open paper: the opening only. */
-.sheet-leaf { position: relative; margin: 0 auto; max-width: var(--sheet-max); container-type: inline-size; }
-.sheet-image { position: relative; }
-.sheet-image img { display: block; width: 100%; height: auto;
-  -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 88%, rgba(0,0,0,.55) 95%, transparent 100%);
-          mask-image: linear-gradient(to bottom, #000 0, #000 88%, rgba(0,0,0,.55) 95%, transparent 100%); }
-.sheet-image.second, .marks-passage { display: none; }
-.note { position: absolute; left: var(--x); top: var(--y); width: var(--w); font-size: 1.53cqw; line-height: 1.25; mix-blend-mode: multiply; }
-.hero .wordmark { font-style: italic; font-size: 6.6em; line-height: 0.9; letter-spacing: -0.01em; }
-.hero .said { font-style: italic; font-size: 2.05em; line-height: 1.08; color: var(--ink); }
-.hero .ref { margin-top: 0.8em; font-size: 0.8em; }
-.intro { padding-top: 0.6em; }
+/* The opening (docs/nine/08-chapters/0-opening.md). On a wide screen its stage is the height of the screen until the
+   reader moves; its sticky top is negative, so it then scrolls up and pins with only its lower part, the normal stage
+   height, on screen (src/scripts/stage.js frames the moments in that part). On a narrower screen the stage is exactly
+   as tall as the whole sheet is at that width, and the phrase sits on the paper beneath it. */
+.hero .stage { height: 100svh; top: calc(var(--stage-h) - 100svh); }
+.hero .hero-foot { height: 0; }
+.hero .phrase-under { display: none; }
+/* His blank, inline, under the image: the first thing on screen. Placed like the image, by the camera or by cover. */
+.stage-inline { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
+.hero .stage:not(.camera) .stage-img { position: absolute; inset: 0; object-position: 50% 0; }
+.camera .stage-inline { left: var(--ix, var(--mx)); top: var(--iy, var(--my)); width: var(--iw, var(--mw)); height: var(--ih, var(--mh)); max-width: none; object-fit: fill; }
+/* The title and the phrase, set in the sheet's own pixels inside the camera layer (Scene.astro). */
+.on-sheet { position: absolute; margin: 0; pointer-events: none; mix-blend-mode: multiply; }
+.on-sheet.title { text-align: center; }
+.wordmark { font-style: italic; font-size: 1em; line-height: 1; letter-spacing: -0.01em; }
+.on-sheet.phrase { font-style: italic; line-height: 1.18; color: var(--ink); text-wrap: balance; }
+.stage:not(.camera) .on-sheet { display: none; }
+/* Once the reader moves, the sheet is his again: our two lines leave as the stage settles, and come back at the top. */
+.on-sheet { transition: opacity 0.5s ease; }
+.hero .stage.camera:not(.full) .on-sheet { opacity: 0; }
+html:not(.js) .hero .stage .on-sheet.title { display: block; left: 0 !important; width: 100% !important; top: 2%; font-size: 9vw !important; }
+.js .hero:not(.titled) .wordmark { opacity: 0; }
+.wordmark.writing { -webkit-mask-image: linear-gradient(90deg, #000 45%, transparent 55%); mask-image: linear-gradient(90deg, #000 45%, transparent 55%);
+  -webkit-mask-size: 220% 100%; mask-size: 220% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; }
+.on-sheet.phrase, .phrase-under { transition: opacity 0.6s ease; }
+.js .hero:not(.phrased) .on-sheet.phrase, .js .hero:not(.phrased) .phrase-under { opacity: 0; }
+/* While the sheet fills a wide screen its foot is the screen's edge: no dissolve until the hint comes, or the reader moves. */
+@media (min-width: 900px) { .hero .stage.full:not(.edge) .stage-view { --fade: 0%; } }
+/* The hint, once: after the sheet has drawn, gone at the first movement (src/scripts/opening.js). */
+.hint { position: fixed; z-index: 3; left: 0; right: 0; bottom: 1.1em; margin: 0; text-align: center; font-style: italic; font-size: 0.8em;
+  color: var(--ink); opacity: 0; transition: opacity 0.6s ease; pointer-events: none; }
+.hero.hint-on .hint { opacity: 0.66; }
+@media (hover: none) and (pointer: coarse) { .hint .keys { display: none; } }
+/* The top line waits for the opening's sheet to draw. */
+.top { transition: opacity 0.6s ease; }
+.quiet .top { opacity: 0; pointer-events: none; }
 
-/* The six questions on the opening: each asked on its own paper, above its own drawing. */
-.leaf-band { padding-top: clamp(2.6em, 9vh, 5.5em); }
-.band-link { display: block; text-decoration: none; }
-.band-link > .col > span { display: block; }
-.band-link .question { font-size: 2.2em; margin: 0.15em 0 0.4em; }
-.band-link .find { font-size: 1.08em; max-width: 30em; }
-.band-link .drawing { margin-top: 1.2em; }
-.band-link .drawing img { height: clamp(260px, 34vw, 60vh); object-fit: cover; }
-.band-link:hover .question, .band-link:focus-visible .question { text-decoration: underline; text-decoration-color: var(--chalk); text-decoration-thickness: 1.5px; text-underline-offset: 0.14em; }
-.colophon { padding-block: 3em; }
+/* A block of his handwriting that turns round (src/scripts/stage.js, turn): a button over the block, in the sheet's
+   pixels. Turned, it holds the same pixels mirrored, over the blank sheet. */
+.hand { position: absolute; padding: 0; border: 0; background: none; cursor: pointer; perspective: 1600px; }
+.hand-under, .hand-face { position: absolute; inset: 0; display: none; background-repeat: no-repeat; }
+.hand.turned .hand-under, .hand.turned .hand-face { display: block; }
+.hand.turned .hand-face { transform: rotateY(180deg); }
+.stage:not(.camera) .hand { display: none; }
+.hand:focus-visible { outline: 3px solid var(--chalk); outline-offset: 10px; border-radius: 0; }
+
+/* A passage of his words at length, opened in place. */
+.deep { margin-top: 1.3em; }
+.deep summary { list-style: none; display: inline; font-style: italic; color: var(--chalk); text-decoration: underline; text-decoration-color: var(--chalk);
+  text-decoration-thickness: 1.5px; text-underline-offset: 0.22em; }
+.deep summary::-webkit-details-marker { display: none; }
+.deep summary::after { content: ' \2192'; text-decoration: none; display: inline-block; margin-left: 0.25em; transition: transform 0.25s ease; }
+.deep[open] summary::after { transform: rotate(90deg); }
+.deep-body { margin-top: 0.9em; }
+.deep-body > * + * { margin-top: 0.85em; }
+.deep-intro { font-size: 0.92em; }
 .links { display: flex; gap: 2em; margin-top: 1.6em; font-style: italic; font-size: 0.8em; opacity: 0.8; }
 
 /* The foot of every page: the next question, then two quiet links. */
@@ -218,7 +254,7 @@ html.opening-at body { visibility: hidden; }
 /* The sheet draws itself (src/scripts/draw.js): a canvas holding the blank lies over the image, in the camera layer.
    Until its first frame is ready the image is hidden, so the finished sheet never flashes before the blank. */
 .stage-ink { position: absolute; left: var(--mx); top: var(--my); width: var(--mw); height: var(--mh); display: block; pointer-events: none; }
-.stage.ink-wait .stage-img { visibility: hidden; }
+.js .stage.ink-wait .stage-img { visibility: hidden; }
 /* A stage the reader is not near has no image (src/scripts/stage.js, near): a lazy image that is not rendered is
    not fetched, so a sheet the reader has passed, or that lies above a chapter opened by its address, costs nothing. */
 .js .stage:not(.near) .stage-img { display: none; }
@@ -253,17 +289,22 @@ th { font-style: italic; }
   .leaf-text.first { padding-top: 4.4em; }
   .his { padding-left: 1em; }
   .his .lead { margin-left: -1.16em; }
-  .sheet-leaf { container-type: normal; }
   .has-phone .marks-wide { display: none; }
   .has-phone .marks-phone { display: block; }
-  .note { position: static; width: auto; padding: 0 var(--gutter); margin-top: 0.5em; font-size: 1em; mix-blend-mode: normal; }
-  .hero .wordmark { font-size: 4.2em; margin-top: -0.1em; }
-  .hero .said { font-size: 1.7em; }
-  .band-link .question { font-size: 1.6em; }
-  .band-link .drawing img { height: clamp(220px, 60vw, 380px); }
   .leaf-foot .next .question { font-size: 1.6em; }
-  .links { gap: 1.4em; }
 }
+/* The opening on a screen held upright and narrower than 900: the whole sheet across the width, its stage that tall
+   (never more than 60% of the screen), and the phrase on the paper beneath, where it is large enough to read. */
+@media (max-width: 899px) and (orientation: portrait) {
+  .hero { --stage-h: min(60svh, 100vw * var(--ratio)); --reading-h: calc(100svh - var(--stage-h)); }
+  .hero .stage { height: var(--stage-h); top: 0; }
+  .hero .on-sheet.phrase { display: none; }
+  .hero .hero-foot { height: auto; min-height: calc(100svh - var(--stage-h)); display: flex; flex-direction: column; justify-content: center; align-items: center;
+    position: relative; padding: 1.5em var(--gutter) 6em; text-align: center; }
+  .hero .phrase-under { display: block; font-style: italic; font-size: 1.55em; line-height: 1.2; max-width: 12em; text-wrap: balance; }
+  .hint { position: absolute; bottom: 1.4em; }
+}
+@media (max-width: 899px) { .links { gap: 1.4em; } }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }

@@ -18,6 +18,18 @@ const { title, description, paper = 'armoured-vehicle', where = '', dark = false
     <script is:inline define:vars={{ at }}>
       var root = document.documentElement;
       root.classList.add('js');
+      // The opening's first screen is his blank sheet and nothing else: the top line waits until the sheet has drawn
+      // (src/scripts/opening.js). Only on a fresh visit to the top of the opening, when the sheet will draw.
+      (function () {
+        var drawn = [];
+        try { drawn = JSON.parse(sessionStorage.getItem('dimmi:drawn') || '[]'); } catch (e) {}
+        var top = (!at || at === 'opening') && !location.hash && !location.search && window.scrollY < 2;
+        var moving = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (top && moving && drawn.indexOf('water-sheet') < 0) {
+          root.classList.add('quiet');
+          setTimeout(function () { root.classList.remove('quiet'); }, 12000);
+        }
+      })();
       (function () {
         var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
         var fresh = !nav || nav.type === 'navigate' || nav.type === 'prerender';
@@ -30,7 +42,9 @@ const { title, description, paper = 'armoured-vehicle', where = '', dark = false
           // A moment under a pinned sheet is placed just below the stage, where it is read.
           var scene = el && el.classList.contains('moment') && el.closest('.leaf-scene');
           var stage = scene && scene.querySelector('.stage');
-          if (el) window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - (stage ? stage.offsetHeight : 0));
+          // The opening's stage reaches above the screen once pinned (a negative sticky top): only its lower part counts.
+          var shown = stage ? stage.offsetHeight + Math.min(0, parseFloat(getComputedStyle(stage).top) || 0) : 0;
+          if (el) window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - shown);
           placedY = window.scrollY;
           return el;
         };

@@ -9,6 +9,14 @@
 // image at its own place in it. Only .stage-cam is transformed. Each moment carries the rectangle of the sheet it is
 // about (`data-view`, original pixels, or 'whole' or 'hold'), and an optional tighter one for phones (`data-phone`).
 // Without JavaScript the image simply covers the stage.
+//
+// The opening's scene is a hero (`hero` prop, docs/nine/08-chapters/0-opening.md): its stage is the height of the
+// screen until the reader moves, its sheet draws itself over about seven seconds from an inline blank (so the finished
+// sheet never shows first), and the title and the phrase are set in the sheet's open paper, in its own pixels, so they
+// move with the camera like the ink does.
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import sharp from 'sharp';
 import Leaf from './Leaf.astro';
 import Prose from './Prose.astro';
 import { sheetById } from '../data/sheets.js';
@@ -16,7 +24,7 @@ import { markPath, drawTime } from '../scripts/marks.js';
 import blanks from '../data/blank.generated.json';
 import orders from '../data/order.generated.json';
 
-const { scene, paper, before } = Astro.props;
+const { scene, paper, before, hero = null } = Astro.props;
 const id = scene.sheet ?? scene.plate;
 const sheet = id ? sheetById(id) : null;
 const stage = sheet?.stage;
@@ -33,15 +41,33 @@ const shows = (m) => [...(m.marks ?? []).map((k) => k.id), ...(m.keep ?? [])].jo
 const orderKey = scene.order ? `${id}:${scene.order}` : id;
 const paced = scene.moments.some((m) => m.draw != null);
 const drawing = scene.sheet && blanks[orderKey]?.files?.length && orders[orderKey]
-  ? JSON.stringify({ key: paced ? `${id}/${scene.scene}` : id, blank: blanks[orderKey].files, order: orders[orderKey].files ?? [{ w: orders[orderKey].w, src: orders[orderKey].src }], time: scene.drawTime ?? 3000, paced })
+  ? JSON.stringify({ key: paced ? `${id}/${scene.scene}` : id, blank: blanks[orderKey].files, order: orders[orderKey].files ?? [{ w: orders[orderKey].w, src: orders[orderKey].src }], time: scene.drawTime ?? 3000, paced, hero: !!hero })
   : undefined;
 const camVars = stage && `--scan-w:${stage.scan.w}px;--scan-h:${stage.scan.h}px;--mx:${stage.main.x}px;--my:${stage.main.y}px;--mw:${stage.main.w}px;--mh:${stage.main.h}px`;
+// The hero's first paint: its own blank, 192 pixels wide (a few KB), inline, under the image. Before any file arrives the reader
+// is on his paper with the ink taken out, never on the finished sheet.
+let inline = null, inlineAt = '';
+if (hero && drawing) {
+  const small = blanks[orderKey].files[0];
+  // Cut to the camera's window, so the mount's strip is not smeared into it, and placed there.
+  const win = scene.window ?? stage.main, k = small.w / stage.main.w;
+  const cut = { left: Math.round((win.x - stage.main.x) * k), top: Math.round((win.y - stage.main.y) * k), width: Math.round(win.w * k), height: Math.round(win.h * k) };
+  // The build runs from the project's root; the file is read from public/, where npm run blank wrote it.
+  // WebP at a high quality: scaled up ten times, a small JPEG's blocks, or a low-quality WebP's, show as a grid.
+  const buf = await sharp(readFileSync(join(process.cwd(), 'public', small.src))).extract(cut).resize({ width: 128 }).webp({ quality: 92, smartSubsample: true }).toBuffer();
+  inline = `data:image/webp;base64,${buf.toString('base64')}`;
+  inlineAt = `--ix:${win.x}px;--iy:${win.y}px;--iw:${win.w}px;--ih:${win.h}px`;
+}
+const at = (r, size) => `left:${r.x}px;top:${r.y}px;width:${r.w}px${size ? `;font-size:${size}px` : ''}`;
+const heroData = hero ? JSON.stringify({ view: scene.heroView, fade: scene.fade ?? 0.14 }) : undefined;
+const fadeVar = scene.fade != null ? `;--stage-fade:${scene.fade * 100}%` : '';
 ---
 {sheet ? (
-  <Leaf sheet={paper} after={before} kind={kind} data-scene={scene.scene} data-sheet={id}>
-    <div class="stage" data-scan={`${stage.scan.w} ${stage.scan.h}`} data-main={rect(stage.main)} data-files={JSON.stringify(stage.files)} data-draw={drawing}>
+  <Leaf sheet={paper} after={before} kind={kind} class={hero ? 'hero' : ''} style={hero ? `--ratio:${((scene.window ?? stage.main).h / (scene.window ?? stage.main).w).toFixed(4)}` : ''} data-scene={scene.scene} data-sheet={id}>
+    <div class:list={['stage', { 'ink-wait': hero && drawing }]} data-scan={`${stage.scan.w} ${stage.scan.h}`} data-main={rect(stage.main)} data-files={JSON.stringify(stage.files)} data-draw={drawing} data-hero={heroData} data-fade={scene.fade} data-window={scene.window ? rect(scene.window) : undefined} style={fadeVar.slice(1) || undefined}>
       <div class="stage-view">
         <div class="stage-cam" style={camVars}>
+          {inline && <img class="stage-inline" src={inline} alt="" aria-hidden="true" style={inlineAt} />}
           <img class="stage-img" src={first.src} srcset={stage.files.map((f) => `${f.src} ${f.w}w`).join(', ')} sizes={scene.plate ? '(min-width: 900px) 60vw, 100vw' : '100vw'} width={stage.main.w} height={stage.main.h} alt={sheet.views.main?.alt ?? sheet.views.whole.alt} loading="lazy" decoding="async" />
           {marks.length > 0 && (
             <svg class="stage-marks" viewBox={`0 0 ${stage.scan.w} ${stage.scan.h}`} aria-hidden="true">
@@ -50,9 +76,27 @@ const camVars = stage && `--scan-w:${stage.scan.w}px;--scan-h:${stage.scan.h}px;
                 : <path d={markPath(k)} data-mark={k.id} data-time={drawTime(k)} pathLength="1" />)}
             </svg>
           )}
+          {(scene.hands ?? []).map((h) => (
+            <button type="button" class="hand" data-hand={h.id} style={`${at(h)};height:${h.h}px`} aria-pressed="false" aria-label={`His handwriting, written backwards (${h.ref}). Turn it round`}>
+              <span class="hand-under" aria-hidden="true"></span>
+              <span class="hand-face" aria-hidden="true"></span>
+            </button>
+          ))}
+          {hero && (
+            <Fragment>
+              <div class="on-sheet title" style={at(hero.on.title, hero.on.title.size)}><h1 class="wordmark chalk" lang="it">{hero.title}</h1></div>
+              <p class="on-sheet phrase" style={at(hero.on.phrase, hero.on.phrase.size)} aria-hidden="true">{hero.phrase}</p>
+            </Fragment>
+          )}
         </div>
       </div>
     </div>
+    {hero && (
+      <div class="hero-foot">
+        <p class="phrase-under">{hero.phrase}</p>
+        <p class="hint" aria-hidden="true">scroll<span class="keys">, or press the down arrow</span></p>
+      </div>
+    )}
     <div class="col prose moments">
       {scene.moments.map((m) => (
         <article class="moment" id={`m-${m.id}`} data-view={rect(m.view)} data-phone={m.phone ? rect(m.phone) : undefined} data-marks={shows(m) || undefined} data-draw={m.draw}>

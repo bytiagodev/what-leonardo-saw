@@ -24,24 +24,9 @@ say(
   '- **Sources are on their own page,** linked from the foot.',
 );
 
-say('## The opening');
-say(`**${opening.title}**`, '', `> ${opening.phrase}`, '>', `> ${opening.phraseRef}`);
-say(`*Hero: the sheet \`${opening.sheet}\`, with the title and the phrase written in its open paper.*`);
-for (const p of opening.looking) say(p);
-say(`> ${opening.wrote}`, '>', `> ${opening.wroteRef}`);
-say(opening.after);
-for (const s of opening.sections) { say(`### ${s.h}`); for (const p of s.p) say(plain(p)); }
-say('### The six questions');
-say('Each is shown above its own drawing, with one line on what the chapter contains. No answers are given here. To be replaced by one paragraph of prose (task 11).');
-for (const c of chapters) say(`- **${c.numeral}. ${c.question}** ${opening.bands[c.slug].find} *(drawing: \`${opening.bands[c.slug].sheet}\`)*`);
-say(`*Hinge:* ${hinges.opening}`);
-
-for (const c of [...chapters, epilogue]) {
-  say(c.numeral ? `## ${c.numeral}. ${c.question}` : `## Epilogue: ${c.title}`);
-  say(`*Address: \`/${c.slug}\`. Paper: \`${c.paper}\`.${c.where ? ` ${c.where}.` : ''}*`);
-  if (!c.scenes.length) say('*Not written yet.*');
-  for (const p of c.lede) say(p);
-  for (const s of c.scenes) {
+// The scenes of a part, as text: shared by the opening and the chapters.
+function scenes(list) {
+  for (const s of list) {
     const stage = s.sheet ? `drawing \`${s.sheet}\`` : s.plate ? `painting \`${s.plate}\`` : 'text leaf';
     say(`### Scene: ${s.name}`, '', `*Scene \`${s.scene}\`, ${stage}.*`);
     for (const m of s.moments) {
@@ -53,9 +38,30 @@ for (const c of [...chapters, epilogue]) {
         if (b.steps) say(...b.steps.map((t, i) => `${i + 1}. ${t}`));
         if (b.dates) say(...b.dates.map(([y, w]) => `- **${y}** ${w}`));
         if (b.riddles) say(...b.riddles.map((r) => `- "${r.q}" He meant: ${r.a} (${r.ref})`));
+        if (b.deep) {
+          say(`*Deep passage, opened in place:* **${b.deep.title}**`);
+          if (b.deep.intro) say(b.deep.intro);
+          for (const d of b.deep.passages) say(`> ${d.q}`, '>', `> ${d.ref}`);
+        }
       }
     }
   }
+}
+
+say('## The opening');
+say(`*Address: \`/\`. Paper: \`${opening.sheet}\`.*`);
+say(`*First screen: the sheet \`${opening.sheet}\` draws itself; then the title is written in its open paper, and the phrase appears in the gap between the man and the water:*`);
+say(`**${opening.title}**`, '', `> ${opening.phrase}`);
+scenes(opening.scenes);
+say(`*Hinge:* ${hinges.opening}`);
+if (pageSources.opening?.length) say(`*Sources for this part: ${pageSources.opening.join(', ')}.*`);
+
+for (const c of [...chapters, epilogue]) {
+  say(c.numeral ? `## ${c.numeral}. ${c.question}` : `## Epilogue: ${c.title}`);
+  say(`*Address: \`/${c.slug}\`. Paper: \`${c.paper}\`.${c.where ? ` ${c.where}.` : ''}*`);
+  if (!c.scenes.length) say('*Not written yet.*');
+  for (const p of c.lede) say(p);
+  scenes(c.scenes);
   if (hinges[c.slug] && c !== epilogue) say(`*Hinge:* ${hinges[c.slug]}`);
   if (pageSources[c.slug]?.length) say(`*Sources for this part: ${pageSources[c.slug].join(', ')}.*`);
 }

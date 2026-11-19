@@ -15,51 +15,151 @@ The third script (11 November 2026), set in the order of the rebuild brief of 13
 
 ## The opening
 
+*Address: `/`. Paper: `water-sheet`.*
+
+*First screen: the sheet `water-sheet` draws itself; then the title is written in its open paper, and the phrase appears in the gap between the man and the water:*
+
 **Dimmi**
 
 > Tell me if anything was ever done.
->
-> Leonardo, in his notebooks. Richter 1365
 
-*Hero: the sheet `water-sheet`, with the title and the phrase written in its open paper.*
+### Scene: One of his sheets
 
-This is one of his sheets. An old man sits with his chin on his hand. Beside him water pours past a board and curls into eddies, drawn four times. Nobody knows whether the two drawings belong together. The note in the corner is about the water:
+*Scene `open`, drawing `water-sheet`.*
+
+#### open-sheet
+
+*Moment `open-sheet`, view `whole`.*
+
+This is one of his sheets. An old man sits with his chin on his hand. Beside him water pours past a board and curls into eddies, drawn four times. Nobody knows whether the two drawings belong together.
+
+The title and the question set in the paper are ours. The question is his, from another page of his notebooks: Richter 1365.
+
+#### open-man
+
+*Moment `open-man`, view `{"x":380,"y":180,"w":560,"h":460}`.*
+
+The man is old: bald on top, with curls left round the back of his head and a long beard. He sits in profile with his legs crossed and his chin propped on his hand, and a staff leans against him.
+
+He seems to be watching the water. The Royal Collection, which owns the sheet, says that is an illusion: the sheet was folded when the drawings were made, so the two were drawn on different halves of it. It dates the sheet to about 1512, when Leonardo was about sixty.
+
+#### open-water
+
+*Moment `open-water`, view `{"x":1180,"y":160,"w":720,"h":990}`.*
+
+Beside him, water pours past a board and curls. He drew it four times, and no two are alike.
+
+At the top it streams past the board in long combed lines. In the middle there is no board, only one loose coil. At the lower left, ringed in chalk, it drops behind the board into a tight oval whirl and pulls out into straight strands. At the lower right the board is a solid block, and the water behind it breaks into a mass of round curls.
+
+#### open-note
+
+*Moment `open-note`, view `{"x":1000,"y":990,"w":520,"h":410}`.*
+
+The note beneath the water is about the water:
 
 > Observe the motion of the surface of the water which resembles that of hair, and has two motions, of which one goes on with the flow of the surface, the other forms the lines of the eddies; thus the water forms eddying whirlpools one part of which are due to the impetus of the principal current and the other to the incidental motion and return flow.
 >
 > Richter 389
 
+It is written backwards. Tap it.
+
+#### open-pages
+
+*Moment `open-pages`, view `whole`.*
+
 His pages are like this: a drawing, and beside it, in handwriting that runs backwards, what he was thinking. Most books and websites show the drawing and leave out the words. This one reads both.
 
-### Dimmi
+The order in which the lines appeared just now is ours. Nobody recorded his.
+
+### Scene: Dimmi
+
+*Scene `dimmi`, text leaf.*
+
+#### Dimmi
+
+*Moment `dimmi-word`, view `undefined`.*
 
 *Dimmi* is Italian for "tell me". He wrote "Tell me if anything was ever done" again and again in his notebooks, often just to try out a new pen. It is the nearest thing he left to a motto, and it is a question.
 
 So this is a book of six questions put to him, in the order of his life. Each is answered from what he drew and what he wrote, with the unflattering parts left in.
 
-### Who he was
+*Deep passage, opened in place:* **Tell me, tell me**
 
-Leonardo da Vinci, 1452 to 1519. He is remembered as a painter, though fewer than twenty paintings are firmly his. Most of what he left is paper. The largest collection alone, the Codex Atlanticus in Milan, has about 1,200 sheets: anatomy, water, flight, light, machines, fables, jokes and lists of things to find out. He wrote from right to left, with his left hand, so his pages read in a mirror.
+Richter prints these lines among his short notes, and gives no note of his own on them. Two entries further on is a signature, "Maestro Leonardo of Florence", which Richter says Leonardo wrote on a sheet of short notes "evidently to try a pen".
+
+> Tell me how the things happened.
+>
+> Richter 1360
+
+> Tell me if anything was ever done.
+>
+> Richter 1365
+
+> Tell me if ever I did a thing which me ....
+>
+> Richter 1366
+
+### Scene: Who he was
+
+*Scene `who`, text leaf.*
+
+#### Who he was
+
+*Moment `who-born`, view `undefined`.*
+
+He was born on 15 April 1452, in or close to Vinci, a hill town about 35 kilometres from Florence. His parents were not married. His mother, Caterina, was a young peasant woman; his father, Piero, was a notary. Each married someone else the year after he was born.
+
+Tax records show that by 1457 he was living in the household of his grandfather, Antonio. In the mid-1460s the family moved to Florence.
+
+#### who-kite
+
+*Moment `who-kite`, view `undefined`.*
+
+He left one memory of his childhood, and it is a strange one.
+
+> This writing distinctly about the kite seems to be my destiny, because among the first recollections of my infancy, it seemed to me that, as I was in my cradle, a kite came to me and opened my mouth with its tail, and struck me several times with its tail inside my lips.
+>
+> Richter 1363
+
+#### who-workshop
+
+*Moment `who-workshop`, view `undefined`.*
+
+At about fourteen he went as a studio boy into the workshop of Andrea del Verrocchio, the leading painter and sculptor in Florence, and by seventeen he was an apprentice there. Verrocchio made bronzes as well as paintings, and Leonardo may have been the model for his bronze David.
+
+The training went well beyond painting: drawing, sculpture and modelling, but also metal working, plaster casting, chemistry, mechanics and woodwork.
+
+#### who-latin
+
+*Moment `who-latin`, view `undefined`.*
+
+His schooling was basic and informal: reading, writing and arithmetic, in Italian, not in the Latin of the learned. The scholars of his day held it against him, and he answered them in his notebooks.
+
+#### who-left
+
+*Moment `who-left`, view `undefined`.*
+
+He is remembered as a painter, though fewer than twenty paintings are firmly his. Most of what he left is paper. The largest collection alone, the Codex Atlanticus in Milan, has about 1,200 sheets: anatomy, water, flight, light, machines, fables, jokes and lists of things to find out. He wrote from right to left, with his left hand, so his pages read in a mirror.
+
+#### who-book
+
+*Moment `who-book`, view `undefined`.*
 
 He planned books and finished none. After he died the notebooks were scattered, and about two thirds of them are lost. What survives shows someone more interesting than the prophet on the posters: a man who looked harder than anyone, was often wrong, left most things unfinished, and knew it.
 
-### The six questions
+### Scene: Six questions
 
-Each is shown above its own drawing, with one line on what the chapter contains. No answers are given here. To be replaced by one paragraph of prose (task 11).
+*Scene `questions`, text leaf.*
 
-- **I. Did his inventions help build the things we use today?** Six of his machines, read from the sheets he drew them on: what he wanted each to do, and what happened when someone built it. *(drawing: `armoured-vehicle`)*
+#### questions
 
-- **II. What goes unnoticed about him?** A map, a wax cast, his lists, his temper, his jokes, and five riddles written as prophecies. *(drawing: `imola`)*
+*Moment `questions`, view `undefined`.*
 
-- **III. Why did he leave so much unfinished?** Seven works, in the order he began them, and where each one stopped. *(drawing: `sforza-horse`)*
-
-- **IV. How was he so advanced for his time?** An experiment on the heart, an argument about sea shells in the mountains, and the mistakes he could not see past. *(drawing: `aortic-valve`)*
-
-- **V. What was he best at, and least good at?** The case for what he did better than anyone, the case for what he did badly, and how he ranked himself. *(drawing: `shoulder-neck`)*
-
-- **VI. What did he actually write?** How he wrote, what survives, and one famous page written out in front of you and read in full. *(drawing: `vitruvian-man`)*
+In Milan, at thirty, asking a duke for work: did his inventions help build the things we use today? In his own house, with a boy who stole from him: what goes unnoticed about him? In Florence and Milan, with paintings owed to both: why did he leave so much unfinished? In the years when he cut open bodies to draw them: how was he so advanced for his time? Looking back over all of it: what was he best at, and least good at? And at the end, in Rome and then in France: what did he actually write?
 
 *Hinge:* At thirty he left Florence for Milan, and wrote the Duke a letter to say what he could do. Almost none of it was painting.
+
+*Sources for this part: rct912579, R389, R1360, R1365, R1366, R1368, R1363, wikiquote, britannica, museoGalileo, wikiTreatise, RichterPreface, wikiLeonardo.*
 
 ## I. Did his inventions help build the things we use today?
 

@@ -3,18 +3,24 @@
 // over to the next on a bare leaf, then the epilogue. Every address (/, /inventions, ... /after) serves this same
 // document; Base.astro opens it at the right part before the first paint. docs/nine/04-interface.md, "One document".
 import Leaf from './Leaf.astro';
-import SheetLeaf from './SheetLeaf.astro';
-import Note from './Note.astro';
 import Scene from './Scene.astro';
 import { chapters, epilogue, hinges, paperOf, titles } from '../content/index.js';
 import { opening } from '../content/opening.js';
-import { sheetById, viewOf } from '../data/sheets.js';
 
-// The six questions on the opening, each above its own drawing. Kept until the opening is rebuilt (task 11).
-const bands = chapters.map((c) => ({ ...c, ...opening.bands[c.slug] }));
+// The opening: the water sheet drawing itself, then walked round, then three text leaves on its paper
+// (docs/nine/08-chapters/0-opening.md). Text leaves sit on the opening's own paper.
+let paper = opening.sheet;
+const openingLeaves = opening.scenes.map((scene) => {
+  const p = scene.sheet ?? opening.sheet;
+  const leaf = { scene, paper: p, before: paper };
+  paper = p;
+  return leaf;
+});
+// The hinge to chapter I is already on chapter I's paper.
+const openingLast = paper;
+paper = chapters[0].paper;
 
 // Every leaf after the opening, in order, each knowing the paper of the leaf above it so the two can meet.
-let paper = opening.sheet;
 const sections = [...chapters, epilogue].map((part, i, all) => {
   const leaves = [];
   leaves.push({ kind: 'mark', paper: part.paper, before: paper });
@@ -25,63 +31,12 @@ const sections = [...chapters, epilogue].map((part, i, all) => {
   return { part, leaves };
 });
 const last = paper;
-// The address the book opens at. Opened at a chapter, the opening is above the reader: its hero is fetched only if
-// the reader scrolls up to it, so it does not take the bandwidth of the chapter's first sheet.
-const { at } = Astro.props;
 ---
 <section id="opening" class="part" data-part="opening" aria-label="Dimmi">
-  <SheetLeaf sheet={opening.sheet} passage="man" class="hero" credit={false} loading={at ? 'lazy' : 'eager'}>
-    <Note sheet={opening.sheet} x={566} y={42} w={410} class="title">
-      <h1 class="wordmark chalk" lang="it">Dimmi</h1>
-    </Note>
-    <Note sheet={opening.sheet} x={736} y={292} w={236} class="phrase">
-      <blockquote>
-        <p class="said">{opening.phrase}</p>
-        <footer class="ref">{opening.phraseRef}</footer>
-      </blockquote>
-    </Note>
-  </SheetLeaf>
-
-  <Leaf sheet={opening.sheet} kind="text" class="intro">
-    <div class="col prose">
-      {opening.looking.map((p) => <p class="answer">{p}</p>)}
-      <blockquote class="his">
-        <p class="words">{opening.wrote}</p>
-        <footer class="ref">{opening.wroteRef}</footer>
-      </blockquote>
-      <p>{opening.after}</p>
-      {opening.sections.map((s) => (
-        <Fragment>
-          <h2 class="heading">{s.h}</h2>
-          {s.p.map((p) => <p set:html={p} />)}
-        </Fragment>
-      ))}
-    </div>
-  </Leaf>
-
-  <div id="questions">
-    {bands.map((b, i) => {
-      const view = viewOf(sheetById(b.sheet), b.view);
-      return (
-        <Leaf sheet={b.sheet} after={i === 0 ? opening.sheet : bands[i - 1].sheet} kind="band">
-          <a class="band-link" href={`/${b.slug}`}>
-            <span class="col">
-              <span class="kicker">{b.numeral}</span>
-              <span class="question">{b.question}</span>
-              <span class="find">{b.find}</span>
-            </span>
-            <span class="drawing sheet">
-              <span class="frame">
-                <img src={view.src} srcset={view.srcset} sizes="100vw" width={view.width} height={view.height} alt={view.alt} loading="lazy" style={`object-position:${view.focus}`} />
-              </span>
-            </span>
-          </a>
-        </Leaf>
-      );
-    })}
-  </div>
-
-  <Leaf sheet={chapters[0].paper} after={bands[bands.length - 1].sheet} kind="hinge">
+  {openingLeaves.map((leaf) => (
+    <Scene scene={leaf.scene} paper={leaf.paper} before={leaf.before} hero={leaf.scene.hero ? opening : null} />
+  ))}
+  <Leaf sheet={chapters[0].paper} after={openingLast} kind="hinge">
     <div class="col"><p class="hinge-line">{hinges.opening}</p></div>
   </Leaf>
 </section>
@@ -125,6 +80,7 @@ const { at } = Astro.props;
 <script>
   import '../scripts/stage.js';
   import '../scripts/paper.js';
+  import '../scripts/opening.js';
   // The address follows the reader: /inventions while chapter I is in view, and so on. replaceState, so the back
   // button does not walk through every chapter scrolled past. Links to a part of the book move within the document
   // (pushState) instead of loading it again. Reload and back are left to the browser, which restores the place.
