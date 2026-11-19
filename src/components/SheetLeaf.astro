@@ -7,7 +7,7 @@
 import Leaf from './Leaf.astro';
 import { sheetById, viewOf } from '../data/sheets.js';
 
-const { sheet: id, after, passage, passageVerdict, marks = '', passageMarks = '', marksAlways = false, credit = true, class: className = '', ...rest } = Astro.props;
+const { sheet: id, after, passage, passageVerdict, marks = '', passageMarks = '', marksAlways = false, credit = true, loading = 'eager', class: className = '', ...rest } = Astro.props;
 const sheet = sheetById(id);
 const main = viewOf(sheet, 'main');
 const first = passage ? viewOf(sheet, passage) : null;
@@ -19,7 +19,7 @@ const marked = second ?? first;
     <div class="sheet-image first">
       <picture>
         {first && <source media="(max-width: 899px)" srcset={first.srcset} sizes="100vw" width={first.width} height={first.height} />}
-        <img src={main.src} srcset={main.srcset} sizes={`(min-width: ${main.maxWidth}px) ${main.maxWidth}px, 100vw`} width={main.width} height={main.height} alt={main.alt} />
+        <img src={main.src} srcset={main.srcset} sizes={`(min-width: ${main.maxWidth}px) ${main.maxWidth}px, 100vw`} width={main.width} height={main.height} alt={main.alt} loading={loading} />
       </picture>
       {marks && <svg class="marks marks-wide" viewBox={`0 0 1440 ${sheet.height}`} aria-hidden="true" set:html={marks} />}
       {!second && marked && passageMarks && <svg class="marks marks-passage" viewBox={`0 0 ${marked.width} ${marked.height}`} aria-hidden="true" set:html={passageMarks} />}

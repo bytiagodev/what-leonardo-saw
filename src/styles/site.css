@@ -219,6 +219,9 @@ html.opening-at body { visibility: hidden; }
    Until its first frame is ready the image is hidden, so the finished sheet never flashes before the blank. */
 .stage-ink { position: absolute; left: var(--mx); top: var(--my); width: var(--mw); height: var(--mh); display: block; pointer-events: none; }
 .stage.ink-wait .stage-img { visibility: hidden; }
+/* A stage the reader is not near has no image (src/scripts/stage.js, near): a lazy image that is not rendered is
+   not fetched, so a sheet the reader has passed, or that lies above a chapter opened by its address, costs nothing. */
+.js .stage:not(.near) .stage-img { display: none; }
 /* His words in a scene that writes itself: each piece of the English appears when its handwriting is written. */
 .pacing .piece:not(.shown) { visibility: hidden; }
 .pacing .piece.shown { animation: piece-in 0.4s ease-out; }

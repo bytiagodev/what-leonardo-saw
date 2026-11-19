@@ -2,91 +2,339 @@
   "water-sheet": {
     "src": "/sheets/water-sheet-order.webp",
     "w": 885,
-    "h": 640
+    "h": 640,
+    "files": [
+      {
+        "w": 600,
+        "src": "/sheets/water-sheet-order-600.webp"
+      },
+      {
+        "w": 800,
+        "src": "/sheets/water-sheet-order-800.webp"
+      },
+      {
+        "w": 885,
+        "src": "/sheets/water-sheet-order.webp"
+      }
+    ]
   },
   "armoured-vehicle": {
     "src": "/sheets/armoured-vehicle-order.webp",
     "w": 1050,
-    "h": 735
+    "h": 735,
+    "files": [
+      {
+        "w": 600,
+        "src": "/sheets/armoured-vehicle-order-600.webp"
+      },
+      {
+        "w": 800,
+        "src": "/sheets/armoured-vehicle-order-800.webp"
+      },
+      {
+        "w": 1000,
+        "src": "/sheets/armoured-vehicle-order-1000.webp"
+      },
+      {
+        "w": 1050,
+        "src": "/sheets/armoured-vehicle-order.webp"
+      }
+    ]
   },
   "vitruvian-man": {
     "src": "/sheets/vitruvian-man-order.webp",
     "w": 1070,
-    "h": 1445
+    "h": 1445,
+    "files": [
+      {
+        "w": 600,
+        "src": "/sheets/vitruvian-man-order-600.webp"
+      },
+      {
+        "w": 800,
+        "src": "/sheets/vitruvian-man-order-800.webp"
+      },
+      {
+        "w": 1000,
+        "src": "/sheets/vitruvian-man-order-1000.webp"
+      },
+      {
+        "w": 1070,
+        "src": "/sheets/vitruvian-man-order.webp"
+      }
+    ]
   },
   "dimmi-pen-trial": {
     "src": "/sheets/dimmi-pen-trial-order.webp",
     "w": 670,
-    "h": 410
+    "h": 410,
+    "files": [
+      {
+        "w": 600,
+        "src": "/sheets/dimmi-pen-trial-order-600.webp"
+      },
+      {
+        "w": 670,
+        "src": "/sheets/dimmi-pen-trial-order.webp"
+      }
+    ]
   },
   "aortic-valve": {
     "src": "/sheets/aortic-valve-order.webp",
     "w": 575,
-    "h": 815
+    "h": 815,
+    "files": [
+      {
+        "w": 575,
+        "src": "/sheets/aortic-valve-order.webp"
+      }
+    ]
   },
   "shoulder-neck": {
     "src": "/sheets/shoulder-neck-order.webp",
     "w": 1600,
-    "h": 2429
+    "h": 2429,
+    "files": [
+      {
+        "w": 600,
+        "src": "/sheets/shoulder-neck-order-600.webp"
+      },
+      {
+        "w": 800,
+        "src": "/sheets/shoulder-neck-order-800.webp"
+      },
+      {
+        "w": 1000,
+        "src": "/sheets/shoulder-neck-order-1000.webp"
+      },
+      {
+        "w": 1600,
+        "src": "/sheets/shoulder-neck-order.webp"
+      }
+    ]
   },
   "parachute": {
     "src": "/sheets/parachute-order.webp",
     "w": 959,
-    "h": 1302
+    "h": 1302,
+    "files": [
+      {
+        "w": 600,
+        "src": "/sheets/parachute-order-600.webp"
+      },
+      {
+        "w": 800,
+        "src": "/sheets/parachute-order-800.webp"
+      },
+      {
+        "w": 959,
+        "src": "/sheets/parachute-order.webp"
+      }
+    ]
   },
   "golden-horn-bridge": {
     "src": "/sheets/golden-horn-bridge-order.webp",
     "w": 382,
-    "h": 256
+    "h": 256,
+    "files": [
+      {
+        "w": 382,
+        "src": "/sheets/golden-horn-bridge-order.webp"
+      }
+    ]
   },
   "diving-gear": {
     "src": "/sheets/diving-gear-order.webp",
     "w": 1600,
-    "h": 1101
+    "h": 1101,
+    "files": [
+      {
+        "w": 600,
+        "src": "/sheets/diving-gear-order-600.webp"
+      },
+      {
+        "w": 800,
+        "src": "/sheets/diving-gear-order-800.webp"
+      },
+      {
+        "w": 1000,
+        "src": "/sheets/diving-gear-order-1000.webp"
+      },
+      {
+        "w": 1600,
+        "src": "/sheets/diving-gear-order.webp"
+      }
+    ]
   },
   "aerial-screw": {
     "src": "/sheets/aerial-screw-order.webp",
     "w": 776,
-    "h": 480
+    "h": 480,
+    "files": [
+      {
+        "w": 600,
+        "src": "/sheets/aerial-screw-order-600.webp"
+      },
+      {
+        "w": 776,
+        "src": "/sheets/aerial-screw-order.webp"
+      }
+    ]
   },
   "brain": {
     "src": "/sheets/brain-order.webp",
     "w": 775,
-    "h": 602
+    "h": 602,
+    "files": [
+      {
+        "w": 600,
+        "src": "/sheets/brain-order-600.webp"
+      },
+      {
+        "w": 775,
+        "src": "/sheets/brain-order.webp"
+      }
+    ]
   },
   "foetus": {
     "src": "/sheets/foetus-order.webp",
     "w": 1051,
-    "h": 1515
+    "h": 1515,
+    "files": [
+      {
+        "w": 600,
+        "src": "/sheets/foetus-order-600.webp"
+      },
+      {
+        "w": 800,
+        "src": "/sheets/foetus-order-800.webp"
+      },
+      {
+        "w": 1000,
+        "src": "/sheets/foetus-order-1000.webp"
+      },
+      {
+        "w": 1051,
+        "src": "/sheets/foetus-order.webp"
+      }
+    ]
   },
   "sforza-horse": {
     "src": "/sheets/sforza-horse-order.webp",
     "w": 1330,
-    "h": 1084
+    "h": 1084,
+    "files": [
+      {
+        "w": 600,
+        "src": "/sheets/sforza-horse-order-600.webp"
+      },
+      {
+        "w": 800,
+        "src": "/sheets/sforza-horse-order-800.webp"
+      },
+      {
+        "w": 1000,
+        "src": "/sheets/sforza-horse-order-1000.webp"
+      },
+      {
+        "w": 1330,
+        "src": "/sheets/sforza-horse-order.webp"
+      }
+    ]
   },
   "anatomy-treatise": {
     "src": "/sheets/anatomy-treatise-order.webp",
     "w": 751,
-    "h": 1053
+    "h": 1053,
+    "files": [
+      {
+        "w": 600,
+        "src": "/sheets/anatomy-treatise-order-600.webp"
+      },
+      {
+        "w": 751,
+        "src": "/sheets/anatomy-treatise-order.webp"
+      }
+    ]
   },
   "anghiari-study": {
     "src": "/sheets/anghiari-study-order.webp",
     "w": 1600,
-    "h": 1545
+    "h": 1545,
+    "files": [
+      {
+        "w": 600,
+        "src": "/sheets/anghiari-study-order-600.webp"
+      },
+      {
+        "w": 800,
+        "src": "/sheets/anghiari-study-order-800.webp"
+      },
+      {
+        "w": 1000,
+        "src": "/sheets/anghiari-study-order-1000.webp"
+      },
+      {
+        "w": 1600,
+        "src": "/sheets/anghiari-study-order.webp"
+      }
+    ]
   },
   "todo-list": {
     "src": "/sheets/todo-list-order.webp",
     "w": 598,
-    "h": 868
+    "h": 868,
+    "files": [
+      {
+        "w": 598,
+        "src": "/sheets/todo-list-order.webp"
+      }
+    ]
   },
   "codex-arundel": {
     "src": "/sheets/codex-arundel-order.webp",
     "w": 1310,
-    "h": 975
+    "h": 975,
+    "files": [
+      {
+        "w": 600,
+        "src": "/sheets/codex-arundel-order-600.webp"
+      },
+      {
+        "w": 800,
+        "src": "/sheets/codex-arundel-order-800.webp"
+      },
+      {
+        "w": 1000,
+        "src": "/sheets/codex-arundel-order-1000.webp"
+      },
+      {
+        "w": 1310,
+        "src": "/sheets/codex-arundel-order.webp"
+      }
+    ]
   },
   "vitruvian-man:words": {
     "src": "/sheets/vitruvian-man-words-order.webp",
     "w": 1070,
-    "h": 1445
+    "h": 1445,
+    "files": [
+      {
+        "w": 600,
+        "src": "/sheets/vitruvian-man-words-order-600.webp"
+      },
+      {
+        "w": 800,
+        "src": "/sheets/vitruvian-man-words-order-800.webp"
+      },
+      {
+        "w": 1000,
+        "src": "/sheets/vitruvian-man-words-order-1000.webp"
+      },
+      {
+        "w": 1070,
+        "src": "/sheets/vitruvian-man-words-order.webp"
+      }
+    ]
   }
 }

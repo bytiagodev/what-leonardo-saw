@@ -7,6 +7,10 @@
         "src": "/sheets/water-sheet-blank-1200.jpg"
       },
       {
+        "w": 1600,
+        "src": "/sheets/water-sheet-blank-1600.jpg"
+      },
+      {
         "w": 1770,
         "src": "/sheets/water-sheet-blank-1770.jpg"
       }
@@ -18,6 +22,10 @@
       {
         "w": 1200,
         "src": "/sheets/armoured-vehicle-blank-1200.jpg"
+      },
+      {
+        "w": 1600,
+        "src": "/sheets/armoured-vehicle-blank-1600.jpg"
       },
       {
         "w": 2000,
@@ -35,6 +43,10 @@
       {
         "w": 1200,
         "src": "/sheets/vitruvian-man-blank-1200.jpg"
+      },
+      {
+        "w": 1600,
+        "src": "/sheets/vitruvian-man-blank-1600.jpg"
       },
       {
         "w": 2000,
@@ -76,6 +88,10 @@
         "src": "/sheets/shoulder-neck-blank-1200.jpg"
       },
       {
+        "w": 1600,
+        "src": "/sheets/shoulder-neck-blank-1600.jpg"
+      },
+      {
         "w": 2000,
         "src": "/sheets/shoulder-neck-blank-2000.jpg"
       },
@@ -101,6 +117,10 @@
         "src": "/sheets/parachute-blank-1200.jpg"
       },
       {
+        "w": 1600,
+        "src": "/sheets/parachute-blank-1600.jpg"
+      },
+      {
         "w": 1917,
         "src": "/sheets/parachute-blank-1917.jpg"
       }
@@ -121,6 +141,10 @@
       {
         "w": 1200,
         "src": "/sheets/diving-gear-blank-1200.jpg"
+      },
+      {
+        "w": 1600,
+        "src": "/sheets/diving-gear-blank-1600.jpg"
       },
       {
         "w": 2000,
@@ -170,6 +194,10 @@
         "src": "/sheets/foetus-blank-1200.jpg"
       },
       {
+        "w": 1600,
+        "src": "/sheets/foetus-blank-1600.jpg"
+      },
+      {
         "w": 2000,
         "src": "/sheets/foetus-blank-2000.jpg"
       },
@@ -189,6 +217,10 @@
       {
         "w": 1200,
         "src": "/sheets/sforza-horse-blank-1200.jpg"
+      },
+      {
+        "w": 1600,
+        "src": "/sheets/sforza-horse-blank-1600.jpg"
       },
       {
         "w": 2000,
@@ -229,6 +261,10 @@
         "src": "/sheets/anghiari-study-blank-1200.jpg"
       },
       {
+        "w": 1600,
+        "src": "/sheets/anghiari-study-blank-1600.jpg"
+      },
+      {
         "w": 2000,
         "src": "/sheets/anghiari-study-blank-2000.jpg"
       },
@@ -255,6 +291,10 @@
         "src": "/sheets/codex-arundel-blank-1200.jpg"
       },
       {
+        "w": 1600,
+        "src": "/sheets/codex-arundel-blank-1600.jpg"
+      },
+      {
         "w": 2000,
         "src": "/sheets/codex-arundel-blank-2000.jpg"
       },
@@ -270,6 +310,10 @@
       {
         "w": 1200,
         "src": "/sheets/vitruvian-man-words-blank-1200.jpg"
+      },
+      {
+        "w": 1600,
+        "src": "/sheets/vitruvian-man-words-blank-1600.jpg"
       },
       {
         "w": 2000,

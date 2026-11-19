@@ -97,19 +97,50 @@ class Stage {
     });
   }
 
-  // The file to show: the smallest that holds the closest view of this scene at this screen's pixel density.
-  pickFile() {
+  // The pixels of the sheet's main window that moment i's view puts on this screen.
+  need(i) {
+    const v = viewFor(this.size(), this.main, this.rects()[Math.max(0, i)], { ...this.opts, cap: this.cap });
+    return this.main.w * v.s * (devicePixelRatio || 1);
+  }
+
+  // The file on the stage now, if it is one of the scene's.
+  showing() { return this.files.find((f) => new URL(f.src, location.href).href === this.img.src) ?? null; }
+
+  // The files to show. `full` is the smallest that holds the closest view of the scene at this screen's density; it
+  // sets the zoom cap, so the views are the same whichever file is showing. The image starts as the smallest file
+  // that holds the view the reader is on, which on a slow connection is the difference between a sheet that draws and
+  // one that never arrives, and is raised to `full` afterwards (upgrade). It never goes down.
+  pickFile(i) {
     const stage = this.size();
     const most = Math.max(...this.rects().map((r) => viewFor(stage, this.main, r, this.opts).s));
-    const need = this.main.w * most * (devicePixelRatio || 1);
-    const file = this.files.find((f) => f.w >= need) ?? this.files[this.files.length - 1];
-    this.cap = capFor(file.w, this.main.w);
-    const url = new URL(file.src, location.href).href;
-    if (this.img.src !== url) {
+    this.full = this.files.find((f) => f.w >= this.main.w * most * (devicePixelRatio || 1)) ?? this.files[this.files.length - 1];
+    this.cap = capFor(this.full.w, this.main.w);
+    const first = this.files.find((f) => f.w >= this.need(i)) ?? this.full;
+    const now = this.showing();
+    if (!now || now.w < first.w) {
       this.img.removeAttribute('srcset');
       this.img.removeAttribute('sizes');
-      this.img.src = file.src;
+      this.img.src = first.src;
+      this.img.addEventListener('load', schedule, { once: true });
     }
+  }
+
+  // Raise the image to the file the closest view needs: fetched and decoded aside, then swapped in, so the sheet never
+  // blinks. Not while the sheet's drawing files are still coming (they come first), unless the reader has already
+  // moved to a view the image on the stage cannot hold.
+  upgrade(now = false) {
+    const cur = this.showing();
+    if (this.lifting || !this.full || !cur || cur.w >= this.full.w || !this.img.complete) return;
+    if (!now && this.inkState === 'wait') return;
+    this.lifting = true;
+    const file = this.full, im = new Image();
+    im.onload = () => {
+      const swap = () => { this.lifting = false; if (this.full === file) this.img.src = file.src; };
+      // decode() can wait indefinitely in a background tab: the swap happens at most 600ms after the load.
+      Promise.race([im.decode().catch(() => {}), new Promise((r) => setTimeout(r, 600))]).then(swap);
+    };
+    im.onerror = () => { this.lifting = false; };
+    im.src = file.src;
   }
 
   target(i) {
@@ -125,7 +156,7 @@ class Stage {
   place(i) {
     // The camera's styles first: a painting's box is only inset once they apply, and the view is measured from it.
     this.el.classList.add('camera');
-    this.pickFile();
+    this.pickFile(i);
     this.active = i;
     this.view = this.target(i);
     this.anim?.cancel();
@@ -138,6 +169,7 @@ class Stage {
   go(i) {
     if (i === this.active) return;
     this.inkMoment(this.active, i);
+    if (this.showing() && this.showing().w < this.need(i)) this.upgrade(true);
     const from = this.current();
     const to = this.target(i);
     this.active = i;
@@ -169,7 +201,7 @@ class Stage {
   setMarks(i, delay, now) {
     // While an unpaced sheet is blank or drawing, its marks wait: a ring round bare paper points at nothing. They are
     // drawn when the sheet is (endInk).
-    const held = !this.drawing?.paced && ['wait', 'ready', 'running', 'frozen'].includes(this.inkState);
+    const held = !this.drawing?.paced && (['wait', 'ready', 'running'].includes(this.inkState) || (this.inkState === 'frozen' && forced < 1));
     const want = new Set(held ? [] : this.moments[i]?.marks ?? []);
     for (const [id, m] of this.marks) {
       const show = want.has(id);
@@ -214,15 +246,17 @@ class Stage {
     return t;
   }
 
-  // The blank for the view the sheet draws in (the moment the reader is on), within the texture cap. Not the size of
-  // the closest view, as the stage image is: the blank is paper, and it is gone once the sheet is drawn, so it is
-  // fetched as small as that first view allows.
-  blankFile(i) {
-    const v = viewFor(this.size(), this.main, this.rects()[Math.max(0, i)], { ...this.opts, cap: this.cap });
-    const need = this.main.w * v.s * (devicePixelRatio || 1);
-    const list = this.drawing.blank.filter((f) => f.w <= textureCap());
-    const pool = list.length ? list : this.drawing.blank.slice(0, 1);
-    return (pool.find((f) => f.w >= need) ?? pool[pool.length - 1]).src;
+  // The blank and the order map for the view the sheet draws in (the moment the reader is on), within the texture
+  // cap: the blank at three quarters of the pixels that view shows (it is only paper, and is gone once the ink is
+  // down), the order at half of them, as it is built. Never the size of the closest view.
+  inkFiles(i) {
+    const need = this.need(i);
+    const pick = (list, n) => {
+      const ok = list.filter((f) => f.w <= textureCap());
+      const pool = ok.length ? ok : list.slice(0, 1);
+      return (pool.find((f) => f.w >= n) ?? pool[pool.length - 1]).src;
+    };
+    return { blank: pick(this.drawing.blank, need * 0.75), order: pick(this.drawing.order, need / 2) };
   }
 
   // Lay the blank over the sheet before the reader reaches it. Not when the sheet was drawn earlier in this visit,
@@ -237,12 +271,12 @@ class Stage {
     const from = c.paced && i > 0 ? this.drawTarget(i - 1) : 0;
     this.img.loading = 'eager';
     this.img.fetchPriority = 'high';
-    const p = play(this.cam, { blank: this.blankFile(i), order: c.order, from, after: this.img, under: this.img, onframe: (t) => this.pace(t) });
+    const p = play(this.cam, { ...this.inkFiles(i), from, after: this.img, under: this.img, onframe: (t) => this.pace(t) });
     this.ink = p;
     p.finished.then(() => this.endInk(p));
     p.ready.then((ok) => {
       if (!ok || this.ink !== p) return;
-      if (forced !== null) { p.seek(forced); this.inkState = 'frozen'; } else this.inkState = 'ready';
+      if (forced !== null) { p.seek(forced); this.inkState = 'frozen'; this.setMarks(this.active, 0, true); } else this.inkState = 'ready';
       this.leaf.classList.toggle('pacing', !!c.paced);
       this.pace(p.t);
       // The canvas comes in over the paper, and only then is the image beneath it shown.
@@ -250,6 +284,7 @@ class Stage {
       const show = () => { if (this.ink === p) this.el.classList.remove('ink-wait'); };
       if (cv) cv.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 250 }).finished.then(show, show); else show();
       this.trigger();
+      schedule();
     });
   }
 
@@ -264,10 +299,12 @@ class Stage {
     this.el.classList.remove('ink-wait');
     this.leaf.classList.remove('pacing');
     if (this.view) this.setMarks(this.active, 0, false);
+    schedule();
   }
 
   // Start drawing when the stage is pinned and at least 60% of it is on screen. If the reader gets there before the
-  // blank has loaded, it has 2.5 seconds more; after that the sheet is simply there (never a reader left on blank paper).
+  // blank and order have loaded, they have 2.5 seconds more, counted from when the reader is there and the scan is in;
+  // after that the sheet is simply there. Until the scan is in, giving up would show nothing but the same bare paper.
   trigger() {
     if (this.inkState !== 'ready' && this.inkState !== 'wait') return;
     const r = this.el.getBoundingClientRect();
@@ -275,7 +312,17 @@ class Stage {
     if (r.top > 1 || seen < 0.6 * r.height) return;
     if (this.inkState === 'wait') {
       const p = this.ink;
-      if (!this.inkTimer) this.inkTimer = setTimeout(() => { if (this.ink === p && this.inkState === 'wait') p.fail(); }, 2500);
+      if (this.inkTimer || this.scanWait === p) return;
+      const start = () => {
+        if (this.ink !== p || this.inkTimer) return;
+        this.inkTimer = setTimeout(() => { if (this.ink === p && this.inkState === 'wait') p.fail(); }, 2500);
+      };
+      if (this.img.complete && this.img.naturalWidth) start();
+      else {
+        this.scanWait = p;
+        this.img.addEventListener('load', start, { once: true });
+        this.img.addEventListener('error', () => { if (this.ink === p) p.fail(); }, { once: true });
+      }
       return;
     }
     this.inkState = 'running';
@@ -327,10 +374,12 @@ function activeOf(st) {
   return i;
 }
 
-// Only stages on or near the screen are worked on, and only they keep a composited layer.
+// Only stages on screen or ahead of the reader (within two screens below) are worked on, and only they keep a
+// composited layer and show their image (site.css): a stage the reader has passed, or one above a chapter opened by
+// its address, fetches nothing until the reader comes back to it.
 function near(st) {
   const r = st.leaf.getBoundingClientRect();
-  return r.bottom > -innerHeight && r.top < innerHeight * 2;
+  return r.bottom > 0 && r.top < innerHeight * 2;
 }
 
 function update() {
@@ -346,8 +395,14 @@ function update() {
     else st.go(activeOf(st));
     st.prepareInk(st.active);
     st.trigger();
+    st.upgrade();
   }
+  // While a sheet near the reader is still coming (its scan, or its blank and order), the paper tiles of the leaves
+  // wait (src/scripts/paper.js): they are grain on a flat tone that is already there, and must not take its bandwidth.
+  const now = stages.some((st) => st.el.classList.contains('near') && (st.inkState === 'wait' || (st.img.getAttribute('src') && !st.img.complete)));
+  if (now !== busy) { busy = now; dispatchEvent(new CustomEvent('dimmi:busy', { detail: busy })); }
 }
+let busy = false;
 
 let queued = false;
 const schedule = () => {

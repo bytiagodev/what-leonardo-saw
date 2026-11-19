@@ -55,6 +55,10 @@
           "src": "/sheets/water-sheet-stage-1200.jpg"
         },
         {
+          "w": 1600,
+          "src": "/sheets/water-sheet-stage-1600.jpg"
+        },
+        {
           "w": 1770,
           "src": "/sheets/water-sheet-stage-1770.jpg"
         }
@@ -197,6 +201,10 @@
           "src": "/sheets/armoured-vehicle-stage-1200.jpg"
         },
         {
+          "w": 1600,
+          "src": "/sheets/armoured-vehicle-stage-1600.jpg"
+        },
+        {
           "w": 2000,
           "src": "/sheets/armoured-vehicle-stage-2000.jpg"
         },
@@ -330,6 +338,10 @@
           "src": "/sheets/shoulder-neck-stage-1200.jpg"
         },
         {
+          "w": 1600,
+          "src": "/sheets/shoulder-neck-stage-1600.jpg"
+        },
+        {
           "w": 2000,
           "src": "/sheets/shoulder-neck-stage-2000.jpg"
         },
@@ -405,6 +417,10 @@
           "src": "/sheets/imola-stage-1200.jpg"
         },
         {
+          "w": 1600,
+          "src": "/sheets/imola-stage-1600.jpg"
+        },
+        {
           "w": 2000,
           "src": "/sheets/imola-stage-2000.jpg"
         },
@@ -469,6 +485,10 @@
         {
           "w": 1200,
           "src": "/sheets/adoration-stage-1200.jpg"
+        },
+        {
+          "w": 1600,
+          "src": "/sheets/adoration-stage-1600.jpg"
         },
         {
           "w": 2000,
@@ -564,6 +584,10 @@
           "src": "/sheets/vitruvian-man-stage-1200.jpg"
         },
         {
+          "w": 1600,
+          "src": "/sheets/vitruvian-man-stage-1600.jpg"
+        },
+        {
           "w": 2000,
           "src": "/sheets/vitruvian-man-stage-2000.jpg"
         },
@@ -637,6 +661,10 @@
         {
           "w": 1200,
           "src": "/sheets/parachute-stage-1200.jpg"
+        },
+        {
+          "w": 1600,
+          "src": "/sheets/parachute-stage-1600.jpg"
         },
         {
           "w": 1917,
@@ -777,6 +805,10 @@
           "src": "/sheets/diving-gear-stage-1200.jpg"
         },
         {
+          "w": 1600,
+          "src": "/sheets/diving-gear-stage-1600.jpg"
+        },
+        {
           "w": 2000,
           "src": "/sheets/diving-gear-stage-2000.jpg"
         },
@@ -903,6 +935,10 @@
         {
           "w": 1200,
           "src": "/sheets/giant-crossbow-stage-1200.jpg"
+        },
+        {
+          "w": 1600,
+          "src": "/sheets/giant-crossbow-stage-1600.jpg"
         },
         {
           "w": 2000,
@@ -1033,6 +1069,10 @@
           "src": "/sheets/foetus-stage-1200.jpg"
         },
         {
+          "w": 1600,
+          "src": "/sheets/foetus-stage-1600.jpg"
+        },
+        {
           "w": 2000,
           "src": "/sheets/foetus-stage-2000.jpg"
         },
@@ -1088,6 +1128,10 @@
         {
           "w": 1200,
           "src": "/sheets/saint-jerome-stage-1200.jpg"
+        },
+        {
+          "w": 1600,
+          "src": "/sheets/saint-jerome-stage-1600.jpg"
         },
         {
           "w": 2000,
@@ -1156,6 +1200,10 @@
           "src": "/sheets/sforza-horse-stage-1200.jpg"
         },
         {
+          "w": 1600,
+          "src": "/sheets/sforza-horse-stage-1600.jpg"
+        },
+        {
           "w": 2000,
           "src": "/sheets/sforza-horse-stage-2000.jpg"
         },
@@ -1211,6 +1259,10 @@
         {
           "w": 1200,
           "src": "/sheets/last-supper-stage-1200.jpg"
+        },
+        {
+          "w": 1600,
+          "src": "/sheets/last-supper-stage-1600.jpg"
         },
         {
           "w": 2000,
@@ -1332,6 +1384,10 @@
           "src": "/sheets/mona-lisa-stage-1200.jpg"
         },
         {
+          "w": 1600,
+          "src": "/sheets/mona-lisa-stage-1600.jpg"
+        },
+        {
           "w": 2000,
           "src": "/sheets/mona-lisa-stage-2000.jpg"
         },
@@ -1396,6 +1452,10 @@
         {
           "w": 1200,
           "src": "/sheets/anghiari-study-stage-1200.jpg"
+        },
+        {
+          "w": 1600,
+          "src": "/sheets/anghiari-study-stage-1600.jpg"
         },
         {
           "w": 2000,
@@ -1502,6 +1562,10 @@
         {
           "w": 1200,
           "src": "/sheets/codex-arundel-stage-1200.jpg"
+        },
+        {
+          "w": 1600,
+          "src": "/sheets/codex-arundel-stage-1600.jpg"
         },
         {
           "w": 2000,

@@ -21,7 +21,9 @@ const MAX_ZOOM = 1.5;   // house rule: never show a scan above 1.5x its native r
 const STAGE_H = 558;    // the stage's height at the 1440 by 900 reference screen (62% of 900)
 const SIZES = [800, 1440, 2200];
 const WHOLE_SIZES = [800, 1600];
-const STAGE_SIZES = [1200, 2000, 3200]; // the stage image of each sheet's main window (docs/nine/05-engine-stage.md)
+// The stage image of each sheet's main window (docs/nine/05-engine-stage.md). 1600 is there for the first view of a
+// wide screen, which mostly needs 1300 to 1600 pixels: without it that view fetched the 2000 file, half again as heavy.
+const STAGE_SIZES = [1200, 1600, 2000, 3200];
 
 const sheets = JSON.parse(readFileSync(join(root, 'data/sheets.json'), 'utf8'));
 const only = process.argv.slice(2);

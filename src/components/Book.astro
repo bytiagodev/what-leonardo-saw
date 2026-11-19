@@ -25,9 +25,12 @@ const sections = [...chapters, epilogue].map((part, i, all) => {
   return { part, leaves };
 });
 const last = paper;
+// The address the book opens at. Opened at a chapter, the opening is above the reader: its hero is fetched only if
+// the reader scrolls up to it, so it does not take the bandwidth of the chapter's first sheet.
+const { at } = Astro.props;
 ---
 <section id="opening" class="part" data-part="opening" aria-label="Dimmi">
-  <SheetLeaf sheet={opening.sheet} passage="man" class="hero" credit={false}>
+  <SheetLeaf sheet={opening.sheet} passage="man" class="hero" credit={false} loading={at ? 'lazy' : 'eager'}>
     <Note sheet={opening.sheet} x={566} y={42} w={410} class="title">
       <h1 class="wordmark chalk" lang="it">Dimmi</h1>
     </Note>

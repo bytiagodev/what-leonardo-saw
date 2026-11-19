@@ -82,10 +82,20 @@ async function match(leaf) {
 // A leaf's paper tile is fetched only when the leaf comes within two screens. The whole book is one document, and
 // every tile at once (about 1.5 MB) held up the sheets the reader was actually looking at. Until then the leaf has
 // the flat tone of its paper (site.css), which the reader never sees.
+// Only leaves below the reader are fetched ahead; one above (a chapter opened by its address) when it is on screen.
+// They also wait while a sheet near the reader is still loading (src/scripts/stage.js sends `dimmi:busy`), unless the
+// leaf is actually on screen.
+let busy = false;
+const queued = new Set();
+const paper = (el) => { queued.delete(el); el.classList.add('papered'); };
 const papers = new IntersectionObserver((entries) => {
-  for (const e of entries) if (e.isIntersecting) { papers.unobserve(e.target); e.target.classList.add('papered'); }
-}, { rootMargin: '200% 0px' });
-document.querySelectorAll('.leaf').forEach((l) => papers.observe(l));
+  for (const e of entries) if (e.isIntersecting) { papers.unobserve(e.target); if (busy) queued.add(e.target); else paper(e.target); }
+}, { rootMargin: '0px 0px 200% 0px' });
+const onScreen = new IntersectionObserver((entries) => {
+  for (const e of entries) if (e.isIntersecting) { onScreen.unobserve(e.target); paper(e.target); }
+});
+document.querySelectorAll('.leaf').forEach((l) => { papers.observe(l); onScreen.observe(l); });
+addEventListener('dimmi:busy', (e) => { busy = e.detail; if (!busy) [...queued].forEach(paper); });
 
 const leaves = [...document.querySelectorAll('.leaf-scene:not(.plate)')];
 // Each leaf is measured as its image arrives, and again whenever the stage changes shape.

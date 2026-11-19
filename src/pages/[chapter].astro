@@ -12,5 +12,5 @@ export function getStaticPaths() {
 const { part } = Astro.props;
 ---
 <Base title={titles[part.slug]} description={part.lede[0] ?? opening.description} paper={opening.sheet} at={part.slug}>
-  <Book />
+  <Book at={part.slug} />
 </Base>

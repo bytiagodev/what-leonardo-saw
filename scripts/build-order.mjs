@@ -273,6 +273,23 @@ async function orderOf(s, draw, name) {
   }
   const file = `${name}-order.webp`;
   await sharp(Buffer.from(soft), { raw: { width: w, height: h, channels: 1 } }).webp({ lossless: true, effort: 6 }).toFile(join(out, file));
+  // Smaller orders, one for each stage file (half its width), so the first view fetches only what it can show.
+  // Each smaller pixel is the mean of the timed pixels it covers, or 255 when most of it is never-drawn paper:
+  // a plain resize would blend 255 into stroke edges and make them arrive late.
+  const files = [];
+  for (const sw of st.files.map((f) => Math.round(f.w / 2)).filter((x) => x < w - 8)) {
+    const sh = Math.round(h * sw / w), k = w / sw, small = new Uint8Array(sw * sh);
+    for (let y = 0; y < sh; y++) for (let x = 0; x < sw; x++) {
+      const x0 = Math.floor(x * k), x1 = Math.min(w, Math.ceil((x + 1) * k)), y0 = Math.floor(y * k), y1 = Math.min(h, Math.ceil((y + 1) * k));
+      let sum = 0, timed = 0, all = 0;
+      for (let yy = y0; yy < y1; yy++) for (let xx = x0; xx < x1; xx++) { const v = soft[yy * w + xx]; all++; if (v !== 255) { sum += v; timed++; } }
+      small[y * sw + x] = timed * 2 < all ? 255 : Math.round(sum / timed);
+    }
+    const f = `${name}-order-${sw}.webp`;
+    await sharp(Buffer.from(small), { raw: { width: sw, height: sh, channels: 1 } }).webp({ lossless: true, effort: 6 }).toFile(join(out, f));
+    files.push({ w: sw, src: `/sheets/${f}` });
+  }
+  files.push({ w, src: `/sheets/${file}` });
 
   if (stills) {
     // The reveal as the player will draw it: the blank where the order is still ahead of t, the scan elsewhere.
@@ -295,14 +312,14 @@ async function orderOf(s, draw, name) {
     await sharp({ create: { width: 600 * 3 + 24, height: fh2, channels: 3, background: '#666' } })
       .composite(frames.map((fr, i) => ({ input: fr.data, left: i * 612, top: 0 }))).jpeg({ quality: 85 }).toFile(join(stillsDir, `${name}-stills.jpg`));
   }
-  return { src: `/sheets/${file}`, w, h };
+  return { src: `/sheets/${file}`, w, h, files };
 }
 
 for (const s of sheets) {
   if (only.length && !only.includes(s.id)) continue;
   if (!['inpaint', 'tile'].includes(s.blank)) continue;
   // The sheet's own order, then any other order a scene asks for (`orders` in data/sheets.json, by name), written
-  // as <id>-<name>-order.png and recorded as "<id>:<name>".
+  // as <id>-<name>-order.webp and recorded as "<id>:<name>".
   for (const [key, draw, name] of [[s.id, s.draw, s.id], ...Object.entries(s.orders ?? {}).map(([k, d]) => [`${s.id}:${k}`, d, `${s.id}-${k}`])]) {
     const t = Date.now();
     done[key] = await orderOf(s, draw, name);
