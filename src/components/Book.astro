@@ -154,6 +154,22 @@ const R = 11;
   </div>
 </div>
 
+<div class="whole" role="dialog" aria-modal="true" aria-labelledby="whole-title" hidden>
+  <div class="whole-view">
+    <div class="whole-cam">
+      <img class="whole-main" alt="" />
+    </div>
+  </div>
+  <div class="whole-foot">
+    <div class="whole-text">
+      <p class="whole-title" id="whole-title"></p>
+      <p class="whole-what"></p>
+      <p class="whole-credit"></p>
+    </div>
+    <button type="button" class="whole-back">back to the text</button>
+  </div>
+</div>
+
 <script type="application/json" id="book-titles" set:html={JSON.stringify(titles)} />
 
 <script>
@@ -161,4 +177,5 @@ const R = 11;
   import '../scripts/paper.js';
   import '../scripts/opening.js';
   import '../scripts/rail.js';
+  import '../scripts/whole.js';
 </script>

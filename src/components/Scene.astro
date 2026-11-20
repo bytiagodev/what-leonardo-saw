@@ -21,6 +21,7 @@ import Leaf from './Leaf.astro';
 import Prose from './Prose.astro';
 import { sheetById } from '../data/sheets.js';
 import { yearLine } from '../content/index.js';
+import { imageById } from '../data/images.js';
 import { markPath, drawTime } from '../scripts/marks.js';
 import blanks from '../data/blank.generated.json';
 import orders from '../data/order.generated.json';
@@ -62,13 +63,19 @@ if (hero && drawing) {
   inline = `data:image/webp;base64,${buf.toString('base64')}`;
   inlineAt = `--ix:${win.x}px;--iy:${win.y}px;--iw:${win.w}px;--ih:${win.h}px`;
 }
+// The whole-sheet view (src/scripts/whole.js): the entire scan as the sheet's page shows it, the stage's closest file
+// laid over its main window, and what the sheet is and who holds it.
+const wholeView = sheet?.views.whole;
+const whole = sheet && wholeView ? JSON.stringify({
+  src: wholeView.srcset.split(', ').pop().split(' ')[0], title: imageById(sheet.image)?.title ?? '', credit: sheet.credit, alt: wholeView.alt,
+}) : undefined;
 const at = (r, size) => `left:${r.x}px;top:${r.y}px;width:${r.w}px${size ? `;font-size:${size}px` : ''}`;
 const heroData = hero ? JSON.stringify({ view: scene.heroView, fade: scene.fade ?? 0.14 }) : undefined;
 const fadeVar = scene.fade != null ? `;--stage-fade:${scene.fade * 100}%` : '';
 ---
 {sheet ? (
   <Leaf sheet={paper} after={before} kind={kind} class={hero ? 'hero' : ''} style={hero ? `--ratio:${((scene.window ?? stage.main).h / (scene.window ?? stage.main).w).toFixed(4)}` : ''} data-scene={scene.scene} data-name={scene.name} data-year={year} data-sheet={id}>
-    <div class:list={['stage', { 'ink-wait': hero && drawing }]} data-scan={`${stage.scan.w} ${stage.scan.h}`} data-main={rect(stage.main)} data-files={JSON.stringify(stage.files)} data-draw={drawing} data-hero={heroData} data-fade={scene.fade} data-window={scene.window ? rect(scene.window) : undefined} style={fadeVar.slice(1) || undefined}>
+    <div class:list={['stage', { 'ink-wait': hero && drawing }]} data-scan={`${stage.scan.w} ${stage.scan.h}`} data-main={rect(stage.main)} data-files={JSON.stringify(stage.files)} data-draw={drawing} data-hero={heroData} data-fade={scene.fade} data-window={scene.window ? rect(scene.window) : undefined} data-whole={whole} style={fadeVar.slice(1) || undefined}>
       <div class="stage-view">
         <div class="stage-cam" style={camVars}>
           {inline && <img class="stage-inline" src={inline} alt="" aria-hidden="true" style={inlineAt} />}
@@ -95,6 +102,10 @@ const fadeVar = scene.fade != null ? `;--stage-fade:${scene.fade * 100}%` : '';
           )}
         </div>
       </div>
+      <div class="stage-tools">
+        {scene.hands?.length > 0 && <button type="button" class="tool mirror-tool" aria-label="Turn his handwriting round">mirror</button>}
+        <button type="button" class="tool whole-tool" aria-haspopup="dialog">whole sheet</button>
+      </div>
     </div>
     {hero && (
       <div class="hero-foot">
@@ -110,7 +121,14 @@ const fadeVar = scene.fade != null ? `;--stage-fade:${scene.fade * 100}%` : '';
           <Prose blocks={m.text} bare />
         </article>
       ))}
-      <p class="credit">{sheet.credit}. <a href={`/sheet/${sheet.id}`}>See the whole sheet</a></p>
+      {(scene.hands ?? []).filter((h) => h.en).map((h) => (
+        <blockquote class="his hand-en" data-hand={h.id} hidden>
+          <p class="lead">{h.lead ? `${h.lead}, turned round:` : 'Turned round, it reads:'}</p>
+          <p class="words">{h.en}</p>
+          <footer class="ref">{h.ref}</footer>
+        </blockquote>
+      ))}
+      <p class="credit">{sheet.credit}. <a class="whole-link" href={`/sheet/${sheet.id}`}>See the whole sheet</a></p>
     </div>
   </Leaf>
 ) : (

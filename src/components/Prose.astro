@@ -6,6 +6,12 @@
 // A `paced` quote is cut at sentence ends and semicolons, so each piece can appear as its handwriting is written.
 const { blocks, bare = false } = Astro.props;
 const Wrap = bare ? Fragment : 'div';
+// The line that closes a deep passage: "3 paragraphs of his, Richter 1360, 1365 and 1366".
+const closing = (list) => {
+  const nums = [...new Set(list.map((d) => d.ref.replace(/^Richter\s*/, '')))];
+  const refs = nums.length > 1 ? `${nums.slice(0, -1).join(', ')} and ${nums[nums.length - 1]}` : nums[0];
+  return `${list.length} ${list.length === 1 ? 'paragraph' : 'paragraphs'} of his, Richter ${refs}`;
+};
 const pieces = (text) => text.match(/[^.;]+[.;]?s*/g);
 ---
 <Wrap {...(bare ? {} : { class: 'col prose' })}>
@@ -34,6 +40,7 @@ const pieces = (text) => text.match(/[^.;]+[.;]?s*/g);
                 <footer class="ref">{d.ref}</footer>
               </blockquote>
             ))}
+            <p class="deep-close"><button type="button" class="deep-close-btn">Close</button> <span>{closing(b.deep.passages)}</span></p>
           </div>
         </details>
       )}

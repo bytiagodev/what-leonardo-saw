@@ -7,6 +7,9 @@
 // schooling); Richter 389, 1360, 1363, 1365, 1366, 1368 (his words, and Richter's note on 1368).
 // Everything kept from the third script is marked "Kept" in the brief and sourced as before.
 
+// His note on the water sheet, Richter 389: read in the moment about it, and the English of its mirror block.
+const NOTE = 'Observe the motion of the surface of the water which resembles that of hair, and has two motions, of which one goes on with the flow of the surface, the other forms the lines of the eddies; thus the water forms eddying whirlpools one part of which are due to the impetus of the principal current and the other to the incidental motion and return flow.';
+
 export const opening = {
   title: 'Dimmi',
   description: 'Six honest questions about Leonardo da Vinci, answered from his own drawings and his own words.',
@@ -34,7 +37,7 @@ export const opening = {
       // His handwriting that can be turned round (docs/nine/04-interface.md, "Mirror and read").
       // The note runs from 1028 to 1508 across and 1005 to 1400 down; its top right corner holds the tail of a water
       // study, which turns with it.
-      hands: [{ id: 'note', x: 1018, y: 996, w: 496, h: 404, ref: 'Richter 389' }],
+      hands: [{ id: 'note', x: 1018, y: 996, w: 496, h: 404, ref: 'Richter 389', en: NOTE }],
       moments: [
         { id: 'open-sheet', view: 'whole', text: [
           { p: 'This is one of his sheets. An old man sits with his chin on his hand. Beside him water pours past a board and curls into eddies, drawn four times. Nobody knows whether the two drawings belong together.' },
@@ -50,7 +53,7 @@ export const opening = {
         ] },
         { id: 'open-note', view: { x: 1000, y: 990, w: 520, h: 410 }, marks: [{ id: 'note', under: { x1: 1062, y1: 990, x2: 1345, y2: 985 } }], text: [
           { p: 'The note beneath the water is about the water:' },
-          { q: 'Observe the motion of the surface of the water which resembles that of hair, and has two motions, of which one goes on with the flow of the surface, the other forms the lines of the eddies; thus the water forms eddying whirlpools one part of which are due to the impetus of the principal current and the other to the incidental motion and return flow.', ref: 'Richter 389' },
+          { q: NOTE, ref: 'Richter 389' },
           { p: 'It is written backwards. Tap it.', tap: 'note' },
         ] },
         { id: 'open-pages', view: 'whole', text: [

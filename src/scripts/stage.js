@@ -198,6 +198,7 @@ class Stage {
     this.el.classList.toggle('full', i < 0);
     this.frame(this.view);
     this.setMarks(i, 0, true);
+    this.tools();
   }
 
   go(i) {
@@ -209,6 +210,7 @@ class Stage {
     this.active = i;
     this.view = to;
     this.el.classList.toggle('full', i < 0);
+    this.tools();
     this.anim?.cancel();
     this.cam.style.transform = Stage.css(to);
     if (still || !from) { this.frame(to); this.setMarks(i, 0, !from); return; }
@@ -372,9 +374,46 @@ class Stage {
     }
     h.setAttribute('aria-pressed', String(on));
     h.classList.add('turned');
+    this.english(h, on);
     face.getAnimations().forEach((a) => a.cancel());
     const a = face.animate([{ transform: `rotateY(${on ? 0 : 180}deg)` }, { transform: `rotateY(${on ? 180 : 0}deg)` }], { duration: still ? 0 : 400, easing: EASE, fill: 'forwards' });
-    a.finished.then(() => { if (!on && h.getAttribute('aria-pressed') === 'false') { h.classList.remove('turned'); a.cancel(); } }, () => {});
+    // The blank is needed only while the block is edge on; once turned, the mirrored pixels cover their rectangle.
+    under.style.visibility = 'visible';
+    a.finished.then(() => {
+      if (!on && h.getAttribute('aria-pressed') === 'false') { h.classList.remove('turned'); a.cancel(); }
+      if (on) under.style.visibility = 'hidden';
+    }, () => {});
+  }
+
+  // Turned round, a block's English appears in the column, as his words with the Richter number, in the moment being
+  // read, unless that moment already gives those words. Turned back, it goes.
+  english(h, on) {
+    const en = this.leaf.querySelector(`.hand-en[data-hand="${h.dataset.hand}"]`);
+    if (!en) return;
+    if (!on) { en.hidden = true; return; }
+    const m = this.moments[Math.max(0, this.active)]?.el;
+    const words = en.querySelector('.words').textContent.slice(0, 60);
+    if (!m || [...m.querySelectorAll('.words')].some((w) => w.textContent.includes(words))) return;
+    m.appendChild(en);
+    en.hidden = false;
+  }
+
+  // The blocks of his handwriting in the view on screen now.
+  handsInView() {
+    const v = this.view;
+    if (!v || !this.hands.length) return [];
+    const lift = this.active < 0 ? 0 : this.lift();
+    const r = { x: -v.tx / v.s, y: (lift - v.ty) / v.s, w: this.el.clientWidth / v.s, h: (this.el.clientHeight - lift) / v.s };
+    return this.hands.filter((h) => {
+      const x = parseFloat(h.style.left), y = parseFloat(h.style.top), w = parseFloat(h.style.width), hh = parseFloat(h.style.height);
+      return x < r.x + r.w && x + w > r.x && y < r.y + r.h && y + hh > r.y;
+    });
+  }
+
+  // The "mirror" control is offered only while handwriting that can turn is in view.
+  tools() {
+    const t = this.el.querySelector('.mirror-tool');
+    if (t) t.hidden = this.view?.rect && this.handsInView().length === 0;
   }
 
   // The blank of this sheet at a size the browser has most likely fetched already (the one the drawing used).
@@ -522,8 +561,14 @@ addEventListener('keydown', (e) => {
   if (e.key !== 'm' && e.key !== 'M') return;
   if (e.ctrlKey || e.metaKey || e.altKey || e.target.closest?.('input, textarea, select, [contenteditable]')) return;
   const st = stages.find((s) => s.hands.length && s.el.classList.contains('near') && s.el.getBoundingClientRect().bottom > 0 && s.el.getBoundingClientRect().top <= 1);
-  if (st) st.turn(st.hands[0]);
+  if (st) mirror(st);
 });
+// M and the "mirror" control turn the blocks in view, or the first block if none is.
+function mirror(st) {
+  const inView = st.handsInView();
+  for (const h of inView.length ? inView : st.hands.slice(0, 1)) st.turn(h);
+}
+for (const st of stages) st.el.querySelector('.mirror-tool')?.addEventListener('click', () => mirror(st));
 
 update();
 // For screenshots and tests: the stage of a scene, by its sheet id.

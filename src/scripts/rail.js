@@ -309,6 +309,26 @@ addEventListener('keydown', (e) => {
   if (s) go(s);
 });
 
+// Deep passages (docs/nine/04-interface.md, "Deep passages"). "Close" at the end shuts the passage and keeps its
+// opening line where it was on screen, so the reader is not thrown down the page. An open passage shows on the rail as a
+// longer, hollow tick.
+document.addEventListener('click', (e) => {
+  const btn = e.target.closest('.deep-close-btn');
+  if (!btn) return;
+  const d = btn.closest('details'), summary = d.querySelector('summary');
+  d.open = false;
+  const r = summary.getBoundingClientRect();
+  if (r.top < 0 || r.top > innerHeight) scrollTo(0, scrollY + r.top - innerHeight * 0.3);
+  summary.focus({ preventScroll: true });
+});
+document.addEventListener('toggle', (e) => {
+  const d = e.target;
+  if (!(d instanceof HTMLDetailsElement)) return;
+  const m = d.closest('.moment');
+  const tick = m && rail?.querySelector(`.tick[data-m="${m.id}"]:not(.scene-tick)`);
+  if (tick) tick.classList.toggle('deep', !!m.querySelector('details[open]'));
+}, true);
+
 // On a return to the opening, one line offers the place the reader last reached.
 const place = local.get('dimmi:place');
 // Two places hold it: on the sheet under the phrase (wide screens), and on the paper under the phrase (phones).
