@@ -605,9 +605,9 @@ Six machines. One was right as drawn. Three worked once someone corrected or reb
 
 *Address: `/unnoticed`. Paper: `imola`. His own household in Milan, then on the road with Cesare Borgia. 1490 to 1502.*
 
-The parts that do not fit the poster of the genius inventor: a town map, a wax cast, his lists of things to find out, his temper, and his jokes.
+That the notebooks are a household as much as a laboratory. He kept accounts, lost his temper with a ten-year-old thief, wrote down jokes and riddles, and made a town map exact enough to walk by. The inventor on the posters has no room for any of it.
 
-None of them is famous. Together they show the man better than the flying machines do.
+None of it is famous. Together it shows the man better than the flying machines do.
 
 ### Scene: His temper
 
@@ -615,11 +615,106 @@ None of them is famous. Together they show the man better than the flying machin
 
 #### His temper
 
-*Moment `boy-four-words`, view `whole`.*
+*Moment `boy-arrives`, view `undefined`.*
 
-In 1490 a ten-year-old boy called Giacomo came to live in his house. Within two days the boy had stolen from him. Leonardo wrote down what he thought of him:
+On 22 July 1490 a boy of ten came to live in his house. Leonardo wrote down the date, and then kept writing.
+
+> Giacomo came to live with me on St. Mary Magdalen’s day, 1490, aged 10 years.
+>
+> Richter 1458
+
+#### boy-day-two
+
+*Moment `boy-day-two`, view `undefined`.*
+
+> The second day I had two shirts cut out for him, a pair of hose, and a jerkin, and when I put aside some money to pay for these things he stole 4 lire the money out of the purse; and I could never make him confess, though I was quite certain of the fact.
+>
+> Richter 1458
+
+#### boy-four-words
+
+*Moment `boy-four-words`, view `undefined`.*
 
 > Thief, liar, obstinate, glutton.
+>
+> Richter 1458
+
+Four words, in the same entry, straight after the theft.
+
+#### boy-supper
+
+*Moment `boy-supper`, view `undefined`.*
+
+> The day after, I went to sup with Giacomo Andrea, and the said Giacomo supped for two and did mischief for four; for he brake 3 cruets, spilled the wine, and after this came to sup where I....
+>
+> Richter 1458
+
+#### boy-items
+
+*Moment `boy-items`, view `undefined`.*
+
+Then it becomes a list.
+
+> *Item: on the 7th day of September he stole a silver point of the value of 22 soldi from Marco who was living with me, 4 lire this being of silver; and he took it from his studio, and when the said Marco had searched for it a long while he found it hidden in the said Giacomo’s box 4 lire.*
+> *Item: on the 26th January following, I, being in the house of Messer Galeazzo da San Severino, was arranging the festival for his jousting, and certain footmen having undressed to try on some costumes of wild men for the said festival, Giacomo went to the purse of one of them which lay on the bed with other clothes, 2 lire 4 S, and took out such money as was in it.*
+> *Item: when I was in the same house, Maestro Agostino da Pavia gave to me a Turkish hide to have 2 lire. a pair of short boots made of it; this Giacomo stole it of me within a month and sold it to a cobbler for 20 soldi, with which money, by his own confession, he bought anise comfits.*
+> *Item: again, on the 2nd April, Giovan Antonio having left a silver point on a drawing of his, Giacomo stole it, and this was of the value of 24 soldi 1 lira 4 S.*
+
+*Richter 1458. The sums are his, set beside the entries*
+
+#### boy-account
+
+*Moment `boy-account`, view `undefined`.*
+
+And under the thefts, what the boy cost him in his first year.
+
+The first year:
+
+> A cloak, 2 lire, 6 shirts, 4 lire, 3 jerkins, 6 lire, 4 pairs of hose, 7 lire 8 soldi, 1 lined doublet, 5 lire, 24 pairs of shoes, 6 lire 5 soldi, A cap, 1 lira, laces, 1 lira.
+>
+> Richter 1458
+
+Twenty-four pairs of shoes.
+
+#### boy-stayed
+
+*Moment `boy-stayed`, view `undefined`.*
+
+The boy is better known by his nickname, Salaì. He stayed in Leonardo’s household for more than twenty-five years, and Leonardo left him half of a vineyard in his will. Years after the thefts, it was Salaì he sent with his letters:
+
+> I am sending thither Salai, my pupil, who is the bearer of this.
+>
+> Richter 1350
+
+*Deep passage, opened in place:* **Everything the boy stole**
+
+The whole page, as Richter prints it. Richter thought it was more than a note for himself: a report, perhaps, meant for the boy’s father or guardian.
+
+> Giacomo came to live with me on St. Mary Magdalen’s day, 1490, aged 10 years. The second day I had two shirts cut out for him, a pair of hose, and a jerkin, and when I put aside some money to pay for these things he stole 4 lire the money out of the purse; and I could never make him confess, though I was quite certain of the fact. Thief, liar, obstinate, glutton.
+>
+> Richter 1458
+
+> The day after, I went to sup with Giacomo Andrea, and the said Giacomo supped for two and did mischief for four; for he brake 3 cruets, spilled the wine, and after this came to sup where I....
+>
+> Richter 1458
+
+> Item: on the 7th day of September he stole a silver point of the value of 22 soldi from Marco who was living with me, 4 lire this being of silver; and he took it from his studio, and when the said Marco had searched for it a long while he found it hidden in the said Giacomo’s box 4 lire.
+>
+> Richter 1458
+
+> Item: on the 26th January following, I, being in the house of Messer Galeazzo da San Severino, was arranging the festival for his jousting, and certain footmen having undressed to try on some costumes of wild men for the said festival, Giacomo went to the purse of one of them which lay on the bed with other clothes, 2 lire 4 S, and took out such money as was in it.
+>
+> Richter 1458
+
+> Item: when I was in the same house, Maestro Agostino da Pavia gave to me a Turkish hide to have 2 lire. a pair of short boots made of it; this Giacomo stole it of me within a month and sold it to a cobbler for 20 soldi, with which money, by his own confession, he bought anise comfits.
+>
+> Richter 1458
+
+> Item: again, on the 2nd April, Giovan Antonio having left a silver point on a drawing of his, Giacomo stole it, and this was of the value of 24 soldi 1 lira 4 S.
+>
+> Richter 1458
+
+> The first year: A cloak, 2 lire, 6 shirts, 4 lire, 3 jerkins, 6 lire, 4 pairs of hose, 7 lire 8 soldi, 1 lined doublet, 5 lire, 24 pairs of shoes, 6 lire 5 soldi, A cap, 1 lira, laces, 1 lira.
 >
 > Richter 1458
 
@@ -629,17 +724,91 @@ In 1490 a ten-year-old boy called Giacomo came to live in his house. Within two 
 
 #### His jokes
 
-*Moment `court-job`, view `whole`.*
+*Moment `court-job`, view `undefined`.*
 
-He was a court entertainer as well as a painter, and fables, jests and riddles fill pages of his notebooks. One is about the poet Petrarch and his love of the laurel, the bay tree:
+The purse belonged to a footman trying on a wild man’s costume, because Leonardo was arranging a festival. That was part of the job. Among his work for the Duke of Milan was the preparation of floats and pageants for special occasions, and his notebooks keep traces of it: a note headed "A bird, for a comedy", beside a sketch Richter describes as a bird that seems to slide down a stretched string, and a recipe for a carnival dress.
+
+A dress for the carnival:
+
+> To make a beautiful dress cut it in thin cloth and give it an odoriferous varnish, made of oil of turpentine and of varnish in grain, with a pierced stencil ...
+>
+> Richter 704
+
+Fables, jests and riddles fill pages of his notebooks too. One jest, whole:
+
+#### court-jest
+
+*Moment `court-jest`, view `undefined`.*
+
+> A priest, making the rounds of his parish on Easter Eve, and sprinkling holy water in the houses as is customary, came to a painter’s room, where he sprinkled the water on some of his pictures. The painter turned round, somewhat angered, and asked him why this sprinkling had been bestowed on his pictures; then said the priest, that it was the custom and his duty to do so, and that he was doing good; and that he who did good might look for good in return, and, indeed, for better, since God had promised that every good deed that was done on earth should be rewarded a hundred-fold from above. Then the painter, waiting till he went out, went to an upper window and flung a large pail of water on the priest’s back, saying: "Here is the reward a hundred-fold from above, which you said would come from the good you had done me with your holy water, by which you have damaged my pictures."
+>
+> Richter 1280
 
 #### court-petrarch
 
-*Moment `court-petrarch`, view `whole`.*
+*Moment `court-petrarch`, view `undefined`.*
 
-> If Petrarch was so fond of bay, it was because it is of a good taste in sausages and with tunny.
+One is about the poet Petrarch and his love of the laurel, the bay tree:
+
+> If Petrarch was so fond of bay, it was because it is of a good taste in sausages and with tunny; I cannot put any value on their foolery.
 >
 > Richter 1332
+
+#### court-fable
+
+*Moment `court-fable`, view `undefined`.*
+
+And a fable, whole:
+
+> An oyster being turned out together with other fish in the house of a fisherman near the sea, he entreated a rat to take him to the sea. The rat purposing to eat him bid him open; but as he bit him the oyster squeezed his head and closed; and the cat came and killed him.
+>
+> Richter 1265
+
+It ends badly for the rat.
+
+*Deep passage, opened in place:* **More of his jokes and fables**
+
+Ten more, as Richter gives them.
+
+> The thrushes rejoiced greatly at seeing a man take the owl and deprive her of liberty, tying her feet with strong bonds. But this owl was afterwards by means of bird-lime the cause of the thrushes losing not only their liberty, but their life. This is said for those countries which rejoice in seeing their governors lose their liberty, when by that means they themselves lose all succour, and remain in bondage in the power of their enemies, losing their liberty and often their life.
+>
+> Richter 1266
+
+> A dog, lying asleep on the fur of a sheep, one of his fleas, perceiving the odour of the greasy wool, judged that this must be a land of better living, and also more secure from the teeth and nails of the dog than where he fed on the dog; and without farther reflection he left the dog and went into the thick wool. There he began with great labour to try to pass among the roots of the hairs; but after much sweating had to give up the task as vain, because these hairs were so close that they almost touched each other, and there was no space where fleas could taste the skin. Hence, after much labour and fatigue, he began to wish to return to his dog, who however had already departed; so he was constrained after long repentance and bitter tears, to die of hunger.
+>
+> Richter 1267
+
+> The vain and wandering butterfly, not content with being able to fly at its ease through the air, overcome by the tempting flame of the candle, decided to fly into it; but its sportive impulse was the cause of a sudden fall, for its delicate wings were burnt in the flame. And the hapless butterfly having dropped, all scorched, at the foot of the candlestick, after much lamentation and repentance, dried the tears from its swimming eyes, and raising its face exclaimed: O false light! how many must thou have miserably deceived in the past, like me; or if I must indeed see light so near, ought I not to have known the sun from the false glare of dirty tallow?
+>
+> Richter 1268
+
+> A rat was besieged in his little dwelling by a weasel, which with unwearied vigilance awaited his surrender, while watching his imminent peril through a little hole. Meanwhile the cat came by and suddenly seized the weasel and forthwith devoured it. Then the rat offered up a sacrifice to Jove of some of his store of nuts, humbly thanking His providence, and came out of his hole to enjoy his lately lost liberty. But he was instantly deprived of it, together with his life, by the cruel claws and teeth of the lurking cat.
+>
+> Richter 1269
+
+> An ass having gone to sleep on the ice over a deep lake, his heat dissolved the ice and the ass awoke under water to his great grief, and was forthwith drowned.
+>
+> Richter 1270
+
+> A small patch of snow finding itself clinging to the top of a rock which was lying on the topmost height of a very high mountain and being left to its own imaginings, it began to reflect in this way, saying to itself: "Now, shall not I be thought vain and proud for having placed myself, such a small patch of snow, in so lofty a spot, and for allowing that so large a quantity of snow as I have seen here around me, should take a place lower than mine?" ... Thus, flinging itself down, it began to descend, hurrying from its high home on to the other snow; but the more it sought a low place the more its bulk increased, so that when at last its course was ended on a hill, it found itself no less in size than the hill which supported it; and it was the last of the snow which was destroyed that summer by the sun. This is said for those who, humbling themselves, become exalted.
+>
+> Richter 1274, shortened
+
+> An artizan often going to visit a great gentleman without any definite purpose, the gentleman asked him what he did this for. The other said that he came there to have a pleasure which his lordship could not have; since to him it was a satisfaction to see men greater than himself, as is the way with the populace; while the gentleman could only see men of less consequence than himself; and so lords and great men were deprived of that pleasure.
+>
+> Richter 1283
+
+> It was asked of a painter why, since he made such beautiful figures, which were but dead things, his children were so ugly; to which the painter replied that he made his pictures by day, and his children by night.
+>
+> Richter 1285
+
+> A sick man finding himself in articulo mortis heard a knock at the door, and asking one of his servants who was knocking, the servant went out, and answered that it was a woman calling herself Madonna Bona. Then the sick man lifting his arms to Heaven thanked God with a loud voice, and told the servants that they were to let her come in at once, so that he might see one good woman before he died, since in all his life he had never yet seen one.
+>
+> Richter 1290
+
+> A man was desired to rise from bed, because the sun was already risen. To which he replied: "If I had as far to go, and as much to do as he has, I should be risen by now; but having but a little way to go, I shall not rise yet."
+>
+> Richter 1291
 
 ### Scene: Prophecies that are riddles
 
@@ -647,25 +816,121 @@ He was a court entertainer as well as a painter, and fables, jests and riddles f
 
 #### Prophecies that are riddles
 
-*Moment `prophecy-what`, view `whole`.*
+*Moment `prophecy-what`, view `undefined`.*
 
-He also wrote "prophecies": solemn predictions of terrible things, each with an ordinary answer. Read the first one before you read what he meant.
+One kind of joke he made his own. He wrote "prophecies": solemn predictions of terrible things, each with an ordinary answer.
 
 #### prophecy-five
 
-*Moment `prophecy-five`, view `whole`.*
+*Moment `prophecy-five`, view `undefined`.*
 
 - "Men will speak with each other from the most remote countries, and reply." He meant: Of writing letters from one country to another. (Richter 1296)
 - "Men will walk and not stir, they will talk to those who are not present, and hear those who do not speak." He meant: Of dreaming. (Richter 1295)
 - "The masters of estates will eat their own labourers." He meant: Of oxen, which are eaten. (Richter 1295)
 - "Huge bodies will be seen, devoid of life, carrying, in fierce haste, a multitude of men to the destruction of their lives." He meant: Of ships which sink. (Richter 1295)
-- "Shapes and figures of men and animals will be seen following these animals and men wherever they flee." He meant: Of a man's shadow which moves with him. (Richter 1295)
+- "Shapes and figures of men and animals will be seen following these animals and men wherever they flee. And exactly as the one moves the other moves; but what seems so wonderful is the variety of height they assume." He meant: Of a man’s shadow which moves with him. (Richter 1295)
+
+#### prophecy-plan
+
+*Moment `prophecy-plan`, view `undefined`.*
+
+He had a plan for them. On one sheet he set out how they should be arranged:
+
+The division of the prophecies:
+
+> First, of things relating to animals; secondly, of irrational creatures; thirdly of plants; fourthly, of ceremonies; fifthly, of manners; sixthly, of cases or edicts or quarrels; seventhly, of cases that are impossible in nature [paradoxes], as, for instance, of those things which, the more is taken from them, the more they grow. And reserve the great matters till the end, and the small matters give at the beginning.
+>
+> Richter 1293
 
 #### prophecy-telephone
 
-*Moment `prophecy-telephone`, view `whole`.*
+*Moment `prophecy-telephone`, view `undefined`.*
 
-Most people today read the first one and think of the telephone. He meant letters. People have been reading their own century into Leonardo ever since, which is how a painter who published nothing came to be called the inventor of the modern world.
+Most people today read the first one and think of the telephone. He meant letters. People have been reading their own century into Leonardo ever since, which is how a painter who never finished a book came to be called the inventor of the modern world.
+
+*Deep passage, opened in place:* **Twenty more prophecies**
+
+Each with his own answer beneath it.
+
+> There will be many which will increase in their destruction.
+>
+> He meant: The ball of snow rolling over snow.. Richter 1297
+
+> Human beings will be seen who will not understand each other’s speech.
+>
+> He meant: A German with a Turk.. Richter 1300
+
+> Feathers will raise men, as they do birds, towards heaven.
+>
+> He meant: The letters which are written with quills.. Richter 1301
+
+> The bones of the Dead will be seen to govern the fortunes of him who moves them.
+>
+> He meant: Dice.. Richter 1301
+
+> The wind passing through the skins of animals will make men dance.
+>
+> He meant: The bag-pipe, which makes people dance.. Richter 1302
+
+> Very often a thing that is itself broken is the occasion of much union.
+>
+> He meant: The comb made of split cane which unites the threads of silk.. Richter 1302
+
+> The skins of animals will rouse men from their silence with great outcries and curses.
+>
+> He meant: Balls for playing games.. Richter 1302
+
+> Alas! what do I see? The Saviour crucified anew.
+>
+> He meant: Of sculpture.. Richter 1303
+
+> I see Christ sold and crucified afresh, and his Saints suffering Martyrdom.
+>
+> He meant: Of crucifixes which are sold.. Richter 1305
+
+> Men will come into so wretched a plight that they will be glad that others will derive profit from their sufferings or from the loss of their real wealth, that is health.
+>
+> He meant: Of physicians, who live by sickness.. Richter 1305
+
+> Huge figures will appear in human shape, and the nearer you get to them, the more will their immense size diminish.
+>
+> He meant: Of the shadow cast by a man at night with a light.. Richter 1308
+
+> Serpents of great length will be seen at a great height in the air, fighting with birds.
+>
+> He meant: Of snakes, carried by storks.. Richter 1309
+
+> Creatures will come from underground which with their terrific noise will stun all who are near; and with their breath will kill men and destroy cities and castles.
+>
+> He meant: Of great guns, which come out of a pit and a mould.. Richter 1309
+
+> The high walls of great cities will be seen up side down in their ditches.
+>
+> He meant: Of the reflection of walls of cities in the water of their ditches.. Richter 1295
+
+> Oh! how foul a thing, that we should see the tongue of one animal in the guts of another.
+>
+> He meant: Of the tongues of pigs and calves in sausage-skins.. Richter 1295
+
+> The mire will be so great that men will walk on the trees of their country.
+>
+> He meant: Of animals which walk on trees, wearing wooden shoes.. Richter 1295
+
+> Flying creatures will give their very feathers to support men.
+>
+> He meant: Of feather-beds.. Richter 1295
+
+> Many a time will one man be seen as three and all three move together, and often the most real one quits him.
+>
+> He meant: Of our shadow cast by the sun, and our reflection in the water at one and the same time.. Richter 1295
+
+> Many persons puffing out a breath with too much haste, will thereby lose their sight, and soon after all consciousness.
+>
+> He meant: Of putting out the light when going to bed.. Richter 1295
+
+> Invisible money will procure the triumph of many who will spend it.
+>
+> He meant: Of friars, who spending nothing but words, receive great gifts and bestow Paradise.. Richter 1296
 
 ### Scene: Things he wanted to know
 
@@ -673,13 +938,15 @@ Most people today read the first one and think of the telephone. He meant letter
 
 #### Things he wanted to know
 
-*Moment `list-what`, view `whole`.*
+*Moment `list-what`, view `undefined`.*
+
+The jokes were for other people. The lists were for himself.
 
 His notebooks are full of notes to himself. They are not plans for inventions. They are questions, and most have no use at all.
 
 #### list-woodpecker
 
-*Moment `list-woodpecker`, view `whole`.*
+*Moment `list-woodpecker`, view `undefined`.*
 
 > Describe the tongue of the woodpecker and the jaw of the crocodile.
 >
@@ -687,11 +954,79 @@ His notebooks are full of notes to himself. They are not plans for inventions. T
 
 #### list-milan
 
-*Moment `list-milan`, view `whole`.*
+*Moment `list-milan`, view `undefined`.*
 
-> Ask Benedetto Portinari how the people go on the ice in Flanders.
->
-> Richter 1448
+From one list, made in Milan:
+
+> *An algebra, which the Marliani have, written by their father*
+> *The measurement of Milan and the suburbs*
+> *A book, treating of Milan and its churches which is to be had at the last stationer’s on the way to Corduso*
+> *Get the master of arithmetic to show you how to square a ....*
+> *Get Messer Fazio to show you [the book] on proportion*
+> *Memorandum: to ask Maestro Giovannino as to the mode in which the tower of Ferrara is walled without loopholes*
+> *Ask Maestro Antonio how mortars are placed on bastions by day or by night*
+> *Ask Benedetto Portinari how the people go on the ice in Flanders*
+> *The measurement of the sun, promised me by Maestro Giovanni, the Frenchman*
+> *Try to get Vitolone, which is in the library at Pavia*
+
+*Richter 1448, ten of its lines*
+
+#### list-point
+
+*Moment `list-point`, view `undefined`.*
+
+Seven of these ten lines name someone to ask or to borrow from. He did not know these things. He knew who to ask.
+
+*Deep passage, opened in place:* **The whole Milan list**
+
+As Richter prints it.
+
+> *An algebra, which the Marliani have, written by their father,*
+> *On the bone, by the Marliani,*
+> *On the bone which penetrates, Gian Giacomo of Bellinzona, to draw out the nail with facility,*
+> *The measurement of Boccalino,*
+> *The measurement of Milan and the suburbs,*
+> *A book, treating of Milan and its churches which is to be had at the last stationer’s on the way to Corduso,*
+> *The measurement of the Corte Vecchia,*
+> *The measurement of the Castle,*
+> *Get the master of arithmetic to show you how to square a ....,*
+> *Get Messer Fazio to show you [the book] on proportion,*
+> *Get the Friar di Brera to show you [the book] de Ponderibus,*
+> *Of the measurement of San Lorenzo,*
+> *I lent certain groups to Fra Filippo de Brera,*
+> *Memorandum: to ask Maestro Giovannino as to the mode in which the tower of Ferrara is walled without loopholes,*
+> *Ask Maestro Antonio how mortars are placed on bastions by day or by night,*
+> *Ask Benedetto Portinari how the people go on the ice in Flanders,*
+> *On proportions by Alchino, with notes by Marliano, from Messer Fazio,*
+> *The measurement of the sun, promised me by Maestro Giovanni, the Frenchman,*
+> *The cross bow of Maestro Gianetto,*
+> *The book by Giovanni Taverna that Messer Fazio,*
+> *You will draw Milan,*
+> *The measurement of the canal, locks and supports, and large boats; and the expense,*
+> *Plan of Milan,*
+> *Groups by Bramante,*
+> *The book on celestial phenomena by Aristoteles, in Italian,*
+> *Try to get Vitolone, which is in the library at Pavia and which treats of Mathematics,*
+> *He had a master [learned] in waterworks and get him to explain the repairs and the costs, and a lock and a canal and a mill in the Lombard fashion.*
+> *A grandson of Gian Angelo’s, the painter has a book on water which was his fathers.*
+> *Paolino Scarpellino, called Assiolo has great knowledge of water works.*
+
+*Richter 1448*
+
+#### list-caterina
+
+*Moment `list-caterina`, view `undefined`.*
+
+On another page, a woman arrives, and then some horses:
+
+> *Caterina came on 16th day of July, 1493.*
+> *Messer Mariolo’s Morel the Florentin, has a big horse with a fine neck and a beautiful head.*
+> *The white stallion belonging to the falconer has fine hind quarters; it is behind the Comasina Gate.*
+> *The big horse of Cermonino, of Signor Giulio.*
+
+*Richter 1384*
+
+Who Caterina was, the page does not say. Richter thought she was probably his housekeeper.
 
 ### Scene: A map you could still use
 
@@ -701,7 +1036,15 @@ His notebooks are full of notes to himself. They are not plans for inventions. T
 
 *Moment `map-whole`, view `whole`.*
 
+One line in that list reads "the measurement of Milan and the suburbs". Later, for another master, he measured a town.
+
 The town of Imola, drawn in 1502, seen from directly above. Every street and block is there, the walls, the moat in blue, the fortress at the lower left, and the river bending past.
+
+#### map-borgia
+
+*Moment `map-borgia`, view `hold`.*
+
+In August 1502 Cesare Borgia, the Pope’s son and commander of his troops, appointed him "General Architect and Engineer". Borgia stayed at Imola with his entourage that autumn, and the Royal Collection, which holds the map, thinks Leonardo made it then.
 
 #### map-town
 
@@ -709,9 +1052,21 @@ The town of Imola, drawn in 1502, seen from directly above. Every street and blo
 
 Maps of towns at that time were symbolic, with the churches drawn large because they mattered. This one is a measurement. He paced out the streets and took compass bearings, and drew the town as it would look from a height no one could reach.
 
+#### map-lines
+
+*Moment `map-lines`, view `{"x":2500,"y":1750,"w":1100,"h":900}`.*
+
+The lines across the circle meet at the town’s central crossroads, ringed in chalk. He took his bearings from the tower of the town hall there. Where the lines reach the edge of the circle he wrote the names of the winds, eight points of the compass.
+
+#### map-fortress
+
+*Moment `map-fortress`, view `{"x":1150,"y":2050,"w":1050,"h":850}`.*
+
+His and Borgia’s real interest, the Royal Collection says, must have been the town’s defences: the walls, the moat, and the fortress, ringed here.
+
 #### map-note
 
-*Moment `map-note`, view `hold`.*
+*Moment `map-note`, view `whole`.*
 
 The small notes in the margins give directions and distances to other towns:
 
@@ -723,11 +1078,17 @@ The small notes in the margins give directions and distances to other towns:
 
 *Moment `map-use`, view `whole`.*
 
-The Royal Collection, which holds it, says it "may still be used to find one's way around Imola today".
+The Royal Collection says it "may still be used to find one’s way around Imola today".
+
+#### The verdict
+
+*Moment `unnoticed-verdict`, view `whole`.*
+
+None of this is on the posters. A man who priced a boy’s shoes, wrote jokes about sausages and measured a town street by street is harder to worship than a prophet, and easier to believe.
 
 *Hinge:* A man who wanted to know how people skate in Flanders was being paid to finish paintings. His patrons noticed.
 
-*Sources for this part: rct912284, natgeo, R1050, rctAnatomy, R819, R1448, R1458, R1332, discovering, R1295, R1296, wikiLeonardo.*
+*Sources for this part: rct912284, natgeo, R1050, rctAnatomy, R819, R1448, R1458, R1350, wikiSalai, R703, R704, R1265, R1280, R1332, discovering, R1293, R1295, R1296, R1384, wikiLeonardo.*
 
 ## III. Why did he leave so much unfinished?
 

@@ -24,6 +24,7 @@ const SOURCES = {
   rctAnatomy: ["Leonardo's study of anatomy, Royal Collection Trust", 'https://rct.uk/collection/stories/leonardo-in-the-royal-collection/leonardos-study-of-anatomy'],
   rct919082: ['The aortic valve, RCIN 919082, Royal Collection Trust', 'https://www.rct.uk/collection/919082/the-aortic-valve'],
   rct912284: ['A map of Imola, RCIN 912284, Royal Collection Trust', 'https://rct.uk/collection/912284'],
+  wikiSalai: ['Salaì, Wikipedia', 'https://en.wikipedia.org/wiki/Sala%C3%AC'],
   bm186006169: ['Studies of military machines, 1860,0616.99, British Museum', 'https://www.britishmuseum.org/collection/object/P_1860-0616-99'],
   rct912579: ['Studies of water, and a seated old man, RCIN 912579, Royal Collection Trust', 'https://www.rct.uk/collection/912579'],
   bissell: ['Flow vortices in the aortic root, Bissell, Dall\'Armellina and Choudhury, European Heart Journal, 2014 (title only)', 'https://ora.ox.ac.uk/objects/uuid:1a9e3be1-9102-4975-8613-3c26a71b6884'],

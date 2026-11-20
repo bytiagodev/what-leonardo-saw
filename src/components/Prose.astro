@@ -26,6 +26,13 @@ const pieces = (text) => text.match(/[^.;]+[.;]?s*/g);
           <footer class="ref">{b.ref}</footer>
         </blockquote>
       )}
+      {b.lines && (
+        <blockquote class="his lines">
+          {b.lead && <p class="lead">{b.lead}</p>}
+          <ul>{b.lines.map((t) => <li class="words">{t}</li>)}</ul>
+          {b.ref && <footer class="ref">{b.ref}</footer>}
+        </blockquote>
+      )}
       {b.points && (
         <blockquote class="his points">
           {b.lead && <p class="lead">{b.lead}</p>}
@@ -42,8 +49,9 @@ const pieces = (text) => text.match(/[^.;]+[.;]?s*/g);
           <div class="deep-body">
             {b.deep.intro && <p class="deep-intro">{b.deep.intro}</p>}
             {b.deep.passages.map((d) => (
-              <blockquote class="his">
-                <p class="words">{d.q}</p>
+              <blockquote class:list={['his', { lines: d.lines }]}>
+                {d.lines ? <ul>{d.lines.map((t) => <li class="words">{t}</li>)}</ul> : <p class="words">{d.q}</p>}
+                {d.a && <p class="meant"><span class="kicker">He meant</span> <span class="chalk">{d.a}</span></p>}
                 <footer class="ref">{d.ref}</footer>
               </blockquote>
             ))}

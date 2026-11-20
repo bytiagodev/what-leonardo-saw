@@ -250,6 +250,12 @@ html.opening-at body { visibility: hidden; }
 .his .words::before { content: '\201C'; }
 .his .words::after { content: '\201D'; }
 .his .ref { margin-top: 0.35em; }
+/* A run of his lines, each on its own: a list, an account. */
+.lines ul { list-style: none; margin: 0; padding: 0; }
+.lines li + li { margin-top: 0.45em; }
+.lines .words { font-size: 1.05em; }
+.lines .words::before, .lines .words::after { content: none; }
+.deep .meant { margin-top: 0.2em; }
 /* A numbered run of his words: the points of a letter, each cut to its first clause. */
 .points ol { list-style: none; margin: 0.2em 0 0; padding: 0; }
 .points li { display: grid; grid-template-columns: 1.8em 1fr; align-items: baseline; }

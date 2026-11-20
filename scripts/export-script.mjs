@@ -34,6 +34,7 @@ function scenes(list) {
       for (const b of m.text) {
         if (b.p) say(plain(b.p));
         if (b.q) say(...(b.lead ? [b.lead, ''] : []), `> ${b.q}`, '>', `> ${b.ref}`);
+        if (b.lines) say(...(b.lead ? [b.lead, ''] : []), ...b.lines.map((t) => `> *${t}*`), '', `*${b.ref}*`);
         if (b.points) say(...(b.lead ? [b.lead, ''] : []), ...b.points.map(([n, t]) => `${n}. *${t}*`), '', `*${b.ref}*`);
         if (b.step) say(`${b.step[0]}. ${b.step[1]}`);
         if (b.steps) say(...b.steps.map((t, i) => `${i + 1}. ${t}`));
@@ -42,7 +43,10 @@ function scenes(list) {
         if (b.deep) {
           say(`*Deep passage, opened in place:* **${b.deep.title}**`);
           if (b.deep.intro) say(b.deep.intro);
-          for (const d of b.deep.passages) say(`> ${d.q}`, '>', `> ${d.ref}`);
+          for (const d of b.deep.passages) {
+            if (d.lines) say(...d.lines.map((t) => `> *${t}*`), '', `*${d.ref}*`);
+            else say(`> ${d.q}`, '>', `> ${d.a ? `He meant: ${d.a}. ` : ''}${d.ref}`);
+          }
         }
       }
     }

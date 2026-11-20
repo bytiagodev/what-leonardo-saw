@@ -44,10 +44,18 @@ export const pageSources = {
     "R819",
     "R1448",
     "R1458",
+    "R1350",
+    "wikiSalai",
+    "R703",
+    "R704",
+    "R1265",
+    "R1280",
     "R1332",
     "discovering",
+    "R1293",
     "R1295",
     "R1296",
+    "R1384",
     "wikiLeonardo"
   ],
   "unfinished": [
