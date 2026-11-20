@@ -393,7 +393,7 @@ class Stage {
     if (!on) { en.hidden = true; return; }
     const m = this.moments[Math.max(0, this.active)]?.el;
     const words = en.querySelector('.words').textContent.slice(0, 60);
-    if (!m || [...m.querySelectorAll('.words')].some((w) => w.textContent.includes(words))) return;
+    if (!m || m.textContent.includes(words)) return;
     m.appendChild(en);
     en.hidden = false;
   }

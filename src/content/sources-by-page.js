@@ -18,7 +18,13 @@ export const pageSources = {
   ],
   "inventions": [
     "R1340",
+    "bm186006169",
+    "R1122",
+    "R1123",
+    "R1124",
+    "R1125",
     "R1126",
+    "R1428",
     "R1",
     "wikiVehicle",
     "wikiCrossbow",

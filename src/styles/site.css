@@ -250,6 +250,13 @@ html.opening-at body { visibility: hidden; }
 .his .words::before { content: '\201C'; }
 .his .words::after { content: '\201D'; }
 .his .ref { margin-top: 0.35em; }
+/* A numbered run of his words: the points of a letter, each cut to its first clause. */
+.points ol { list-style: none; margin: 0.2em 0 0; padding: 0; }
+.points li { display: grid; grid-template-columns: 1.8em 1fr; align-items: baseline; }
+.points li + li { margin-top: 0.3em; }
+.points b { font-weight: 400; font-style: normal; font-size: 0.95em; }
+.points .words { font-size: 1.05em; }
+.points .words::before, .points .words::after { content: none; }
 .steps li, .dates li { display: grid; grid-template-columns: 2em 1fr; align-items: baseline; }
 .dates li { grid-template-columns: 3.4em 1fr; }
 .steps li + li, .dates li + li { margin-top: 0.55em; }

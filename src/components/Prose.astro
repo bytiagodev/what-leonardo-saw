@@ -26,7 +26,14 @@ const pieces = (text) => text.match(/[^.;]+[.;]?s*/g);
           <footer class="ref">{b.ref}</footer>
         </blockquote>
       )}
-      {b.step && <ol class="steps"><li><b class="chalk">{b.step[0]}</b><span>{b.step[1]}</span></li></ol>}
+      {b.points && (
+        <blockquote class="his points">
+          {b.lead && <p class="lead">{b.lead}</p>}
+          <ol>{b.points.map(([n, t]) => <li><b class="chalk">{n}</b><span class="words">{t}</span></li>)}</ol>
+          {b.ref && <footer class="ref">{b.ref}</footer>}
+        </blockquote>
+      )}
+      {b.step &&<ol class="steps"><li><b class="chalk">{b.step[0]}</b><span>{b.step[1]}</span></li></ol>}
       {b.steps && <ol class="steps">{b.steps.map((s, i) => <li><b class="chalk">{i + 1}</b><span>{s}</span></li>)}</ol>}
       {b.dates && <ol class="dates">{b.dates.map(([year, what]) => <li><b class="chalk">{year}</b><span>{what}</span></li>)}</ol>}
       {b.deep && (

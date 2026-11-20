@@ -34,6 +34,7 @@ function scenes(list) {
       for (const b of m.text) {
         if (b.p) say(plain(b.p));
         if (b.q) say(...(b.lead ? [b.lead, ''] : []), `> ${b.q}`, '>', `> ${b.ref}`);
+        if (b.points) say(...(b.lead ? [b.lead, ''] : []), ...b.points.map(([n, t]) => `${n}. *${t}*`), '', `*${b.ref}*`);
         if (b.step) say(`${b.step[0]}. ${b.step[1]}`);
         if (b.steps) say(...b.steps.map((t, i) => `${i + 1}. ${t}`));
         if (b.dates) say(...b.dates.map(([y, w]) => `- **${y}** ${w}`));
