@@ -24,6 +24,8 @@ const SOURCES = {
   rctAnatomy: ["Leonardo's study of anatomy, Royal Collection Trust", 'https://www.rct.uk/articles/leonardos-study-of-anatomy'],
   rct919008: ['The muscles of the shoulder, arm and neck, RCIN 919008, Royal Collection Trust', 'https://www.rct.uk/collection/919008'],
   wikiSupper: ['The Last Supper, Wikipedia', 'https://en.wikipedia.org/wiki/The_Last_Supper_(Leonardo)'],
+  rct919127: ['The brain, RCIN 919127, Royal Collection Trust', 'https://www.rct.uk/collection/919127'],
+  wikiLeicester: ['Codex Leicester, Wikipedia', 'https://en.wikipedia.org/wiki/Codex_Leicester'],
   rct919082: ['The aortic valve, RCIN 919082, Royal Collection Trust', 'https://www.rct.uk/collection/919082/the-aortic-valve'],
   rct912284: ['A map of Imola, RCIN 912284, Royal Collection Trust', 'https://rct.uk/collection/912284'],
   wikiSalai: ['Salaì, Wikipedia', 'https://en.wikipedia.org/wiki/Sala%C3%AC'],

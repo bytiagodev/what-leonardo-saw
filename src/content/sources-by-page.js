@@ -88,16 +88,21 @@ export const pageSources = {
     "wikiLeonardo"
   ],
   "advanced": [
+    "R10",
     "R11",
     "R12",
     "R987",
     "R988",
+    "R989",
     "R990",
     "smithsonian",
+    "wikiLeicester",
+    "rct919127",
+    "rctAnatomy",
     "rct919082",
     "bissell",
-    "rctAnatomy",
-    "wikiSci",
+    "R796",
+    "R886",
     "wikiLeonardo"
   ],
   "best-and-worst": [
