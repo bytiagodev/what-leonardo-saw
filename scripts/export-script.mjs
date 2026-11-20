@@ -38,6 +38,7 @@ function scenes(list) {
         if (b.points) say(...(b.lead ? [b.lead, ''] : []), ...b.points.map(([n, t]) => `${n}. *${t}*`), '', `*${b.ref}*`);
         if (b.step) say(`${b.step[0]}. ${b.step[1]}`);
         if (b.steps) say(...b.steps.map((t, i) => `${i + 1}. ${t}`));
+        if (b.finding) say(`**Finding:** ${b.finding}`);
         if (b.dates) say(...b.dates.map(([y, w]) => `- **${y}** ${w}`));
         if (b.riddles) say(...b.riddles.map((r) => `- "${r.q}" He meant: ${r.a} (${r.ref})`));
         if (b.deep) {

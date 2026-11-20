@@ -1,6 +1,7 @@
 ---
 // A run of text in the reading column: one column, read top to bottom, on every screen.
-// Block kinds: h (subhead), p (paragraph), q (his words), step (one numbered step), steps, dates, riddles, and
+// Block kinds: h (subhead), p (paragraph), q (his words), step (one numbered step), steps, dates, riddles,
+// finding (the verdict on one work, in chalk on a line of its own), and
 // deep (a passage of his words at length that opens in place, with a line of ours above it).
 // `bare` renders the blocks alone, for a moment that already sits inside the column.
 // A `paced` quote is cut at sentence ends and semicolons, so each piece can appear as its handwriting is written.
@@ -42,6 +43,7 @@ const pieces = (text) => text.match(/[^.;]+[.;]?s*/g);
       )}
       {b.step &&<ol class="steps"><li><b class="chalk">{b.step[0]}</b><span>{b.step[1]}</span></li></ol>}
       {b.steps && <ol class="steps">{b.steps.map((s, i) => <li><b class="chalk">{i + 1}</b><span>{s}</span></li>)}</ol>}
+      {b.finding && <p class="finding chalk">{b.finding}</p>}
       {b.dates && <ol class="dates">{b.dates.map(([year, what]) => <li><b class="chalk">{year}</b><span>{what}</span></li>)}</ol>}
       {b.deep && (
         <details class="deep">
