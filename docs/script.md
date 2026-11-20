@@ -33,7 +33,7 @@ The third script (11 November 2026), set in the order of the rebuild brief of 13
 
 This is one of his sheets. An old man sits with his chin on his hand. Beside him water pours past a board and curls into eddies, drawn four times. Nobody knows whether the two drawings belong together.
 
-The title and the question set in the paper are ours. The question is his, from another page of his notebooks: Richter 1365.
+The title and the question that were set in its open paper are ours. The question’s words are his, from another page of his notebooks: Richter 1365.
 
 #### open-man
 
@@ -45,7 +45,7 @@ He seems to be watching the water. The Royal Collection, which owns the sheet, s
 
 #### open-water
 
-*Moment `open-water`, view `{"x":1180,"y":160,"w":720,"h":990}`.*
+*Moment `open-water`, view `{"x":1180,"y":560,"w":720,"h":480}`.*
 
 Beside him, water pours past a board and curls. He drew it four times, and no two are alike.
 
@@ -79,13 +79,13 @@ The order in which the lines appeared just now is ours. Nobody recorded his.
 
 *Moment `dimmi-word`, view `undefined`.*
 
-*Dimmi* is Italian for "tell me". He wrote "Tell me if anything was ever done" again and again in his notebooks, often just to try out a new pen. It is the nearest thing he left to a motto, and it is a question.
+*Dimmi* is Italian for “tell me”. He wrote “Tell me if anything was ever done” again and again in his notebooks, often just to try out a new pen. It is the nearest thing he left to a motto, and it is a question.
 
 So this is a book of six questions put to him, in the order of his life. Each is answered from what he drew and what he wrote, with the unflattering parts left in.
 
 *Deep passage, opened in place:* **Tell me, tell me**
 
-Richter prints these lines among his short notes, and gives no note of his own on them. Two entries further on is a signature, "Maestro Leonardo of Florence", which Richter says Leonardo wrote on a sheet of short notes "evidently to try a pen".
+Richter prints these lines among his short notes, and gives no note of his own on them. Two entries further on is a signature, “Maestro Leonardo of Florence”, which Richter says Leonardo wrote on a sheet of short notes “evidently to try a pen”.
 
 > Tell me how the things happened.
 >

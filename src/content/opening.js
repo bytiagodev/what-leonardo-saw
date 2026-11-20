@@ -19,6 +19,8 @@ export const opening = {
   on: {
     title: { x: 700, y: 150, w: 490, size: 165 },
     phrase: { x: 1008, y: 505, w: 205, size: 34 },
+    // On a return visit, the reading mark under the phrase, in the same gap (docs/nine/04-interface.md).
+    carry: { x: 1008, y: 672, w: 205, size: 26 },
   },
 
   scenes: [
@@ -78,7 +80,7 @@ export const opening = {
     {
       scene: 'who', name: 'Who he was',
       moments: [
-        { id: 'who-born', title: 'Who he was', text: [
+        { id: 'who-born', title: 'Who he was', year: '1452', text: [
           { p: 'He was born on 15 April 1452, in or close to Vinci, a hill town about 35 kilometres from Florence. His parents were not married. His mother, Caterina, was a young peasant woman; his father, Piero, was a notary. Each married someone else the year after he was born.' },
           { p: 'Tax records show that by 1457 he was living in the household of his grandfather, Antonio. In the mid-1460s the family moved to Florence.' },
         ] },
@@ -86,7 +88,7 @@ export const opening = {
           { p: 'He left one memory of his childhood, and it is a strange one.' },
           { q: 'This writing distinctly about the kite seems to be my destiny, because among the first recollections of my infancy, it seemed to me that, as I was in my cradle, a kite came to me and opened my mouth with its tail, and struck me several times with its tail inside my lips.', ref: 'Richter 1363' },
         ] },
-        { id: 'who-workshop', text: [
+        { id: 'who-workshop', year: 'about 1466', text: [
           { p: 'At about fourteen he went as a studio boy into the workshop of Andrea del Verrocchio, the leading painter and sculptor in Florence, and by seventeen he was an apprentice there. Verrocchio made bronzes as well as paintings, and Leonardo may have been the model for his bronze David.' },
           { p: 'The training went well beyond painting: drawing, sculpture and modelling, but also metal working, plaster casting, chemistry, mechanics and woodwork.' },
         ] },

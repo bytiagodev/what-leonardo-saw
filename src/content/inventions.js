@@ -13,7 +13,7 @@ export default {
   ],
   scenes: [
     {
-      scene: 'letter', name: 'A job application',
+      scene: 'letter', year: 'about 1482', name: 'A job application',
       moments: [
         { id: 'letter-who', title: 'A job application', view: 'whole', text: [
           { p: 'About 1482 he drafted a letter to Ludovico Sforza, the ruler of Milan, asking for work. He was about thirty. The letter barely mentions painting. It lists ten things he can do, and nine of them are for war.' },
@@ -69,7 +69,7 @@ export default {
       ],
     },
     {
-      scene: 'bridge', sheet: 'golden-horn-bridge', name: 'The bridge for the Golden Horn',
+      scene: 'bridge', year: '1502', sheet: 'golden-horn-bridge', name: 'The bridge for the Golden Horn',
       moments: [
         { id: 'bridge-book', title: 'The bridge for the Golden Horn', view: 'whole', text: [
           { p: 'Two pages of a pocket notebook.' },

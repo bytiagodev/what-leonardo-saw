@@ -126,10 +126,109 @@ html.opening-at body { visibility: hidden; }
 .leaf-text .moment > .heading { margin-top: 1.3em; }
 .moment-wide { width: 100%; }
 
-/* The top line sits over the first leaf. */
-.top { position: absolute; z-index: 5; inset: 0 0 auto 0; display: flex; justify-content: space-between; gap: 1em; padding: 1.1em var(--gutter) 0; font-style: italic; font-size: 0.8em; color: var(--ink); }
-.top a { text-decoration: none; }
+/* The top line: "Dimmi" at the left, the year line beside it. It stays on screen, in the ink of the leaf under it
+   (src/scripts/rail.js, paint), and fades where the words of a text leaf pass beneath it. */
+.top { position: fixed; z-index: 5; inset: 0 0 auto 0; display: flex; justify-content: flex-start; gap: 1.6em; padding: 1.1em calc(var(--gutter) + 44px) 0 var(--gutter);
+  font-style: italic; font-size: 0.8em; color: var(--ui-ink, var(--ink)); mix-blend-mode: multiply; pointer-events: none; transition: opacity 0.3s ease; }
+.top a { text-decoration: none; pointer-events: auto; }
 .top span { opacity: 0.7; }
+.top.under { opacity: 0; }
+.top.under a { pointer-events: none; }
+.skip { position: absolute; z-index: 10; left: var(--gutter); top: 0.6em; padding: 0.3em 0.6em; font-style: italic; transform: translateY(-200%);
+  background: var(--paper) var(--paper-tile); background-size: var(--paper-size) auto; }
+.skip:focus { transform: none; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* The rail (docs/nine/04-interface.md): a strip at the right edge. A compass circle per chapter, a dot for the
+   epilogue, the open chapter's moments as ticks. It takes its ink from the leaf under it and sits in the paper. */
+.rail { position: fixed; z-index: 6; right: 0; top: 50%; transform: translateY(-50%); width: 44px; color: var(--ui-ink, var(--ink));
+  --c: var(--ui-chalk, var(--chalk)); mix-blend-mode: multiply; transition: opacity 0.6s ease; }
+.rail:focus { outline: none; }
+.rail ol { list-style: none; margin: 0; padding: 0; }
+.rail-part { position: relative; display: flex; flex-direction: column; align-items: center; }
+.rail-part + .rail-part { margin-top: 4px; }
+.rail-mark { position: relative; display: block; width: 44px; height: 34px; color: inherit; }
+.rail-mark svg { position: absolute; left: 6px; top: 1px; width: 32px; height: 32px; overflow: visible; }
+.rail-mark .ring { fill: none; stroke: currentColor; stroke-width: 1; stroke-dasharray: 1 1; stroke-dashoffset: 0; opacity: 0.5; }
+.rail-mark .pin { fill: currentColor; opacity: 0.6; }
+.rail-mark .dot { fill: currentColor; opacity: 0.5; }
+.rail-part.after .rail-mark svg { transform: scale(0.75); }
+.rail-part.read .ring { opacity: 0.8; }
+.rail-part.read .pin { r: 2.2px; opacity: 0.8; }
+.rail-part.open .ring { stroke: var(--c); stroke-width: 1.8; opacity: 1; }
+.rail-part.open .pin, .rail-part.open .dot { fill: var(--c); opacity: 1; }
+.rail-part.drawing .ring { animation: compass 0.5s ease-out; }
+@keyframes compass { from { stroke-dashoffset: 1; } }
+/* The question, on a small paper label, on hover or focus. */
+.rail-label-q { position: absolute; right: 46px; top: 50%; transform: translateY(-50%); width: max-content; max-width: 22em; padding: 0.35em 0.7em;
+  font-style: italic; font-size: 0.75em; line-height: 1.3; color: var(--ui-ink, var(--ink)); background: var(--ui-paper, var(--paper)) var(--ui-paper-tile, none);
+  background-size: var(--paper-size) auto; opacity: 0; pointer-events: none; transition: opacity 0.2s ease; mix-blend-mode: normal; }
+.rail-num { font-style: normal; }
+.rail-mark:hover .rail-label-q, .rail-mark:focus-visible .rail-label-q { opacity: 1; }
+.rail-mark:focus-visible { outline: none; }
+.rail-mark:focus-visible .ring { stroke: var(--c); stroke-width: 2.4; opacity: 1; }
+/* Ticks: only the open chapter's. 2px high, 5px apart; the current one longer and in chalk. */
+.rail-ticks { display: none; padding: 4px 0 6px !important; }
+.rail-part.open .rail-ticks { display: block; }
+.rail-scene + .rail-scene { margin-top: 4px; }
+.tick { display: block; width: 44px; height: 7px; position: relative; }
+.tick::before { content: ''; position: absolute; left: 17px; top: 2.5px; width: 10px; height: 2px; background: currentColor; opacity: 0.45; transition: width 0.25s ease, left 0.25s ease; }
+.tick.on::before { left: 12px; width: 20px; background: var(--c); opacity: 1; }
+.tick:focus-visible { outline: none; }
+.tick:focus-visible::before { background: var(--c); opacity: 1; height: 3px; }
+.scene-tick { display: none; }
+/* A chapter with more than 24 moments: one tick per scene, the scene being read opened out. */
+.rail-part.dense .rail-scene:not(.current) > ol { display: none; }
+.rail-part.dense .rail-scene:not(.current) > .scene-tick { display: block; }
+/* The scene's name beside the current tick. */
+.rail-label { position: absolute; right: 46px; margin: 0; transform: translateY(-50%); width: max-content; max-width: 16em; font-style: italic; font-size: 0.75em;
+  color: var(--c); text-align: right; opacity: 0; transition: opacity 0.4s ease; pointer-events: none; }
+.rail-label.shown { opacity: 1; }
+.rail:hover .rail-label:not(:empty) { opacity: 1; }
+
+/* The compass circle on a chapter's mark, the same one the rail keeps. */
+.leaf-mark .numeral { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 2.2em; height: 2.2em; margin-left: -0.35em; }
+.mark-ring { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.mark-ring circle { fill: none; stroke: currentColor; stroke-width: 1.1; stroke-dasharray: 1 1; stroke-dashoffset: 0; }
+.mark-ring .pin { fill: currentColor; stroke: none; }
+.leaf-mark.drawing .mark-ring circle:first-child { animation: compass 0.5s ease-out; }
+
+/* The corner mark and the contents leaf: phones only. */
+.corner { position: fixed; z-index: 6; right: 12px; bottom: 12px; width: 48px; height: 48px; display: none; align-items: center; justify-content: center;
+  color: var(--ui-ink, var(--ink)); mix-blend-mode: multiply; transition: opacity 0.6s ease; }
+.corner svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
+.corner .ring { fill: none; stroke: currentColor; stroke-width: 1.2; opacity: 0.5; }
+.corner .done { fill: none; stroke: var(--ui-chalk, var(--chalk)); stroke-width: 2.4; stroke-dasharray: 1 1; stroke-dashoffset: 1; transition: stroke-dashoffset 0.25s ease; }
+.corner-num { position: relative; font-style: italic; font-size: 0.85em; }
+.contents { position: fixed; z-index: 20; inset: 0; display: flex; align-items: flex-end; }
+.contents[hidden] { display: none; }
+.contents-leaf { width: 100%; max-height: 82svh; overflow-y: auto; padding: 1.6em var(--gutter) 2.4em; color: var(--ui-ink, var(--ink));
+  background: var(--ui-paper, var(--paper)) var(--ui-paper-tile, none); background-size: var(--paper-size) auto;
+  transform: translateY(100%); transition: transform 0.3s cubic-bezier(0.22, 0.61, 0.36, 1); }
+.contents.up .contents-leaf { transform: none; }
+.contents ol { list-style: none; margin: 0; padding: 0; }
+.contents a { display: flex; gap: 0.6em; align-items: baseline; min-height: 44px; padding: 0.35em 0; text-decoration: none; font-style: italic; line-height: 1.25; }
+.contents-num { flex: 0 0 1.8em; font-style: normal; color: var(--ui-chalk, var(--chalk)); }
+.contents [data-part].open > a { color: var(--ui-chalk, var(--chalk)); }
+.contents-scenes { display: none; padding-left: 2.4em !important; font-size: 0.9em; }
+.contents [data-part].open > .contents-scenes { display: block; }
+.contents-scenes a { min-height: 40px; }
+
+/* The opening's first screen keeps everything but the sheet off the page until it has drawn. */
+.quiet .rail, .quiet .corner { opacity: 0; pointer-events: none; }
+/* "Carry on from ...": on a return to the opening, under the phrase, until the reader moves. On a wide screen it is
+   in the sheet's open paper with the phrase, and leaves with it; on a phone it is on the paper beneath the stage. */
+.carry { margin: 1.2em 0 0; font-style: italic; font-size: 0.9em; line-height: 1.2; }
+.carry a { color: var(--chalk); text-decoration-color: var(--chalk); }
+.on-sheet.carry { margin: 0; font-size: inherit; text-wrap: balance; }
+.on-sheet.carry a { pointer-events: auto; }
+.js .hero:not(.phrased) .carry { opacity: 0; }
+.carry { transition: opacity 0.6s ease; }
+@media (max-width: 767px) {
+  .rail { display: none; }
+  .corner { display: flex; }
+  .top { padding-right: var(--gutter); }
+}
 
 /* Leaves. Where two papers meet, the one above fades into the one below over a short distance. */
 .leaf { position: relative; isolation: isolate; }
@@ -191,7 +290,7 @@ html.opening-at body { visibility: hidden; }
    as tall as the whole sheet is at that width, and the phrase sits on the paper beneath it. */
 .hero .stage { height: 100svh; top: calc(var(--stage-h) - 100svh); }
 .hero .hero-foot { height: 0; }
-.hero .phrase-under { display: none; }
+.hero .phrase-under, .hero-foot .carry { display: none; }
 /* His blank, inline, under the image: the first thing on screen. Placed like the image, by the camera or by cover. */
 .stage-inline { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
 .hero .stage:not(.camera) .stage-img { position: absolute; inset: 0; object-position: 50% 0; }
@@ -205,6 +304,7 @@ html.opening-at body { visibility: hidden; }
 /* Once the reader moves, the sheet is his again: our two lines leave as the stage settles, and come back at the top. */
 .on-sheet { transition: opacity 0.5s ease; }
 .hero .stage.camera:not(.full) .on-sheet { opacity: 0; }
+.hero .stage.camera:not(.full) .on-sheet a { pointer-events: none; }
 html:not(.js) .hero .stage .on-sheet.title { display: block; left: 0 !important; width: 100% !important; top: 2%; font-size: 9vw !important; }
 .js .hero:not(.titled) .wordmark { opacity: 0; }
 .wordmark.writing { -webkit-mask-image: linear-gradient(90deg, #000 45%, transparent 55%); mask-image: linear-gradient(90deg, #000 45%, transparent 55%);
@@ -298,7 +398,8 @@ th { font-style: italic; }
 @media (max-width: 899px) and (orientation: portrait) {
   .hero { --stage-h: min(60svh, 100vw * var(--ratio)); --reading-h: calc(100svh - var(--stage-h)); }
   .hero .stage { height: var(--stage-h); top: 0; }
-  .hero .on-sheet.phrase { display: none; }
+  .hero .on-sheet.phrase, .hero .on-sheet.carry { display: none; }
+  .hero .hero-foot .carry { display: block; }
   .hero .hero-foot { height: auto; min-height: calc(100svh - var(--stage-h)); display: flex; flex-direction: column; justify-content: center; align-items: center;
     position: relative; padding: 1.5em var(--gutter) 6em; text-align: center; }
   .hero .phrase-under { display: block; font-style: italic; font-size: 1.55em; line-height: 1.2; max-width: 12em; text-wrap: balance; }

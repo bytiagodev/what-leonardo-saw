@@ -20,11 +20,15 @@ import sharp from 'sharp';
 import Leaf from './Leaf.astro';
 import Prose from './Prose.astro';
 import { sheetById } from '../data/sheets.js';
+import { yearLine } from '../content/index.js';
 import { markPath, drawTime } from '../scripts/marks.js';
 import blanks from '../data/blank.generated.json';
 import orders from '../data/order.generated.json';
 
-const { scene, paper, before, hero = null } = Astro.props;
+// `year` is the year line for the scene (src/content/index.js, yearLine), already worked out by Book.astro; a moment
+// can set its own. The rail and the reading mark read the scene's name from the leaf.
+const { scene, paper, before, hero = null, year } = Astro.props;
+const momentYear = (m) => (m.year ? yearLine(m.year) : undefined);
 const id = scene.sheet ?? scene.plate;
 const sheet = id ? sheetById(id) : null;
 const stage = sheet?.stage;
@@ -63,7 +67,7 @@ const heroData = hero ? JSON.stringify({ view: scene.heroView, fade: scene.fade 
 const fadeVar = scene.fade != null ? `;--stage-fade:${scene.fade * 100}%` : '';
 ---
 {sheet ? (
-  <Leaf sheet={paper} after={before} kind={kind} class={hero ? 'hero' : ''} style={hero ? `--ratio:${((scene.window ?? stage.main).h / (scene.window ?? stage.main).w).toFixed(4)}` : ''} data-scene={scene.scene} data-sheet={id}>
+  <Leaf sheet={paper} after={before} kind={kind} class={hero ? 'hero' : ''} style={hero ? `--ratio:${((scene.window ?? stage.main).h / (scene.window ?? stage.main).w).toFixed(4)}` : ''} data-scene={scene.scene} data-name={scene.name} data-year={year} data-sheet={id}>
     <div class:list={['stage', { 'ink-wait': hero && drawing }]} data-scan={`${stage.scan.w} ${stage.scan.h}`} data-main={rect(stage.main)} data-files={JSON.stringify(stage.files)} data-draw={drawing} data-hero={heroData} data-fade={scene.fade} data-window={scene.window ? rect(scene.window) : undefined} style={fadeVar.slice(1) || undefined}>
       <div class="stage-view">
         <div class="stage-cam" style={camVars}>
@@ -86,6 +90,7 @@ const fadeVar = scene.fade != null ? `;--stage-fade:${scene.fade * 100}%` : '';
             <Fragment>
               <div class="on-sheet title" style={at(hero.on.title, hero.on.title.size)}><h1 class="wordmark chalk" lang="it">{hero.title}</h1></div>
               <p class="on-sheet phrase" style={at(hero.on.phrase, hero.on.phrase.size)} aria-hidden="true">{hero.phrase}</p>
+              <p class="on-sheet carry" style={at(hero.on.carry, hero.on.carry.size)} hidden><a href="/"></a></p>
             </Fragment>
           )}
         </div>
@@ -94,12 +99,13 @@ const fadeVar = scene.fade != null ? `;--stage-fade:${scene.fade * 100}%` : '';
     {hero && (
       <div class="hero-foot">
         <p class="phrase-under">{hero.phrase}</p>
+        <p class="carry" hidden><a href="/"></a></p>
         <p class="hint" aria-hidden="true">scroll<span class="keys">, or press the down arrow</span></p>
       </div>
     )}
     <div class="col prose moments">
       {scene.moments.map((m) => (
-        <article class="moment" id={`m-${m.id}`} data-view={rect(m.view)} data-phone={m.phone ? rect(m.phone) : undefined} data-marks={shows(m) || undefined} data-draw={m.draw}>
+        <article class="moment" id={`m-${m.id}`} data-year={momentYear(m)} data-view={rect(m.view)} data-phone={m.phone ? rect(m.phone) : undefined} data-marks={shows(m) || undefined} data-draw={m.draw}>
           {m.title && <h3 class="heading">{m.title}</h3>}
           <Prose blocks={m.text} bare />
         </article>
@@ -108,9 +114,9 @@ const fadeVar = scene.fade != null ? `;--stage-fade:${scene.fade * 100}%` : '';
     </div>
   </Leaf>
 ) : (
-  <Leaf sheet={paper} after={before} kind="text" data-scene={scene.scene}>
+  <Leaf sheet={paper} after={before} kind="text" data-scene={scene.scene} data-name={scene.name} data-year={year}>
     {scene.moments.map((m) => (
-      <article class="col prose moment" id={`m-${m.id}`}>
+      <article class="col prose moment" id={`m-${m.id}`} data-year={momentYear(m)}>
         {m.title && <h3 class="heading">{m.title}</h3>}
         <Prose blocks={m.text} bare />
       </article>

@@ -12,7 +12,7 @@ export default {
   ],
   scenes: [
     {
-      scene: 'jerome', plate: 'saint-jerome', name: 'Saint Jerome',
+      scene: 'jerome', year: 'about 1480', plate: 'saint-jerome', name: 'Saint Jerome',
       moments: [
         { id: 'jerome-whole', title: 'About 1480: Saint Jerome', view: 'whole', text: [
           { p: 'Saint Jerome in the wilderness. Only the head and parts of the body are worked up. The rest is underpaint.' },
@@ -27,7 +27,7 @@ export default {
       ],
     },
     {
-      scene: 'adoration', plate: 'adoration', name: 'The Adoration of the Magi',
+      scene: 'adoration', year: '1481', plate: 'adoration', name: 'The Adoration of the Magi',
       moments: [
         { id: 'adoration-whole', title: '1481: The Adoration of the Magi', view: 'whole', text: [
           { p: 'The Adoration of the Magi. The whole composition is drawn in, and almost none of it is painted.' },
@@ -39,7 +39,7 @@ export default {
       ],
     },
     {
-      scene: 'horse', sheet: 'sforza-horse', name: 'The Sforza horse',
+      scene: 'horse', year: '1482', sheet: 'sforza-horse', name: 'The Sforza horse',
       moments: [
         { id: 'horse-study', title: '1482: The Sforza horse', view: { x: 275, y: 90, w: 2370, h: 1300 }, text: [
           { p: 'A study for the monument, on blue paper. The horse itself no longer exists.' },
@@ -57,7 +57,7 @@ export default {
       ],
     },
     {
-      scene: 'book', sheet: 'anatomy-treatise', name: 'The book on anatomy',
+      scene: 'book', year: '1489', sheet: 'anatomy-treatise', name: 'The book on anatomy',
       moments: [
         { id: 'book-sheet', title: '1489: The book on anatomy', view: 'whole', text: [
           { p: 'One sheet of it: the muscles of the shoulder, arm and neck, seen from several sides.' },
@@ -86,7 +86,7 @@ export default {
       ],
     },
     {
-      scene: 'lisa', plate: 'mona-lisa', name: 'The Mona Lisa',
+      scene: 'lisa', year: '1503', plate: 'mona-lisa', name: 'The Mona Lisa',
       moments: [
         { id: 'lisa-whole', title: '1503: The Mona Lisa', view: 'whole', text: [
           { p: 'The Mona Lisa. A portrait he was paid to paint and never handed over.' },
@@ -101,7 +101,7 @@ export default {
       ],
     },
     {
-      scene: 'anghiari', sheet: 'anghiari-study', name: 'The Battle of Anghiari',
+      scene: 'anghiari', year: '1504', sheet: 'anghiari-study', name: 'The Battle of Anghiari',
       moments: [
         { id: 'anghiari-study', title: '1504: The Battle of Anghiari', view: 'whole', text: [
           { p: 'A study for it, in chalk. The painting itself no longer exists.' },
@@ -132,7 +132,7 @@ export default {
       ],
     },
     {
-      scene: 'witness', name: 'A witness',
+      scene: 'witness', year: '1501', name: 'A witness',
       moments: [
         { id: 'witness', title: '1501: a witness', view: 'whole', text: [
           { p: 'In 1501 a friar, Fra Pietro da Novellara, wrote about him to Isabella d\'Este, who wanted a painting from him. He reported that Leonardo\'s "mathematical studies have so estranged him from painting that he cannot endure to use a brush".' },

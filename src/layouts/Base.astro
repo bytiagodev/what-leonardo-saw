@@ -71,7 +71,7 @@ const { title, description, paper = 'armoured-vehicle', where = '', dark = false
   <body style={paperVars(paper)} class:list={[{ dark }]}>
     <header class="top">
       <a href="/">Dimmi</a>
-      {where && <span>{where}</span>}
+      {where ? <span>{where}</span> : <span class="year"></span>}
     </header>
     <main>
       <slot />

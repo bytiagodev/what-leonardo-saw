@@ -167,3 +167,12 @@ The pointer is the arrow over images and the I-beam over the column, so a reader
 - **Our words on the sheet must leave when the view moves in,** or a zoom onto the man puts a giant cut-off "Dimmi" across the top of the stage. They fade as the stage settles and come back at the top.
 - **A turned block is a rectangle.** The note's lowest lines run to 1508 across, further than its top lines, and the tail of a water study sits in the top right corner of any rectangle round it, so that tail turns with the note. The mirrored paper is a shade lighter than the paper round it.
 - **Check tool:** `npm run opening -- <outdir> [w h] [--headed] [--net=slow4g|fast4g] [--times=...] [--walk] [--tap] [--hurry=3] [--again]` in `tmp/tools`.
+
+## The rail, the year line, the keys (task 12)
+
+- **Two moments counted as read at once.** With a text moment placed 14% down the screen and read from a line at 40%, a short moment and the one after it were both past the line, so a key press seemed to skip one. Text moments are now read from just under where the keys place them. Marks are read from their question and hinges from their sentence, not from the paper above them.
+- **A stop 20 to 50px away looks like a dead key.** At the end of a chapter the last short moments and the hinge are all on one screen. A key press goes to the next stop at least 60px away.
+- **A long smooth scroll would set sheets drawing as it flew past them.** Moves over more than 2.5 screens jump at once.
+- **The top line is fixed now, over every leaf.** Over a text leaf it fades when words reach the strip just under it as well as behind it; over a sheet or bare paper it stays.
+- **The year line uses only dates the text already gives.** A scene's `year` (content files) is set where its own prose or title states the date; elsewhere the line shows the chapter's place (`places` in `src/content/index.js`). The chapter tasks (14 to 20) add years as they open sources.
+- **Check tools:** `npm run nav -- <outdir> [w h] [--walk]` (the whole book by keyboard, back, reload, pasted link, phone contents), `npm run stops` (every stop and its position), `npm run carry` (the reading mark), `npm run probe -- <path without leading slash> w h <file.js>`.

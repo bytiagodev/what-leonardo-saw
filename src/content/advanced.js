@@ -56,7 +56,7 @@ export default {
       ],
     },
     {
-      scene: 'brain', sheet: 'brain', name: 'The brain',
+      scene: 'brain', year: 'about 1509', sheet: 'brain', name: 'The brain',
       moments: [
         { id: 'brain-sheet', title: 'A sculptor\'s trick, used on a brain', view: 'whole', text: [
           { p: 'Studies of the brain, about 1509. On the left a head cut in half. In the middle, the hollow chambers inside the brain, seen from above.' },
@@ -73,7 +73,7 @@ export default {
       ],
     },
     {
-      scene: 'heart', sheet: 'aortic-valve', name: 'The valve of the heart',
+      scene: 'heart', year: 'about 1512', sheet: 'aortic-valve', name: 'The valve of the heart',
       moments: [
         { id: 'heart-sheet', title: 'Testing: the valve of the heart', view: { x: 60, y: 15, w: 1150, h: 560 }, text: [
           { p: 'The top of a sheet on blue paper, about 1512. Down the left, the valve at the root of the aorta, drawn open and closed. In the middle, his notes. The two chalk rings mark steps 2 and 4 of the experiment described below.' },

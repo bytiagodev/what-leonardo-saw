@@ -32,6 +32,26 @@ export const hinges = {
   'his-words': 'He died in France in 1519. He left the pages to a pupil.',
 };
 
+// The year line (docs/nine/03-design.md, "What is on screen besides the page"). A scene's `year` is set only where its
+// own text gives the date; elsewhere the line shows where he is. A hinge may set a year of its own.
+// "about 1512" reads "About 1512. He is about sixty."; his age is counted from 1452, with "about" unless it is exact.
+export const places = {
+  inventions: 'Milan', unnoticed: 'Milan, and on the road', unfinished: 'Florence and Milan', advanced: 'Florence, Milan and Rome',
+  'best-and-worst': 'Looking back', 'his-words': 'Rome, then France', after: '1519 to today',
+};
+export const hingeYears = { opening: '1482. He is thirty.', 'his-words': '1519. He is sixty-seven.' };
+
+const words = ['', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen'];
+const tens = ['', '', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy'];
+const inWords = (n) => (n < 20 ? words[n] : tens[Math.floor(n / 10)] + (n % 10 ? `-${words[n % 10]}` : ''));
+export function yearLine(year) {
+  if (!year) return '';
+  const about = /^about /i.test(year), y = Number(year.replace(/^about /i, ''));
+  const age = y - 1452;
+  const when = `${about ? 'About ' : ''}${y}`;
+  return age <= 0 ? `${when}. He is born.` : `${when}. He is about ${inWords(age)}.`;
+}
+
 const numerals = ['I', 'II', 'III', 'IV', 'V', 'VI'];
 const text = [inventions, unnoticed, unfinished, advanced, bestAndWorst, hisWords];
 

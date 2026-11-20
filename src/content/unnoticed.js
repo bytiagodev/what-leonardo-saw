@@ -11,7 +11,7 @@ export default {
   ],
   scenes: [
     {
-      scene: 'boy', name: 'His temper',
+      scene: 'boy', year: '1490', name: 'His temper',
       moments: [
         { id: 'boy-four-words', title: 'His temper', view: 'whole', text: [
           { p: 'In 1490 a ten-year-old boy called Giacomo came to live in his house. Within two days the boy had stolen from him. Leonardo wrote down what he thought of him:' },
@@ -65,7 +65,7 @@ export default {
       ],
     },
     {
-      scene: 'map', sheet: 'imola', name: 'A map you could still use',
+      scene: 'map', year: '1502', sheet: 'imola', name: 'A map you could still use',
       moments: [
         { id: 'map-whole', title: 'A map you could still use', view: 'whole', text: [
           { p: 'The town of Imola, drawn in 1502, seen from directly above. Every street and block is there, the walls, the moat in blue, the fortress at the lower left, and the river bending past.' },
