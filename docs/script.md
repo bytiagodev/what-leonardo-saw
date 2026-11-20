@@ -1664,6 +1664,12 @@ Shells he could pick up and look at. The inside of a head he could not. So he us
 
 Studies of the brain, about 1508 to 1509. At the top in the middle, a brain cut in half and opened out, so that its two sides mirror each other. Below it, the brain seen from underneath. At the upper left, and small at the lower right, the shape of the hollow chambers inside it.
 
+#### brain-cow
+
+*Moment `brain-cow`, view `{"x":360,"y":680,"w":540,"h":510}`.*
+
+It was probably a cow’s brain, and as usual he adjusted its proportions to look human. The feathery growth ringed here, on the brain seen from below, is found in cows and not in people.
+
 #### brain-problem
 
 *Moment `brain-problem`, view `{"x":680,"y":100,"w":540,"h":620}`.*
@@ -1687,12 +1693,6 @@ So he filled them. His note on the sheet, in the Royal Collection’s English:
 This is the shape the wax gave him, ringed: the chambers at the sides curving like horns either side of a middle one. Not three bulbs in a row. He dropped the old belief that the chambers housed the powers of the mind.
 
 The trick came, the Royal Collection says, from casting bronze, the craft of the horse. It calls this the first recorded instance in medical science of injecting a setting medium into a body cavity.
-
-#### brain-cow
-
-*Moment `brain-cow`, view `{"x":360,"y":680,"w":540,"h":510}`.*
-
-It was probably a cow’s brain, and as usual he adjusted its proportions to look human. The feathery growth ringed here, on the brain seen from below, is found in cows and not in people.
 
 ### Scene: The valve of the heart
 

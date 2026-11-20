@@ -61,7 +61,8 @@ class Stage {
     this.ink = null;
     this.inkState = null;
     // The chalk marks of the scene, by id. `on` says whether the mark should be showing.
-    this.marks = new Map([...leaf.querySelectorAll('.stage-marks [data-mark]')].map((el) => [el.dataset.mark, { el, time: Number(el.dataset.time), on: false, anim: null }]));
+    this.marks = new Map([...leaf.querySelectorAll('.stage-marks [data-mark]')].map((el) => [el.dataset.mark, { el, time: Number(el.dataset.time), on: false, anim: null, handoff: el.dataset.handoff != null }]));
+    this.handed = null;
     this.active = -1;
     this.view = null;
     this.anim = null;
@@ -477,6 +478,60 @@ class Stage {
     });
   }
 
+  // Pinned: the stage sits at its sticky top (the opening's is negative).
+  pinned() {
+    const top = parseFloat(getComputedStyle(this.el).top) || 0;
+    return Math.abs(this.el.getBoundingClientRect().top - top) < 1.5;
+  }
+
+  // The hand-off between sheets (docs/nine/01-concept.md): a mark tagged `handoff` that is showing when its sheet
+  // scrolls away stays where it was on screen while the next sheet arrives, then fades. While the sheet is pinned, the
+  // place of the mark is noted; the moment the sheet leaves upwards, a copy is laid at that place, over the stage area,
+  // clipped to it. Never with reduced motion.
+  handoff() {
+    if (still) return;
+    const m = [...this.marks.values()].find((k) => k.handoff && k.on);
+    if (this.pinned()) {
+      if (this.handed) { this.handed.remove(); this.handed = null; }
+      // Back on this sheet: its own mark shows again where the copy took its place.
+      if (this.handHidden) { this.handHidden.el.style.visibility = ''; this.handHidden = null; }
+      const svg = this.el.querySelector('.stage-marks');
+      if (m && svg && (!m.anim || m.anim.playState !== 'running')) {
+        // The part of the stage on screen (the opening's stage reaches above it), and the mark layer within it.
+        const s = this.el.getBoundingClientRect(), b = svg.getBoundingClientRect(), lift = this.lift();
+        const top = s.top + lift;
+        this.handAt = { m, y: scrollY, stage: { left: s.left, top, w: s.width, h: s.height - lift }, svg: { left: b.left - s.left, top: b.top - top, w: b.width, h: b.height } };
+      } else this.handAt = null;
+      return;
+    }
+    if (!this.handAt || this.handed || this.el.getBoundingClientRect().top > 0) return;
+    const { m: mark, y, stage, svg } = this.handAt;
+    this.handAt = null;
+    // A jump, not a scroll (a key over many screens, a link): the reader did not see the sheet leave, so nothing stays.
+    if (Math.abs(scrollY - y) > innerHeight || this.el.getBoundingClientRect().bottom < 0) return;
+    const box = document.createElement('div');
+    box.className = 'handoff';
+    box.setAttribute('aria-hidden', 'true');
+    Object.assign(box.style, { left: `${stage.left}px`, top: `${stage.top}px`, width: `${stage.w}px`, height: `${stage.h}px` });
+    const g = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    g.setAttribute('class', 'stage-marks');
+    g.setAttribute('viewBox', this.el.querySelector('.stage-marks').getAttribute('viewBox'));
+    Object.assign(g.style, { left: `${svg.left}px`, top: `${svg.top}px`, width: `${svg.w}px`, height: `${svg.h}px` });
+    const p = mark.el.cloneNode(true);
+    p.removeAttribute('data-mark');
+    p.style.stroke = getComputedStyle(mark.el).stroke;
+    g.appendChild(p);
+    box.appendChild(g);
+    document.body.appendChild(box);
+    this.handed = box;
+    // One ring, not two: the sheet slides away without it, and the copy stays where the reader saw it.
+    mark.el.style.visibility = 'hidden';
+    this.handHidden = mark;
+    handoffs.add({ box, owner: this, from: y, born: performance.now(), fading: false });
+    // If the reader stops between the sheets, the copy still goes.
+    setTimeout(schedule, HOLD_MAX + 50);
+  }
+
   // The view on screen now, mid-move included, read from the computed transform.
   current() {
     if (!this.view) return null;
@@ -507,10 +562,30 @@ function near(st) {
   return r.bottom > 0 && r.top < innerHeight * 2;
 }
 
+// Hand-off copies on screen. Each holds until the next sheet is pinned (or for HOLD_MAX at most), stays 700ms more,
+// then fades over 900ms. A jump of more than a screen and a half takes it away at once, so a fast scroll leaves none.
+const handoffs = new Set();
+const HOLD_MAX = 2500;
+function tend() {
+  const now = performance.now();
+  for (const h of handoffs) {
+    const gone = () => { h.box.remove(); handoffs.delete(h); if (h.owner.handed === h.box) h.owner.handed = null; };
+    if (!h.box.isConnected) { handoffs.delete(h); continue; }
+    if (Math.abs(scrollY - h.from) > innerHeight * 1.5) { gone(); continue; }
+    if (h.fading) continue;
+    const arrived = stages.some((s) => s !== h.owner && s.el.classList.contains('near') && s.pinned());
+    if (arrived || now - h.born > HOLD_MAX) {
+      h.fading = true;
+      h.box.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 900, delay: 700, fill: 'forwards' }).finished.then(gone, () => {});
+    }
+  }
+}
+
 function update() {
   for (const st of stages) {
     const close = near(st);
     st.el.classList.toggle('near', close);
+    if (close || st.handAt) st.handoff();
     if (!close) {
       // Out of reach the sheet is simply there: a drawing the reader left is finished, a waiting blank is taken off.
       if (st.ink && st.inkState !== 'frozen') st.ink.destroy();
@@ -522,6 +597,7 @@ function update() {
     st.trigger();
     st.upgrade();
   }
+  tend();
   // While a sheet near the reader is still coming (its scan, or its blank and order), the paper tiles of the leaves
   // wait (src/scripts/paper.js): they are grain on a flat tone that is already there, and must not take its bandwidth.
   const now = stages.some((st) => st.el.classList.contains('near') && (st.inkState === 'wait' || (st.img.getAttribute('src') && !st.img.complete)));

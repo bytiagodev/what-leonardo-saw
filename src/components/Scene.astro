@@ -84,7 +84,7 @@ const fadeVar = scene.fade != null ? `;--stage-fade:${scene.fade * 100}%` : '';
             <svg class="stage-marks" viewBox={`0 0 ${stage.scan.w} ${stage.scan.h}`} aria-hidden="true">
               {marks.map((k) => k.numeral
                 ? <text x={k.numeral.x} y={k.numeral.y} data-mark={k.id} data-time="350">{k.numeral.n}</text>
-                : <path d={markPath(k)} data-mark={k.id} data-time={drawTime(k)} pathLength="1" />)}
+                : <path d={markPath(k)} data-mark={k.id} data-time={drawTime(k)} data-handoff={k.handoff ? '' : undefined} pathLength="1" />)}
             </svg>
           )}
           {(scene.hands ?? []).map((h) => (

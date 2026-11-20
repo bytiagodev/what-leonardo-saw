@@ -98,19 +98,19 @@ export default {
           { p: 'Shells he could pick up and look at. The inside of a head he could not. So he used something he had learned in a workshop that cast bronze.' },
           { p: 'Studies of the brain, about 1508 to 1509. At the top in the middle, a brain cut in half and opened out, so that its two sides mirror each other. Below it, the brain seen from underneath. At the upper left, and small at the lower right, the shape of the hollow chambers inside it.' },
         ] },
+        { id: 'brain-cow', view: { x: 360, y: 680, w: 540, h: 510 }, marks: [{ id: 'rete', ring: { cx: 559, cy: 928, rx: 130, ry: 115, turn: 2 } }], text: [
+          { p: 'It was probably a cow’s brain, and as usual he adjusted its proportions to look human. The feathery growth ringed here, on the brain seen from below, is found in cows and not in people.' },
+        ] },
         { id: 'brain-problem', view: { x: 680, y: 100, w: 540, h: 620 }, text: [
           { p: 'Inside the brain are hollow chambers. The old teaching put three of them in a row behind the eyes, and his own earlier drawings had shown them that way. Cutting a brain open shows that the hollows are there, but a fresh brain is soft, and the shape of a hollow is hard to see.' },
         ] },
-        { id: 'brain-wax', view: { x: 80, y: 140, w: 500, h: 400 }, marks: [{ id: 'cast', ring: { cx: 314, cy: 341, rx: 200, ry: 110, turn: -3 } }], text: [
+        { id: 'brain-wax', view: { x: 80, y: 140, w: 500, h: 400 }, marks: [{ id: 'cast', handoff: true, ring: { cx: 314, cy: 341, rx: 200, ry: 110, turn: -3 } }], text: [
           { p: 'So he filled them. His note on the sheet, in the Royal Collection’s English:' },
           { q: 'Make two vent-holes in the horns of the greater ventricles and insert melted wax with a syringe, making a hole in the ventricle of memory; and through this hole fill the three ventricles of the brain. Then when the wax has set, dissect off the brain and you will see the shape of the ventricles exactly.', ref: 'His note on RCIN 919127, translated by the Royal Collection' },
         ] },
         { id: 'brain-result', view: 'hold', keep: ['cast'], text: [
           { p: 'This is the shape the wax gave him, ringed: the chambers at the sides curving like horns either side of a middle one. Not three bulbs in a row. He dropped the old belief that the chambers housed the powers of the mind.' },
           { p: 'The trick came, the Royal Collection says, from casting bronze, the craft of the horse. It calls this the first recorded instance in medical science of injecting a setting medium into a body cavity.' },
-        ] },
-        { id: 'brain-cow', view: { x: 360, y: 680, w: 540, h: 510 }, marks: [{ id: 'rete', ring: { cx: 559, cy: 928, rx: 130, ry: 115, turn: 2 } }], text: [
-          { p: 'It was probably a cow’s brain, and as usual he adjusted its proportions to look human. The feathery growth ringed here, on the brain seen from below, is found in cows and not in people.' },
         ] },
       ],
     },
