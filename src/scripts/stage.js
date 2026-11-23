@@ -56,7 +56,7 @@ class Stage {
       this.rule.setAttribute('aria-hidden', 'true');
       this.el.appendChild(this.rule);
     }
-    this.moments = [...leaf.querySelectorAll('.moment')].map((el) => ({ el, view: parseRect(el.dataset.view), phone: el.dataset.phone ? parseRect(el.dataset.phone) : null, marks: (el.dataset.marks ?? '').split(' ').filter(Boolean), draw: el.dataset.draw != null ? Number(el.dataset.draw) : null, pieces: [...el.querySelectorAll('.piece')] }));
+    this.moments = [...leaf.querySelectorAll('.moment')].map((el) => ({ el, view: parseRect(el.dataset.view), phone: el.dataset.phone ? parseRect(el.dataset.phone) : null, marks: (el.dataset.marks ?? '').split(' ').filter(Boolean), draw: el.dataset.draw != null ? Number(el.dataset.draw) : null, pieces: [...el.querySelectorAll('.piece')], autoturn: el.dataset.autoturn ?? null }));
     this.drawing = this.el.dataset.draw ? JSON.parse(this.el.dataset.draw) : null;
     this.ink = null;
     this.inkState = null;
@@ -478,6 +478,27 @@ class Stage {
     });
   }
 
+  // The one block of handwriting that turns by itself (docs/nine/08-chapters/6-his-words.md, `back-try`): a moment
+  // with `autoturn` names a block. If the reader stays on that moment for 4 seconds with the sheet pinned and drawn,
+  // the block turns round, holds for 3 seconds, and turns back. Once per visit, and never if the reader turned it
+  // first, never with reduced motion. Moving off the moment cancels it.
+  autoturn() {
+    const m = this.moments[this.active];
+    const id = m?.autoturn;
+    if (this.autoAt !== id) { clearTimeout(this.autoTimer); this.autoTimer = 0; this.autoAt = id; }
+    if (!id || still || this.autoTimer || drawn.has(`turn:${id}`)) return;
+    const h = this.hands.find((x) => x.dataset.hand === id);
+    if (!h) return;
+    this.autoTimer = setTimeout(() => {
+      this.autoTimer = 0;
+      const here = this.moments[this.active]?.autoturn === id && this.pinned();
+      if (!here || ['wait', 'ready', 'running'].includes(this.inkState) || h.getAttribute('aria-pressed') === 'true') { schedule(); return; }
+      remember(`turn:${id}`);
+      this.turn(h);
+      setTimeout(() => { if (h.getAttribute('aria-pressed') === 'true') this.turn(h); }, 3000);
+    }, 4000);
+  }
+
   // Pinned: the stage sits at its sticky top (the opening's is negative).
   pinned() {
     const top = parseFloat(getComputedStyle(this.el).top) || 0;
@@ -596,6 +617,7 @@ function update() {
     st.prepareInk(st.active);
     st.trigger();
     st.upgrade();
+    st.autoturn();
   }
   tend();
   // While a sheet near the reader is still coming (its scan, or its blank and order), the paper tiles of the leaves
@@ -627,7 +649,8 @@ addEventListener('resize', () => {
 
 // His handwriting turns round on a tap, a click, Enter or Space (it is a button), or M while it is on the stage.
 for (const st of stages) for (const h of st.hands) {
-  h.addEventListener('click', () => st.turn(h));
+  // A block the reader has turned once never turns by itself.
+  h.addEventListener('click', () => { remember(`turn:${h.dataset.hand}`); st.turn(h); });
   // The blank under a turning block is fetched before the first turn, when the reader comes near it.
   const warm = () => { const b = st.blankFor(); if (b) new Image().src = b; };
   h.addEventListener('pointerenter', warm, { once: true });

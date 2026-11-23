@@ -508,15 +508,15 @@
     "dark": false,
     "ink": "#3a2108",
     "chalk": "#86280f",
-    "tone": "#cfb277",
+    "tone": "#cfb176",
     "paper": "/sheets/vitruvian-man-paper.jpg",
-    "height": 1945,
+    "height": 1992,
     "views": {
       "main": {
         "src": "/sheets/vitruvian-man-main-1440.jpg",
         "srcset": "/sheets/vitruvian-man-main-800.jpg 800w, /sheets/vitruvian-man-main-1440.jpg 1440w, /sheets/vitruvian-man-main-2140.jpg 2140w",
         "width": 2140,
-        "height": 2890,
+        "height": 2960,
         "maxWidth": 3210,
         "alt": "The Vitruvian Man: the head, chest and outstretched arms of the figure inside a circle and a square.",
         "focus": "50% 50%"
@@ -576,7 +576,7 @@
         "x": 60,
         "y": 50,
         "w": 2140,
-        "h": 2890
+        "h": 2960
       },
       "files": [
         {

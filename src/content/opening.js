@@ -102,7 +102,7 @@ export const opening = {
           { p: 'He is remembered as a painter, though fewer than twenty paintings are firmly his. Most of what he left is paper. The largest collection alone, the Codex Atlanticus in Milan, has about 1,200 sheets: anatomy, water, flight, light, machines, fables, jokes and lists of things to find out. He wrote from right to left, with his left hand, so his pages read in a mirror.' },
         ] },
         { id: 'who-book', text: [
-          { p: 'He planned books and finished none. After he died the notebooks were scattered, and about two thirds of them are lost. What survives shows someone more interesting than the prophet on the posters: a man who looked harder than anyone, was often wrong, left most things unfinished, and knew it.' },
+          { p: 'He planned books and finished none. After he died the notebooks were scattered, and not all of them survive. What survives shows someone more interesting than the prophet on the posters: a man who looked harder than anyone, was often wrong, left most things unfinished, and knew it.' },
         ] },
       ],
     },

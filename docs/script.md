@@ -145,7 +145,7 @@ He is remembered as a painter, though fewer than twenty paintings are firmly his
 
 *Moment `who-book`, view `undefined`.*
 
-He planned books and finished none. After he died the notebooks were scattered, and about two thirds of them are lost. What survives shows someone more interesting than the prophet on the posters: a man who looked harder than anyone, was often wrong, left most things unfinished, and knew it.
+He planned books and finished none. After he died the notebooks were scattered, and not all of them survive. What survives shows someone more interesting than the prophet on the posters: a man who looked harder than anyone, was often wrong, left most things unfinished, and knew it.
 
 ### Scene: Six questions
 
@@ -2036,9 +2036,9 @@ Best at seeing. Worst at being read. If the second had been even a little better
 
 *Address: `/his-words`. Paper: `vitruvian-man`. Rome, then France. 1508 to 1519.*
 
-A great deal, and it mattered to him as much as the drawings. On most of his pages the two work together: the drawing shows the thing, and the writing says what he made of it.
+Thousands of pages, in no order, for a reader who never came. Notes to himself, drafts of letters, shopping, sums, fables, and descriptions of storms that read like eyewitness reports. Not all of it survives.
 
-What survives is only part of it. This page explains how he wrote, then lets you watch one famous page being written and read every word of it.
+This chapter stays on one page until every word of it has been read.
 
 ### Scene: Backwards
 
@@ -2046,15 +2046,25 @@ What survives is only part of it. This page explains how he wrote, then lets you
 
 #### Backwards
 
-*Moment `back-block`, view `{"x":60,"y":60,"w":2140,"h":420}`.*
+*Moment `back-block`, view `{"x":60,"y":70,"w":2140,"h":400}`.*
+
+You have been reading his handwriting turned round for five chapters. Here it is as he left it.
 
 He wrote with his left hand, from right to left, with every letter reversed. Held up to a mirror, his handwriting reads normally. He left no explanation of why.
+
+#### back-try
+
+*Moment `back-try`, view `{"x":250,"y":90,"w":1850,"h":140}`.*
+
+Follow one line. It starts at the right, underlined in chalk, and runs to the left.
+
+Now turn it round: tap the writing, or press M. Wait a moment and it will turn by itself, once.
 
 #### back-ordinary
 
 *Moment `back-ordinary`, view `hold`.*
 
-He could write the ordinary way when he chose. The draft of his letter asking the Duke of Milan for work is one of the very few of his papers that runs from left to right.
+He could write the ordinary way when he chose. The draft of his letter asking the Duke of Milan for work runs from left to right, one of the very few of his manuscripts that do. Richter, who printed it, could not say whether Leonardo wrote it out himself or dictated it.
 
 ### Scene: Without order
 
@@ -2062,71 +2072,289 @@ He could write the ordinary way when he chose. The draft of his letter asking th
 
 #### Without order
 
-*Moment `order-1508`, view `whole`.*
+*Moment `order-1508`, view `undefined`.*
 
-He never turned the notes into books. In March 1508, in Florence, he began copying them out into one volume, and opened it with a warning to whoever might read it:
+He never turned the notes into books. In March 1508, in Florence, he began copying them out into one volume, and opened it with a warning:
 
-> this is to be a collection without order, taken from many papers which I have copied here, hoping to arrange them later each in its place, according to the subjects of which they may treat. But I believe that before I am at the end of this I shall have to repeat the same things several times; for which, O reader! do not blame me, for the subjects are many and memory cannot retain them all.
+> Begun at Florence, in the house of Piero di Braccio Martelli, on the 22nd day of March 1508. And this is to be a collection without order, taken from many papers which I have copied here, hoping to arrange them later each in its place, according to the subjects of which they may treat. But I believe that before I am at the end of this [task] I shall have to repeat the same things several times; for which, O reader! do not blame me, for the subjects are many and memory cannot retain them [all] and say: "I will not write this because I wrote it before." And if I wished to avoid falling into this fault, it would be necessary in every case when I wanted to copy [a passage] that, not to repeat myself, I should read over all that had gone before; and all the more since the intervals are long between one time of writing and the next.
 >
 > Richter 4
 
-#### order-never
+Florence counted the year from the end of March, so by ours, Richter notes, it was 1509.
 
-*Moment `order-never`, view `whole`.*
+#### order-reader
 
-He did not arrange them later. He says himself that "the intervals are long between one time of writing and the next".
+*Moment `order-reader`, view `undefined`.*
+
+Notice who the warning is for. "O reader." He expected one.
 
 ### Scene: One page, read whole
 
 *Scene `page`, drawing `vitruvian-man`.*
 
-#### One page, written in front of you
+#### One page, read whole
 
-*Moment `page-known`, view `whole`.*
+*Moment `page-known`, view `{"x":60,"y":50,"w":2140,"h":900}`.*
 
-This is the page everyone knows for its drawing. Most of it is writing. It starts above the figure and carries on beneath it. Here the writing is taken off and written again, with the English as it comes. The order of the strokes is ours. We know which way his hand travelled, not each movement it made.
+This is the page everyone knows for its drawing, from about 1490. Most of it is writing. It starts above the figure and carries on beneath it. Here the writing is taken off and written again, a few lines at a time, with the English beneath as it comes.
 
-#### page-above
+#### page-above-1
 
-*Moment `page-above`, view `{"x":60,"y":70,"w":2140,"h":400}`.*
+*Moment `page-above-1`, view `{"x":60,"y":70,"w":2140,"h":400}`.*
 
 Above the figure
 
-> Vitruvius, the architect, says in his work on architecture that the measurements of the human body are distributed by Nature as follows: that is that 4 fingers make 1 palm, and 4 palms make 1 foot, 6 palms make 1 cubit; 4 cubits make a man's height. And 4 cubits make one pace and 24 palms make a man; and these measures he used in his buildings. If you open your legs so much as to decrease your height 1/14 and spread and raise your arms till your middle fingers touch the level of the top of your head you must know that the centre of the outspread limbs will be in the navel and the space between the legs will be an equilateral triangle.
+> Vitruvius, the architect, says in his work on architecture that the measurements of the human body are distributed by Nature as follows: that is that 4 fingers make 1 palm, and 4 palms make 1 foot, 6 palms make 1 cubit; 4 cubits make a man's height.
 >
 > Richter 343
 
-#### page-below
+#### page-above-2
 
-*Moment `page-below`, view `{"x":60,"y":2290,"w":2140,"h":700}`.*
+*Moment `page-above-2`, view `{"x":60,"y":70,"w":2140,"h":400}`.*
+
+> And 4 cubits make one pace and 24 palms make a man; and these measures he used in his buildings. If you open your legs so much as to decrease your height 1/14 and spread and raise your arms till your middle fingers touch the level of the top of your head you must know that the centre of the outspread limbs will be in the navel and the space between the legs will be an equilateral triangle.
+>
+> Richter 343
+
+#### page-arms
+
+*Moment `page-arms`, view `{"x":250,"y":600,"w":1760,"h":480}`.*
+
+Now the figure. The square is the first claim: the arms held out, fingertip to fingertip, marked in chalk, measure the same as the man from the crown of his head to his soles. Under the figure he wrote it in a single line:
+
+> The length of a man's outspread arms is equal to his height.
+>
+> Richter 343
+
+#### page-circle
+
+*Moment `page-circle`, view `{"x":250,"y":1150,"w":1760,"h":600}`.*
+
+The circle is the second. With the legs apart and the arms raised, the circle round him has its centre at the navel, ringed: "the centre of the outspread limbs will be in the navel", as the lines above said.
+
+#### page-below-1
+
+*Moment `page-below-1`, view `{"x":60,"y":2400,"w":2140,"h":620}`.*
 
 Below the figure
 
-> The length of a man's outspread arms is equal to his height. From the roots of the hair to the bottom of the chin is the tenth of a man's height; from the bottom of the chin to the top of his head is one eighth of his height; from the top of the breast to the top of his head will be one sixth of a man. From the top of the breast to the roots of the hair will be the seventh part of the whole man. From the nipples to the top of the head will be the fourth part of a man. The greatest width of the shoulders contains in itself the fourth part of the man. From the elbow to the tip of the hand will be the fifth part of a man; and from the elbow to the angle of the armpit will be the eighth part of the man. The whole hand will be the tenth part of the man; the beginning of the genitals marks the middle of the man. The foot is the seventh part of the man. From the sole of the foot to below the knee will be the fourth part of the man. From below the knee to the beginning of the genitals will be the fourth part of the man. The distance from the bottom of the chin to the nose and from the roots of the hair to the eyebrows is, in each case the same, and like the ear, a third of the face.
+> From the roots of the hair to the bottom of the chin is the tenth of a man's height; from the bottom of the chin to the top of his head is one eighth of his height; from the top of the breast to the top of his head will be one sixth of a man.
+>
+> Richter 343
+
+#### page-below-2
+
+*Moment `page-below-2`, view `{"x":60,"y":2400,"w":2140,"h":620}`.*
+
+> From the top of the breast to the roots of the hair will be the seventh part of the whole man. From the nipples to the top of the head will be the fourth part of a man. The greatest width of the shoulders contains in itself the fourth part of the man.
+>
+> Richter 343
+
+#### page-below-3
+
+*Moment `page-below-3`, view `{"x":60,"y":2400,"w":2140,"h":620}`.*
+
+> From the elbow to the tip of the hand will be the fifth part of a man; and from the elbow to the angle of the armpit will be the eighth part of the man. The whole hand will be the tenth part of the man; the beginning of the genitals marks the middle of the man.
+>
+> Richter 343
+
+#### page-below-4
+
+*Moment `page-below-4`, view `{"x":60,"y":2400,"w":2140,"h":620}`.*
+
+> The foot is the seventh part of the man. From the sole of the foot to below the knee will be the fourth part of the man. From below the knee to the beginning of the genitals will be the fourth part of the man.
+>
+> Richter 343
+
+#### page-below-5
+
+*Moment `page-below-5`, view `{"x":60,"y":2400,"w":2140,"h":620}`.*
+
+> The distance from the bottom of the chin to the nose and from the roots of the hair to the eyebrows is, in each case the same, and like the ear, a third of the face.
 >
 > Richter 343
 
 #### What the page says
 
-*Moment `page-says`, view `whole`.*
+*Moment `page-says`, view `{"x":250,"y":560,"w":1760,"h":700}`.*
 
 It is not a drawing of an ideal man with a caption. It is a set of measurements, taken from the Roman architect Vitruvius, with a figure drawn to fit them: a man whose arms reach as wide as he is tall fits a square, and with arms raised and legs apart he fits a circle centred on his navel. The drawing is the proof. The words are the claim.
 
-### Scene: Sentences he left lying about
+#### page-fails
 
-*Scene `kinds`, text leaf.*
+*Moment `page-fails`, view `hold`.*
 
-#### Sentences he left lying about
+And the claim does not hold. When he measured a living model, the Royal Collection says, the numbers would not fit the theory, and he soon gave the study up. That was chapter V.
 
-*Moment `kinds-life`, view `whole`.*
+### Scene: What else is in there
+
+*Scene `kinds`, drawing `codex-arundel`.*
+
+#### What else is in there
+
+*Moment `kinds-sheet`, view `whole`.*
+
+That is one page. There are thousands, and most are nothing like it.
+
+Two facing pages from the Codex Arundel, in the British Library: columns of writing, a row of small drawings down the middle, circles at the top right, a stain. What follows is a tasting, one kind of writing at a time.
+
+#### kinds-storm
+
+*Moment `kinds-storm`, view `hold`.*
+
+He described weather the way he drew water.
+
+How to represent a tempest:
+
+> And to represent the storm accurately you must first show the clouds scattered and torn, and flying with the wind, accompanied by clouds of sand blown up from the sea shore, and boughs and leaves swept along by the strength and fury of the blast and scattered with other light objects through the air.
+>
+> Richter 606
+
+At the foot of one of these descriptions is a note of something he had seen himself:
+
+> The wave of the sea at Piombino is all foaming water.
+>
+> Richter 609
+
+*Deep passage, opened in place:* **The deluge, in full**
+
+Four descriptions of storm and flood, written as instructions to a painter.
+
+> How to represent a tempest. If you wish to represent a tempest consider and arrange well its effects as seen, when the wind, blowing over the face of the sea and earth, removes and carries with it such things as are not fixed to the general mass. And to represent the storm accurately you must first show the clouds scattered and torn, and flying with the wind, accompanied by clouds of sand blown up from the sea shore, and boughs and leaves swept along by the strength and fury of the blast and scattered with other light objects through the air. Trees and plants must be bent to the ground, almost as if they would follow the course of the gale, with their branches twisted out of their natural growth and their leaves tossed and turned about. Of the men who are there some must have fallen to the ground and be entangled in their garments, and hardly to be recognized for the dust, while those who remain standing may be behind some tree, with their arms round it that the wind may not tear them away; others with their hands over their eyes for the dust, bending to the ground with their clothes and hair streaming in the wind. Let the sea be rough and tempestuous and full of foam whirled among the lofty waves, while the wind flings the lighter spray through the stormy air, till it resembles a dense and swathing mist. Of the ships that are therein some should be shown with rent sails and the tatters fluttering through the air, with ropes broken and masts split and fallen. And the ship itself lying in the trough of the sea and wrecked by the fury of the waves with the men shrieking and clinging to the fragments of the vessel. Make the clouds driven by the impetuosity of the wind and flung against the lofty mountain tops, and wreathed and torn like waves beating upon rocks; the air itself terrible from the deep darkness caused by the dust and fog and heavy clouds.
+>
+> Richter 606
+
+> To represent the deluge. The air was darkened by the heavy rain whose oblique descent driven aslant by the rush of the winds, flew in drifts through the air not otherwise than as we see dust, varied only by the straight lines of the heavy drops of falling water. But it was tinged with the colour of the fire kindled by the thunder-bolts by which the clouds were rent and shattered; and whose flashes revealed the broad waters of the inundated valleys, above which was seen the verdure of the bending tree tops. Neptune will be seen in the midst of the water with his trident, and let AEolus with his winds be shown entangling the trees floating uprooted, and whirling in the huge waves. The horizon and the whole hemisphere were obscure, but lurid from the flashes of the incessant lightning. Men and birds might be seen crowded on the tall trees which remained uncovered by the swelling waters, originators of the mountains which surround the great abysses.
+>
+> Richter 607
+
+> Of the deluge and how to represent it in a picture. Let the dark and gloomy air be seen buffeted by the rush of contrary winds and dense from the continued rain mingled with hail and bearing hither and thither an infinite number of branches torn from the trees and mixed with numberless leaves. All round may be seen venerable trees, uprooted and stripped by the fury of the winds; and fragments of mountains, already scoured bare by the torrents, falling into those torrents and choking their valleys till the swollen rivers overflow and submerge the wide lowlands and their inhabitants. Again, you might have seen on many of the hill-tops terrified animals of different kinds, collected together and subdued to tameness, in company with men and women who had fled there with their children. The waters which covered the fields, with their waves were in great part strewn with tables, bedsteads, boats and various other contrivances made from necessity and the fear of death, on which were men and women with their children amid sounds of lamentation and weeping, terrified by the fury of the winds which with their tempestuous violence rolled the waters under and over and about the bodies of the drowned. Nor was there any object lighter than the water which was not covered with a variety of animals which, having come to a truce, stood together in a frightened crowd, among them wolves, foxes, snakes and others, fleing from death. And all the waters dashing on their shores seemed to be battling them with the blows of drowned bodies, blows which killed those in whom any life remained. You might have seen assemblages of men who, with weapons in their hands, defended the small spots that remained to them against lions, wolves and beasts of prey who sought safety there. Ah! what dreadful noises were heard in the air rent by the fury of the thunder and the lightnings it flashed forth, which darted from the clouds dealing ruin and striking all that opposed its course. Ah! how many you might have seen closing their ears with their hands to shut out the tremendous sounds made in the darkened air by the raging of the winds mingling with the rain, the thunders of heaven and the fury of the thunder-bolts.
+>
+> Richter 608, its first part
+
+> Description of the deluge. Let there be first represented the summit of a rugged mountain with valleys surrounding its base, and on its sides let the surface of the soil be seen to slide, together with the small roots of the bushes, denuding great portions of the surrounding rocks. And descending ruinous from these precipices in its boisterous course, let it dash along and lay bare the twisted and gnarled roots of large trees overthrowing their roots upwards; and let the mountains, as they are scoured bare, discover the profound fissures made in them by ancient earthquakes. The base of the mountains may be in great part clothed and covered with ruins of shrubs, hurled down from the sides of their lofty peaks, which will be mixed with mud, roots, boughs of trees, with all sorts of leaves thrust in with the mud and earth and stones. And into the depth of some valley may have fallen the fragments of a mountain forming a shore to the swollen waters of its river; which, having already burst its banks, will rush on in monstrous waves; and the greatest will strike upon and destroy the walls of the cities and farmhouses in the valley. Then the ruins of the high buildings in these cities will throw up a great dust, rising up in shape like smoke or wreathed clouds against the falling rain; But the swollen waters will sweep round the pool which contains them striking in eddying whirlpools against the different obstacles, and leaping into the air in muddy foam; then, falling back, the beaten water will again be dashed into the air.
+>
+> Richter 609, its beginning
+
+#### kinds-life
+
+*Moment `kinds-life`, view `hold`.*
+
+Sayings, set down between other things:
 
 > As a day well spent procures a happy sleep, so a life well employed procures a happy death.
 >
 > Richter 1173
 
+> The water you touch in a river is the last of that which has passed, and the first of that which is coming. Thus it is with time present.
+>
+> Richter 1174
+
 > Just as iron rusts unless it is used, and water putrifies or, in cold, turns to ice, so our intellect spoils unless it is kept in use.
 >
 > Richter 1177
+
+*Deep passage, opened in place:* **Rules for a life**
+
+Ten more, from the pages Richter gathered on how to spend a life.
+
+> Every evil leaves behind a grief in our memory, except the supreme evil, that is death, which destroys this memory together with life.
+>
+> Richter 1164
+
+> O sleepers! what a thing is slumber! Sleep resembles death. Ah, why then dost thou not work in such wise as that after death thou mayst retain a resemblance to perfect life, when, during life, thou art in sleep so like to the hapless dead?
+>
+> Richter 1165
+
+> Avoid studies of which the result dies with the worker.
+>
+> Richter 1169
+
+> Men are in error when they lament the flight of time, accusing it of being too swift, and not perceiving that it is sufficient as it passes; but good memory, with which nature has endowed us, causes things long past to seem present.
+>
+> Richter 1170
+
+> Learning acquired in youth arrests the evil of old age; and if you understand that old age has wisdom for its food, you will so conduct yourself in youth that your old age will not lack for nourishment.
+>
+> Richter 1171
+
+> The acquisition of any knowledge is always of use to the intellect, because it may thus drive out useless things and retain the good. For nothing can be loved or hated unless it is first known.
+>
+> Richter 1172
+
+> Life if well spent, is long.
+>
+> Richter 1174
+
+> When Fortune comes, seize her in front with a sure hand, because behind she is bald.
+>
+> Richter 1177
+
+> The greatest deception men suffer is from their own opinions.
+>
+> Richter 1180
+
+> He who wishes to be rich in a day will be hanged in a year.
+>
+> Richter 1186
+
+#### kinds-time
+
+*Moment `kinds-time`, view `hold`.*
+
+A lament, whole:
+
+> O Time! consumer of all things; O envious age! thou dost destroy all things and devour all things with the relentless teeth of years, little by little in a slow death. Helen, when she looked in her mirror, seeing the withered wrinkles made in her face by old age, wept and wondered why she had twice been carried away.
+>
+> Richter 1163
+
+#### kinds-moth
+
+*Moment `kinds-moth`, view `hold`.*
+
+A thought about longing:
+
+> Now you see that the hope and the desire of returning home and to one’s former state is like the moth to the light, and that the man who with constant longing awaits with joy each new spring time, each new summer, each new month and new year, deeming that the things he longs for are ever too late in coming, does not perceive that he is longing for his own destruction.
+>
+> Richter 1162
+
+#### kinds-errand
+
+*Moment `kinds-errand`, view `hold`.*
+
+And elsewhere, the shopping, for a journey:
+
+> Have two covered boxes made to be carried on mules, but bed-covers will be best; this makes three, of which you will leave one at Vinci. ... Buy handkerchiefs and towels,.... and shoes, 4 pairs of hose, a jerkin of... and skins, to make new ones.
+>
+> Richter 1379, shortened
+
+On the same page three words make no sense until they are read backwards, as Richter found: the name of a man, "a Roma" and "a Napoli". To Rome, to Naples. He thought it was done for secrecy.
+
+#### kinds-prayer
+
+*Moment `kinds-prayer`, view `hold`.*
+
+And a prayer, one line long:
+
+> Thou, O God, dost sell us all good things at the price of labour.
+>
+> Richter 1133
+
+*Deep passage, opened in place:* **On the eye**
+
+His introduction to perspective, which begins by saying the ancients cannot be trusted on it.
+
+> Introduction to perspective, that is of the function of the eye. Behold here O reader! a thing concerning which we cannot trust our forefathers, the ancients, who tried to define what the Soul and Life are, which are beyond proof, whereas those things, which can at any time be clearly known and proved by experience, remained for many ages unknown or falsely understood. The eye, whose function we so certainly know by experience, has, down to my own time, been defined by an infinite number of authors as one thing; but I find, by experience, that it is quite another.
+>
+> Richter 21
+
+> Here [in the eye] forms, here colours, here the character of every part of the universe are concentrated to a point; and that point is so marvellous a thing ... Oh! marvellous, O stupendous Necessity, by thy laws thou dost compel every effect to be the direct result of its cause, by the shortest path. These [indeed] are miracles;... In so small a space it can be reproduced and rearranged in its whole expanse. Describe in your anatomy what proportion there is between the diameters of all the images in the eye and the distance from them of the crystalline lens.
+>
+> Richter 22
+
+> Of the 10 attributes of the eye, all concerned in painting. Painting is concerned with all the 10 attributes of sight; which are: Darkness, Light, Solidity and Colour, Form and Position, Distance and Propinquity, Motion and Rest. This little work of mine will be a tissue [of the studies] of these attributes, reminding the painter of the rules and methods by which he should use his art to imitate all the works of Nature which adorn the world.
+>
+> Richter 23
 
 ### Scene: What survives
 
@@ -2134,17 +2362,45 @@ It is not a drawing of an ideal man with a caption. It is a set of measurements,
 
 #### What survives
 
-*Moment `survives`, view `whole`.*
+*Moment `survives`, view `undefined`.*
 
-The Codex Atlanticus in Milan has about 1,200 sheets. The Royal Collection holds about 600 more. The Codex Arundel, in the British Library, adds 283 leaves. These are what is left. About two thirds of the notebooks his heir gathered after his death are lost.
+All of this is a remainder.
+
+The Codex Atlanticus, in Milan: nearly 1,200 sheets.
+
+The Royal Collection, at Windsor: about 600.
+
+The Codex Arundel, in the British Library: 283 leaves.
+
+These three are part of what is left. In a late note he spoke of "the hundred and twenty books composed by me". Richter warned that this is no proof that most of them are missing. How much is lost is not known.
 
 ### Scene: The last pages
 
 *Scene `last`, text leaf.*
 
+#### The last pages
+
+*Moment `last-rome`, view `undefined`.*
+
+From 1513 to 1516 he lived mostly in Rome, in the Belvedere Courtyard of the Pope’s palace, received by the Pope’s brother, Giuliano de’ Medici. It did not go well. He dissected there too, until, the Royal Collection says, he was apparently accused of sacrilegious practices and stopped. In drafts of a letter to Giuliano he complained of "that German deceiver" who worked for him, and of another man:
+
+> This other hindered me in anatomy, blaming it before the Pope; and likewise at the hospital.
+>
+> Richter 1353
+
+#### last-france
+
+*Moment `last-france`, view `undefined`.*
+
+In 1516 the King of France, Francis I, sent word that he was eagerly awaited. He was given the use of a manor house near the King’s castle at Amboise. His will calls him:
+
+> Messer Leonardo da Vinci painter to the King, at present staying at the place known as Cloux near Amboise.
+>
+> Richter 1566
+
 #### last-phrase
 
-*Moment `last-phrase`, view `whole`.*
+*Moment `last-phrase`, view `undefined`.*
 
 And the one this site is named for, which he wrote whenever he had a new pen to try:
 
@@ -2152,9 +2408,23 @@ And the one this site is named for, which he wrote whenever he had a new pen to 
 >
 > Richter 1365
 
+Once it goes differently:
+
+> Tell me if ever I did a thing which me ....
+>
+> Richter 1366
+
+That one stops in the middle.
+
+#### The verdict
+
+*Moment `words-verdict`, view `undefined`.*
+
+He wrote all his life and published none of it. What is left is not a book. It is a man thinking, with the pen still moving.
+
 *Hinge:* He died in France in 1519. He left the pages to a pupil.
 
-*Sources for this part: RichterPreface, R1340, R4, museoGalileo, wikiArundel, wikiTreatise, R343, R886, R1173, R1177, R1365, wikiLeonardo, R1566.*
+*Sources for this part: RichterPreface, wikiLeonardo, wikiVitruvian, R1340, R4, R343, rctAnatomy, R606, R607, R608, R609, R1162, R1163, R1164, R1165, R1169, R1170, R1171, R1172, R1173, R1174, R1177, R1180, R1186, R1379, R1133, R21, R22, R23, museoGalileo, wikiAtlanticus, wikiArundel, R796, R1353, R1566, R1365, R1366.*
 
 ## Epilogue: What happened to the pages
 

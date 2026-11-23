@@ -116,7 +116,7 @@ const fadeVar = scene.fade != null ? `;--stage-fade:${scene.fade * 100}%` : '';
     )}
     <div class="col prose moments">
       {scene.moments.map((m) => (
-        <article class="moment" id={`m-${m.id}`} data-year={momentYear(m)} data-view={rect(m.view)} data-phone={m.phone ? rect(m.phone) : undefined} data-marks={shows(m) || undefined} data-draw={m.draw}>
+        <article class="moment" id={`m-${m.id}`} data-year={momentYear(m)} data-view={rect(m.view)} data-phone={m.phone ? rect(m.phone) : undefined} data-marks={shows(m) || undefined} data-draw={m.draw} data-autoturn={m.autoturn}>
           {m.title && <h3 class="heading">{m.title}</h3>}
           <Prose blocks={m.text} bare />
         </article>
