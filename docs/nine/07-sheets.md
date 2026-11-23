@@ -161,7 +161,7 @@ Three files are fetched but unused: `todo-list` (Royal Collection RCIN 919070 ve
 ### `shoulder-neck`
 
 - **What it is:** Royal Collection, Windsor. An old man's head, neck and shoulder with the muscles shown. The same body from other angles further down.
-- **Credit:** "Royal Collection, Windsor". An inventory number was once invented for this sheet and had to be removed. Do not add one unless the Commons page gives it.
+- **Credit:** "Royal Collection, RCIN 919003". An inventory number was once invented for this sheet and had to be removed. The Commons file page gives RCIN 919003 (checked 23 November 2026), and the Royal Collection's page for 919003 describes this sheet.
 - **Window:** `strip` 600, 150, 3100, 1150.
 - **To measure:** the head, the shoulder, the notes, and the other views lower on the sheet (the scan is 5671 tall and the third version used only the top fifth).
 

@@ -106,15 +106,18 @@ export const pageSources = {
     "wikiLeonardo"
   ],
   "best-and-worst": [
+    "rct919003",
     "rctAnatomy",
+    "R653",
     "R796",
+    "wikiLeonardo",
     "britannica",
-    "wikiSci",
-    "R3",
+    "R593",
     "wikiDivina",
+    "R3",
+    "rct919102",
     "wikiTreatise",
-    "R1340",
-    "googleLetter"
+    "R1340"
   ],
   "his-words": [
     "RichterPreface",

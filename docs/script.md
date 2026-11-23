@@ -1806,9 +1806,9 @@ That is the honest size of his advantage. He was not a prophet. He was the best 
 
 *Address: `/best-and-worst`. Paper: `shoulder-neck`. Looking back over all of it.*
 
-He was best at seeing, and at drawing what he saw. That one gift carried his anatomy and his painting further than anyone had gone. He was weakest at mathematics, at finishing, and at getting his work into anyone else's hands.
+He was best at seeing, and at drawing what he saw. He was worst at getting anything he knew into another person’s hands. The two together are why drawings that could have been, in the Royal Collection’s words, "the single most important work on anatomy ever written" changed nothing.
 
-This is a judgement, not a settled fact, so what follows is the case for it.
+This is a judgement, and the case for it is here, so that you can disagree with it.
 
 ### Scene: Best: seeing
 
@@ -1818,31 +1818,53 @@ This is a judgement, not a settled fact, so what follows is the case for it.
 
 *Moment `see-sheet`, view `{"x":700,"y":100,"w":2400,"h":2100}`.*
 
-An old man's head, neck and shoulder with the skin left off, so that every muscle shows. His notes fill the margins.
+Start with the claim at its strongest.
+
+A man’s head, neck and shoulders, about 1510, with every muscle showing under the skin. The Royal Collection says most of the drawings on this sheet were made from a living model, informed by what dissection had shown him underneath. His notes fill the margins.
 
 #### see-both
 
 *Moment `see-both`, view `{"x":1500,"y":100,"w":950,"h":780}`.*
 
-This is what he could do that nobody else could. The drawing is a portrait and, at the same time, a diagram exact enough to teach from.
+This is the gift at its plainest. The drawing is a portrait and, at the same time, a diagram exact enough to teach from.
+
+#### see-muscle
+
+*Moment `see-muscle`, view `{"x":1750,"y":280,"w":950,"h":800}`.*
+
+Follow one muscle: the cord from behind his ear down to the top of the breastbone, underlined in chalk. The Royal Collection names it the sternocleidomastoid. It also notes something it finds perplexing here and on many sheets of these years: a wide gap between the muscle’s two heads, on the breastbone and on the collarbone.
 
 #### see-turns
 
-*Moment `see-turns`, view `{"x":165,"y":3400,"w":3609,"h":1500}`.*
+*Moment `see-turns`, view `{"x":600,"y":1550,"w":2150,"h":1950}`.*
 
-The same body is drawn from other angles further down the sheet.
+Lower down, two shoulders seen from above: at the centre his left shoulder, facing left, and beside it his right, facing right. They should mirror each other. The Royal Collection points out that the muscles do not.
+
+#### see-under
+
+*Moment `see-under`, view `{"x":1850,"y":3200,"w":1550,"h":1700}`.*
+
+At the lower right he goes under the surface, to show what lies beneath the views above: the small muscles of the neck, and the vein that runs between the chest and the shoulder.
 
 #### see-modern
 
 *Moment `see-modern`, view `whole`.*
 
-The Royal Collection, which holds most of his anatomy, says some of these sheets are "remarkably similar in approach to modern medical imagery".
+The Royal Collection, which holds most of his anatomy, says some of these drawings are "remarkably similar in approach to modern medical imagery".
+
+*Deep passage, opened in place:* **Why he thought a picture beats a description**
+
+His argument for the eye over the pen, from his notes on painting.
+
+> That painting surpasses all human works by the subtle considerations belonging to it. The eye, which is called the window of the soul, is the principal means by which the central sense can most completely and abundantly appreciate the infinite works of nature; and the ear is the second, which acquires dignity by hearing of the things the eye has seen. If you, historians, or poets, or mathematicians had not seen things with your eyes you could not report of them in writing. And if you, O poet, tell a story with your pen, the painter with his brush can tell it more easily, with simpler completeness and less tedious to be understood. And if you call painting dumb poetry, the painter may call poetry blind painting. Now which is the worse defect? to be blind or dumb? Though the poet is as free as the painter in the invention of his fictions they are not so satisfactory to men as paintings; for, though poetry is able to describe forms, actions and places in words, the painter deals with the actual similitude of the forms, in order to represent them. Now tell me which is the nearer to the actual man: the name of man or the image of the man. The name of man differs in different countries, but his form is never changed but by death.
+>
+> Richter 653
 
 #### see-cost
 
 *Moment `see-cost`, view `hold`.*
 
-He knew what the drawings cost, and he knew why they were worth more than watching a dissection yourself. In one body you can only follow a few veins before it spoils.
+He knew what the drawings cost. In one body you can follow only a few veins before it spoils.
 
 > to obtain a true and perfect knowledge of which I have dissected more than ten human bodies, destroying all the other members, and removing the very minutest particles of the flesh by which these veins are surrounded, without causing them to bleed.
 >
@@ -1852,23 +1874,25 @@ He knew what the drawings cost, and he knew why they were worth more than watchi
 
 *Moment `see-thirty`, view `hold`.*
 
-By the end of his life the Royal Collection counts perhaps thirty bodies. From them he described the chambers and valves of the heart correctly. A finished book, it says, "would have been the single most important work on anatomy ever written".
-
-#### see-wasted
-
-*Moment `see-wasted`, view `hold`.*
-
-He never finished it. The drawings were not published until 1680, when they could no longer change anything. That is the pattern of the whole case: the gift was real, and most of it was wasted.
+In all, the Royal Collection counts perhaps thirty bodies. He described the chambers of the heart and the working of its valves with great accuracy. Had he published, it says, his book "would have been the single most important work on anatomy ever written".
 
 ### Scene: Painting
 
 *Scene `painting`, text leaf.*
 
-#### Painting: a revolution in very few pictures
+#### Painting
 
-*Moment `paint-few`, view `whole`.*
+*Moment `paint-few`, view `undefined`.*
 
-The same eye made him the painter other painters copied. But he painted very little. Fewer than twenty surviving paintings can be firmly called his, and some of those he ruined himself by trying new techniques that did not hold. The page on what he left unfinished has the details.
+The same eye is what the paintings are made of. It made him a painter with a large following of imitators and students. But he painted very little. There are fewer than twenty surviving paintings that can be definitely attributed to him, and some of those he spoiled himself with techniques that did not hold. You have seen which.
+
+*Deep passage, opened in place:* **What he told painters to look at**
+
+A rule for painting figures, and the deaf man in Florence that it rests on. He ends by telling the reader to test it.
+
+> A picture or representation of human figures, ought to be done in such a way as that the spectator may easily recognise, by means of their attitudes, the purpose in their minds. Thus, if you have to represent a man of noble character in the act of speaking, let his gestures be such as naturally accompany good words; and, in the same way, if you wish to depict a man of a brutal nature, give him fierce movements; as with his arms flung out towards the listener, and his head and breast thrust forward beyond his feet, as if following the speaker’s hands. Thus it is with a deaf and dumb person who, when he sees two men in conversation, although he is deprived of hearing, can nevertheless understand, from the attitudes and gestures of the speakers, the nature of their discussion. I once saw in Florence a man who had become deaf who, when you spoke very loud did not understand you, but if you spoke gently and without making any sound, understood merely from the movement of the lips. Now perhaps you will say that the lips of a man who speaks loudly do not move like those of one speaking softly, and that if they were to move them alike they would be alike understood. As to this argument, I leave the decision to experiment; make a man speak to you gently and note [the motion of] his lips.
+>
+> Richter 593
 
 ### Scene: Worst: mathematics
 
@@ -1876,69 +1900,105 @@ The same eye made him the painter other painters copied. But he painted very lit
 
 #### Worst: mathematics
 
-*Moment `math-late`, view `whole`.*
+*Moment `math-late`, view `undefined`.*
 
-He revered mathematics and was not good at it. He only began to study it seriously in 1496, in his mid-forties, under Luca Pacioli.
+Now the other side. Begin with the weakness he would have denied.
+
+He revered mathematics and had no formal education in it. In the 1490s he took lessons from the mathematician Luca Pacioli, while he drew the illustrations for Pacioli’s book.
 
 #### math-body
 
-*Moment `math-body`, view `whole`.*
+*Moment `math-body`, view `undefined`.*
 
-His attempts to reduce the human body to fixed proportions failed, because the measurements he took did not fit the theory.
+Around 1490 he tried to find the ideal proportions of the body, each part a simple fraction of the whole. When he measured a living model, the Royal Collection says, the truth was less simple: he had to work in twelfths and seventeenths, and to "correct" his observations to match the theory. Faced with the gap between theory and reality, he soon gave the study up. Chapter VI reads the page where he tried.
 
 #### math-motto
 
-*Moment `math-motto`, view `whole`.*
+*Moment `math-motto`, view `undefined`.*
 
-He still wrote this at the head of his work:
+He still wrote this:
 
 > Let no man who is not a Mathematician read the elements of my work.
 >
 > Richter 3
 
+#### math-friar
+
+*Moment `math-friar`, view `undefined`.*
+
+And it was his mathematics that the friar blamed in 1501 for keeping him from the brush.
+
 ### Scene: His mistakes, kept visible
 
 *Scene `foetus`, drawing `foetus`.*
 
-#### His mistakes, kept visible
+#### Worse: what he could not see
 
 *Moment `foetus-sheet`, view `{"x":60,"y":760,"w":1400,"h":1340}`.*
 
-A child in the womb, in ink and red chalk. One of his best-known drawings, and partly wrong.
+The second weakness is the other face of his strength. He trusted what he had seen, even when he had seen it in the wrong animal.
 
-#### foetus-wall
+A child in the womb, about 1511, in ink and red chalk. Perhaps the best known of all his anatomical drawings, the Royal Collection says, and partly wrong.
 
-*Moment `foetus-wall`, view `hold`.*
+#### foetus-child
 
-The womb around the child is not a human one. The Royal Collection notes that it has features of a cow's placenta, which he knew from dissecting animals. He filled in what he had not seen with what he had.
+*Moment `foetus-child`, view `{"x":500,"y":850,"w":760,"h":950}`.*
+
+The child is curled tight, head bowed over its knees, bottom lowest, legs crossed, and the cord wound round its legs. The womb has been opened out round it like a shell.
+
+#### foetus-cow
+
+*Moment `foetus-cow`, view `{"x":1000,"y":150,"w":1150,"h":700}`.*
+
+Up here, ringed, he draws the placenta close to, as many separate tufts locking into the wall of the womb. That is a cow’s placenta. The Royal Collection says it comes from his dissection of a cow, and that he never discovered that a human placenta is a single disc. A note on the sheet reminds him to get the membranes of calves when they are born.
+
+#### foetus-soul
+
+*Moment `foetus-soul`, view `{"x":100,"y":2000,"w":1000,"h":620}`.*
+
+And at the lower left, about things no dissection could show him, he wrote this. His note, in the Royal Collection’s English:
+
+> a thing desired by the mother is often found imprinted on those parts of the infant that have the same qualities in the mother at the time of her desire; and a sudden terror kills both mother and child.
+>
+> His note on RCIN 919102, translated by the Royal Collection
 
 #### foetus-method
 
 *Moment `foetus-method`, view `whole`.*
 
-It is the best example of how he worked. Where he had looked, he is hard to fault. Where he had to guess, he guessed from the nearest thing he had actually opened.
+It is the best example of how he worked. Where he had looked, he is hard to fault. Where he had to guess, he guessed from the nearest thing he had actually opened. Where he could not look at all, he wrote down what he believed. It is the heart wall and the cooling lungs again.
 
-### Scene: Worst: getting his work to other people
+### Scene: Worst: nobody could read it
 
 *Scene `unread`, text leaf.*
 
-#### Worst: getting his work to other people
+#### Worst: nobody could read it
 
-*Moment `reach-none`, view `whole`.*
+*Moment `reach-none`, view `undefined`.*
 
-He planned books on anatomy, on painting and on water. None appeared while he lived. The nearest he came to print was some sixty woodcuts made after his drawings, for Pacioli's book of 1509.
+None of that would have mattered much if anyone had seen the work. This is the weakness that cost the most.
+
+He was working towards a book on anatomy, his notes on painting were meant for a book, and his notebooks suggest a series of others. None appeared while he lived. The nearest he came to print was some sixty woodcuts made after his drawings, for Pacioli’s book of 1509.
 
 #### reach-late
 
-*Moment `reach-late`, view `whole`.*
+*Moment `reach-late`, view `undefined`.*
 
-His book on painting was put together from his notes by others and printed in 1651. The anatomy waited until 1680.
+His heir, Francesco Melzi, gathered the book on painting from his notes, and a shortened version was printed in 1651. The anatomy stayed among his papers, unpublished, and was in effect lost. It was not published until the late 1800s, when, in the Royal Collection’s words, its "power to affect the course of anatomical knowledge had long passed".
+
+In his own century, because he had no formal education in Latin or mathematics, the scholars mostly ignored Leonardo the scientist.
 
 #### reach-line
 
-*Moment `reach-line`, view `whole`.*
+*Moment `reach-line`, view `undefined`.*
 
 An idea nobody can read does not exist for anyone else. Most of what he worked out had to be worked out again.
+
+#### reach-back
+
+*Moment `reach-back`, view `undefined`.*
+
+You have seen this three times now: the machines of chapter I, the shells of chapter IV, the heart.
 
 ### Scene: How he ranked himself
 
@@ -1946,9 +2006,11 @@ An idea nobody can read does not exist for anyone else. Most of what he worked o
 
 #### How he ranked himself
 
-*Moment `rank-list`, view `whole`.*
+*Moment `rank-list`, view `undefined`.*
 
-When he wrote to the Duke of Milan about 1482 to ask for work, he listed what he could do in ten points. The first nine are bridges, siege engines, mines, guns and armoured wagons. Then, in peacetime, architecture and moving water. Painting comes last of all:
+That is our ranking. He left his own.
+
+In the letter to the Duke of Milan in chapter I, he set out ten things he could do, in war and then in peace. Painting comes after all of them, in one line:
 
 > I can carry out sculpture in marble, bronze or clay, and also in painting whatever may be done, and as well as any other, be he whom he may.
 >
@@ -1956,13 +2018,19 @@ When he wrote to the Duke of Milan about 1482 to ask for work, he listed what he
 
 #### rank-end
 
-*Moment `rank-end`, view `whole`.*
+*Moment `rank-end`, view `undefined`.*
 
-He sold himself as a military engineer. The thing he is remembered for, he mentioned at the end, as an extra.
+He sold himself as an engineer. The thing he is remembered for, he mentioned at the end, as an extra. He was thirty, and he needed the job.
+
+#### The verdict
+
+*Moment `best-verdict`, view `undefined`.*
+
+Best at seeing. Worst at being read. If the second had been even a little better, the Royal Collection thinks the first would have given the world its most important book on anatomy. It changed painting instead, because paintings are seen.
 
 *Hinge:* The best of him went onto paper that nobody read. It is time to read it.
 
-*Sources for this part: rctAnatomy, R796, britannica, wikiSci, R3, wikiDivina, wikiTreatise, R1340, googleLetter.*
+*Sources for this part: rct919003, rctAnatomy, R653, R796, wikiLeonardo, britannica, R593, wikiDivina, R3, rct919102, wikiTreatise, R1340.*
 
 ## VI. What did he actually write?
 
