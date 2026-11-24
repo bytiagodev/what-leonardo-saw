@@ -2612,7 +2612,7 @@ And above one ladder, small, a word.
 
 Its catalogue lists one more subject for this side of the sheet, under the human sciences:
 
-Dimmi.* Tell me.
+*Dimmi.* Tell me.
 
 ### Scene: The last leaf
 
@@ -2620,7 +2620,7 @@ Dimmi.* Tell me.
 
 #### end-sheet
 
-*Moment `end-sheet`, view `whole`.*
+*Moment `end-sheet`, view `{"x":106,"y":130,"w":1758,"h":640}`.*
 
 This is where you came in.
 
@@ -2641,12 +2641,6 @@ Thirteen thousand pages of notes and drawings, and nobody knows how many more th
 > Tell me if anything was ever done.
 >
 > Richter 1365
-
-#### end-answer
-
-*Moment `end-answer`, view `hold`.*
-
-Something was.
 
 #### end-blank
 

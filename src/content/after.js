@@ -18,7 +18,8 @@
 // them together" (Wikipedia says the papers were "largely entrusted" to him); the year the Madrid notebooks were found
 // (the article gives 1964 in one place and 1965 in another); what Leonardo felt as he made the will (French
 // Wikipedia's "sentant sa mort proche"); "Nearly all of them can now be seen by anyone" (only the Atlanticus, the
-// Windsor sheets and a selection of the Arundel are sourced as online).
+// Windsor sheets and a selection of the Arundel are sourced as online). "Something was.", the line that answered him
+// after his phrase, was cut by Tiago (24 November 2026): the book ends on his words, not ours.
 
 // Richter 1566, the will, as Richter prints it, with his footnote taken out of the gift to Melzi. The deep passage
 // gives it whole; the moments quote from it.
@@ -160,9 +161,6 @@ export default {
         ] },
         { id: 'end-phrase', view: 'hold', text: [
           { q: 'Tell me if anything was ever done.', ref: 'Richter 1365', big: true },
-        ] },
-        { id: 'end-answer', view: 'hold', text: [
-          { p: 'Something was.' },
         ] },
         { id: 'end-blank', view: 'hold', undraw: true, space: true, text: [] },
       ],

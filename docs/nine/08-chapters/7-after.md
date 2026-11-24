@@ -75,7 +75,7 @@ Sheet `water-sheet`, the sheet the site opened on, whole, already drawn.
 | `end-sheet` | The water sheet, whole. **New:** "This is where you came in." |
 | `end-count` | Text, three short lines, **New**, each a fact already sourced in the chapters: fewer than twenty paintings firmly his; no book published in his lifetime; thousands of pages, and about two thirds lost |
 | `end-phrase` | His words, large, alone: "Tell me if anything was ever done." Richter 1365 |
-| `end-answer` | **New:** "Something was." Then nothing. **Audit:** this is the one sentence on the site that answers him. Tiago rejected "Ask him" because Leonardo is not answering, and this is the reverse: the reader answering Leonardo. It may be the right last line or it may be too neat. Build it, and put the question to Tiago at review with the alternative, which is to end on the phrase alone |
+| `end-answer` | **Cut by Tiago, 24 November 2026.** "Something was." was built and removed: the book ends on his words, not someone else's. Do not add a line of ours after the phrase |
 | `end-blank` | As the reader scrolls on, the ink leaves the sheet in the reverse of the order it came, over 3 seconds, until only his paper is left. The stage is full height again, as on the first screen. This is the only time anything un-draws |
 | `end-foot` | On the blank paper, three quiet links in italic: "Begin again", "The sources", "About this book". Under them the credits line and nothing else |
 

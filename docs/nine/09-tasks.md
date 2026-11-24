@@ -157,7 +157,7 @@ Collect these and put them to him at the checkpoints. Do not block on them: buil
 | Decision | Recommended | Alternative |
 | --- | --- | --- |
 | Typeface | IM Fell Double Pica | EB Garamond. Show one screen in each |
-| The last line, "Something was." | Keep | End on the phrase alone |
+| The last line, "Something was." | Decided 24 November 2026: cut. End on the phrase alone | |
 | The dissolve under the stage | Keep if it passes the band test | A clean cut at the sheet's own lower edge |
 | Order of chapters | Life order, as here | The original order |
 | His name and link on the about page | Ask him for the wording | |
