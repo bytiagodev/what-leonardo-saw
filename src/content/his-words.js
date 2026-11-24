@@ -217,7 +217,7 @@ export default {
           { q: 'Messer Leonardo da Vinci painter to the King, at present staying at the place known as Cloux near Amboise.', ref: 'Richter 1566' },
         ] },
         { id: 'last-phrase', text: [
-          { p: 'And the one this site is named for, which he wrote whenever he had a new pen to try:' },
+          { p: 'And the one this site is named for, from among his short notes:' },
           { q: 'Tell me if anything was ever done.', ref: 'Richter 1365' },
           { p: 'Once it goes differently:' },
           { q: 'Tell me if ever I did a thing which me ....', ref: 'Richter 1366' },

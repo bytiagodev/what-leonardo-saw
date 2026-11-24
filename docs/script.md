@@ -79,7 +79,7 @@ The order in which the lines appeared just now is ours. Nobody recorded his.
 
 *Moment `dimmi-word`, view `undefined`.*
 
-*Dimmi* is Italian for “tell me”. He wrote “Tell me if anything was ever done” again and again in his notebooks, often just to try out a new pen. It is the nearest thing he left to a motto, and it is a question.
+*Dimmi* is Italian for “tell me”. Among his short notes is the line “Tell me if anything was ever done”. It is the nearest thing he left to a motto, and it is a question.
 
 So this is a book of six questions put to him, in the order of his life. Each is answered from what he drew and what he wrote, with the unflattering parts left in.
 
@@ -1486,7 +1486,7 @@ There is a famous story that on his deathbed he said he had offended God and man
 
 *Moment `said-phrase`, view `undefined`.*
 
-What he did write, over and over, when he had a new pen to try, was a question.
+What he did write, among his short notes, was a question.
 
 > Tell me if anything was ever done.
 >
@@ -2402,7 +2402,7 @@ In 1516 the King of France, Francis I, sent word that he was eagerly awaited. He
 
 *Moment `last-phrase`, view `undefined`.*
 
-And the one this site is named for, which he wrote whenever he had a new pen to try:
+And the one this site is named for, from among his short notes:
 
 > Tell me if anything was ever done.
 >

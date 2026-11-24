@@ -6,6 +6,8 @@
 // fold); Wikipedia, "Leonardo da Vinci" (wikiLeonardo, opened 19 November 2026: birth, parents, Vinci, Verrocchio,
 // schooling); Richter 389, 1360, 1363, 1365, 1366, 1368 (his words, and Richter's note on 1368).
 // Everything kept from the third script is marked "Kept" in the brief and sourced as before.
+// Cut (24 November 2026): that he wrote Richter 1365 "again and again ... to try out a new pen". Richter gives no note on
+// 1365; "evidently to try a pen" is his note on a signature, Richter 1368. Cut in chapters III and VI too.
 
 // His note on the water sheet, Richter 389: read in the moment about it, and the English of its mirror block.
 const NOTE = 'Observe the motion of the surface of the water which resembles that of hair, and has two motions, of which one goes on with the flow of the surface, the other forms the lines of the eddies; thus the water forms eddying whirlpools one part of which are due to the impetus of the principal current and the other to the incidental motion and return flow.';
@@ -66,7 +68,7 @@ export const opening = {
       scene: 'dimmi', name: 'Dimmi',
       moments: [
         { id: 'dimmi-word', title: 'Dimmi', text: [
-          { p: '<i>Dimmi</i> is Italian for “tell me”. He wrote “Tell me if anything was ever done” again and again in his notebooks, often just to try out a new pen. It is the nearest thing he left to a motto, and it is a question.' },
+          { p: '<i>Dimmi</i> is Italian for “tell me”. Among his short notes is the line “Tell me if anything was ever done”. It is the nearest thing he left to a motto, and it is a question.' },
           { p: 'So this is a book of six questions put to him, in the order of his life. Each is answered from what he drew and what he wrote, with the unflattering parts left in.' },
           { deep: {
             title: 'Tell me, tell me',

@@ -234,7 +234,7 @@ export default {
           { p: 'There is a famous story that on his deathbed he said he had offended God and mankind by not working at his art as he should have. It comes from Vasari, who wrote it decades later and was not there. Richter, who edited the notebooks, called the scene "demonstrably fictitious". It is a legend, and this site treats it as one.' },
         ] },
         { id: 'said-phrase', text: [
-          { p: 'What he did write, over and over, when he had a new pen to try, was a question.' },
+          { p: 'What he did write, among his short notes, was a question.' },
           { q: 'Tell me if anything was ever done.', ref: 'Richter 1365' },
         ] },
       ],
