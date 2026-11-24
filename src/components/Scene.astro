@@ -42,11 +42,12 @@ const marks = scene.moments.flatMap((m) => m.marks ?? []);
 const shows = (m) => [...(m.marks ?? []).map((k) => k.id), ...(m.keep ?? [])].join(' ');
 // The sheet draws itself (src/scripts/draw.js) when it has a blank and an order map: the sheet's own, or a named
 // order the scene asks for. A scene whose moments say how far the drawing goes (`draw`) is paced by them and runs
-// once per visit for itself; any other runs once per sheet per visit.
+// once per visit for itself; any other runs once per sheet per visit. A `still` scene is already drawn (the epilogue's
+// return to the water sheet): its blank and order are there only so a moment with `undraw` can take the ink away.
 const orderKey = scene.order ? `${id}:${scene.order}` : id;
 const paced = scene.moments.some((m) => m.draw != null);
 const drawing = scene.sheet && blanks[orderKey]?.files?.length && orders[orderKey]
-  ? JSON.stringify({ key: paced ? `${id}/${scene.scene}` : id, blank: blanks[orderKey].files, order: orders[orderKey].files ?? [{ w: orders[orderKey].w, src: orders[orderKey].src }], time: scene.drawTime ?? 3000, paced, hero: !!hero })
+  ? JSON.stringify({ key: paced ? `${id}/${scene.scene}` : id, blank: blanks[orderKey].files, order: orders[orderKey].files ?? [{ w: orders[orderKey].w, src: orders[orderKey].src }], time: scene.drawTime ?? 3000, paced, hero: !!hero, still: !!scene.still })
   : undefined;
 const camVars = stage && `--scan-w:${stage.scan.w}px;--scan-h:${stage.scan.h}px;--mx:${stage.main.x}px;--my:${stage.main.y}px;--mw:${stage.main.w}px;--mh:${stage.main.h}px`;
 // The hero's first paint: its own blank, 192 pixels wide (a few KB), inline, under the image. Before any file arrives the reader
@@ -116,7 +117,7 @@ const fadeVar = scene.fade != null ? `;--stage-fade:${scene.fade * 100}%` : '';
     )}
     <div class="col prose moments">
       {scene.moments.map((m) => (
-        <article class="moment" id={`m-${m.id}`} data-year={momentYear(m)} data-view={rect(m.view)} data-phone={m.phone ? rect(m.phone) : undefined} data-marks={shows(m) || undefined} data-draw={m.draw} data-autoturn={m.autoturn}>
+        <article class:list={['moment', { 'moment-space': m.space }]} id={`m-${m.id}`} data-year={momentYear(m)} data-view={rect(m.view)} data-phone={m.phone ? rect(m.phone) : undefined} data-marks={shows(m) || undefined} data-draw={m.draw} data-autoturn={m.autoturn} data-undraw={m.undraw ? '' : undefined} aria-hidden={m.space && !m.text.length ? 'true' : undefined}>
           {m.title && <h3 class="heading">{m.title}</h3>}
           <Prose blocks={m.text} bare />
         </article>

@@ -46,6 +46,7 @@ function scenes(list) {
           if (b.deep.intro) say(b.deep.intro);
           for (const d of b.deep.passages) {
             if (d.lines) say(...d.lines.map((t) => `> *${t}*`), '', `*${d.ref}*`);
+            else if (!d.ref) say(`> ${d.q}`);
             else say(`> ${d.q}`, '>', `> ${d.a ? `He meant: ${d.a}. ` : ''}${d.ref}`);
           }
         }

@@ -56,7 +56,7 @@ class Stage {
       this.rule.setAttribute('aria-hidden', 'true');
       this.el.appendChild(this.rule);
     }
-    this.moments = [...leaf.querySelectorAll('.moment')].map((el) => ({ el, view: parseRect(el.dataset.view), phone: el.dataset.phone ? parseRect(el.dataset.phone) : null, marks: (el.dataset.marks ?? '').split(' ').filter(Boolean), draw: el.dataset.draw != null ? Number(el.dataset.draw) : null, pieces: [...el.querySelectorAll('.piece')], autoturn: el.dataset.autoturn ?? null }));
+    this.moments = [...leaf.querySelectorAll('.moment')].map((el) => ({ el, view: parseRect(el.dataset.view), phone: el.dataset.phone ? parseRect(el.dataset.phone) : null, marks: (el.dataset.marks ?? '').split(' ').filter(Boolean), draw: el.dataset.draw != null ? Number(el.dataset.draw) : null, pieces: [...el.querySelectorAll('.piece')], autoturn: el.dataset.autoturn ?? null, undraw: el.dataset.undraw != null }));
     this.drawing = this.el.dataset.draw ? JSON.parse(this.el.dataset.draw) : null;
     this.ink = null;
     this.inkState = null;
@@ -303,7 +303,7 @@ class Stage {
   prepareInk(i) {
     const c = this.drawing;
     if (!c || this.inkState !== null) return;
-    if (!canDraw() || (forced === null && (still || drawn.has(c.key) || (i > 0 && !c.paced)))) {
+    if (c.still || !canDraw() || (forced === null && (still || drawn.has(c.key) || (i > 0 && !c.paced)))) {
       this.inkState = 'off';
       this.el.classList.remove('ink-wait');
       this.emit('off');
@@ -499,6 +499,35 @@ class Stage {
     }, 4000);
   }
 
+  // The ink leaves the sheet (docs/nine/08-chapters/7-after.md, `end-blank`): from the moment marked `undraw` on, the
+  // drawing runs backwards over 3 seconds, the last stroke first, until only his paper is left. The only time anything
+  // un-draws. With reduced motion the blank paper simply fades in over 150ms. Back above that moment, the ink returns in
+  // 600ms, so the sheet is never left blank behind the reader.
+  undraw() {
+    const k = this.moments.findIndex((m) => m.undraw);
+    if (k < 0 || !this.drawing || !canDraw()) return;
+    const want = this.active >= k;
+    if (want === !!this.blanked) return;
+    this.blanked = want;
+    // Bare paper has nothing to open whole: the sheet's controls go with the ink.
+    this.el.classList.toggle('blanked', want);
+    const p = this.unink;
+    if (!p) {
+      if (!want) return;
+      const q = play(this.cam, { ...this.inkFiles(this.active), from: 1, after: this.img, under: this.img, keep: true });
+      this.unink = q;
+      q.ready.then((ok) => {
+        if (!ok || this.unink !== q) return;
+        if (!this.blanked) return;
+        if (still) { q.seek(0); this.cam.querySelector('.stage-ink')?.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 150 }); }
+        else q.run(0, 3000);
+      });
+      return;
+    }
+    if (p.done) return;
+    p.run(want ? 0 : 1, still ? 0 : want ? 3000 : 600);
+  }
+
   // Pinned: the stage sits at its sticky top (the opening's is negative).
   pinned() {
     const top = parseFloat(getComputedStyle(this.el).top) || 0;
@@ -618,6 +647,7 @@ function update() {
     st.trigger();
     st.upgrade();
     st.autoturn();
+    st.undraw();
   }
   tend();
   // While a sheet near the reader is still coming (its scan, or its blank and order), the paper tiles of the leaves

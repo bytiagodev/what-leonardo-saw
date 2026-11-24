@@ -16,6 +16,8 @@
 //   p.failed                                       true if the files did not load in time or WebGL failed
 //   p.destroy()                                    remove the canvas and free the textures now
 //   p.fail()                                       give up: the same, and `failed` is set (the caller's 2.5s limit)
+//   p.run(target, ms)                              with `keep: true`, run t to target in either direction; the canvas
+//                                                  stays at the end (the epilogue: the ink leaves the sheet)
 
 const EDGE = 0.012;
 const END = 1 + EDGE;
@@ -78,9 +80,10 @@ function texture(gl, img, unit) {
   return tex;
 }
 
-export function play(host, { blank, order, from = 0, after = null, under = null, onframe = null }) {
+export function play(host, { blank, order, from = 0, after = null, under = null, onframe = null, keep = false }) {
   // Time 0 is ink there from the start (a `paper` region): it shows from the first frame, so t starts past the edge.
-  let t = Math.max(from, EDGE * 1.01), gl = null, canvas = null, texs = [], raf = 0, run = null, gone = false, failed = false;
+  // From 1 or more the sheet starts finished (the epilogue's un-drawing).
+  let t = from >= 1 ? END : Math.max(from, EDGE * 1.01), gl = null, canvas = null, texs = [], raf = 0, run = null, gone = false, failed = false;
   const abort = new AbortController();
   let images = null;
   let finish;
@@ -119,7 +122,7 @@ export function play(host, { blank, order, from = 0, after = null, under = null,
     render();
     if (k < 1) { raf = requestAnimationFrame(tick); return; }
     run = null;
-    if (t >= END) destroy();
+    if (t >= END && !keep) destroy();
   };
 
   const to = (target, ms, delay = 0) => {
@@ -188,6 +191,12 @@ export function play(host, { blank, order, from = 0, after = null, under = null,
     get failed() { return failed; },
     to,
     skip(ms = 400) { to(END, ms); },
+    // Either way, for a player made with `keep`: back towards blank paper, or forward to the finished sheet.
+    run(target, ms) {
+      target = target >= 1 ? END : Math.max(EDGE * 1.01, target);
+      run = { from: t, to: target, ms: Math.max(0, ms), start: performance.now() };
+      if (!raf && !gone) raf = requestAnimationFrame(tick);
+    },
     seek(v) { run = null; t = v >= 1 ? END : Math.max(EDGE * 1.01, v); render(); },
     destroy,
     fail() { if (!gone) { failed = true; destroy(); } },

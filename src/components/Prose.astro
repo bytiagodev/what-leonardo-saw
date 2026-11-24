@@ -2,7 +2,9 @@
 // A run of text in the reading column: one column, read top to bottom, on every screen.
 // Block kinds: h (subhead), p (paragraph), q (his words), step (one numbered step), steps, dates, riddles,
 // finding (the verdict on one work, in chalk on a line of its own), and
-// deep (a passage of his words at length that opens in place, with a line of ours above it).
+// deep (a passage of his words at length that opens in place, with a line of ours above it; `close` replaces the
+// count of his paragraphs at its foot, for a passage whose words are not his, like the will).
+// A quote with `big` is set large and alone (the epilogue's last words of his).
 // `bare` renders the blocks alone, for a moment that already sits inside the column.
 // A `paced` quote is cut at sentence ends and semicolons, so each piece can appear as its handwriting is written.
 const { blocks, bare = false } = Astro.props;
@@ -21,7 +23,7 @@ const pieces = (text) => text.match(/[^.;]+[.;]?s*/g);
       {b.h && <h2 class="heading">{b.h}</h2>}
       {b.p && <p set:html={b.p} />}
       {b.q && (
-        <blockquote class="his">
+        <blockquote class:list={['his', { big: b.big }]}>
           {b.lead && <p class="lead">{b.lead}</p>}
           <p class="words">{b.paced ? pieces(b.q).map((t) => <span class="piece">{t}</span>) : b.q}</p>
           <footer class="ref">{b.ref}</footer>
@@ -54,10 +56,10 @@ const pieces = (text) => text.match(/[^.;]+[.;]?s*/g);
               <blockquote class:list={['his', { lines: d.lines }]}>
                 {d.lines ? <ul>{d.lines.map((t) => <li class="words">{t}</li>)}</ul> : <p class="words">{d.q}</p>}
                 {d.a && <p class="meant"><span class="kicker">He meant</span> <span class="chalk">{d.a}</span></p>}
-                <footer class="ref">{d.ref}</footer>
+                {d.ref && <footer class="ref">{d.ref}</footer>}
               </blockquote>
             ))}
-            <p class="deep-close"><button type="button" class="deep-close-btn">Close</button> <span>{closing(b.deep.passages)}</span></p>
+            <p class="deep-close"><button type="button" class="deep-close-btn">Close</button> <span>{b.deep.close ?? closing(b.deep.passages)}</span></p>
           </div>
         </details>
       )}

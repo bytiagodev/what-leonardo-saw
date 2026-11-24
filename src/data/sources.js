@@ -44,6 +44,10 @@ const SOURCES = {
   records: ['The Records 1494-1519, Fra Pietro da Novellara\'s letters', 'https://bookdome.com/biography/Leonardo-DaVinci/The-Records-1494-1519-Part-4.html'],
   cenacolo: ['A fragile heritage, Cenacolo Vinciano', 'https://cenacolovinciano.org/en/museum/backstage/'],
   snopes: ["Da Vinci's last words, Snopes", 'https://www.snopes.com/da-vinci-last-words/'],
+  frLeonardo: ['Léonard de Vinci, Wikipédia (in French)', 'https://fr.wikipedia.org/wiki/L%C3%A9onard_de_Vinci'],
+  wikiMelzi: ['Francesco Melzi, Wikipedia', 'https://en.wikipedia.org/wiki/Francesco_Melzi'],
+  wikiMadrid: ['Codex Madrid (Leonardo), Wikipedia', 'https://en.wikipedia.org/wiki/Codex_Madrid_(Leonardo)'],
+  ambrosianaF71: ['Codex Atlanticus, page 71, Veneranda Biblioteca Ambrosiana', 'https://www.codex-atlanticus.ambrosiana.it/#/Detail?detail=71'],
 };
 
 const RICHTER_URL = 'https://www.gutenberg.org/ebooks/5000';

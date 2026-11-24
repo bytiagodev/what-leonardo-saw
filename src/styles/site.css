@@ -127,6 +127,8 @@ html.opening-at body { visibility: hidden; }
 .leaf-text .moment + .moment { margin-top: 1.6em; }
 .leaf-text .moment > .heading { margin-top: 1.3em; }
 .moment-wide { width: 100%; }
+/* A moment with no words: room to scroll while the sheet above changes (the epilogue's ink leaving the sheet). */
+.leaf-scene .moment-space, .leaf-scene .moment-space:last-of-type { min-height: calc(var(--reading-h) * 1.2); }
 
 /* The top line: "Dimmi" at the left, the year line beside it. It stays on screen, in the ink of the leaf under it
    (src/scripts/rail.js, paint), and fades where the words of a text leaf pass beneath it. */
@@ -252,6 +254,10 @@ html.opening-at body { visibility: hidden; }
 .his .words::before { content: '\201C'; }
 .his .words::after { content: '\201D'; }
 .his .ref { margin-top: 0.35em; }
+.stage.blanked .stage-tools { visibility: hidden; }
+/* His last words in the book, large and alone (the epilogue). */
+.his.big { padding-left: 0; text-align: center; }
+.his.big .words { font-size: clamp(1.7em, 4.2vw, 2.4em); line-height: 1.25; }
 /* A run of his lines, each on its own: a list, an account. */
 .lines ul { list-style: none; margin: 0; padding: 0; }
 .lines li + li { margin-top: 0.45em; }

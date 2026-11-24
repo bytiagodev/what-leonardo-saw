@@ -49,6 +49,8 @@ export function yearLine(year) {
   const about = /^about /i.test(year), y = Number(year.replace(/^about /i, ''));
   const age = y - 1452;
   const when = `${about ? 'About ' : ''}${y}`;
+  // After his death (the epilogue) the line is the year alone.
+  if (y > 1519) return `${when}.`;
   return age <= 0 ? `${when}. He is born.` : `${when}. He is about ${inWords(age)}.`;
 }
 

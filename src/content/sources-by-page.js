@@ -158,5 +158,20 @@ export const pageSources = {
     "R1365",
     "R1366"
   ],
-  "after": []
+  "after": [
+    "R1566",
+    "frLeonardo",
+    "R1350",
+    "wikiLeonardo",
+    "R1458",
+    "wikiMelzi",
+    "RichterPreface",
+    "wikiAtlanticus",
+    "museoGalileo",
+    "wikiMadrid",
+    "wikiLeicester",
+    "ambrosianaF71",
+    "britannica",
+    "R1365"
+  ]
 };
