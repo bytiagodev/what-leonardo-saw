@@ -5,8 +5,13 @@ import Base from '../layouts/Base.astro';
 import Leaf from '../components/Leaf.astro';
 import { parts } from '../content/index.js';
 import { pageSources } from '../content/sources-by-page.js';
-import { images } from '../data/images.js';
+import { images as all } from '../data/images.js';
 import { source } from '../data/sources.js';
+import { usedIn } from '../content/images-used.js';
+
+// Only the images the book shows, in the order it first shows them (the same list as CREDITS.md).
+const order = [...usedIn.keys()];
+const images = all.filter((i) => usedIn.has(i.id)).sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id));
 
 const sections = [{ title: 'The opening', keys: pageSources.opening }, ...parts.map((p) => ({ title: p.question ?? p.title, keys: pageSources[p.slug] ?? [] })).filter((s) => s.keys.length)];
 // Richter paragraphs are gathered into one line; other sources are listed one by one.
@@ -46,7 +51,8 @@ const others = (keys) => keys.filter((k) => !/^R\d+$/.test(k)).map(source);
           <li>A bobbin winder and a rolling mill credited to him: the only source lists them with no citation.</li>
           <li>The Turin red chalk portrait, often called his self-portrait: not used.</li>
           <li>What the 2014 heart study actually found: its text could not be opened, so only its title appears.</li>
-          <li>The word <i>Dimmi</i> in his own hand: the one scan found of it is too small to read.</li>
+          <li>That about two thirds of his notebooks are lost: no page opened gives a figure, so the book says how much is lost is not known.</li>
+          <li>“O writer, with what words...”, often quoted as his: it is not in Richter's translation.</li>
         </ul>
       </section>
 
@@ -56,12 +62,13 @@ const others = (keys) => keys.filter((k) => !/^R\d+$/.test(k)).map(source);
         <div class="table-wrap">
           <table>
             <thead>
-              <tr><th scope="col">Image</th><th scope="col">Held by</th><th scope="col">Licence tag</th></tr>
+              <tr><th scope="col">Image</th><th scope="col">Shown in</th><th scope="col">Held by</th><th scope="col">Licence tag</th></tr>
             </thead>
             <tbody>
               {images.map((img) => (
                 <tr>
                   <td><a href={img.page}>{img.title}</a></td>
+                  <td>{usedIn.get(img.id).join(', ')}</td>
                   <td>{img.holder ?? 'To be confirmed'}</td>
                   <td>{img.licenceTags.join(', ')}{img.photoCredit && `. Photo: ${img.photoCredit}`}</td>
                 </tr>
@@ -71,7 +78,7 @@ const others = (keys) => keys.filter((k) => !/^R\d+$/.test(k)).map(source);
         </div>
       </section>
 
-      <nav class="links" aria-label="Site"><a href="/#questions">All six questions</a></nav>
+      <nav class="links" aria-label="Site"><a href="/">Begin again</a><a href="/about">About this book</a></nav>
     </div>
   </Leaf>
 </Base>

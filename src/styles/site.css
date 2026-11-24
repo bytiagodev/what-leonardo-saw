@@ -435,6 +435,16 @@ html:not(.js) .deep-close-btn { display: none; }
 table { border-collapse: collapse; font-size: 0.82em; }
 th, td { text-align: left; vertical-align: top; padding: 0.3em 1.4em 0.5em 0; font-weight: 400; }
 th { font-style: italic; }
+/* On a phone each image is a short block of lines, not a row of four squeezed columns. */
+@media (max-width: 599px) {
+  table, tbody, tr, td { display: block; }
+  thead { display: none; }
+  tr { padding: 0.5em 0 0.7em; }
+  tr + tr { border-top: 1px solid color-mix(in srgb, currentColor 15%, transparent); }
+  td { padding: 0.05em 0; }
+  td:not(:first-child) { opacity: 0.8; }
+  td:last-child { overflow-wrap: anywhere; }
+}
 .whole-sheet { margin: 0 auto; max-width: var(--view-max); }
 .whole-sheet img { display: block; width: 100%; height: auto;
   -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 2.5%, #000 97.5%, transparent 100%), linear-gradient(to right, transparent 0, #000 2.5%, #000 97.5%, transparent 100%);

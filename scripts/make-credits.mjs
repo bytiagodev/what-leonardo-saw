@@ -2,13 +2,18 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { usedIn } from '../src/content/images-used.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const images = JSON.parse(readFileSync(join(root, 'data/images.commons.json'), 'utf8'));
+// Only the images the book shows, in the order it first shows them; where each is used comes from the content.
+const order = [...usedIn.keys()];
+const images = JSON.parse(readFileSync(join(root, 'data/images.commons.json'), 'utf8'))
+  .filter((i) => usedIn.has(i.id))
+  .sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id));
 const cell = (s) => String(s ?? '').replace(/\|/g, '\\|');
 
 const rows = images.map((i) =>
-  `| ${cell(i.title)} | ${i.usedIn} | [${cell(i.file)}](${i.page}) | ${i.pixels.join(' x ')} | ${cell(i.holder ?? i.holderNote ?? 'To confirm')} | ${i.licenceTags.map((t) => `\`${cell(t)}\``).join(', ')}${i.approved ? ` Photo: ${cell(i.photoCredit)}. ${cell(i.approved)}` : ''} |`);
+  `| ${cell(i.title)} | ${usedIn.get(i.id).join(', ')} | [${cell(i.file)}](${i.page}) | ${i.pixels.join(' x ')} | ${cell(i.holder ?? i.holderNote ?? 'To confirm')} | ${i.licenceTags.map((t) => `\`${cell(t)}\``).join(', ')}${i.approved ? ` Photo: ${cell(i.photoCredit)}. ${cell(i.approved)}` : ''} |`);
 
 const text = `# Credits
 
