@@ -29,11 +29,9 @@ import orders from '../data/order.generated.json';
 // `year` is the year line for the scene (src/content/index.js, yearLine), already worked out by Book.astro; a moment
 // can set its own. The rail and the reading mark read the scene's name from the leaf.
 const { scene, paper, before, hero = null, year } = Astro.props;
-// A moment's year holds for the moments after it in the scene until another sets one, so the line never steps back
-// to the scene's year in the middle of a run (1513, 1516, then 1513 again).
-let carried;
-const yearsOf = new Map(scene.moments.map((m) => { if (m.year) carried = yearLine(m.year); return [m, carried]; }));
-const momentYear = (m) => yearsOf.get(m);
+// A moment without a year shows the scene's. A scene whose moments move forward in time gives each later moment its
+// own year (chapter VI's last pages, the epilogue's scattering), so the line never steps back.
+const momentYear = (m) => (m.year ? yearLine(m.year) : undefined);
 const id = scene.sheet ?? scene.plate;
 const sheet = id ? sheetById(id) : null;
 const stage = sheet?.stage;

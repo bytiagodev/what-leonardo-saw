@@ -185,9 +185,11 @@ function follow() {
 function clearTop() {
   if (!top) return;
   // The line itself and a strip just under it: words passing close beneath it collide as much as words behind it.
+  // Points every tenth of the width: a short line at the column's start (a deep passage's link) fell between four.
   let hidden = false;
+  const xs = [24, ...Array.from({ length: 9 }, (_, k) => innerWidth * (k + 1) / 10)];
   for (const y of [top.offsetHeight / 2 + 4, top.offsetHeight + 14]) {
-    for (const x of [24, innerWidth * 0.3, innerWidth / 2, innerWidth * 0.7]) {
+    for (const x of xs) {
       const under = document.elementsFromPoint(x, y).find((el) => !el.closest('.top, .rail, .corner, .hint, .carry'));
       if (under?.closest('.col') && !under.closest('.stage') && under.closest('p, h2, h3, li, blockquote, summary, footer, .question, .heading')) { hidden = true; break; }
     }

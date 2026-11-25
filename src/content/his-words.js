@@ -216,14 +216,14 @@ export default {
           { p: 'In 1516 the King of France, Francis I, sent word that he was eagerly awaited. He was given the use of a manor house near the King’s castle at Amboise. His will calls him:' },
           { q: 'Messer Leonardo da Vinci painter to the King, at present staying at the place known as Cloux near Amboise.', ref: 'Richter 1566' },
         ] },
-        { id: 'last-phrase', text: [
+        { id: 'last-phrase', year: '1516', text: [
           { p: 'And the one this site is named for, from among his short notes:' },
           { q: 'Tell me if anything was ever done.', ref: 'Richter 1365' },
           { p: 'Once it goes differently:' },
           { q: 'Tell me if ever I did a thing which me ....', ref: 'Richter 1366' },
           { p: 'That one stops in the middle.' },
         ] },
-        { id: 'words-verdict', title: 'The verdict', text: [
+        { id: 'words-verdict', year: '1516', title: 'The verdict', text: [
           { p: 'He wrote all his life and published none of it. What is left is not a book. It is a man thinking, with the pen still moving.' },
         ] },
       ],
