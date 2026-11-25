@@ -80,7 +80,13 @@ function activeIndex() {
   if (innerHeight + scrollY >= root.scrollHeight - 8) return stops.length - 1;
   let a = 0;
   for (let i = 1; i < stops.length; i++) {
-    const s = stops[i], t = s.probe.getBoundingClientRect().top;
+    const s = stops[i];
+    // A leaf wholly above the screen holds stops already passed, one far below holds none yet: its own box says so,
+    // without laying out what is inside it (leaves off screen are skipped by content-visibility, site.css).
+    const lr = s.leaf.getBoundingClientRect();
+    if (lr.bottom < 0) { a = i; continue; }
+    if (lr.top > innerHeight * 1.5) break;
+    const t = s.probe.getBoundingClientRect().top;
     if (t > innerHeight * 1.5) break;
     let line;
     if (s.kind === 'moment') { const h = s.stage ? shown(s.stage) : 0; line = s.stage ? h + (innerHeight - h) * 0.3 : innerHeight * TEXT_AT + TEXT_SLACK; }

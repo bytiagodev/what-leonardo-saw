@@ -16,6 +16,7 @@
 //   p.failed                                       true if the files did not load in time or WebGL failed
 //   p.destroy()                                    remove the canvas and free the textures now
 //   p.fail()                                       give up: the same, and `failed` is set (the caller's 2.5s limit)
+//   software: true                                 allow a software-rendered context (the check tools' ?draw=, headless)
 //   p.run(target, ms)                              with `keep: true`, run t to target in either direction; the canvas
 //                                                  stays at the end (the epilogue: the ink leaves the sheet)
 
@@ -32,16 +33,13 @@ void main() {
   gl_FragColor = vec4(texture2D(blank, v).rgb * a, a);
 }`;
 
-// Whether this browser can run the player at all. Asked once.
+// Whether this browser can run the player at all. Asked once. A feature test, not a trial context: creating and
+// losing a WebGL context only to ask cost half a second on a slow phone at load (task 23), and the player creates
+// its own anyway, falling back to the finished sheet if that fails.
 let support = null;
 export function canDraw() {
   if (support !== null) return support;
-  try {
-    const c = document.createElement('canvas');
-    const gl = c.getContext('webgl');
-    support = !!gl && typeof createImageBitmap === 'function';
-    gl?.getExtension('WEBGL_lose_context')?.loseContext();
-  } catch { support = false; }
+  support = typeof WebGLRenderingContext !== 'undefined' && typeof createImageBitmap === 'function';
   return support;
 }
 
@@ -62,7 +60,7 @@ function compile(gl, type, src) {
   const s = gl.createShader(type);
   gl.shaderSource(s, src);
   gl.compileShader(s);
-  if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
+  // Not asked for its status here: asking waits for the compile. A failure shows at the link.
   return s;
 }
 
@@ -80,7 +78,7 @@ function texture(gl, img, unit) {
   return tex;
 }
 
-export function play(host, { blank, order, from = 0, after = null, under = null, onframe = null, keep = false }) {
+export function play(host, { blank, order, from = 0, after = null, under = null, onframe = null, keep = false, software = false }) {
   // Time 0 is ink there from the start (a `paper` region): it shows from the first frame, so t starts past the edge.
   // From 1 or more the sheet starts finished (the epilogue's un-drawing).
   let t = from >= 1 ? END : Math.max(from, EDGE * 1.01), gl = null, canvas = null, texs = [], raf = 0, run = null, gone = false, failed = false;
@@ -102,7 +100,8 @@ export function play(host, { blank, order, from = 0, after = null, under = null,
     cancelAnimationFrame(raf);
     canvas?.remove();
     // Freeing the textures and the context takes tens of milliseconds: done when the browser is idle, not in a frame.
-    if (gl) {
+    // A context refused before any texture (software rendering) is simply dropped: losing it took 300ms in software.
+    if (gl && texs.length) {
       const g = gl, x = texs;
       const free = () => { for (const tex of x) g.deleteTexture(tex); g.getExtension('WEBGL_lose_context')?.loseContext(); };
       if (window.requestIdleCallback) requestIdleCallback(free, { timeout: 2000 }); else setTimeout(free, 200);
@@ -133,6 +132,20 @@ export function play(host, { blank, order, from = 0, after = null, under = null,
 
   const ready = (async () => {
     if (!canDraw()) return false;
+    // The context first, before anything is fetched. A browser that would draw in software (no graphics acceleration)
+    // gets none: there the drawing ran at a few frames a second and cost half a second of blocked page at load, so the
+    // sheet is simply shown, and its drawing files are never downloaded (task 23).
+    canvas = document.createElement('canvas');
+    canvas.className = 'stage-ink';
+    canvas.setAttribute('aria-hidden', 'true');
+    gl = canvas.getContext('webgl', { premultipliedAlpha: true, alpha: true, antialias: false, depth: false, stencil: false, preserveDrawingBuffer: true, failIfMajorPerformanceCaveat: !software });
+    // The flag is not always honoured (a browser started with software rendering allowed): the renderer's name says.
+    if (gl && !software) {
+      const info = gl.getExtension('WEBGL_debug_renderer_info');
+      const name = info ? String(gl.getParameter(info.UNMASKED_RENDERER_WEBGL)) : '';
+      if (/swiftshader|llvmpipe|software|basic render/i.test(name)) { failed = true; destroy(); return false; }
+    }
+    if (!gl) { failed = true; destroy(); return false; }
     // `under` is the image the blank covers: it must be there before any ink is uncovered.
     const scan = under && !(under.complete && under.naturalWidth) ? new Promise((resolve, reject) => { under.addEventListener('load', resolve, { once: true }); under.addEventListener('error', reject, { once: true }); }) : null;
     try { images = await Promise.all([load(blank, abort.signal), load(order, abort.signal), scan]); }
@@ -141,19 +154,23 @@ export function play(host, { blank, order, from = 0, after = null, under = null,
     // decode() can hang in a background tab, hence the limit.
     if (under?.decode) await Promise.race([under.decode().catch(() => {}), new Promise((r) => setTimeout(r, 600))]);
     if (gone) return false;
-    canvas = document.createElement('canvas');
-    canvas.className = 'stage-ink';
-    canvas.setAttribute('aria-hidden', 'true');
     canvas.width = images[0].width;
     canvas.height = images[0].height;
-    gl = canvas.getContext('webgl', { premultipliedAlpha: true, alpha: true, antialias: false, depth: false, stencil: false, preserveDrawingBuffer: true });
-    if (!gl) { failed = true; destroy(); return false; }
+    // The setup is spread over several short tasks rather than one long one (task 23: on a fast machine with a good
+    // graphics card it was a single 650ms task): the shaders compile in parallel and are waited for a frame at a time,
+    // and each texture is uploaded in a task of its own.
+    const breathe = () => new Promise((r) => setTimeout(r, 0));
     try {
       const prog = gl.createProgram();
       gl.attachShader(prog, compile(gl, gl.VERTEX_SHADER, VERT));
       gl.attachShader(prog, compile(gl, gl.FRAGMENT_SHADER, FRAG));
       gl.linkProgram(prog);
+      const parallel = gl.getExtension('KHR_parallel_shader_compile');
+      // Polled on a short timer, not on frames: a throttled tab (3 frames a second) would hold the setup for seconds.
+      if (parallel) while (!gl.getProgramParameter(prog, parallel.COMPLETION_STATUS_KHR)) { await new Promise((r) => setTimeout(r, 16)); if (gone) return false; }
       if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog));
+      await breathe();
+      if (gone) return false;
       gl.useProgram(prog);
       gl.program = prog;
       const buf = gl.createBuffer();
@@ -162,7 +179,12 @@ export function play(host, { blank, order, from = 0, after = null, under = null,
       const loc = gl.getAttribLocation(prog, 'p');
       gl.enableVertexAttribArray(loc);
       gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-      texs = [texture(gl, images[0], 0), texture(gl, images[1], 1)];
+      texs = [texture(gl, images[0], 0)];
+      await breathe();
+      if (gone) return false;
+      texs.push(texture(gl, images[1], 1));
+      await breathe();
+      if (gone) return false;
       images.forEach((b) => b?.close?.());
       images = null;
       gl.uniform1i(gl.getUniformLocation(prog, 'blank'), 0);

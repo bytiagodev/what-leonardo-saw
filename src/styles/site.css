@@ -241,6 +241,12 @@ html.opening-at body { visibility: hidden; }
 
 /* Leaves. Where two papers meet, the one above fades into the one below over a short distance. */
 .leaf { position: relative; isolation: isolate; }
+/* The whole book is one document: laying out every leaf at load cost a third of a second on a slow phone. A leaf off
+   screen is skipped until it comes near, and keeps the height it had once it has been seen (task 23). */
+.leaf { content-visibility: auto; contain-intrinsic-size: auto 100svh; }
+/* A sheet within two screens of the reader (stage.js marks it .near) is laid out in full, so its scan starts loading
+   in time: skipped, its lazy image was not fetched until the reader was almost there. */
+.leaf:has(> .stage.near) { content-visibility: visible; }
 .leaf::before { content: ''; position: absolute; z-index: -1; inset: 0 0 auto 0; height: min(9vh, 90px); background: linear-gradient(var(--prev, transparent), transparent); pointer-events: none; }
 
 .leaf-text { padding-block: clamp(1.4em, 4vh, 2.6em); }

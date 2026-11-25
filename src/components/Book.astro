@@ -9,6 +9,10 @@ import Scene from './Scene.astro';
 import { chapters, epilogue, hinges, hingeYears, paperOf, places, titles, yearLine } from '../content/index.js';
 import { opening } from '../content/opening.js';
 
+// The part of the book this address opens at. On / the opening's sheet is the first thing seen, so its scan is fetched
+// at once and first; at any other address it waits until the reader comes near it (task 23).
+const { at = 'opening' } = Astro.props;
+
 // The opening: the water sheet drawing itself, then walked round, then three text leaves on its paper
 // (docs/nine/08-chapters/0-opening.md). Text leaves sit on the opening's own paper. The year line is empty until
 // "Who he was", whose moments set it.
@@ -55,7 +59,7 @@ const R = 11;
 
 <section id="opening" class="part" data-part="opening" aria-label="Dimmi">
   {openingLeaves.map((leaf) => (
-    <Scene scene={leaf.scene} paper={leaf.paper} before={leaf.before} year={leaf.year} hero={leaf.scene.hero ? opening : null} />
+    <Scene scene={leaf.scene} paper={leaf.paper} before={leaf.before} year={leaf.year} hero={leaf.scene.hero ? opening : null} eager={leaf.scene.hero && at === 'opening'} />
   ))}
   <Leaf sheet={chapters[0].paper} after={openingLast} kind="hinge" data-year={hingeYears.opening}>
     <div class="col"><p class="hinge-line">{hinges.opening}</p></div>

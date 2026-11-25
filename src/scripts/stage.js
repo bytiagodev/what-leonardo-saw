@@ -17,6 +17,9 @@ const PHONE = 768;
 // The sheet draws itself (docs/nine/06-engine-drawing.md, "When it runs"). Once per sheet per visit, kept in
 // sessionStorage; never with reduced motion. ?draw=0.4 freezes every sheet at 40% for screenshots, ?draw=0 at blank.
 const forced = (() => { const v = new URLSearchParams(location.search).get('draw'); return v === null ? null : Math.min(1, Math.max(0, Number(v) || 0)); })();
+// A browser without graphics acceleration gets the finished sheets (src/scripts/draw.js). The check tools run headless,
+// in software: ?draw= or ?soft lets them draw there anyway.
+const software = forced !== null || new URLSearchParams(location.search).has('soft');
 const DRAWN = 'dimmi:drawn';
 const drawn = new Set((() => { try { return JSON.parse(sessionStorage.getItem(DRAWN) ?? '[]'); } catch { return []; } })());
 const remember = (k) => { drawn.add(k); try { sessionStorage.setItem(DRAWN, JSON.stringify([...drawn])); } catch {} };
@@ -135,7 +138,8 @@ class Stage {
   }
 
   // The file on the stage now, if it is one of the scene's.
-  showing() { return this.files.find((f) => new URL(f.src, location.href).href === this.img.src) ?? null; }
+  // With a srcset the browser's own choice is currentSrc; before it has chosen, the src.
+  showing() { const at = this.img.currentSrc || this.img.src; return this.files.find((f) => new URL(f.src, location.href).href === at) ?? null; }
 
   // The files to show. `full` is the smallest that holds the closest view of the scene at this screen's density; it
   // sets the zoom cap, so the views are the same whichever file is showing. The image starts as the smallest file
@@ -148,8 +152,11 @@ class Stage {
     this.full = this.files.find((f) => f.w >= this.main.w * most * (devicePixelRatio || 1)) ?? this.files[this.files.length - 1];
     this.cap = capFor(this.full.w, this.main.w);
     const first = this.files.find((f) => f.w >= this.need(i)) ?? this.full;
+    // A file the browser has already chosen and is fetching stays if it holds two thirds of what the view needs: the
+    // sharper one is swapped in by upgrade() once it is in, without a blink. Replacing it at once threw away a download
+    // already under way and held up the first sheet on a slow connection (task 23).
     const now = this.showing();
-    if (!now || now.w < first.w) {
+    if (!now || now.w < first.w * 0.66) {
       this.img.removeAttribute('srcset');
       this.img.removeAttribute('sizes');
       this.img.src = first.src;
@@ -164,6 +171,10 @@ class Stage {
     const cur = this.showing();
     if (this.lifting || !this.full || !cur || cur.w >= this.full.w || !this.img.complete) return;
     if (!now && this.inkState === 'wait') return;
+    // Not until the reader first moves: earlier, the sharper file competed with the first one on a slow connection, and
+    // any swap before the reader's first input counts as the page's largest picture arriving late (task 23: a swap 6s
+    // after load measured as an 11s LCP). A view that needs more than the file holds still raises it at once (go()).
+    if (!now && !settled) return;
     this.lifting = true;
     const file = this.full, im = new Image();
     im.onload = () => {
@@ -315,7 +326,7 @@ class Stage {
     const from = c.paced && i > 0 ? this.drawTarget(i - 1) : 0;
     this.img.loading = 'eager';
     this.img.fetchPriority = 'high';
-    const p = play(this.cam, { ...this.inkFiles(i), from, after: this.img, under: this.img, onframe: (t) => this.pace(t) });
+    const p = play(this.cam, { ...this.inkFiles(i), from, after: this.img, under: this.img, onframe: (t) => this.pace(t), software });
     this.ink = p;
     p.finished.then(() => this.endInk(p));
     p.ready.then((ok) => {
@@ -514,7 +525,7 @@ class Stage {
     const p = this.unink;
     if (!p) {
       if (!want) return;
-      const q = play(this.cam, { ...this.inkFiles(this.active), from: 1, after: this.img, under: this.img, keep: true });
+      const q = play(this.cam, { ...this.inkFiles(this.active), from: 1, after: this.img, under: this.img, keep: true, software });
       this.unink = q;
       q.ready.then((ok) => {
         if (!ok || this.unink !== q) return;
@@ -657,6 +668,12 @@ function update() {
 }
 let busy = false;
 
+// Whether sharper files may be fetched yet (Stage.upgrade): after the reader's first move.
+let settled = false;
+const settle = () => { if (settled) return; settled = true; schedule(); };
+for (const ev of ['wheel', 'touchstart', 'keydown', 'pointerdown']) addEventListener(ev, settle, { once: true, passive: true });
+addEventListener('scroll', () => { if (scrollY > 2) settle(); }, { passive: true });
+
 let queued = false;
 const schedule = () => {
   if (queued) return;
@@ -699,7 +716,12 @@ function mirror(st) {
 }
 for (const st of stages) st.el.querySelector('.mirror-tool')?.addEventListener('click', () => mirror(st));
 
-update();
+// A chapter's address is placed when the document is parsed (src/layouts/Base.astro), after this runs. Until then the
+// page is still at the top of the book, and a first look now would fetch the opening's sheet and its drawing, which the
+// reader never sees: on a slow connection that held up the sheet they landed on by several seconds (task 23).
+// (This module runs before DOMContentLoaded, and `load` above is the backstop.)
+if (document.documentElement.classList.contains('opening-at')) document.addEventListener('DOMContentLoaded', schedule, { once: true });
+else update();
 // For screenshots and tests: the stage of a scene, by its sheet id.
 window.__stages = stages;
 export { stages };

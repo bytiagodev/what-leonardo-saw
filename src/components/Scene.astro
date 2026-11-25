@@ -28,7 +28,8 @@ import orders from '../data/order.generated.json';
 
 // `year` is the year line for the scene (src/content/index.js, yearLine), already worked out by Book.astro; a moment
 // can set its own. The rail and the reading mark read the scene's name from the leaf.
-const { scene, paper, before, hero = null, year } = Astro.props;
+// `eager`: the sheet seen first at this address (the opening's, on /), fetched at once and before anything else.
+const { scene, paper, before, hero = null, year, eager = false } = Astro.props;
 // A moment without a year shows the scene's. A scene whose moments move forward in time gives each later moment its
 // own year (chapter VI's last pages, the epilogue's scattering), so the line never steps back.
 const momentYear = (m) => (m.year ? yearLine(m.year) : undefined);
@@ -82,7 +83,7 @@ const fadeVar = scene.fade != null ? `;--stage-fade:${scene.fade * 100}%` : '';
       <div class="stage-view">
         <div class="stage-cam" style={camVars}>
           {inline && <img class="stage-inline" src={inline} alt="" aria-hidden="true" style={inlineAt} />}
-          <img class="stage-img" src={first.src} srcset={stage.files.map((f) => `${f.src} ${f.w}w`).join(', ')} sizes={scene.plate ? '(min-width: 900px) 60vw, 100vw' : '100vw'} width={stage.main.w} height={stage.main.h} alt={sheet.views.main?.alt ?? sheet.views.whole.alt} loading="lazy" decoding="async" />
+          <img class="stage-img" src={first.src} srcset={stage.files.map((f) => `${f.src} ${f.w}w`).join(', ')} sizes={scene.plate ? '(min-width: 900px) 60vw, 100vw' : '100vw'} width={stage.main.w} height={stage.main.h} alt={sheet.views.main?.alt ?? sheet.views.whole.alt} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : undefined} decoding="async" />
           {marks.length > 0 && (
             <svg class="stage-marks" viewBox={`0 0 ${stage.scan.w} ${stage.scan.h}`} aria-hidden="true">
               {marks.map((k) => k.numeral
