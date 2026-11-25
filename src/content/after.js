@@ -100,16 +100,19 @@ export default {
           { p: 'In 1587 a tutor in the household, Lelio Gavardi, took thirteen of the manuscripts to Pisa. An architect there, Giovanni Magenta, reproached him for taking them and returned them to Orazio, who had many more and gave the thirteen to Magenta.' },
           { p: 'Word got round. Orazio took back seven of the thirteen and gave them to Pompeo Leoni, a sculptor, to be published. The other six went to other people. When Orazio died, his heirs sold the rest.' },
         ] },
-        { id: 'scatter-leoni', text: [
+        { id: 'scatter-leoni', year: '1587', text: [
           { p: 'Leoni took many of the notebooks apart and shared out their pages, with the loose sheets, between two large albums. The Museo Galileo calls it a “disastrous intervention”.' },
           { p: 'One album is the Codex Atlanticus, in Milan. It is named for the large paper that holds his pages, the size used for atlases. The other is the collection at Windsor. You have been looking at pages from both.' },
+        ] },
+        // In the order of their years, so the year line never steps back: Madrid 1712, Paris 1796, Richter 1880.
+        { id: 'scatter-madrid', year: '1712', text: [
+          { p: 'Two notebooks went to Spain with Leoni, who worked for its king. They reached the royal library in 1712, and were lost there. A librarian later put it down to the library moving four times and a confusion over their shelf mark. In the 1960s a professor from the University of Massachusetts, Jules Piccus, found them again.' },
         ] },
         { id: 'scatter-paris', year: '1796', text: [
           { p: 'In 1796 Napoleon took Milan, seized about a dozen of the manuscripts, the Codex Atlanticus among them, and sent them to Paris, saying that “all men of genius ... are French”. The Codex went back to Milan after the wars. The others are still in Paris, at the Institut de France, which also holds the notebooks with the aerial screw and the bridge for the Golden Horn from chapter I.' },
         ] },
-        { id: 'scatter-found', text: [
-          { p: 'Two notebooks went to Spain with Leoni, who worked for its king. They reached the royal library in 1712, and were lost there. A librarian later put it down to the library moving four times and a confusion over their shelf mark. In the 1960s a professor from the University of Massachusetts, Jules Piccus, found them again.' },
-          { p: 'It had happened before. Richter had given up the original of the book on painting for lost, until in 1880 he found a considerable part of it in an English lord’s library.' },
+        { id: 'scatter-found', year: '1880', text: [
+          { p: 'Richter, who translated the words of his in this book, had found a lost one himself. He had given up the original of the book on painting for lost, until in 1880 he found a considerable part of it in an English lord’s library.' },
           { p: 'How much is lost is not known, and the count can still change.' },
         ] },
       ],

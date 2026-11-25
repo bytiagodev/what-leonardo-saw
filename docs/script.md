@@ -573,9 +573,9 @@ He meant to publish. He planned books on anatomy, on painting and on water, and 
 *Moment `reach-dates`, view `whole`.*
 
 - **1519** He dies, leaving his notebooks to his heir, Francesco Melzi.
-- **1570** Melzi dies, and the notebooks are scattered.
+- **1570** Melzi dies. In the years after, the notebooks are given away, sold and scattered.
 - **1651** A book on painting, put together from his notes, is printed.
-- **1680** His anatomy is published.
+- **1800s** Late in the century his anatomy is published at last, long after it could change anything.
 
 The epilogue follows the pages themselves.
 
@@ -599,7 +599,7 @@ Six machines. One was right as drawn. Three worked once someone corrected or reb
 
 *Hinge:* The machines were what he offered the Duke. They are not what fills the notebooks. Turn the same pages and you find a household, and in it a boy.
 
-*Sources for this part: R1340, bm186006169, R1122, R1123, R1124, R1125, R1126, R1428, R1, wikiVehicle, wikiCrossbow, wikiBridge, wikiNicholas, wikiScrew, wikiSci, henryFord, wikiTreatise, wikiLeonardo.*
+*Sources for this part: R1340, bm186006169, R1122, R1123, R1124, R1125, R1126, R1428, R1, wikiVehicle, wikiCrossbow, wikiBridge, wikiNicholas, wikiScrew, wikiSci, henryFord, wikiTreatise, rctAnatomy, wikiLeonardo.*
 
 ## II. What goes unnoticed about him?
 
@@ -2554,6 +2554,12 @@ Leoni took many of the notebooks apart and shared out their pages, with the loos
 
 One album is the Codex Atlanticus, in Milan. It is named for the large paper that holds his pages, the size used for atlases. The other is the collection at Windsor. You have been looking at pages from both.
 
+#### scatter-madrid
+
+*Moment `scatter-madrid`, view `undefined`.*
+
+Two notebooks went to Spain with Leoni, who worked for its king. They reached the royal library in 1712, and were lost there. A librarian later put it down to the library moving four times and a confusion over their shelf mark. In the 1960s a professor from the University of Massachusetts, Jules Piccus, found them again.
+
 #### scatter-paris
 
 *Moment `scatter-paris`, view `undefined`.*
@@ -2564,9 +2570,7 @@ In 1796 Napoleon took Milan, seized about a dozen of the manuscripts, the Codex 
 
 *Moment `scatter-found`, view `undefined`.*
 
-Two notebooks went to Spain with Leoni, who worked for its king. They reached the royal library in 1712, and were lost there. A librarian later put it down to the library moving four times and a confusion over their shelf mark. In the 1960s a professor from the University of Massachusetts, Jules Piccus, found them again.
-
-It had happened before. Richter had given up the original of the book on painting for lost, until in 1880 he found a considerable part of it in an English lord’s library.
+Richter, who translated the words of his in this book, had found a lost one himself. He had given up the original of the book on painting for lost, until in 1880 he found a considerable part of it in an English lord’s library.
 
 How much is lost is not known, and the count can still change.
 

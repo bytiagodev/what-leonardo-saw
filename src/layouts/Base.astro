@@ -65,11 +65,14 @@ const { title, description, paper = 'armoured-vehicle', where = '', dark = false
         setTimeout(function () { root.classList.remove('opening-at'); }, 3000);
       })();
     </script>
+    {/* Without JavaScript an address like /inventions would open at the top of the book: go to the part's own anchor. */}
+    {at && at !== 'opening' && <noscript><meta http-equiv="refresh" content={`0; url=#${at}`} /></noscript>}
     <link rel="preload" href="/fonts/im-fell-double-pica-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/im-fell-double-pica-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin />
   </head>
   <body style={paperVars(paper)} class:list={[{ dark }]}>
-    <header class="top">
+    {/* On a page outside the book (sources, about, a whole sheet) the line scrolls away with the page instead of sitting over the text. */}
+    <header class:list={['top', { still: !!where }]}>
       <a href="/">Dimmi</a>
       {where ? <span>{where}</span> : <span class="year"></span>}
     </header>

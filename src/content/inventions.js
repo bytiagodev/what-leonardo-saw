@@ -229,7 +229,7 @@ export default {
           { p: 'He meant to publish. He planned books on anatomy, on painting and on water, and finished none. Then the pages themselves went astray.' },
         ] },
         { id: 'reach-dates', view: 'whole', text: [
-          { dates: [['1519', 'He dies, leaving his notebooks to his heir, Francesco Melzi.'], ['1570', 'Melzi dies, and the notebooks are scattered.'], ['1651', 'A book on painting, put together from his notes, is printed.'], ['1680', 'His anatomy is published.']] },
+          { dates: [['1519', 'He dies, leaving his notebooks to his heir, Francesco Melzi.'], ['1570', 'Melzi dies. In the years after, the notebooks are given away, sold and scattered.'], ['1651', 'A book on painting, put together from his notes, is printed.'], ['1800s', 'Late in the century his anatomy is published at last, long after it could change anything.']] },
           { p: '<a class="chalk-link" href="/after">The epilogue follows the pages themselves.</a>' },
         ] },
         { id: 'reach-ford', view: 'whole', text: [

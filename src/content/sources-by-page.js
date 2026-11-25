@@ -34,6 +34,7 @@ export const pageSources = {
     "wikiSci",
     "henryFord",
     "wikiTreatise",
+    "rctAnatomy",
     "wikiLeonardo"
   ],
   "unnoticed": [

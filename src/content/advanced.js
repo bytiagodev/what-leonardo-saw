@@ -116,6 +116,9 @@ export default {
     },
     {
       scene: 'heart', year: 'about 1512', sheet: 'aortic-valve', name: 'The valve of the heart',
+      // The camera stays inside the paper: at 768 wide the close views reached the scan's top edge (measured on the
+      // grid: the paper starts 8 to 12 pixels down).
+      window: { x: 70, y: 30, w: 1130, h: 1600 },
       moments: [
         { id: 'heart-sheet', title: 'Testing: the valve of the heart', view: { x: 60, y: 15, w: 1150, h: 560 }, text: [
           { p: 'A few years later he did it again, to a heart, and this time the wax was only the first step.' },
