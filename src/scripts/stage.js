@@ -13,6 +13,10 @@ const EASE = 'cubic-bezier(0.22, 0.61, 0.36, 1)';
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const dev = import.meta.env?.DEV;
 const PHONE = 768;
+// The screen density the files are chosen for, at most 2. A phone at 3 was given the desktop's largest scans: three
+// seconds more on a slow connection, and a 150ms frame when the graphics card first drew one (task 23). At arm's
+// length the difference between 2 and 3 is not visible in a pen drawing.
+const density = () => Math.min(2, devicePixelRatio || 1);
 
 // The sheet draws itself (docs/nine/06-engine-drawing.md, "When it runs"). Once per sheet per visit, kept in
 // sessionStorage; never with reduced motion. ?draw=0.4 freezes every sheet at 40% for screenshots, ?draw=0 at blank.
@@ -134,7 +138,7 @@ class Stage {
   need(i) {
     const f = this.frameOf(i);
     const v = viewFor(f.box, this.win, f.rect, { ...this.opts, fade: f.fade, cap: this.cap });
-    return this.main.w * v.s * (devicePixelRatio || 1);
+    return this.main.w * v.s * density();
   }
 
   // The file on the stage now, if it is one of the scene's.
@@ -149,7 +153,7 @@ class Stage {
     const all = this.moments.map((m, k) => k);
     if (this.hero) all.push(-1);
     const most = Math.max(...all.map((k) => { const f = this.frameOf(k); return viewFor(f.box, this.win, f.rect, { ...this.opts, fade: f.fade }).s; }));
-    this.full = this.files.find((f) => f.w >= this.main.w * most * (devicePixelRatio || 1)) ?? this.files[this.files.length - 1];
+    this.full = this.files.find((f) => f.w >= this.main.w * most * density()) ?? this.files[this.files.length - 1];
     this.cap = capFor(this.full.w, this.main.w);
     const first = this.files.find((f) => f.w >= this.need(i)) ?? this.full;
     // A file the browser has already chosen and is fetching stays if it holds two thirds of what the view needs: the
