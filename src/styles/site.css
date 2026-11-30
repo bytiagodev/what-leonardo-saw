@@ -247,7 +247,10 @@ html.opening-at body { visibility: hidden; }
 /* A sheet within two screens of the reader (stage.js marks it .near) is laid out in full, so its scan starts loading
    in time: skipped, its lazy image was not fetched until the reader was almost there. */
 .leaf:has(> .stage.near) { content-visibility: visible; }
-.leaf::before { content: ''; position: absolute; z-index: -1; inset: 0 0 auto 0; height: min(9vh, 90px); background: linear-gradient(var(--prev, transparent), transparent); pointer-events: none; }
+/* Where two papers meet, the lower leaf fades in from the paper above over 22 pixels: a soft edge, as one sheet lies on
+   another. Over 90 pixels the fade read as a gradient band; a straight edge read as a cut. Tiago chose this between the
+   three (task 24). Where the papers match, --prev is unset and nothing shows. */
+.leaf::before { content: ''; position: absolute; z-index: -1; inset: 0 0 auto 0; height: 22px; background: linear-gradient(var(--prev, transparent), transparent); pointer-events: none; }
 
 .leaf-text { padding-block: clamp(1.4em, 4vh, 2.6em); }
 .leaf-text.first { padding-top: clamp(5.5em, 16vh, 9em); padding-bottom: clamp(1.4em, 4vh, 2.4em); }

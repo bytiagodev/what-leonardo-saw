@@ -123,7 +123,7 @@ export default {
     {
       scene: 'kinds', sheet: 'codex-arundel', name: 'What else is in there',
       moments: [
-        { id: 'kinds-sheet', title: 'What else is in there', view: 'whole', text: [
+        { id: 'kinds-sheet', title: 'What else is in there', view: 'whole', marks: [{ id: 'drawings', ring: { cx: 1715, cy: 1050, rx: 330, ry: 370, turn: 0 } }], text: [
           { p: 'That is one page. There are thousands, and most are nothing like it.' },
           { p: 'Two facing pages from the Codex Arundel, in the British Library: columns of writing, a row of small drawings down the middle, circles at the top right, a stain. What follows is a tasting, one kind of writing at a time.' },
         ] },

@@ -26,7 +26,7 @@ export const hinges = {
   opening: 'At thirty he left Florence for Milan, and wrote the Duke a letter to say what he could do. Almost none of it was painting.',
   inventions: 'The machines were what he offered the Duke. They are not what fills the notebooks. Turn the same pages and you find a household, and in it a boy.',
   unnoticed: 'A man who wanted to know how people skate in Flanders was being paid to finish paintings. His patrons noticed.',
-  unfinished: 'In 1501 a friar reported that mathematics had put him off the brush. So what was he doing instead?',
+  unfinished: 'If he could not endure to use a brush, what was he doing instead?',
   advanced: 'The best observer of his time. That is a large claim, so it should be weighed against what he did badly.',
   'best-and-worst': 'The best of him went onto paper that nobody read. It is time to read it.',
   'his-words': 'He died in France in 1519. He left the pages to a pupil.',

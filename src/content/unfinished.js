@@ -65,10 +65,10 @@ export default {
           { q: 'Again, the bronze horse may be taken in hand, which is to be to the immortal glory and eternal honour of the prince your father of happy memory, and of the illustrious house of Sforza.', ref: 'Richter 1340', lead: 'In the letter to the Duke, after the ten points, he had offered this:' },
           { p: 'A study for the monument, on blue paper. The horse itself no longer exists.' },
         ] },
-        { id: 'horse-model', view: 'hold', text: [
+        { id: 'horse-model', view: { x: 275, y: 0, w: 2370, h: 1000 }, marks: [{ id: 'rider', ring: { cx: 1660, cy: 520, rx: 270, ry: 400, turn: -8 } }], text: [
           { p: 'The Duke wanted a bronze horse in memory of his father, Francesco Sforza, and he gave Leonardo the commission in 1482. Eight years later one of his notes says:' },
           { q: 'On the 23rd of April 1490 I began this book, and recommenced the horse.', ref: 'Richter 720' },
-          { p: 'By November 1493 a full-size model of the horse in clay, without its rider, was on show at a Sforza wedding, and in December he wrote that he was ready to begin the casting.' },
+          { p: 'By November 1493 a full-size model of the horse in clay, without the rider ringed on this study, was on show at a Sforza wedding, and in December he wrote that he was ready to begin the casting.' },
         ] },
         { id: 'horse-war', view: 'hold', text: [
           { p: 'Then war came. In November 1494 the Duke gave the seventy tons of bronze collected for it to his father-in-law, to make cannon. In 1499 French soldiers invading Milan used the clay model as a target for their arrows.' },

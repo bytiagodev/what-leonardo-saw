@@ -126,7 +126,13 @@ function setRail(s) {
     label.textContent = name ?? '';
     if (tick && name) {
       label.style.top = `${tick.getBoundingClientRect().top - rail.getBoundingClientRect().top + tick.offsetHeight / 2}px`;
-      label.classList.add('shown');
+      // Not where it would print over the stage's "whole sheet" and "mirror" (task 24: the Arundel pages at 1440).
+      const lr = label.getBoundingClientRect();
+      const clash = [...document.querySelectorAll('.stage.near .stage-tools')].some((t) => {
+        const r = t.getBoundingClientRect();
+        return r.width && r.left < lr.right + 12 && r.right > lr.left - 12 && r.top < lr.bottom + 6 && r.bottom > lr.top - 6;
+      });
+      label.classList.toggle('shown', !clash);
       clearTimeout(labelTimer);
       labelTimer = setTimeout(() => label.classList.remove('shown'), 2000);
     } else label.classList.remove('shown');

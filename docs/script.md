@@ -1176,7 +1176,7 @@ A study for the monument, on blue paper. The horse itself no longer exists.
 
 #### horse-model
 
-*Moment `horse-model`, view `hold`.*
+*Moment `horse-model`, view `{"x":275,"y":0,"w":2370,"h":1000}`.*
 
 The Duke wanted a bronze horse in memory of his father, Francesco Sforza, and he gave Leonardo the commission in 1482. Eight years later one of his notes says:
 
@@ -1184,7 +1184,7 @@ The Duke wanted a bronze horse in memory of his father, Francesco Sforza, and he
 >
 > Richter 720
 
-By November 1493 a full-size model of the horse in clay, without its rider, was on show at a Sforza wedding, and in December he wrote that he was ready to begin the casting.
+By November 1493 a full-size model of the horse in clay, without the rider ringed on this study, was on show at a Sforza wedding, and in December he wrote that he was ready to begin the casting.
 
 #### horse-war
 
@@ -1502,7 +1502,7 @@ What he did write, among his short notes, was a question.
 
 In 1501 a friar, Fra Pietro da Novellara, wrote about him to Isabella d’Este, who wanted a painting from him. He reported that Leonardo’s "mathematical studies have so estranged him from painting that he cannot endure to use a brush".
 
-*Hinge:* In 1501 a friar reported that mathematics had put him off the brush. So what was he doing instead?
+*Hinge:* If he could not endure to use a brush, what was he doing instead?
 
 *Sources for this part: wikiJerome, wikiAdoration, R1340, wikiHorse, R720, R723, R1345, rctAnatomy, rct919008, R797, R798, R799, R800, R801, cenacolo, wikiSupper, wikiMona, wikiAnghiari, R601, R602, R1372, R1344, R1346, snopes, records, R1365, wikiLeonardo.*
 
