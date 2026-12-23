@@ -51,7 +51,7 @@ async function emptiest(src, win, pw, ph) {
 // The tone of a sheet's paper in a window: the median colour with the ink left out (only pixels between the 50th
 // and 95th percentile of brightness count: hatching and ink fall below, specks above). With `edge: true` only the
 // lowest 16% of the window is sampled: build-sheets.mjs passes the window a 1440 by 900 stage shows, so the tile
-// has the tone of the paper where the stage dissolves into it (docs/nine/03-design.md, "Paper"). Other widths and
+// has the tone of the paper where the stage dissolves into it. Other widths and
 // views are matched in the browser by src/scripts/paper.js.
 export async function sheetTone(src, win, { edge = false } = {}) {
   const h = edge ? Math.max(8, Math.round(win.height * 0.16)) : win.height;

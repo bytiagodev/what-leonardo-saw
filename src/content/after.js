@@ -1,4 +1,4 @@
-// The epilogue: what happened to the pages, 1519 to today. docs/nine/08-chapters/7-after.md.
+// The epilogue: what happened to the pages, 1519 to today.
 // It has no question and no numeral; its title stands where a question would.
 // Sources opened for it (24 November 2026): Richter 1566 (the will, read whole in originals/richter.txt: Richter's
 // tool stops before its date and the two additions made the same day), Richter's preface (manuscripts "scattered

@@ -1,4 +1,4 @@
-// Order maps: when each pixel of his ink appears as a sheet draws itself (docs/nine/06-engine-drawing.md, step 3).
+// Order maps: when each pixel of his ink appears as a sheet draws itself (docs/engine-notes.md, "Building the files").
 //
 //   npm run order                  every sheet whose blank is `inpaint` or `tile`
 //   npm run order -- id id         only those sheets
@@ -164,7 +164,7 @@ function writeRegion(pieces, ink, w, r, bandMax) {
   let peak = 1;
   for (const v of rows) if (v > peak) peak = v;
   let bands = [];
-  // Raise the threshold until no band is taller than a line (docs/nine/11-pitfalls.md, "Line detection").
+  // Raise the threshold until no band is taller than a line (docs/engine-notes.md, "Building the files").
   for (let thr = 0.02 * peak; thr < peak; thr *= 1.25) {
     bands = [];
     let s = -1;

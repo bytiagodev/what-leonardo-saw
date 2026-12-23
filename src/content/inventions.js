@@ -1,4 +1,4 @@
-// Chapter I. Did his inventions help build the things we use today? docs/nine/08-chapters/1-inventions.md.
+// Chapter I. Did his inventions help build the things we use today?
 // The thread is his letter to the Duke of Milan (Richter 1340): read first, then each machine is brought in by the
 // promise in the letter that it answers, where there is one.
 // Sources opened for this chapter (20 November 2026): Richter 1, 1122 to 1126, 1340 with Richter's note, 1428 with his

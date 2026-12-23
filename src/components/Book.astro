@@ -1,7 +1,7 @@
 ---
 // The book: the whole site in one document. The opening, six chapters in the order of his life, each handing
 // over to the next on a bare leaf, then the epilogue. Every address (/, /inventions, ... /after) serves this same
-// document; Base.astro opens it at the right part before the first paint. docs/nine/04-interface.md, "One document".
+// document; Base.astro opens it at the right part before the first paint.
 // After the book: the rail (screens 768 wide and over) and, on phones, the corner mark and the contents leaf it opens.
 // They are real links, so they work without JavaScript; src/scripts/rail.js keeps them in step with the reader.
 import Leaf from './Leaf.astro';
@@ -14,7 +14,7 @@ import { opening } from '../content/opening.js';
 const { at = 'opening' } = Astro.props;
 
 // The opening: the water sheet drawing itself, then walked round, then three text leaves on its paper
-// (docs/nine/08-chapters/0-opening.md). Text leaves sit on the opening's own paper. The year line is empty until
+// Text leaves sit on the opening's own paper. The year line is empty until
 // "Who he was", whose moments set it.
 let paper = opening.sheet;
 const openingLeaves = opening.scenes.map((scene) => {
@@ -44,8 +44,7 @@ const sections = [...chapters, epilogue].map((part, i, all) => {
 const last = paper;
 
 // The rail: a compass circle per chapter, then a dot for the epilogue. Under each circle a tick per moment, grouped by
-// scene; a chapter with more than 24 moments shows one tick per scene except the scene being read
-// (docs/nine/04-interface.md, "The rail").
+// scene; a chapter with more than 24 moments shows one tick per scene except the scene being read.
 const DENSE = 24;
 const railParts = [...chapters, epilogue].map((part) => ({
   slug: part.slug, numeral: part.numeral, label: part.question ?? part.title,

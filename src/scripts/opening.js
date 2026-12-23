@@ -1,4 +1,4 @@
-// The opening's first screen (docs/nine/08-chapters/0-opening.md, scene 0.1).
+// The opening's first screen.
 //
 //   0s     blank paper: his sheet with the ink taken out. No top line, no hint (html.quiet, set in Base.astro)
 //   0.4s   the old man is drawn, then the four studies of water, then the note, right to left (src/scripts/draw.js)

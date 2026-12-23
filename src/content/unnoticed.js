@@ -1,4 +1,4 @@
-// Chapter II. What goes unnoticed about him? docs/nine/08-chapters/2-unnoticed.md.
+// Chapter II. What goes unnoticed about him?
 // A walk through his house and out of it: the boy, the festival the boy stole at, the jokes, the riddles, the lists,
 // and the map that is a list carried out. Nearly all of it is his own words.
 // Sources opened for this chapter (20 November 2026): Richter 703, 704, 1050, 1265 to 1313, 1332, 1350, 1384, 1448,

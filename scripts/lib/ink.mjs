@@ -1,9 +1,9 @@
 // Finding his ink on a sheet, shared by the blank paper (scripts/build-blank.mjs) and the order maps
-// (scripts/build-order.mjs), so the two agree exactly on which pixels are ink (docs/nine/06-engine-drawing.md).
+// (scripts/build-order.mjs), so the two agree exactly on which pixels are ink (docs/engine-notes.md, "Building the files").
 import sharp from 'sharp';
 
 // One plane blurred with a gaussian. Sharp can hand back more than one channel for a one-channel input, so the
-// first channel is picked out explicitly (docs/nine/11-pitfalls.md).
+// first channel is picked out explicitly (docs/engine-notes.md, "Images and sharp").
 export async function blurPlane(plane, w, h, sigma) {
   const bytes = Buffer.from(Uint8Array.from(plane, (v) => Math.max(0, Math.min(255, Math.round(v)))));
   const { data, info } = await sharp(bytes, { raw: { width: w, height: h, channels: 1 } }).blur(Math.max(0.3, sigma)).raw().toBuffer({ resolveWithObject: true });

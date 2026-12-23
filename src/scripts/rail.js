@@ -1,4 +1,4 @@
-// Where the reader is, and everything that follows it (docs/nine/04-interface.md).
+// Where the reader is, and everything that follows it.
 //
 // The book is a list of stops in reading order: the top of the opening, every chapter mark, every moment, every
 // hinge, the foot. The active stop is the last one whose top has passed the reading line (for a moment under a
@@ -323,7 +323,7 @@ addEventListener('keydown', (e) => {
   if (s) go(s);
 });
 
-// Deep passages (docs/nine/04-interface.md, "Deep passages"). "Close" at the end shuts the passage and keeps its
+// Deep passages. "Close" at the end shuts the passage and keeps its
 // opening line where it was on screen, so the reader is not thrown down the page. An open passage shows on the rail as a
 // longer, hollow tick.
 document.addEventListener('click', (e) => {

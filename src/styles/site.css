@@ -66,7 +66,7 @@ html.opening-at body { visibility: hidden; }
 .leaf-hinge { padding-block: clamp(5em, 22vh, 12em); }
 .hinge-line { font-style: italic; font-size: 1.5em; line-height: 1.3; text-wrap: balance; max-width: 26em; }
 
-/* A scene: his sheet pinned on the stage while its moments pass beneath (docs/nine/05-engine-stage.md).
+/* A scene: his sheet pinned on the stage while its moments pass beneath (docs/engine-notes.md, "The camera").
    The stage is sticky inside its scene, so it pins with no script and releases when the scene ends.
    Its ground is opaque paper, so text passing under it disappears cleanly. No ancestor of .stage may set overflow
    or a transform, or sticky stops working. */
@@ -144,7 +144,7 @@ html.opening-at body { visibility: hidden; }
 .skip:focus { transform: none; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
-/* The rail (docs/nine/04-interface.md): a strip at the right edge. A compass circle per chapter, a dot for the
+/* The rail: a strip at the right edge. A compass circle per chapter, a dot for the
    epilogue, the open chapter's moments as ticks. It takes its ink from the leaf under it and sits in the paper. */
 .rail { position: fixed; z-index: 6; right: 0; top: 50%; transform: translateY(-50%); width: 44px; color: var(--ui-ink, var(--ink));
   --c: var(--ui-chalk, var(--chalk)); mix-blend-mode: multiply; transition: opacity 0.6s ease; }
@@ -321,7 +321,7 @@ html.opening-at body { visibility: hidden; }
 .credit { font-size: 0.8em; font-style: italic; opacity: 0.72; }
 .credit a { text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); }
 
-/* The opening (docs/nine/08-chapters/0-opening.md). On a wide screen its stage is the height of the screen until the
+/* The opening. On a wide screen its stage is the height of the screen until the
    reader moves; its sticky top is negative, so it then scrolls up and pins with only its lower part, the normal stage
    height, on screen (src/scripts/stage.js frames the moments in that part). On a narrower screen the stage is exactly
    as tall as the whole sheet is at that width, and the phrase sits on the paper beneath it. */

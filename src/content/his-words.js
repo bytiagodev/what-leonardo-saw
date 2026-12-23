@@ -1,4 +1,4 @@
-// Chapter VI. What did he actually write? docs/nine/08-chapters/6-his-words.md.
+// Chapter VI. What did he actually write?
 // From the hand to the voice: how he wrote, the notebook without order, one page read whole, the kinds of thing he
 // wrote, what survives, and the last pages, which take him to France so the epilogue can begin with the will.
 // The page scene writes the Vitruvian page with the player (src/scripts/draw.js): `order: 'words'` is an order of the
@@ -17,7 +17,7 @@
 // what the scale under the figure is (no source opened explains it, so it has no moment of its own).
 
 // Richter 343, the two blocks of writing on the Vitruvian page: read in the page scene, and the English of the two
-// mirror blocks (docs/nine/04-interface.md, "Mirror and read").
+// mirror blocks.
 const ABOVE = "Vitruvius, the architect, says in his work on architecture that the measurements of the human body are distributed by Nature as follows: that is that 4 fingers make 1 palm, and 4 palms make 1 foot, 6 palms make 1 cubit; 4 cubits make a man's height. And 4 cubits make one pace and 24 palms make a man; and these measures he used in his buildings. If you open your legs so much as to decrease your height 1/14 and spread and raise your arms till your middle fingers touch the level of the top of your head you must know that the centre of the outspread limbs will be in the navel and the space between the legs will be an equilateral triangle.";
 const ARMS = "The length of a man's outspread arms is equal to his height.";
 const BELOW_REST = [

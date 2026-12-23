@@ -3,14 +3,14 @@
 // The stage is sticky inside the scene, so it pins with no script and releases when the last moment has gone by.
 // A plate (a painting) sits on the stage as a picture with its own edges, on the chapter's paper.
 // A scene with neither is a text leaf: its moments are read in the column with no stage.
-// docs/nine/05-engine-stage.md.
+// docs/engine-notes.md, "The camera".
 //
 // The camera (src/scripts/stage.js): .stage-cam is the scan at its original pixel size, holding the main window's
 // image at its own place in it. Only .stage-cam is transformed. Each moment carries the rectangle of the sheet it is
 // about (`data-view`, original pixels, or 'whole' or 'hold'), and an optional tighter one for phones (`data-phone`).
 // Without JavaScript the image simply covers the stage.
 //
-// The opening's scene is a hero (`hero` prop, docs/nine/08-chapters/0-opening.md): its stage is the height of the
+// The opening's scene is a hero (`hero` prop): its stage is the height of the
 // screen until the reader moves, its sheet draws itself over about seven seconds from an inline blank (so the finished
 // sheet never shows first), and the title and the phrase are set in the sheet's open paper, in its own pixels, so they
 // move with the camera like the ink does.
@@ -40,7 +40,7 @@ const first = stage?.files[Math.min(1, stage.files.length - 1)];
 const kind = scene.sheet ? 'scene' : scene.plate ? 'scene plate' : 'text';
 const rect = (v) => (typeof v === 'object' && v ? `${v.x} ${v.y} ${v.w} ${v.h}` : v ?? 'whole');
 // Every chalk mark of the scene, drawn once in the mark layer; each moment names the marks it shows: its own and
-// those it keeps from earlier moments (docs/nine/05-engine-stage.md, "Data").
+// those it keeps from earlier moments.
 const marks = scene.moments.flatMap((m) => m.marks ?? []);
 const shows = (m) => [...(m.marks ?? []).map((k) => k.id), ...(m.keep ?? [])].join(' ');
 // The sheet draws itself (src/scripts/draw.js) when it has a blank and an order map: the sheet's own, or a named

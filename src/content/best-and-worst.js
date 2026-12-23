@@ -1,4 +1,4 @@
-// Chapter V. What was he best at, and least good at? docs/nine/08-chapters/5-best-and-worst.md.
+// Chapter V. What was he best at, and least good at?
 // A judgement argued in the open: the case for (seeing, and painting), the case against (mathematics, the mistakes
 // he made where he could not look, and the fatal one: nobody could read him), then his own ranking. Each weakness
 // points back to a place the reader has already been.

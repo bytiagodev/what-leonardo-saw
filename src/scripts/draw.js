@@ -1,4 +1,4 @@
-// The sheet draws itself (docs/nine/06-engine-drawing.md, "The player").
+// The sheet draws itself (docs/engine-notes.md, "The player").
 // A canvas lies over the stage image, in the same place inside the camera layer, so it moves with the camera. It
 // holds the blank (the sheet with his ink taken out) and uncovers the image beneath wherever the order map says the
 // ink has arrived: alpha = smoothstep(t - edge, t, order). Order 255 means the blank is the scan there: never drawn.
@@ -43,7 +43,7 @@ export function canDraw() {
   return support;
 }
 
-// The largest texture to upload: 2048 on phones (docs/nine/06-engine-drawing.md, "Performance budget").
+// The largest texture to upload: 2048 on phones.
 export function textureCap() { return innerWidth < 768 ? 2048 : 4096; }
 
 // Fetched, then decoded off the main thread into a bitmap, so the upload to the GPU does not decode a large image in

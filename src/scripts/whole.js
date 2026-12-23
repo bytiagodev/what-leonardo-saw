@@ -1,4 +1,4 @@
-// The whole sheet (docs/nine/04-interface.md, "Whole sheet").
+// The whole sheet.
 // From the stage's "whole sheet" control, the "See the whole sheet" link under a scene, or W: the sheet is lifted out of
 // the stage exactly where it is and pulled back, in 500ms, to the entire scan on the full screen. The reader can drag
 // it, zoom it with the wheel, pinch it, or double tap (double click) to go in and out, never above the cap (1.5 times

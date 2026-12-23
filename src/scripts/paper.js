@@ -4,7 +4,7 @@
 // it again. Here the paper actually at the stage's lower edge is measured, and if it differs from the tile by more
 // than 1 level in any channel, a thin flat tint of the difference is laid over the tile for the stage and its leaf
 // together. The fade then always runs from paper to the same paper. Without JavaScript the tile alone is used.
-// docs/nine/03-design.md, "Paper": a difference over 3 levels shows as a band.
+// A difference over 3 levels shows as a band.
 
 import { viewFor } from './view.js';
 

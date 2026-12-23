@@ -1,4 +1,4 @@
-// The book: the opening, six chapters in the order of his life, and the epilogue. docs/nine/02-story.md sets the order.
+// The book: the opening, six chapters in the order of his life, and the epilogue.
 // Each chapter's text is its own file here. Slugs and addresses never change; only the order and the numerals do.
 import inventions from './inventions.js';
 import unnoticed from './unnoticed.js';
@@ -32,7 +32,7 @@ export const hinges = {
   'his-words': 'He died in France in 1519. He left the pages to a pupil.',
 };
 
-// The year line (docs/nine/03-design.md, "What is on screen besides the page"). A scene's `year` is set only where its
+// The year line. A scene's `year` is set only where its
 // own text gives the date; elsewhere the line shows where he is. A hinge may set a year of its own.
 // "about 1512" reads "About 1512. He is about sixty."; his age is counted from 1452, with "about" unless it is exact.
 export const places = {

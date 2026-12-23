@@ -1,4 +1,4 @@
-// Chapter III. Why did he leave so much unfinished? docs/nine/08-chapters/3-unfinished.md.
+// Chapter III. Why did he leave so much unfinished?
 // Seven works in the order he began them, each ending on a finding in chalk; the verdict counts them; then what he
 // said about it, and the witness of 1501 last, so the hinge follows it. Paintings are plates on the chapter's paper.
 // Sources opened for this chapter (20 November 2026): Wikipedia, "Saint Jerome in the Wilderness" (wikiJerome),

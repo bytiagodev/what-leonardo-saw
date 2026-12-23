@@ -1,4 +1,4 @@
-// The opening (docs/nine/08-chapters/0-opening.md). Scenes and moments, like every chapter.
+// The opening. Scenes and moments, like every chapter.
 // 0.1 and 0.2 are one scene: the water sheet draws itself on a stage the height of the screen, the title and the
 // phrase appear in its open paper, and the stage then settles to its normal height while the reader is walked round
 // the sheet. Then three text leaves: the name, who he was, the six questions.
@@ -19,12 +19,12 @@ export const opening = {
   sheet: 'water-sheet',
 
   // Where our two lines are set on the sheet, in the scan's original pixels: the open paper at the top centre, and
-  // the gap between the man and the water (measured on the grid, docs/nine/07-sheets.md). `size` is the type size in
+  // the gap between the man and the water (measured on the grid, docs/engine-notes.md). `size` is the type size in
   // original pixels, so the words keep their place and their proportion to the drawing at every width.
   on: {
     title: { x: 700, y: 150, w: 490, size: 165 },
     phrase: { x: 1008, y: 505, w: 205, size: 34 },
-    // On a return visit, the reading mark under the phrase, in the same gap (docs/nine/04-interface.md).
+    // On a return visit, the reading mark under the phrase, in the same gap.
     carry: { x: 1008, y: 672, w: 205, size: 26 },
   },
 
@@ -36,7 +36,7 @@ export const opening = {
       window: { x: 106, y: 130, w: 1758, h: 1265 },
       // The view while the sheet fills the screen: from the top of the paper, so the title's paper is in it.
       heroView: { x: 106, y: 130, w: 1758, h: 900 },
-      // His handwriting that can be turned round (docs/nine/04-interface.md, "Mirror and read").
+      // His handwriting that can be turned round.
       // The note runs from 1028 to 1508 across and 1005 to 1400 down; its top right corner holds the tail of a water
       // study, which turns with it.
       hands: [{ id: 'note', x: 1018, y: 996, w: 496, h: 404, ref: 'Richter 389', en: NOTE }],

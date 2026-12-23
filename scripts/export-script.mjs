@@ -11,7 +11,7 @@ const out = [];
 const say = (...lines) => out.push(...lines, '');
 
 say('# Dimmi: the script');
-say('The third script (11 November 2026), set in the order of the rebuild brief of 13 November 2026 (`docs/nine/`): one book, the six questions in the order of his life, a sentence handing each chapter to the next, and an epilogue. This file is generated from `src/content/` by `npm run script`: the text below is exactly the text on the site. Edit the content files, not this file.');
+say('The third script (11 November 2026), set in the order of the rebuild brief of 13 November 2026: one book, the six questions in the order of his life, a sentence handing each chapter to the next, and an epilogue. This file is generated from `src/content/` by `npm run script`: the text below is exactly the text on the site. Edit the content files, not this file.');
 say('## What changed from the earlier scripts');
 say(
   '- **One book, not six pages.** Every address opens the same document at its own chapter, and each chapter ends on a hinge: one sentence that makes the next question necessary.',

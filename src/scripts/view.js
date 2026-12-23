@@ -1,4 +1,4 @@
-// The view calculation for the stage (docs/nine/05-engine-stage.md, "The view calculation"). Pure: no DOM.
+// The view calculation for the stage (docs/engine-notes.md, "The camera"). Pure: no DOM.
 // Everything is in the scan's ORIGINAL pixels except the stage and the result, which are in CSS pixels.
 //
 //   viewFor(stage, main, rect, options) -> { s, tx, ty }

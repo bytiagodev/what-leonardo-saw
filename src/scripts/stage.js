@@ -1,4 +1,4 @@
-// The camera: guided looking (docs/nine/05-engine-stage.md).
+// The camera: guided looking (docs/engine-notes.md, "The camera").
 // Each pinned sheet is moved so that the part of it the text is talking about fills the stage. The active moment is
 // decided by a reading line, 30% of the way down the reading area under the stage: it is the last moment whose top
 // is above that line. A scene's first moment is active as soon as the stage pins. Moves are driven by which moment
@@ -18,7 +18,7 @@ const PHONE = 768;
 // length the difference between 2 and 3 is not visible in a pen drawing.
 const density = () => Math.min(2, devicePixelRatio || 1);
 
-// The sheet draws itself (docs/nine/06-engine-drawing.md, "When it runs"). Once per sheet per visit, kept in
+// The sheet draws itself (docs/engine-notes.md, "The player"). Once per sheet per visit, kept in
 // sessionStorage; never with reduced motion. ?draw=0.4 freezes every sheet at 40% for screenshots, ?draw=0 at blank.
 const forced = (() => { const v = new URLSearchParams(location.search).get('draw'); return v === null ? null : Math.min(1, Math.max(0, Number(v) || 0)); })();
 // A browser without graphics acceleration gets the finished sheets (src/scripts/draw.js). The check tools run headless,
@@ -52,7 +52,7 @@ class Stage {
     // The share of the stage's foot where the sheet dissolves into the paper (site.css, --stage-fade).
     this.fade = this.el.dataset.fade ? Number(this.el.dataset.fade) : 0.14;
     this.opts = this.plate ? { cover: false, fade: 0 } : { cover: true, fade: this.fade };
-    // The opening (docs/nine/08-chapters/0-opening.md): until the reader moves, the stage is the height of the screen
+    // The opening: until the reader moves, the stage is the height of the screen
     // and shows `hero.view` (moment -1). Its sticky top is negative, so once the reader moves it scrolls up and pins
     // with only its lower part on screen, at the normal stage height: the moments are framed in that lower part.
     this.hero = this.el.dataset.hero ? JSON.parse(this.el.dataset.hero) : null;
@@ -230,7 +230,7 @@ class Stage {
     this.anim?.cancel();
     this.cam.style.transform = Stage.css(to);
     if (still || !from) { this.frame(to); this.setMarks(i, 0, !from); return; }
-    // Duration: 900ms plus 0.25ms per screen pixel travelled, capped at 1400ms (docs/nine/03-design.md, "Motion").
+    // Duration: 900ms plus 0.25ms per screen pixel travelled, capped at 1400ms.
     const stage = this.size(i);
     const a = centreOf(from, stage), b = centreOf(to, stage);
     const travel = Math.hypot((a.x - b.x) * Math.max(from.s, to.s), (a.y - b.y) * Math.max(from.s, to.s));
@@ -373,7 +373,7 @@ class Stage {
     else if (this.inkState === 'wait' || this.inkState === 'ready') this.hurried = true;
   }
 
-  // A block of his handwriting turned round in place, and back (docs/nine/04-interface.md, "Mirror and read"): the
+  // A block of his handwriting turned round in place, and back: the
   // same pixels, mirrored, inside the block's own rectangle, in 400ms. Under it while it turns lies the same part of
   // the blank sheet, so the reader sees paper, not the ink twice. Not before the sheet has been drawn.
   turn(h) {
@@ -493,7 +493,7 @@ class Stage {
     });
   }
 
-  // The one block of handwriting that turns by itself (docs/nine/08-chapters/6-his-words.md, `back-try`): a moment
+  // The one block of handwriting that turns by itself (`back-try` in src/content/his-words.js): a moment
   // with `autoturn` names a block. If the reader stays on that moment for 4 seconds with the sheet pinned and drawn,
   // the block turns round, holds for 3 seconds, and turns back. Once per visit, and never if the reader turned it
   // first, never with reduced motion. Moving off the moment cancels it.
@@ -514,7 +514,7 @@ class Stage {
     }, 4000);
   }
 
-  // The ink leaves the sheet (docs/nine/08-chapters/7-after.md, `end-blank`): from the moment marked `undraw` on, the
+  // The ink leaves the sheet (`end-blank` in src/content/after.js): from the moment marked `undraw` on, the
   // drawing runs backwards over 3 seconds, the last stroke first, until only his paper is left. The only time anything
   // un-draws. With reduced motion the blank paper simply fades in over 150ms. Back above that moment, the ink returns in
   // 600ms, so the sheet is never left blank behind the reader.
@@ -549,7 +549,7 @@ class Stage {
     return Math.abs(this.el.getBoundingClientRect().top - top) < 1.5;
   }
 
-  // The hand-off between sheets (docs/nine/01-concept.md): a mark tagged `handoff` that is showing when its sheet
+  // The hand-off between sheets: a mark tagged `handoff` that is showing when its sheet
   // scrolls away stays where it was on screen while the next sheet arrives, then fades. While the sheet is pinned, the
   // place of the mark is noted; the moment the sheet leaves upwards, a copy is laid at that place, over the stage area,
   // clipped to it. Never with reduced motion.

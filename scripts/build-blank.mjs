@@ -1,5 +1,5 @@
 // Blank paper: each drawing sheet with his ink taken out, for the sheet that draws itself
-// (docs/nine/06-engine-drawing.md, build steps 1 and 2).
+// (docs/engine-notes.md, "Building the files").
 //
 //   npm run blank                 every sheet with a `blank` method in data/sheets.json
 //   npm run blank -- id id        only those sheets

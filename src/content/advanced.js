@@ -1,4 +1,4 @@
-// Chapter IV. How was he so advanced for his time? docs/nine/08-chapters/4-advanced.md.
+// Chapter IV. How was he so advanced for his time?
 // One habit in three steps, each stronger than the last: looking (the shells), borrowing a trick (the brain), testing
 // (the heart). Then where it ran out. The wax joins the brain to the heart, and the eddies join the heart to the
 // water sheet at the start of the book.

@@ -1,5 +1,4 @@
-// Chalk marks, as paths in the scan's original pixels (docs/nine/05-engine-stage.md, "Marks drawing";
-// docs/nine/03-design.md, "Chalk marks"). Pure: used at build time by Scene.astro and by the tests.
+// Chalk marks, as paths in the scan's original pixels. Pure: used at build time by Scene.astro and by the tests.
 //
 // A ring is one stroke, the way a hand draws a circle: it starts at about ten o'clock, goes round clockwise, and
 // runs on past its start by 5 to 8% with a slightly larger radius, so it does not close neatly. Its radii wobble
@@ -57,5 +56,5 @@ export function markPath(mark) {
   throw new Error(`Mark ${mark.id} has no shape`);
 }
 
-// How long a mark takes to draw (docs/nine/03-design.md, "Motion").
+// How long a mark takes to draw.
 export const drawTime = (mark) => (mark.ring || mark.path ? 700 : 350);
