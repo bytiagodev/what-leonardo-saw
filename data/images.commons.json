@@ -834,5 +834,197 @@
     "artist": "Leonardo da Vinci",
     "credit": "https://www.photo.rmn.fr/",
     "objectDescription": ""
+  },
+  {
+    "id": "gypsies",
+    "title": "A man tricked by Gypsies, RCIN 912495",
+    "usedIn": "What goes unnoticed about him?",
+    "file": "Leonardo da Vinci - RCIN 912495, Recto A man tricked by Gypsies.jpg",
+    "expected": [
+      1594,
+      2000
+    ],
+    "holder": "Royal Collection",
+    "status": "ok",
+    "pixels": [
+      1594,
+      2000
+    ],
+    "sizeMatches": true,
+    "mime": "image/jpeg",
+    "bytes": 1018696,
+    "sha1": "831c6d261b0a2ce1ab8766bc92903f4974b76c3c",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/e/e6/Leonardo_da_Vinci_-_RCIN_912495%2C_Recto_A_man_tricked_by_Gypsies.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "page": "https://commons.wikimedia.org/wiki/File:Leonardo_da_Vinci_-_RCIN_912495,_Recto_A_man_tricked_by_Gypsies.jpg",
+    "licenceTags": [
+      "PD-Art|PD-old"
+    ],
+    "licenceShort": "Public domain",
+    "licenceCode": "pd",
+    "nonPublicDomainTag": false,
+    "categories": "A man tricked by Gypsies (RCIN 912495)|Uploaded with pattypan|Artworks without Wikidata item|Recto|PD-Art (PD-old)|CC-PD-Mark|PD-Art missing SDC copyright status|PD-old missing SDC copyright status",
+    "artist": "Leonardo da Vinci",
+    "credit": "https://www.rct.uk/collection/912495/a-man-tricked-by-gypsies",
+    "objectDescription": ""
+  },
+  {
+    "id": "masquerader-horse",
+    "title": "A masquerader on horseback, RCIN 912574",
+    "usedIn": "What goes unnoticed about him?",
+    "file": "Leonardo da Vinci - RCIN 912574, A masquerader on horseback c.1517-18.jpg",
+    "expected": [
+      1544,
+      2250
+    ],
+    "holder": "Royal Collection",
+    "status": "ok",
+    "pixels": [
+      1544,
+      2250
+    ],
+    "sizeMatches": true,
+    "mime": "image/jpeg",
+    "bytes": 879373,
+    "sha1": "83ef183ce62b5d7b61c0654a3fb7aa7d0bf78220",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/7/72/Leonardo_da_Vinci_-_RCIN_912574%2C_A_masquerader_on_horseback_c.1517-18.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "page": "https://commons.wikimedia.org/wiki/File:Leonardo_da_Vinci_-_RCIN_912574,_A_masquerader_on_horseback_c.1517-18.jpg",
+    "licenceTags": [
+      "PD-Art|PD-old"
+    ],
+    "licenceShort": "Public domain",
+    "licenceCode": "pd",
+    "nonPublicDomainTag": false,
+    "categories": "Uploaded with pattypan|Artworks without Wikidata item|PD-Art (PD-old)|CC-PD-Mark|PD-Art missing SDC copyright status|PD-old missing SDC copyright status|Drawings by Leonardo da Vinci in the Royal Collection of the United Kingdom|Creator Leonardo da Vinci missing SDC depicts",
+    "artist": "Leonardo da Vinci",
+    "credit": "https://www.rct.uk/collection/",
+    "objectDescription": ""
+  },
+  {
+    "id": "masquerader-lance",
+    "title": "A masquerader as a lansquenet, RCIN 912575",
+    "usedIn": "What goes unnoticed about him?",
+    "file": "Leonardo da Vinci - RCIN 912575, A masquerader as a lansquenet c.1517-18.jpg",
+    "expected": [
+      1577,
+      2250
+    ],
+    "holder": "Royal Collection",
+    "status": "ok",
+    "pixels": [
+      1577,
+      2250
+    ],
+    "sizeMatches": true,
+    "mime": "image/jpeg",
+    "bytes": 1159177,
+    "sha1": "85249e7c461dc06c4d89fdb07620be995b9a8b69",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/4/40/Leonardo_da_Vinci_-_RCIN_912575%2C_A_masquerader_as_a_lansquenet_c.1517-18.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "page": "https://commons.wikimedia.org/wiki/File:Leonardo_da_Vinci_-_RCIN_912575,_A_masquerader_as_a_lansquenet_c.1517-18.jpg",
+    "licenceTags": [
+      "PD-Art|PD-old"
+    ],
+    "licenceShort": "Public domain",
+    "licenceCode": "pd",
+    "nonPublicDomainTag": false,
+    "categories": "Uploaded with pattypan|Artworks without Wikidata item|PD-Art (PD-old)|CC-PD-Mark|PD-Art missing SDC copyright status|PD-old missing SDC copyright status|Creator Leonardo da Vinci missing SDC depicts|A masquerader as a lansquenet (RCIN 912575)",
+    "artist": "Leonardo da Vinci",
+    "credit": "https://www.rct.uk/collection/",
+    "objectDescription": ""
+  },
+  {
+    "id": "rearing-horse",
+    "title": "A rearing horse, and heads of horses, a lion and a man, RCIN 912326",
+    "usedIn": "What goes unnoticed about him?",
+    "file": "Leonardo da Vinci - RCIN 912326, Recto A rearing horse, and heads of horses, a lion and a man.jpg",
+    "expected": [
+      2000,
+      1323
+    ],
+    "holder": "Royal Collection",
+    "status": "ok",
+    "pixels": [
+      2000,
+      1323
+    ],
+    "sizeMatches": true,
+    "mime": "image/jpeg",
+    "bytes": 756659,
+    "sha1": "4655e2f708f1f32b64eb011a80d6dff4dec8d52d",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/b/b1/Leonardo_da_Vinci_-_RCIN_912326%2C_Recto_A_rearing_horse%2C_and_heads_of_horses%2C_a_lion_and_a_man.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "page": "https://commons.wikimedia.org/wiki/File:Leonardo_da_Vinci_-_RCIN_912326,_Recto_A_rearing_horse,_and_heads_of_horses,_a_lion_and_a_man.jpg",
+    "licenceTags": [
+      "PD-Art|PD-old"
+    ],
+    "licenceShort": "Public domain",
+    "licenceCode": "pd",
+    "nonPublicDomainTag": false,
+    "categories": "Uploaded with pattypan|Artworks without Wikidata item|PD-Art (PD-old)|CC-PD-Mark|Creator Leonardo da Vinci missing SDC depicts|A rearing horse, and heads of horses, a lion and a man (RCIN 912326)",
+    "artist": "Leonardo da Vinci",
+    "credit": "https://www.rct.uk/collection/",
+    "objectDescription": ""
+  },
+  {
+    "id": "birds-13",
+    "title": "Codex on the Flight of Birds, f. 13r",
+    "usedIn": "The opening",
+    "file": "Codice Volo 13R mod.jpg",
+    "expected": [
+      3762,
+      4591
+    ],
+    "holder": "Biblioteca Reale, Turin",
+    "status": "ok",
+    "pixels": [
+      3762,
+      4591
+    ],
+    "sizeMatches": true,
+    "mime": "image/jpeg",
+    "bytes": 4203225,
+    "sha1": "5ddd24f07f0c71c14dce06fa0d5487b1fa275a7a",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/6/62/Codice_Volo_13R_mod.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "page": "https://commons.wikimedia.org/wiki/File:Codice_Volo_13R_mod.jpg",
+    "licenceTags": [
+      "PD-Art|PD-old-70"
+    ],
+    "licenceShort": "Public domain",
+    "licenceCode": "pd",
+    "nonPublicDomainTag": false,
+    "categories": "Codex on the Flight of Birds|PD-Art (PD-old-70)|CC-PD-Mark|PD-Art missing SDC copyright status|PD-old missing SDC copyright status",
+    "artist": "Leonardo Da Vinci",
+    "credit": "Biblioteca Reale di Torino",
+    "objectDescription": "Codex on the flight of birds, Folio 13 recto."
+  },
+  {
+    "id": "birds-15",
+    "title": "Codex on the Flight of Birds, f. 15r",
+    "usedIn": "The opening",
+    "file": "Codice Volo 15R mod.jpg",
+    "expected": [
+      3762,
+      4591
+    ],
+    "holder": "Biblioteca Reale, Turin",
+    "status": "ok",
+    "pixels": [
+      3762,
+      4591
+    ],
+    "sizeMatches": true,
+    "mime": "image/jpeg",
+    "bytes": 4115719,
+    "sha1": "b4653add1924403ddb8f8fea7748847dfabcfd69",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/5/53/Codice_Volo_15R_mod.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "page": "https://commons.wikimedia.org/wiki/File:Codice_Volo_15R_mod.jpg",
+    "licenceTags": [
+      "PD-Art|PD-old-70"
+    ],
+    "licenceShort": "Public domain",
+    "licenceCode": "pd",
+    "nonPublicDomainTag": false,
+    "categories": "Codex on the Flight of Birds|PD-Art (PD-old-70)|CC-PD-Mark|PD-Art missing SDC copyright status|PD-old missing SDC copyright status",
+    "artist": "Leonardo Da Vinci",
+    "credit": "Biblioteca Reale di Torino",
+    "objectDescription": "Codex on the flight of birds, Folio 15 recto."
   }
 ]

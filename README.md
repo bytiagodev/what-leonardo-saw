@@ -8,9 +8,10 @@ In development, and not published. What is here is a finished sample: the openin
 
 ## What is in it
 
-- **His ink on one paper.** Each drawing is lifted off its scan by `scripts/build-lift.mjs` and laid on the paper of the site as an image with nothing behind it, so a sheet has no edge anywhere.
+- **His sheets, edge to edge.** Each fills the screen as it was scanned, with its stains and torn edges, brought to the one paper colour of the site by `scripts/build-lift.mjs`.
+- **His drawings in the margins.** Cats, birds, a horse: cut out of their sheets and laid beside the paragraph they belong to (`src/scripts/figures.js`).
 - **Drawings that draw themselves.** The ink arrives stroke by stroke. A WebGL shader shows it in the order given by a map made for each sheet (`src/scripts/draw.js`).
-- **A camera driven by scrolling.** The drawing fills the screen and the scroll travels around it (`src/scripts/look.js`, `src/scripts/camera.js`).
+- **A camera driven by scrolling.** The sheet fills the screen and the scroll travels over it (`src/scripts/look.js`, `src/scripts/camera.js`).
 - **A mirror.** He wrote backwards. On one page of his notebook there is a mirror to drag, which turns the writing round and says in English what it says (`src/scripts/mirror.js`).
 - **Works without JavaScript** and with reduced motion: the drawings are still pages and all the text is there.
 
@@ -23,7 +24,7 @@ npm run dev
 
 `npm run build` writes the static site to `dist/`.
 
-The web images are in `public/sheets/`. The original scans they are made from are not in the repository: `npm run images` fetches them from Wikimedia Commons into `originals/`, and `npm run lift` makes the lifted sheets again. The other files in that folder belong to an earlier version and are kept as material.
+The web images are in `public/sheets/`. The original scans they are made from are not in the repository: `npm run images` fetches them from Wikimedia Commons into `originals/`, and `npm run lift` makes the sheets again. The other files in that folder belong to an earlier version and are kept as material.
 
 ## Images
 

@@ -1,6 +1,7 @@
 // Checks the Commons files listed in data/images.json and downloads them to originals/.
 // Usage: node scripts/fetch-images.mjs --check   (metadata only, writes data/images.commons.json)
 //        node scripts/fetch-images.mjs           (also downloads whatever passed the check)
+//        --only=id,id                            (just these; the other records are kept as they are)
 // Only the exact titles in data/images.json are requested. Nothing is searched for.
 
 import { createHash } from 'node:crypto';
@@ -27,7 +28,9 @@ async function get(url, attempts = 6) {
   throw new Error(`gave up on ${url}`);
 }
 
-const list = JSON.parse(readFileSync(join(root, 'data/images.json'), 'utf8'));
+const only = process.argv.filter((a) => a.startsWith('--only=')).flatMap((a) => a.slice(7).split(','));
+const every = JSON.parse(readFileSync(join(root, 'data/images.json'), 'utf8'));
+const list = every.filter((i) => !only.length || only.includes(i.id));
 const out = [];
 
 for (const item of list) {
@@ -77,7 +80,10 @@ for (const item of list) {
   await sleep(300);
 }
 
-writeFileSync(join(root, 'data/images.commons.json'), JSON.stringify(out, null, 2) + '\n');
+const recordPath = join(root, 'data/images.commons.json');
+const before = only.length ? JSON.parse(readFileSync(recordPath, 'utf8')) : [];
+const records = every.map((i) => out.find((r) => r.id === i.id) ?? before.find((r) => r.id === i.id)).filter(Boolean);
+writeFileSync(recordPath, JSON.stringify(records, null, 2) + '\n');
 if (checkOnly) process.exit(0);
 
 const dir = join(root, 'originals');

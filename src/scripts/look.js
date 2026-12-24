@@ -4,8 +4,9 @@
 // place of the camera (src/scripts/camera.js), and the camera follows that place on a damped spring, so a mouse wheel
 // does not jerk it. It rests when the reader rests, and it runs backwards. Scrolling itself is never touched.
 //
-// The paper moves with the sheet: the stage has the page's own paper, tied to the camera, but it is enlarged much less
-// than the drawing, or its grain would turn to blotches.
+// On a wide screen the sheet always covers the stage, from edge to edge: the look starts at its top and ends at its
+// foot, and no view goes past its edges. On a tall one the whole sheet is seen first, lying on the page's paper, which
+// moves with it but is enlarged much less, or its grain would turn to blotches.
 //
 // The first time a look is seen its ink arrives stroke by stroke (src/scripts/draw.js), and our lines after it.
 // ?draw=0.4 freezes the ink at 40%; ?soft lets it run in software, for the check tools.
@@ -16,7 +17,7 @@ const root = document.documentElement;
 const query = new URLSearchParams(location.search);
 const freeze = query.has('draw') ? Number(query.get('draw')) : null;
 const nav = performance.getEntriesByType?.('navigation')[0]?.type;
-const TILE = 2048, STIFF = 11; // the paper tile in pixels; how quickly the camera follows, per second
+const TILE = [1570, 1060], STIFF = 11; // the paper tile in pixels; how quickly the camera follows, per second
 
 class Look {
   constructor(el) {
@@ -28,6 +29,7 @@ class Look {
     this.hint = el.querySelector('.look-hint');
     this.lines = [...el.querySelectorAll('.look-line')].map((n) => ({ el: n, key: n.dataset.line, on: false }));
     this.u = null; this.v = 0; this.ink = null; this.drawn = false; this.said = false; this.near = false; this.fine = false;
+    this.seen = new Promise((r) => { this.arrive = r; });
     this.layout();
   }
 
@@ -38,8 +40,9 @@ class Look {
     this.size = { w: W, h: H };
     const tall = W < H;
     const whole = { x: win.x + win.w / 2, y: win.y + win.h / 2, s: 1 };
+    const cover = Math.min(CAP, Math.max(W / win.w, H / win.h));
     const line = (key) => this.lines.find((l) => l.key === key);
-    if (this.hint) this.hint.style.display = '';
+    if (this.hint) this.hint.style.left = this.hint.style.top = '';
     if (title) {
       const t = line('title'), p = line('phrase');
       p.el.style.whiteSpace = ''; p.el.style.width = '';
@@ -55,25 +58,29 @@ class Look {
         t.at = [win.x + win.w / 2, win.y - (g1 + th / 2) / whole.s];
         p.at = [win.x + win.w / 2, win.y + win.h + (g2 + pp / 2) / whole.s];
       } else {
-        let above = 26, below = 54;
-        const s0 = Math.min((W * 0.96) / win.w, (H - above - below) / win.h);
-        // On a phone lying down the gap in the sheet is too narrow for words that can be read: they go beneath it.
-        // The phrase then has the place of the hint, which is left out.
-        const small = phrase.size * s0 < 15;
-        if (small && this.hint) this.hint.style.display = 'none';
-        if (small) { above = 12; below = 48; }
-        whole.s = Math.min((W * 0.96) / win.w, (H - above - below) / win.h);
-        whole.y += (below - above) / 2 / whole.s;
-        t.at = title.at; t.el.style.fontSize = `${title.size * whole.s}px`;
-        p.at = small ? [win.x + win.w / 2, win.y + win.h + 22 / whole.s] : phrase.at;
-        p.el.style.fontSize = `${small ? 18 : phrase.size * whole.s}px`;
-        p.el.style.width = small ? 'max-content' : `${phrase.w * whole.s}px`;
+        // The sheet's top is the screen's top. The words stand in his empty paper and are as large as it lets them be.
+        whole.s = cover;
+        whole.y = win.y + Math.min(win.h / 2, H / 2 / cover);
+        // The hint beneath the phrase, in the same empty paper.
+        if (this.hint) Object.assign(this.hint.style, { left: `${W / 2 + (phrase.at[0] - whole.x) * cover}px`, top: `${H / 2 + (phrase.at[1] + 165 - whole.y) * cover}px` });
+        t.at = title.at; t.el.style.fontSize = `${title.size * cover}px`;
+        p.at = phrase.at; p.el.style.fontSize = `${Math.max(phrase.size * cover, 15)}px`; p.el.style.width = `${phrase.w * cover}px`;
       }
     } else {
-      const m = tall ? W * 0.02 : 22;
-      whole.s = Math.min((W - 2 * m) / win.w, (H - 2 * m) / win.h);
+      whole.s = tall ? Math.min(W / win.w, H / win.h) : cover;
+      if (!tall) whole.y = win.y + Math.min(win.h / 2, H / 2 / cover);
     }
     whole.s = Math.min(whole.s, CAP);
+    // Kept on the sheet, or in the middle of it where the screen is the larger.
+    const kept = (v) => { const a = W / 2 / v.s, c = H / 2 / v.s; return { s: v.s, x: a * 2 >= win.w ? win.x + win.w / 2 : Math.min(win.x + win.w - a, Math.max(win.x + a, v.x)), y: c * 2 >= win.h ? win.y + win.h / 2 : Math.min(win.y + win.h - c, Math.max(win.y + c, v.y)) }; };
+    const end = tall ? { ...whole } : kept({ s: whole.s, x: whole.x, y: Infinity });
+    if (tall) {
+      // No bare paper on the way in or out: a sheet without words arrives with its top at the top of the stage, and
+      // every sheet leaves with its foot, or the line beneath it, at the bottom.
+      if (!title) whole.y = win.y + H / 2 / whole.s;
+      const foot = title ? line('phrase').at[1] + (line('phrase').el.offsetHeight / 2 + 12) / whole.s : win.y + win.h;
+      end.y = Math.max(whole.s * win.h > H ? win.y : -Infinity, foot - H / 2 / whole.s);
+    }
     // On a whole pixel, so the drawing and the image that takes its place are equally sharp.
     whole.x = win.x - (Math.round(W / 2 + (win.x - whole.x) * whole.s) - W / 2) / whole.s;
     whole.y = win.y - (Math.round(H / 2 + (win.y - whole.y) * whole.s) - H / 2) / whole.s;
@@ -82,10 +89,10 @@ class Look {
       { view: whole, ...first },
       ...stops.map((s) => {
         const view = fit({ w: W, h: H }, tall && s.tall ? s.tall : s.rect);
-        if (s.inside) view.x = Math.min(view.x, win.x + win.w - W / 2 / view.s);
-        return { view, hold: s.hold, move: s.move };
+        if (!tall) view.s = Math.max(view.s, cover);
+        return { view: kept(view), hold: s.hold, move: s.move };
       }),
-      { view: whole, ...last },
+      { view: end, ...last },
     ];
     this.length = lengthOf(this.stops);
     // Each line of a look with several stands in its own empty paper, in one row or two, wherever it fits.
@@ -135,9 +142,9 @@ class Look {
     p.x = W / 2 + (p.x - W / 2) * (grow / p.grow) - (view.x - p.view.x) * view.s;
     p.y = H / 2 + (p.y - H / 2) * (grow / p.grow) - (view.y - p.view.y) * view.s;
     p.grow = grow; p.view = view;
-    const tile = TILE * grow;
-    this.stage.style.backgroundSize = `${tile.toFixed(2)}px`;
-    this.stage.style.backgroundPosition = `${(p.x % tile).toFixed(2)}px ${(p.y % tile).toFixed(2)}px`;
+    const [tw, th] = TILE.map((v) => v * grow);
+    this.stage.style.backgroundSize = `${tw.toFixed(2)}px`;
+    this.stage.style.backgroundPosition = `${(p.x % tw).toFixed(2)}px ${(p.y % th).toFixed(2)}px`;
     const edge = W > 700 ? 36 : 8; // never jammed into a corner of the screen
     for (const l of this.lines) {
       const X = px(l.at[0]), Y = py(l.at[1]);
@@ -169,21 +176,23 @@ class Look {
   // The ink arrives.
   async draw() {
     if (this.ink || this.drawn) return;
-    const { files, orders, draw: ms, window: win } = this.data;
+    this.img.loading = 'eager';
+    const { blank, orders, draw: ms, window: win } = this.data;
     const dpr = Math.min(devicePixelRatio || 1, 2), want = win.w * this.whole.s * dpr;
     const pick = (list, w) => list.find((f) => f.w >= w * 0.9) ?? list[list.length - 1];
-    const file = pick(files, want);
-    const w = Math.min(Math.round(want), 2 * file.w);
-    const p = this.ink = play(this.cam, { ink: file.src, order: pick(orders, file.w / 2).src, size: [w, Math.round((w * win.h) / win.w)], after: this.img, software: query.has('soft') || freeze !== null });
+    const file = pick(blank, want);
+    const p = this.ink = play(this.cam, { blank: file.src, order: pick(orders, file.w / 2).src, after: this.img, under: this.img, software: query.has('soft') || freeze !== null });
     // Slow files: the finished sheet, rather than bare paper for long.
-    const late = setTimeout(() => p.fail(), 5000);
+    let late = 0;
+    this.seen.then(() => { if (!this.el.classList.contains('inked')) late = setTimeout(() => p.fail(), 5000); });
     const ok = await p.ready;
     clearTimeout(late);
     p.finished.then(() => this.done(p.failed));
     if (!ok) { this.done(true); return; }
-    this.img.decode?.().catch(() => {});
+    this.el.classList.add('inked'); // the bare sheet lies over the real one, which can now be seen through it
     if (freeze !== null) { p.seek(freeze); this.said = this.dirty = true; wake(); return; }
-    p.to(1, ms, this.data.title ? 400 : 150);
+    await this.seen;
+    p.to(1, ms, this.data.title ? 400 : 0);
     if (this.hurried) p.skip();
   }
 
@@ -236,15 +245,15 @@ if (root.classList.contains('moving')) {
       if (top < -4 && top > -l.el.offsetHeight) { l.sharpen(); if (top < -0.15 * innerHeight) l.hurry(); else l.hint?.classList.remove('on'); }
     }
   }, { passive: true });
-  // Ink starts to arrive when a third of the stage is on screen, so nobody arrives at bare paper. Coming back to a page already seen, it is simply there.
-  const io = new IntersectionObserver((list) => {
-    for (const e of list) {
-      if (!e.isIntersecting) continue;
-      io.unobserve(e.target);
-      const l = looks.find((x) => x.stage === e.target);
-      if (nav === 'back_forward') l.done(true); else l.draw();
-    }
-  }, { threshold: 0.35 });
-  for (const l of looks) io.observe(l.stage);
+  // The files are fetched while the sheet is still a screen away, and its ink starts as soon as its edge is on the
+  // screen, so nobody scrolls over bare paper. Coming back to a page already seen, it is simply there.
+  const watch = (margin, act) => {
+    const io = new IntersectionObserver((list) => {
+      for (const e of list) if (e.isIntersecting) { io.unobserve(e.target); act(looks.find((x) => x.el === e.target)); }
+    }, { rootMargin: margin });
+    for (const l of looks) io.observe(l.el);
+  };
+  watch('100% 0px', (l) => { if (nav === 'back_forward') l.done(true); else l.draw(); });
+  watch('0px 0px -4% 0px', (l) => l.arrive());
   wake();
 }

@@ -287,5 +287,71 @@
     ],
     "holder": "Institut de France, Paris",
     "photoCredit": "RMN"
+  },
+  {
+    "id": "gypsies",
+    "title": "A man tricked by Gypsies, RCIN 912495",
+    "usedIn": "What goes unnoticed about him?",
+    "file": "Leonardo da Vinci - RCIN 912495, Recto A man tricked by Gypsies.jpg",
+    "expected": [
+      1594,
+      2000
+    ],
+    "holder": "Royal Collection"
+  },
+  {
+    "id": "masquerader-horse",
+    "title": "A masquerader on horseback, RCIN 912574",
+    "usedIn": "What goes unnoticed about him?",
+    "file": "Leonardo da Vinci - RCIN 912574, A masquerader on horseback c.1517-18.jpg",
+    "expected": [
+      1544,
+      2250
+    ],
+    "holder": "Royal Collection"
+  },
+  {
+    "id": "masquerader-lance",
+    "title": "A masquerader as a lansquenet, RCIN 912575",
+    "usedIn": "What goes unnoticed about him?",
+    "file": "Leonardo da Vinci - RCIN 912575, A masquerader as a lansquenet c.1517-18.jpg",
+    "expected": [
+      1577,
+      2250
+    ],
+    "holder": "Royal Collection"
+  },
+  {
+    "id": "rearing-horse",
+    "title": "A rearing horse, and heads of horses, a lion and a man, RCIN 912326",
+    "usedIn": "What goes unnoticed about him?",
+    "file": "Leonardo da Vinci - RCIN 912326, Recto A rearing horse, and heads of horses, a lion and a man.jpg",
+    "expected": [
+      2000,
+      1323
+    ],
+    "holder": "Royal Collection"
+  },
+  {
+    "id": "birds-13",
+    "title": "Codex on the Flight of Birds, f. 13r",
+    "usedIn": "The opening",
+    "file": "Codice Volo 13R mod.jpg",
+    "expected": [
+      3762,
+      4591
+    ],
+    "holder": "Biblioteca Reale, Turin"
+  },
+  {
+    "id": "birds-15",
+    "title": "Codex on the Flight of Birds, f. 15r",
+    "usedIn": "The opening",
+    "file": "Codice Volo 15R mod.jpg",
+    "expected": [
+      3762,
+      4591
+    ],
+    "holder": "Biblioteca Reale, Turin"
   }
 ]

@@ -43,7 +43,7 @@ if (page) {
 
   function layout() {
     k = page.clientWidth / win.w;
-    m = k > 1.2 ? k : 1.25;
+    m = 1.25;
     img.style.width = `${win.w * m}px`;
     // The lip is as tall as its longest text, so the mirror never changes size in the hand.
     const now = says.textContent;

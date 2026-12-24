@@ -33,6 +33,10 @@ export const pageSources = {
   ],
   "unnoticed": [
     "rct912363",
+    "rct912495",
+    "rct912326",
+    "rct912574",
+    "rct912575",
     "R494",
     "R720",
     "R1350",

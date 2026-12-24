@@ -35,7 +35,9 @@ uniform sampler2D blank; uniform sampler2D order; uniform float t; varying vec2 
 void main() {
   float o = texture2D(order, v).r;
   float a = o > 0.998 ? 0.0 : smoothstep(t - ${EDGE}, t, o);
-  gl_FragColor = vec4(texture2D(blank, v).rgb * a, a);
+  vec4 b = texture2D(blank, v);
+  a *= b.a;
+  gl_FragColor = vec4(b.rgb * a, a);
 }`;
 
 const FRAG_INK = `precision mediump float;
@@ -47,7 +49,8 @@ void main() {
 // Whether this browser can run the player at all. Asked once. A feature test, not a trial context: creating and
 // losing a WebGL context only to ask cost half a second on a slow phone at load (task 23), and the player creates
 // its own anyway, falling back to the finished sheet if that fails.
-let support = null;
+// Refused once (software rendering), it is not asked again: every margin drawing would cost another context.
+let support = null, refused = false;
 export function canDraw() {
   if (support !== null) return support;
   support = typeof WebGLRenderingContext !== 'undefined' && typeof createImageBitmap === 'function';
@@ -115,7 +118,7 @@ export function play(host, { blank, ink = null, size = null, order, from = 0, af
     if (gl && texs.length) {
       const g = gl, x = texs;
       const free = () => { for (const tex of x) g.deleteTexture(tex); g.getExtension('WEBGL_lose_context')?.loseContext(); };
-      if (window.requestIdleCallback) requestIdleCallback(free, { timeout: 2000 }); else setTimeout(free, 200);
+      if (window.requestIdleCallback) requestIdleCallback(free, { timeout: 400 }); else setTimeout(free, 200);
     }
     // Given up while loading: stop the downloads, so the scan beneath gets the connection.
     abort.abort();
@@ -142,7 +145,7 @@ export function play(host, { blank, ink = null, size = null, order, from = 0, af
   };
 
   const ready = (async () => {
-    if (!canDraw()) return false;
+    if (!canDraw() || (refused && !software)) { failed = true; destroy(); return false; }
     // The context first, before anything is fetched. A browser that would draw in software (no graphics acceleration)
     // gets none: there the drawing ran at a few frames a second and cost half a second of blocked page at load, so the
     // sheet is simply shown, and its drawing files are never downloaded (task 23).
@@ -154,9 +157,9 @@ export function play(host, { blank, ink = null, size = null, order, from = 0, af
     if (gl && !software) {
       const info = gl.getExtension('WEBGL_debug_renderer_info');
       const name = info ? String(gl.getParameter(info.UNMASKED_RENDERER_WEBGL)) : '';
-      if (/swiftshader|llvmpipe|software|basic render/i.test(name)) { failed = true; destroy(); return false; }
+      if (/swiftshader|llvmpipe|software|basic render/i.test(name)) { refused = failed = true; destroy(); return false; }
     }
-    if (!gl) { failed = true; destroy(); return false; }
+    if (!gl) { refused ||= !software; failed = true; destroy(); return false; }
     // `under` is the image the blank covers: it must be there before any ink is uncovered.
     const scan = under && !(under.complete && under.naturalWidth) ? new Promise((resolve, reject) => { under.addEventListener('load', resolve, { once: true }); under.addEventListener('error', reject, { once: true }); }) : null;
     try { images = await Promise.all([ink ? load(ink, abort.signal, 'premultiply') : load(blank, abort.signal), load(order, abort.signal), scan]); }

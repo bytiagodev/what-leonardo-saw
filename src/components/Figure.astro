@@ -1,0 +1,11 @@
+---
+// One of his drawings in the margin, beside the paragraph it belongs to. It has no words of its own, so nothing is
+// read beside anything. On a narrow screen it stands between two paragraphs. Its ink arrives once (src/scripts/figures.js).
+import { figureOf } from '../data/lift.js';
+
+const { fig } = Astro.props;
+const f = figureOf(fig.of);
+---
+<figure class:list={["fig", fig.side, { wide: fig.wide }]} data-fig={JSON.stringify({ ink: f.src, order: f.order })} style={`--fw:${f.w};--fh:${f.h};--most:${Math.round(Math.min((fig.scale ?? 1.4), 1.5) * f.native)}px;--down:${fig.down ?? 0}em`}>
+  <span class="fig-in"><img src={f.src} width={f.w} height={f.h} alt={fig.alt} loading="lazy" decoding="async" /></span>
+</figure>

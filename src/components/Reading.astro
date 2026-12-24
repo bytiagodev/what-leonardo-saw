@@ -1,8 +1,11 @@
 ---
-// A page of reading: one column of prose, set like a book. With a `question`, it opens on it, alone.
-const { text, question = '', first = false, close = false } = Astro.props;
+// A page of reading: one column of prose, set like a book, with his drawings in its margins. `figures` maps the
+// number of a paragraph to the drawings that stand beside it. With a `question`, it opens on it.
+import Figure from './Figure.astro';
+
+const { text, question = '', figures = {}, from = 0, first = false, close = false } = Astro.props;
 ---
 <article class:list={['reading', { first, close }]}>
   {question && <h2 class="question">{question}</h2>}
-  <div class="prose">{text.map((p) => <p set:html={p} />)}</div>
+  <div class="prose">{text.map((p, i) => <div class="para">{(figures[from + i] ?? []).map((fig) => <Figure fig={fig} />)}<p set:html={p} /></div>)}</div>
 </article>

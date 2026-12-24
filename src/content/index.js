@@ -11,5 +11,11 @@ export const titles = {
   ...Object.fromEntries(chapters.map((c) => [c.slug, `${c.question} | Dimmi`])),
 };
 
+// Every sheet a part shows, in reading order: the looks, the margins, the page.
+function sheetsOf(part) {
+  const figs = [...Object.values(part.figures).flat(), ...(part.page?.figures ?? [])].map((f) => f.of.split('/')[0]);
+  return [...new Set([part.look.sheet, part.second?.sheet, ...figs, part.page?.sheet].filter(Boolean))];
+}
+
 /** Every part of the site that rests on sources, in reading order. */
-export const parts = [{ slug: 'opening', name: 'The opening', sheets: [opening.look.sheet] }, ...chapters.map((c) => ({ slug: c.slug, name: c.question, sheets: [c.look.sheet, c.page.sheet] }))];
+export const parts = [{ slug: 'opening', name: 'The opening', sheets: sheetsOf(opening) }, ...chapters.map((c) => ({ slug: c.slug, name: c.question, sheets: sheetsOf(c) }))];

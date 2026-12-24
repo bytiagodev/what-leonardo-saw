@@ -6,17 +6,22 @@ import Mirror from './Mirror.astro';
 import Reading from './Reading.astro';
 import { opening } from '../content/opening.js';
 import { unnoticed } from '../content/unnoticed.js';
+
+const { text, figures, breakAt } = unnoticed;
 ---
 <main>
   <Look look={opening.look} title={opening.title} />
-  <Reading text={opening.text} first />
+  <Reading text={opening.text} figures={opening.figures} first />
   <Look look={unnoticed.look} />
-  <Reading text={unnoticed.text} question={unnoticed.question} />
+  <Reading text={text.slice(0, breakAt)} figures={figures} question={unnoticed.question} />
+  <Look look={unnoticed.second} />
+  <Reading text={text.slice(breakAt)} figures={figures} from={breakAt} />
   <Mirror page={unnoticed.page} />
-  <Reading text={unnoticed.close} close />
+  <Reading text={unnoticed.close} figures={unnoticed.closeFigures} close />
 </main>
 <footer class="foot"><nav aria-label="Site"><a href="/sources">Sources</a><a href="/about">About</a></nav></footer>
 <script>
   import '../scripts/look.js';
+  import '../scripts/figures.js';
   import '../scripts/mirror.js';
 </script>

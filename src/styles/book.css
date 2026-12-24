@@ -1,14 +1,14 @@
-/* Dimmi. One paper, his ink on it, and a page of reading set like a book. docs/rules.md. */
+/* Dimmi. His sheets from edge to edge, and pages of reading with his drawings in the margins. docs/rules.md. */
 
 @font-face { font-family: Fell; src: url(/fonts/im-fell-double-pica-latin-400-normal.woff2) format('woff2'); font-style: normal; font-display: swap; }
 @font-face { font-family: Fell; src: url(/fonts/im-fell-double-pica-latin-400-italic.woff2) format('woff2'); font-style: italic; font-display: swap; }
 
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
-body, .look-stage, .glass, .lip { background: var(--paper) var(--paper-tile) 0 0 / 2048px; }
+body, .look-stage, .glass, .lip { background: var(--paper) url(/sheets/page-paper.jpg) 50% 0 / 1570px; }
 body {
-  --size: clamp(19.5px, 18.4px + 0.32vw, 27px);
-  margin: 0; color: var(--ink); cursor: default;
+  --size: clamp(19.5px, 17.4px + 0.42vw, 29px); --col: 30em; --gap: 30px;
+  margin: 0; overflow-x: clip; color: var(--ink); cursor: default;
   font: 400 var(--size) / 1.55 Fell, 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
 }
 h1, h2, h3, p, ul { margin: 0; padding: 0; font-size: 1em; font-weight: 400; }
@@ -20,20 +20,39 @@ a:focus-visible, .mirror:focus-visible { outline: 2px solid var(--chalk); outlin
 .placing body { visibility: hidden; }
 
 /* Reading */
-.prose { width: min(27.5em, 100% - 48px); margin-inline: auto; hyphens: manual; text-wrap: pretty; font-variant-numeric: oldstyle-nums; }
-.prose p + p { text-indent: 1.5em; }
-.reading { padding-block: 24svh 30svh; }
-.reading.first { padding-block: 16svh 22svh; }
-.reading:not(.first) { padding-top: 42svh; }
-.reading.close { padding-block: 0 26svh; }
-.question { width: min(12em, 100% - 44px); margin: 0 auto 26svh; font-style: italic; font-size: clamp(2.35rem, 1.5rem + 3.6vw, 5.2rem); line-height: 1.08; text-align: center; text-wrap: balance; }
+.prose { width: min(var(--col), 100% - 48px); margin-inline: auto; hyphens: manual; text-wrap: pretty; font-variant-numeric: oldstyle-nums; }
+.prose p + p, .para + .para > p { text-indent: 1.5em; }
+.reading { padding-block: 11svh; }
+.reading:has(.question) { padding-top: 0; }
+.reading.close { padding-block: 0 11svh; }
+.question { width: min(12em, 100% - 44px); margin: 0 auto; padding-block: 11svh 9svh; font-style: italic; font-size: clamp(2.35rem, 1.5rem + 3.6vw, 5.2rem); line-height: 1.08; text-align: center; text-wrap: balance; }
+
+/* His drawings in the margins. Each stands beside its paragraph, in the middle of the empty side. */
+.para, .beside { position: relative; }
+.para { --half: calc(var(--col) / 2); }
+.fig { margin: 0; }
+.fig-in { position: relative; display: block; aspect-ratio: var(--fw) / var(--fh); }
+.fig-in img, .fig-in canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.moving.figures .fig:not(.drawn) img { visibility: hidden; }
+@media (min-width: 960px) {
+  .fig { position: absolute; top: var(--down); width: calc(50vw - var(--half) - 2 * var(--gap)); }
+  .fig.right { left: calc(50% + var(--half) + var(--gap)); }
+  .fig.left { right: calc(50% + var(--half) + var(--gap)); }
+  .fig-in { width: min(100%, var(--most)); margin-inline: auto; }
+}
+@media (min-width: 960px) and (max-width: 1240px) { body { --col: 25.5em; --gap: 18px; } }
+@media (max-width: 959px) {
+  .fig { margin-block: 1.1em; }
+  .fig-in { width: min(66%, var(--most)); }
+  .fig.right .fig-in { margin-left: auto; }
+}
 
 /* A look, still: the whole sheet as a picture on the page, our lines above and below it. */
 .look { position: relative; }
-.look-stage { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3svh; min-height: 100svh; padding-block: 3svh; }
+.look-stage { display: flex; flex-direction: column; align-items: center; gap: 3svh; padding-block: 3svh 0; }
 .look-line { font-style: italic; }
 .look-title { font-style: normal; font-size: clamp(5rem, 13svh, 9rem); line-height: 1; }
-.look-ink { width: min(96vw, calc((100svh - 17rem) * var(--ratio))); height: auto; min-width: min(96vw, 340px); }
+.look-ink { width: min(100vw, calc(var(--w) * 1.5)); height: auto; }
 .look-phrase, .look-say { font-size: clamp(1.35rem, 1rem + 0.8vw, 1.9rem); line-height: 1.15; text-align: center; }
 .look-hint { display: none; }
 
@@ -42,9 +61,9 @@ a:focus-visible, .mirror:focus-visible { outline: 2px solid var(--chalk); outlin
 .moving .look-stage { display: block; position: sticky; top: 0; height: 100svh; min-height: 0; padding: 0; overflow: hidden; }
 .moving .look-cam { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
 .moving .look-cam .look-ink { width: var(--w); min-width: 0; max-width: none; }
-.moving .look:not(.ready) .look-cam, .moving .look:not(.drawn) .look-ink { visibility: hidden; }
+.moving .look:not(.ready) .look-cam, .moving .look:not(.drawn, .inked) .look-ink { visibility: hidden; }
 .look-cam canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-.moving .look-line { position: absolute; left: 0; top: 0; opacity: 0; transition: opacity 0.35s; }
+.moving .look-line { z-index: 1; position: absolute; left: 0; top: 0; opacity: 0; transition: opacity 0.35s; }
 .moving .look-line.on { opacity: 1; }
 .moving .look-title { white-space: nowrap; line-height: 0.92; padding: 0 0.12em; }
 .moving .look-phrase { line-height: 1.12; text-wrap: balance; }
@@ -57,14 +76,16 @@ a:focus-visible, .mirror:focus-visible { outline: 2px solid var(--chalk); outlin
   to { -webkit-mask: linear-gradient(90deg, #000 45%, transparent 55%) 0 0 / 220% 100% no-repeat; mask: linear-gradient(90deg, #000 45%, transparent 55%) 0 0 / 220% 100% no-repeat; }
 }
 @keyframes appear { from { opacity: 0; } }
-.moving .look-hint { display: block; position: absolute; left: 0; right: 0; bottom: 14px; font-style: italic; font-size: 18px; line-height: 1.2; text-align: center; opacity: 0; transition: opacity 0.6s; pointer-events: none; }
+.moving .look-hint { display: block; position: absolute; left: 0; right: 0; bottom: 10px; font-style: italic; font-size: 18px; line-height: 1.2; text-align: center; opacity: 0; transition: opacity 0.6s; pointer-events: none; }
 .moving .look-hint.on { opacity: 0.8; }
 
 /* His page and the mirror */
-.his-page { padding-bottom: max(22svh, 330px); }
-.leaf { position: relative; width: min(calc(var(--w) * 1.5px), 100% - 40px); aspect-ratio: var(--w) / var(--h); margin: 12svh auto 0; }
+.his-page { padding-bottom: 150px; }
+.leaf { position: relative; width: min(calc(var(--w) * 1.2px), 100% - 40px); aspect-ratio: var(--w) / var(--h); margin: 8svh auto 0; }
+.beside { --half: 300px; }
+.beside .fig { top: 8svh; }
 .leaf-ink { width: 100%; height: auto; }
-.mirror { position: absolute; left: 0; top: 0; width: min(100% + 28px, 676px); cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
+.mirror { position: absolute; left: 0; top: 0; width: min(100% + 28px, 580px); cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
 .mirror.held { cursor: grabbing; }
 .glass { position: relative; height: 104px; overflow: hidden; border: 1.5px solid var(--ink); }
 .glass img { position: absolute; left: 0; top: 0; max-width: none; height: auto; transform-origin: 0 0; }
@@ -95,3 +116,5 @@ a:focus-visible, .mirror:focus-visible { outline: 2px solid var(--chalk); outlin
 .plain h2 { font-style: italic; font-size: 1.3em; line-height: 1.2; margin: 2.4em 0 0.6em; }
 .plain .prose p + p { text-indent: 0; margin-top: 0.8em; }
 .plain li { line-height: 1.4; margin-bottom: 0.55em; padding-left: 1.2em; text-indent: -1.2em; overflow-wrap: anywhere; }
+@media (min-aspect-ratio: 1/1) { .moving .look-hint { right: auto; bottom: auto; transform: translateX(-50%); } }
+@media (max-width: 959px) { .fig.wide { display: none; } }

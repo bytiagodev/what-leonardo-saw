@@ -1,4 +1,4 @@
-// His ink, lifted off the scan (docs/rules.md, "One paper for the whole site").
+// His sheets for the page (docs/rules.md, "The page"): the real sheet, and his ink lifted off it.
 //
 //   npm run lift                 every sheet in data/lift.json
 //   npm run lift -- cats         only that one
@@ -6,6 +6,12 @@
 //
 // For each sheet: public/sheets/<id>-ink-<w>.webp, his ink with nothing behind it, never wider than the scan, and
 // <id>-ink-order-<w>.webp, when each part of it appears (lossless). Records in src/data/lift.generated.json.
+//
+// With `sheet: true` it also writes <id>-sheet-<w>.webp, the scan itself with its stains and torn edges, cut out along
+// `paper` and brought to the colour of the site's paper, and <id>-blank-<w>.webp, the same with his ink taken out, for
+// the ink to arrive on. With `tile: true` it writes page-paper.jpg from that bare sheet: the paper of every page.
+// `figures` are single drawings for the margins, cut out of the ink: { id, rect, outline } in the scan's pixels, each
+// with its own order. `ink: false` leaves out the ink of the whole sheet.
 //
 // How: the scan is divided by its own paper, which leaves the share of light the ink lets through (the ratio, for
 // each colour). On the site's paper P a pixel should then be P x ratio. That is stored as alpha = 1 - the darkest
@@ -32,7 +38,6 @@ const args = process.argv.slice(2);
 const proof = args.includes('--proof');
 const only = args.filter((a) => !a.startsWith('--'));
 const list = JSON.parse(readFileSync(join(root, 'data/lift.json'), 'utf8'));
-const done = existsSync(record) ? JSON.parse(readFileSync(record, 'utf8')) : {};
 const sheets = JSON.parse(readFileSync(join(root, 'src/data/sheets.generated.json'), 'utf8'));
 // The one paper of the site.
 const P = sheets['water-sheet'].tone.match(/\w\w/g).map((v) => parseInt(v, 16));
@@ -152,8 +157,10 @@ async function lift(s) {
     rgba[i * 4 + 3] = A;
   }
 
-  const files = [];
-  for (const W of s.widths) {
+  const files = [], sheetFiles = [], blanks = [], figures = {};
+  if (s.sheet) await realSheet();
+  for (const f of s.figures ?? []) figures[f.id] = await figure(f);
+  if (s.ink !== false) for (const W of s.widths) {
     if (W > w) throw new Error(`${s.id}: ${W} is wider than its window`);
     const f = `${s.id}-ink-${W}.webp`;
     await sharp(rgba, { raw: { width: w, height: h, channels: 4 } }).resize({ width: W, kernel: 'lanczos3' }).webp({ quality: W === w ? 90 : 82, alphaQuality: W === w ? 96 : 90, effort: 6, smartSubsample: true }).toFile(join(out, f));
@@ -193,12 +200,101 @@ async function lift(s) {
     }
     await sharp(px, { raw: { width: W, height: h + 80, channels: 3 } }).png().toFile(join(root, `tmp/lift/${s.id}.png`));
   }
-  return { window: { x: x0, y: y0, w, h }, files, orders };
+  return { window: { x: x0, y: y0, w, h }, files, orders, ...(s.sheet && { sheet: sheetFiles, blank: blanks }), ...(s.figures && { figures }) };
+
+  // The sheet as it is, and the sheet with his ink taken out.
+  async function realSheet() {
+    const gain = [0, 1, 2].map((c) => P[c] / median(paper[c].filter((_, i) => i % 97 === 0 && on[i])));
+    const sheet = Buffer.alloc(n * 4), bare = Buffer.alloc(n * 4);
+    // Round the ink, wide enough to take its soft edges with it.
+    const cover = await blurPlane(grow(keep, w, h, 3).map((v) => v * 255), w, h, 1.2);
+    // Where the ink is dense there is little paper to go by: the sheet's usual tone stands in.
+    const dense = await blurPlane(keep.map((v) => v * 255), w, h, 36), tone = [0, 1, 2].map((c) => median(paper[c].filter((_, i) => i % 97 === 0 && on[i])));
+    const cut = new Float32Array(n);
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) cut[y * w + x] = inside(s.paper, x + x0 + 0.5, y + y0 + 0.5) ? 255 : 0;
+    const edge = await blurPlane(cut, w, h, 0.6);
+    // The grain under the ink is borrowed from bare paper elsewhere on the sheet.
+    // In small squares, each from another place, so that no pattern repeats.
+    const [gx, gy, gw, gh] = s.grain, soft = [], Q = 37;
+    const some = (a, b, k) => { const v = Math.sin(a * 127.1 + b * 311.7 + k * 74.7) * 43758.5453; return v - Math.floor(v); };
+    const grainAt = (x, y) => { const a = Math.floor(x / Q), b = Math.floor(y / Q); return (gy - y0 + Math.floor(some(a, b, 1) * (gh - Q)) + (y % Q)) * w + gx - x0 + Math.floor(some(a, b, 2) * (gw - Q)) + (x % Q); };
+    for (let c = 0; c < 3; c++) soft.push(await blurPlane(rgb[c], w, h, 6));
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+      const i = y * w + x, m = cover[i] / 255, t = step(40, 130, dense[i]);
+      const j = grainAt(x, y);
+      for (let c = 0; c < 3; c++) {
+        sheet[i * 4 + c] = Math.min(255, Math.round(rgb[c][i] * gain[c]));
+        bare[i * 4 + c] = Math.max(0, Math.min(255, Math.round((rgb[c][i] * (1 - m) + (paper[c][i] * (1 - t) + tone[c] * t + rgb[c][j] - soft[c][j]) * m) * gain[c])));
+      }
+      sheet[i * 4 + 3] = bare[i * 4 + 3] = Math.round(edge[i]);
+    }
+    for (const [buf, name, list, q] of [[sheet, 'sheet', sheetFiles, 84], [bare, 'blank', blanks, 86]]) for (const W of s.widths) {
+      const f = `${s.id}-${name}-${W}.webp`;
+      await sharp(buf, { raw: { width: w, height: h, channels: 4 } }).resize({ width: W, kernel: 'lanczos3' }).webp({ quality: q, alphaQuality: 90, effort: 5, smartSubsample: true }).toFile(join(out, f));
+      list.push({ w: W, h: Math.round((h * W) / w), src: `/sheets/${f}` });
+      console.log(`  ${f} ${Math.round(statSync(join(out, f)).size / 1024)} KB`);
+    }
+    // The page: its spots would repeat down it, and the ghosts of hatching would show with nothing drawn over them, so
+    // there more is taken out round the ink.
+    if (s.tile) {
+      const wideCover = await blurPlane(grow(keep, w, h, 12).map((v) => v * 255), w, h, 5);
+      for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+        const i = y * w + x, j = grainAt(x, y), t = step(20, 90, dense[i]);
+        const m = Math.max(wideCover[i] / 255, ...(s.specks ?? []).map(([a, b, r = 13]) => 1 - step(r, r + 8, Math.hypot(x + x0 - a, y + y0 - b))));
+        for (let c = 0; c < 3; c++) bare[i * 4 + c] = Math.max(0, Math.min(255, Math.round((rgb[c][i] * (1 - m) + (paper[c][i] * (1 - t) + tone[c] * t + rgb[c][j] - soft[c][j]) * m) * gain[c])));
+      }
+      // Behind words a dark fleck reads as a comma: nothing may stand out from the paper round it by much.
+      for (let c = 0; c < 3; c++) {
+        const v = new Float32Array(n); for (let i = 0; i < n; i++) v[i] = bare[i * 4 + c];
+        const near = await blurPlane(v, w, h, 7);
+        for (let i = 0; i < n; i++) bare[i * 4 + c] = Math.round(near[i] + 7 * Math.tanh((v[i] - near[i]) / 7));
+      }
+      await pagePaper(bare, s.tile);
+    }
+  }
+
+  // The paper of the page: bare sheet with its stains, joined to itself by laying one end over the other.
+  async function pagePaper(bare, [tx, ty, tw, th]) {
+    const lap = 180, W = tw - lap, H = th - lap, res = Buffer.alloc(W * H * 3);
+    const wide = [];
+    for (let c = 0; c < 3; c++) { const v = new Float32Array(n); for (let i = 0; i < n; i++) v[i] = bare[i * 4 + 3] > 250 ? bare[i * 4 + c] : P[c]; wide.push(await blurPlane(v, w, h, 220)); }
+    const at = (x, y, c) => { const i = (y + ty - y0) * w + x + tx - x0; return bare[i * 4 + c] - wide[c][i] + P[c]; };
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) for (let c = 0; c < 3; c++) {
+      const a = x < lap ? step(0, lap, x) : 1, b = y < lap ? step(0, lap, y) : 1;
+      const row = (yy) => (a < 1 ? at(x, yy, c) * a + at(x + W, yy, c) * (1 - a) : at(x, yy, c));
+      res[(y * W + x) * 3 + c] = Math.max(0, Math.min(255, Math.round(b < 1 ? row(y) * b + row(y + H) * (1 - b) : row(y))));
+    }
+    await sharp(res, { raw: { width: W, height: H, channels: 3 } }).jpeg({ quality: 86, mozjpeg: true }).toFile(join(out, 'page-paper.jpg'));
+    console.log(`  page-paper.jpg ${W}x${H} ${Math.round(statSync(join(out, 'page-paper.jpg')).size / 1024)} KB`);
+  }
+
+  // One drawing for a margin, with the order its ink arrives in.
+  async function figure({ id, rect: [fx, fy, fw, fh], outline }) {
+    const px = Buffer.alloc(fw * fh * 4), own = new Float32Array(fw * fh);
+    for (let y = 0; y < fh; y++) for (let x = 0; x < fw; x++) {
+      const i = (y + fy - y0) * w + x + fx - x0, j = y * fw + x;
+      if (outline && !inside(outline, x + fx + 0.5, y + fy + 0.5)) continue;
+      rgba.copy(px, j * 4, i * 4, i * 4 + 4); own[j] = alpha[i];
+    }
+    const W = Math.min(fw, 720), H = Math.round((fh * W) / fw), f = `${s.id}-fig-${id}.webp`;
+    await sharp(px, { raw: { width: fw, height: fh, channels: 4 } }).resize({ width: W }).webp({ quality: 88, alphaQuality: 92, effort: 6, smartSubsample: true }).toFile(join(out, f));
+    const mw = Math.round(W / 2), mh = Math.round(H / 2);
+    const ink = (await resizePlane(own.map((a) => a * 255), fw, fh, mw, mh)).map((v) => Math.min(1, v / 255 / 0.45));
+    const time = strokeTimes(ink, mw, mh, [{ r: { x: 0, y: 0, w: mw, h: mh }, as: 'drawing', angle: 90, share: 1 }], id);
+    const map = softenOrder(Uint8Array.from(time, (t) => Math.min(254, 5 + Math.round((t < 0 ? 1 : t) * 249))), mw, mh), o = `${s.id}-fig-${id}-order.webp`;
+    await sharp(Buffer.from(map), { raw: { width: mw, height: mh, channels: 1 } }).webp({ lossless: true, effort: 6 }).toFile(join(out, o));
+    console.log(`  ${f} ${W}x${H} ${Math.round((statSync(join(out, f)).size + statSync(join(out, o)).size) / 1024)} KB`);
+    return { src: `/sheets/${f}`, order: `/sheets/${o}`, w: W, h: H, native: fw };
+  }
 }
+
+const median = (v) => { const a = Float32Array.from(v).sort(); return a[a.length >> 1]; };
 
 for (const s of list) {
   if (only.length && !only.includes(s.id)) continue;
   console.log(s.id);
-  done[s.id] = await lift(s);
+  const made = await lift(s);
+  // Read again just before writing, so several sheets can be built side by side.
+  const now = existsSync(record) ? JSON.parse(readFileSync(record, 'utf8')) : {};
+  writeFileSync(record, JSON.stringify(Object.fromEntries(list.filter((l) => l.id === s.id || now[l.id]).map((l) => [l.id, l.id === s.id ? made : now[l.id]])), null, 2) + '\n');
 }
-writeFileSync(record, JSON.stringify(done, null, 2) + '\n');
