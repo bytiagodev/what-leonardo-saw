@@ -1,85 +1,43 @@
 ---
-// Sources: the pages each part of the site rests on, every image with its file, holder and licence,
-// what is told only as a legend, and what was left out. The one page where links are the content.
+// Sources: what each part of the site rests on, a few plain notes, and every image with its holder and licence.
 import Base from '../layouts/Base.astro';
-import Leaf from '../components/Leaf.astro';
 import { parts } from '../content/index.js';
 import { pageSources } from '../content/sources-by-page.js';
 import { images as all } from '../data/images.js';
 import { source } from '../data/sources.js';
 import { usedIn } from '../content/images-used.js';
 
-// Only the images the book shows, in the order it first shows them (the same list as CREDITS.md).
-const order = [...usedIn.keys()];
-const images = all.filter((i) => usedIn.has(i.id)).sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id));
-
-const sections = [{ title: 'The opening', keys: pageSources.opening }, ...parts.map((p) => ({ title: p.question ?? p.title, keys: pageSources[p.slug] ?? [] })).filter((s) => s.keys.length)];
-// Richter paragraphs are gathered into one line; other sources are listed one by one.
+const images = [...usedIn.keys()].map((id) => all.find((i) => i.id === id));
 const richter = (keys) => keys.filter((k) => /^R\d+$/.test(k)).map((k) => k.slice(1));
 const others = (keys) => keys.filter((k) => !/^R\d+$/.test(k)).map(source);
 ---
-<Base title="Sources | Dimmi" description="The sources for everything on this site, and the licence of every image." paper="water-sheet" where="Sources">
-  <Leaf sheet="water-sheet" kind="text" class="first head">
-    <div class="col">
-      <h1 class="question">Sources</h1>
-      <p class="answer">What each page of this site rests on. His words are from Jean Paul Richter's translation, <i>The Notebooks of Leonardo da Vinci</i>, first published in 1883, cited by paragraph number.</p>
-    </div>
-  </Leaf>
-
-  <Leaf sheet="water-sheet" kind="text" class="sources">
-    <div class="col">
-      {sections.map((s) => (
+<Base title="Sources | Dimmi" description="What this site about Leonardo da Vinci rests on, and who holds the drawings.">
+  <main class="plain">
+    <div class="prose">
+      <h1>Sources</h1>
+      <p>His words are in the English of Jean Paul Richter, <i>The Notebooks of Leonardo da Vinci</i>, first published in 1883 and out of copyright. The numbers are Richter’s paragraphs.</p>
+      {parts.map((p) => (
         <section>
-          <h2 class="heading">{s.title}</h2>
+          <h2>{p.name}</h2>
           <ul>
-            {richter(s.keys).length > 0 && <li><a href="https://www.gutenberg.org/ebooks/5000">Richter</a>, paragraphs {richter(s.keys).join(', ')}</li>}
-            {others(s.keys).map((l) => <li><a href={l.url}>{l.label}</a></li>)}
+            <li><a href="https://www.gutenberg.org/ebooks/5000">Richter</a>, {richter(pageSources[p.slug]).join(', ')}</li>
+            {others(pageSources[p.slug]).map((l) => <li>{l.url ? <a href={l.url}>{l.label}</a> : l.label}</li>)}
           </ul>
         </section>
       ))}
 
-      <section>
-        <h2 class="heading">Told only as a legend</h2>
-        <ul class="left-out">
-          <li>Vasari's deathbed scene, in which he regrets having offended God and mankind. Richter called it "demonstrably fictitious".</li>
-        </ul>
-      </section>
+      <h2>Notes</h2>
+      <p>The reading of the two deaths as hidden feeling is Freud’s. That what goes unnoticed is the noise is ours.</p>
+      <p>The garden left to Salai is what others call a vineyard. Richter’s translation of the will says garden.</p>
+      <p>The order in which the ink arrives was made for this site. Nobody recorded his.</p>
+      <p>The paper on the screen is one paper, made from the water sheet. His ink was lifted from each scan and laid on it, and the stains, the worn edges and a few stray spots were left behind.</p>
+      <p>Where a sentence of Richter’s runs over several lines on the page about the boy, the mirror divides the English roughly where his Italian divides.</p>
 
-      <section>
-        <h2 class="heading">What was left out, and why</h2>
-        <ul class="left-out">
-          <li>A bobbin winder and a rolling mill credited to him: the only source lists them with no citation.</li>
-          <li>The Turin red chalk portrait, often called his self-portrait: not used.</li>
-          <li>What the 2014 heart study actually found: its text could not be opened, so only its title appears.</li>
-          <li>That about two thirds of his notebooks are lost: no page opened gives a figure, so the book says how much is lost is not known.</li>
-          <li>That he wrote “Tell me if anything was ever done” to try out his pens: Richter says that only of a signature on another sheet (Richter 1368).</li>
-          <li>“O writer, with what words...”, often quoted as his: it is not in Richter's translation.</li>
-        </ul>
-      </section>
-
-      <section>
-        <h2 class="heading">Images</h2>
-        <p>Every image is from Wikimedia Commons and is his own work, or in one case a printed facsimile of it. One photograph, of the aerial screw page, is by Luc Viatour.</p>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr><th scope="col">Image</th><th scope="col">Shown in</th><th scope="col">Held by</th><th scope="col">Licence tag</th></tr>
-            </thead>
-            <tbody>
-              {images.map((img) => (
-                <tr>
-                  <td><a href={img.page}>{img.title}</a></td>
-                  <td>{usedIn.get(img.id).join(', ')}</td>
-                  <td>{img.holder ?? 'To be confirmed'}</td>
-                  <td>{img.licenceTags.join(', ')}{img.photoCredit && `. Photo: ${img.photoCredit}`}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </section>
-
-      <nav class="links" aria-label="Site"><a href="/">Begin again</a><a href="/about">About this book</a></nav>
+      <h2>The drawings</h2>
+      <ul>
+        {images.map((i) => <li><a href={i.page}>{i.title}</a>. {i.holder}{i.photoCredit && `, photograph ${i.photoCredit}`}. Public domain ({i.licenceTags.join(', ').replaceAll('|', ', ')}), from Wikimedia Commons.</li>)}
+      </ul>
     </div>
-  </Leaf>
+  </main>
+  <footer class="foot"><nav aria-label="Site"><a href="/">Dimmi</a><a href="/about">About</a></nav></footer>
 </Base>

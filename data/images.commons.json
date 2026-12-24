@@ -348,7 +348,7 @@
     "licenceShort": "Public domain",
     "licenceCode": "pd",
     "nonPublicDomainTag": false,
-    "categories": "Uploaded with pattypan|Artworks without Wikidata item|PD-Art (PD-old)|CC-PD-Mark|PD-Art missing SDC copyright status|PD-old missing SDC copyright status|Drawings by Leonardo da Vinci in the Royal Collection of the United Kingdom|Creator Leonardo da Vinci missing SDC depicts",
+    "categories": "Uploaded with pattypan|Artworks without Wikidata item|PD-Art (PD-old)|CC-PD-Mark|Drawings by Leonardo da Vinci in the Royal Collection of the United Kingdom|Creator Leonardo da Vinci missing SDC depicts",
     "artist": "Leonardo da Vinci",
     "credit": "https://www.rct.uk/collection/",
     "objectDescription": ""
@@ -415,7 +415,7 @@
     "nonPublicDomainTag": false,
     "categories": "Adoration of the Magi by Leonardo da Vinci|PD-old-100-expired|PD-Art (PD-old-auto-expired)|Artworks with Wikidata item|Artworks with known accession number|Pages with complex technique templates|CC-PD-Mark|Artworks with accession number from Wikidata|Artworks digital representation of unknown type of work|Artworks digital representation of 2D work|Files from Google Arts & Culture|Google Art Project works by Leonardo da Vinci",
     "artist": "Leonardo da Vinci",
-    "credit": "Google Arts &amp; Culture: RQFL5tibYCPGOg",
+    "credit": "Google Arts &amp; Culture — RQFL5tibYCPGOg",
     "objectDescription": "adoration of the Magi"
   },
   {
@@ -769,5 +769,70 @@
     "artist": "Leonardo da Vinci",
     "credit": "scanné depuis l'original",
     "objectDescription": "Scan d'une page du Codex de Leicester"
+  },
+  {
+    "id": "cats",
+    "title": "Cats, lions, and a dragon, RCIN 912363",
+    "usedIn": "What goes unnoticed about him?",
+    "file": "Leonardo da Vinci - RCIN 912363, Cats, lions, and a dragon c.1517-18.jpg",
+    "expected": [
+      1553,
+      2000
+    ],
+    "holder": "Royal Collection",
+    "status": "ok",
+    "pixels": [
+      1553,
+      2000
+    ],
+    "sizeMatches": true,
+    "mime": "image/jpeg",
+    "bytes": 882279,
+    "sha1": "7c722dd9a35263a024ab66ff0c1b6d6464c72164",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/1/10/Leonardo_da_Vinci_-_RCIN_912363%2C_Cats%2C_lions%2C_and_a_dragon_c.1517-18.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "page": "https://commons.wikimedia.org/wiki/File:Leonardo_da_Vinci_-_RCIN_912363,_Cats,_lions,_and_a_dragon_c.1517-18.jpg",
+    "licenceTags": [
+      "PD-Art|PD-old"
+    ],
+    "licenceShort": "Public domain",
+    "licenceCode": "pd",
+    "nonPublicDomainTag": false,
+    "categories": "Uploaded with pattypan|Artworks without Wikidata item|Cats, lions, and a dragon (RCIN 912363)|PD-Art (PD-old)|CC-PD-Mark",
+    "artist": "Leonardo da Vinci",
+    "credit": "https://www.rct.uk/collection/",
+    "objectDescription": ""
+  },
+  {
+    "id": "giacomo-page",
+    "title": "A page about Giacomo, Paris Manuscript C, f. 15v",
+    "usedIn": "What goes unnoticed about him?",
+    "file": "Leonardo da Vinci - 19-547122.jpg",
+    "expected": [
+      470,
+      650
+    ],
+    "holder": "Institut de France, Paris",
+    "photoCredit": "RMN",
+    "status": "ok",
+    "pixels": [
+      470,
+      650
+    ],
+    "sizeMatches": true,
+    "mime": "image/jpeg",
+    "bytes": 50220,
+    "sha1": "29aa48229b7b1fc80532cdd0ef6c359ee9150f72",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/c/cb/Leonardo_da_Vinci_-_19-547122.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "page": "https://commons.wikimedia.org/wiki/File:Leonardo_da_Vinci_-_19-547122.jpg",
+    "licenceTags": [
+      "PD-Art|PD-old"
+    ],
+    "licenceShort": "Public domain",
+    "licenceCode": "pd",
+    "nonPublicDomainTag": false,
+    "categories": "Uploaded with pattypan|Artworks without Wikidata item|PD-Art (PD-old)|CC-PD-Mark|Creator Leonardo da Vinci missing SDC depicts|Manuscrit C (RMN)",
+    "artist": "Leonardo da Vinci",
+    "credit": "https://www.photo.rmn.fr/",
+    "objectDescription": ""
   }
 ]

@@ -1,4 +1,4 @@
-// Chalk marks, as paths in the scan's original pixels. Pure: used at build time by Scene.astro and by the tests.
+// Chalk marks, as paths in the scan's original pixels. Pure. Not used by the pages today.
 //
 // A ring is one stroke, the way a hand draws a circle: it starts at about ten o'clock, goes round clockwise, and
 // runs on past its start by 5 to 8% with a slightly larger radius, so it does not close neatly. Its radii wobble

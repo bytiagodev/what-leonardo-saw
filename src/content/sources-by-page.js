@@ -1,20 +1,14 @@
-// Which sources each part of the book rests on, in reading order. Keys are from src/data/sources.js.
-// A chapter's list includes the sources for its mark (place and years) and for the hinge that follows it.
+// Which sources each part rests on, in reading order. Keys are from src/data/sources.js. Only "opening" and "unnoticed"
+// are shown today: the others belong to the chapters kept as material (src/content/index.js).
 export const pageSources = {
   "opening": [
     "rct912579",
     "R389",
-    "R1360",
-    "R1365",
-    "R1366",
-    "R1368",
     "R1363",
-    "wikiquote",
+    "R1365",
+    "wikiLeonardo",
     "britannica",
-    "museoGalileo",
-    "wikiTreatise",
-    "RichterPreface",
-    "wikiLeonardo"
+    "nicholl"
   ],
   "inventions": [
     "R1340",
@@ -38,25 +32,30 @@ export const pageSources = {
     "wikiLeonardo"
   ],
   "unnoticed": [
-    "rct912284",
-    "natgeo",
-    "R1050",
-    "rctAnatomy",
-    "R819",
-    "R1448",
-    "R1458",
+    "rct912363",
+    "R494",
+    "R720",
     "R1350",
-    "wikiSalai",
-    "R703",
-    "R704",
-    "R1265",
-    "R1280",
-    "R1332",
-    "discovering",
-    "R1293",
-    "R1295",
-    "R1296",
+    "R1372",
+    "R1373",
     "R1384",
+    "R1458",
+    "R1520",
+    "R1522",
+    "R1523",
+    "R1528",
+    "R1534",
+    "R1566",
+    "richter1883",
+    "finestre",
+    "vasari",
+    "horne",
+    "muntz",
+    "freud",
+    "caterina",
+    "nicholl",
+    "wikiSalai",
+    "wikiMelzi",
     "wikiLeonardo"
   ],
   "unfinished": [

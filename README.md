@@ -1,28 +1,18 @@
 # Dimmi
 
-*Dimmi* is Italian for "tell me". This is a website about Leonardo da Vinci that asks six questions about him and answers each one from his own drawings and his own words, in the order of his life:
-
-1. Did his inventions help build the things we use today?
-2. What goes unnoticed about him?
-3. Why did he leave so much unfinished?
-4. How was he so advanced for his time?
-5. What was he best at, and least good at?
-6. What did he actually write?
-
-An epilogue follows what happened to his notebooks after his death.
+*Dimmi* is Italian for "tell me". This is a website about who Leonardo da Vinci was: a book you read on a screen. You look at one of his drawings for a while, then you read.
 
 ## Status
 
-An experiment, no longer in development. It builds and runs, but it is not published.
+In development, and not published. What is here is a finished sample: the opening and one chapter, "What goes unnoticed about him?". Five more questions and an ending are planned. The rules it is built by are in `docs/rules.md`.
 
 ## What is in it
 
-- **Sheets that draw themselves.** Each drawing starts as blank paper and his ink appears stroke by stroke. A WebGL shader reveals the scan through a per-sheet "order map" (`src/scripts/draw.js`). The blank sheets and order maps are made from the scans by `scripts/build-blank.mjs` and `scripts/build-order.mjs`.
-- **A camera on each sheet.** As the text moves on, the view pans and zooms to what it is discussing, and red chalk marks draw themselves around details (`src/scripts/stage.js`).
-- **Mirror writing that turns.** His handwriting can be flipped in place to read it the right way round.
-- **Real paper.** Every section sits on a texture made from the emptiest patch of one of his own sheets.
-- **His words from the source.** Quotations come from Jean Paul Richter's public-domain translation of the notebooks, cited by paragraph number, with sources for every other claim on a separate page.
-- **Works without JavaScript** and with reduced motion: the text and every image are still there.
+- **His ink on one paper.** Each drawing is lifted off its scan by `scripts/build-lift.mjs` and laid on the paper of the site as an image with nothing behind it, so a sheet has no edge anywhere.
+- **Drawings that draw themselves.** The ink arrives stroke by stroke. A WebGL shader shows it in the order given by a map made for each sheet (`src/scripts/draw.js`).
+- **A camera driven by scrolling.** The drawing fills the screen and the scroll travels around it (`src/scripts/look.js`, `src/scripts/camera.js`).
+- **A mirror.** He wrote backwards. On one page of his notebook there is a mirror to drag, which turns the writing round and says in English what it says (`src/scripts/mirror.js`).
+- **Works without JavaScript** and with reduced motion: the drawings are still pages and all the text is there.
 
 ## Running it
 
@@ -33,7 +23,7 @@ npm run dev
 
 `npm run build` writes the static site to `dist/`.
 
-The web images are in `public/sheets/`. The original scans they are cut from are not in the repository: `npm run images` fetches them from Wikimedia Commons into `originals/`, and `npm run sheets` cuts them again.
+The web images are in `public/sheets/`. The original scans they are made from are not in the repository: `npm run images` fetches them from Wikimedia Commons into `originals/`, and `npm run lift` makes the lifted sheets again. The other files in that folder belong to an earlier version and are kept as material.
 
 ## Images
 

@@ -1,29 +1,16 @@
 ---
-// About this book: what it is and is not, where his words and the
-// images come from, that the order of the strokes is ours, that legends are labelled, and who made it. Linked only
-// from the last leaf and from the sources page.
-// Facts: Richter's preface is signed "London, April 1883" (originals/richter.txt); the rest describes this book.
+// About: what this is, whose words and drawings these are, and who made it.
 import Base from '../layouts/Base.astro';
-import Leaf from '../components/Leaf.astro';
 ---
-<Base title="About this book | Dimmi" description="What this book about Leonardo da Vinci is, and where its words and images come from." paper="water-sheet" where="About this book">
-  <Leaf sheet="water-sheet" kind="text" class="first head">
-    <div class="col">
-      <h1 class="question">About this book</h1>
-      <p class="answer"><i>Dimmi</i> is Italian for “tell me”. This is a book of six questions about Leonardo da Vinci, asked in the order of his life, and answered from his own drawings and his own words, with the unflattering parts left in.</p>
-    </div>
-  </Leaf>
-
-  <Leaf sheet="water-sheet" kind="text" class="about">
-    <div class="col prose">
-      <p>It is not a biography, and it does not try to cover everything he did. Nor is it a celebration: where he was wrong, or did not finish, it says so.</p>
-      <p>Every quotation of his is from Jean Paul Richter’s English translation, <i>The Notebooks of Leonardo da Vinci</i>, published in 1883, and is cited by Richter’s paragraph number. Lines often quoted as his that cannot be found in Richter are not used.</p>
-      <p>His sheets draw themselves as you reach them. The order in which their lines appear is ours. Nobody recorded his.</p>
-      <p>The images are public domain scans from Wikimedia Commons. Each is credited to the museum, library or collection that holds it, and every file is listed, with its licence, on the sources page.</p>
-      <p>Stories told about him without good evidence, such as his regret on his deathbed, appear only as legends, and are labelled.</p>
-      <p>Every fact rests on a page that was opened while the book was being made. The sources page lists them, part by part.</p>
+<Base title="About | Dimmi" description="What this site about Leonardo da Vinci is, and who made it.">
+  <main class="plain">
+    <div class="prose">
+      <h1>About</h1>
+      <p><i>Dimmi</i> is Italian for “tell me”. This is the beginning of a book about who Leonardo da Vinci was: an opening, and one question answered. There are more questions to come, and they are not written yet.</p>
+      <p>You look at one of his drawings for a while, and then you read. The prose is ours, and so are its opinions. Where it gives a fact, a source was opened, and the sources page lists them.</p>
+      <p>The drawings are his, from public domain scans on Wikimedia Commons. They are shown on one paper, with his ink lifted from each scan and laid on it. Nothing has been drawn or added. The order in which the ink arrives was made for this site.</p>
       <p>Made by <a href="https://github.com/bytiagodev">Tiago Teixeira</a>.</p>
-      <nav class="links" aria-label="Site"><a href="/">Begin again</a><a href="/sources">The sources</a></nav>
     </div>
-  </Leaf>
+  </main>
+  <footer class="foot"><nav aria-label="Site"><a href="/">Dimmi</a><a href="/sources">Sources</a></nav></footer>
 </Base>

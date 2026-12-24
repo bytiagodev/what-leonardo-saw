@@ -1,10 +1,7 @@
 ---
-// The book, opened at the beginning.
 import Base from '../layouts/Base.astro';
 import Book from '../components/Book.astro';
 import { opening } from '../content/opening.js';
 import { titles } from '../content/index.js';
 ---
-<Base title={titles.opening} description={opening.description} paper={opening.sheet} at="opening">
-  <Book />
-</Base>
+<Base title={titles.opening} description={opening.description}><Book /></Base>

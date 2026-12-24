@@ -1,0 +1,97 @@
+{
+  "water-sheet": {
+    "window": {
+      "x": 106,
+      "y": 124,
+      "w": 1786,
+      "h": 1274
+    },
+    "files": [
+      {
+        "w": 480,
+        "h": 342,
+        "src": "/sheets/water-sheet-ink-480.webp"
+      },
+      {
+        "w": 800,
+        "h": 571,
+        "src": "/sheets/water-sheet-ink-800.webp"
+      },
+      {
+        "w": 1200,
+        "h": 856,
+        "src": "/sheets/water-sheet-ink-1200.webp"
+      },
+      {
+        "w": 1786,
+        "h": 1274,
+        "src": "/sheets/water-sheet-ink-1786.webp"
+      }
+    ],
+    "orders": [
+      {
+        "w": 400,
+        "src": "/sheets/water-sheet-ink-order-400.webp"
+      },
+      {
+        "w": 600,
+        "src": "/sheets/water-sheet-ink-order-600.webp"
+      },
+      {
+        "w": 893,
+        "src": "/sheets/water-sheet-ink-order-893.webp"
+      }
+    ]
+  },
+  "cats": {
+    "window": {
+      "x": 72,
+      "y": 100,
+      "w": 1380,
+      "h": 1788
+    },
+    "files": [
+      {
+        "w": 480,
+        "h": 622,
+        "src": "/sheets/cats-ink-480.webp"
+      },
+      {
+        "w": 800,
+        "h": 1037,
+        "src": "/sheets/cats-ink-800.webp"
+      },
+      {
+        "w": 1380,
+        "h": 1788,
+        "src": "/sheets/cats-ink-1380.webp"
+      }
+    ],
+    "orders": [
+      {
+        "w": 400,
+        "src": "/sheets/cats-ink-order-400.webp"
+      },
+      {
+        "w": 690,
+        "src": "/sheets/cats-ink-order-690.webp"
+      }
+    ]
+  },
+  "giacomo-page": {
+    "window": {
+      "x": 32,
+      "y": 20,
+      "w": 430,
+      "h": 580
+    },
+    "files": [
+      {
+        "w": 430,
+        "h": 580,
+        "src": "/sheets/giacomo-page-ink-430.webp"
+      }
+    ],
+    "orders": []
+  }
+}

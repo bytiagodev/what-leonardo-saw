@@ -47,6 +47,15 @@ const SOURCES = {
   frLeonardo: ['Léonard de Vinci, Wikipédia (in French)', 'https://fr.wikipedia.org/wiki/L%C3%A9onard_de_Vinci'],
   wikiMelzi: ['Francesco Melzi, Wikipedia', 'https://en.wikipedia.org/wiki/Francesco_Melzi'],
   wikiMadrid: ['Codex Madrid (Leonardo), Wikipedia', 'https://en.wikipedia.org/wiki/Codex_Madrid_(Leonardo)'],
+  rct912363: ['Cats, lions, and a dragon, RCIN 912363, Royal Collection Trust', 'https://www.rct.uk/collection/912363/cats-lions-and-a-dragon'],
+  richter1883: ['Richter, The Literary Works of Leonardo da Vinci, volume 2, 1883, with his Italian and Richter’s notes on the page itself', 'https://archive.org/details/literaryworksofl02leonuoft'],
+  horne: ['Herbert Horne, The Life of Leonardo da Vinci, 1903, with the Anonimo Gaddiano: the tunic, the beard, Michelangelo', 'https://archive.org/details/gri_33125007715473'],
+  muntz: ['Eugène Müntz, Leonardo da Vinci, volume 2, 1898: Melzi’s letter', 'https://archive.org/details/leonardodavincia02mn'],
+  vasari: ['Vasari, Lives of the Most Eminent Painters, Sculptors and Architects, volume 4, translated by Gaston de Vere', 'https://www.gutenberg.org/ebooks/28420'],
+  freud: ['Sigmund Freud, Leonardo da Vinci, 1910', 'https://www.gutenberg.org/ebooks/34300'],
+  finestre: ['Salai, pupil, thief and liar, Finestre sull’Arte (in Italian): the nickname, and which page this is', 'https://www.finestresullarte.info/opere-e-artisti/salai-gian-giacomo-caprotti-allievo-ladro-e-bugiardo-di-leonardo-da-vinci'],
+  caterina: ['Leonardo da Vinci’s mother might have been a slave, The Conversation: Caterina', 'https://theconversation.com/leonardo-da-vincis-mother-might-have-been-a-slave-heres-what-the-discovery-reveals-about-renaissance-europe-202576'],
+  nicholl: ['Charles Nicholl, Leonardo da Vinci: The Flights of the Mind (a book)', ''],
   ambrosianaF71: ['Codex Atlanticus, page 71, Veneranda Biblioteca Ambrosiana', 'https://www.codex-atlanticus.ambrosiana.it/#/Detail?detail=71'],
 };
 

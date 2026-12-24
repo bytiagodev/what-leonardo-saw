@@ -1,0 +1,29 @@
+---
+// A look: one of his drawings fills the screen, and scrolling travels around it (src/scripts/look.js).
+// The drawing is an ordinary image with nothing behind it, on the page's own paper. Without JavaScript, or with
+// reduced motion, this is a still page: the whole sheet, with our lines above and below it.
+import { liftById } from '../data/lift.js';
+
+const { look, title = '' } = Astro.props;
+const sheet = liftById(look.sheet);
+const { w, h } = sheet.window;
+// How far there is to scroll while the sheet is held, in screens (the same sum as lengthOf in src/scripts/camera.js).
+const travel = [look.first, ...look.stops, look.last].reduce((a, s) => a + s.hold + (s.move ?? 0), 0);
+const data = { ...look, alt: undefined, window: sheet.window, orders: sheet.orders, files: sheet.files };
+const ratio = (w / h).toFixed(4);
+---
+<section class="look" id={look.id} data-look={JSON.stringify(data)} style={`--travel:${travel.toFixed(3)};--ratio:${ratio};--w:${w}px`} aria-label={title ? undefined : 'A drawing'}>
+  <div class="look-stage">
+    {title && <h1 class="look-line look-title" data-line="title">{title}</h1>}
+    {look.lines?.[0] && <p class="look-line look-say" data-line="0">{look.lines[0].text}</p>}
+    <div class="look-cam">
+      <img
+        class="look-ink" src={sheet.files[Math.min(1, sheet.files.length - 1)].src} srcset={sheet.srcset} sizes={`(max-aspect-ratio: 1/1) 96vw, min(96vw, calc((100svh - 82px) * ${ratio}))`}
+        width={w} height={h} alt={look.alt} decoding={title ? 'sync' : 'async'} loading={title ? 'eager' : 'lazy'} fetchpriority={title ? 'high' : 'auto'}
+      />
+    </div>
+    {look.phrase && <p class="look-line look-phrase" data-line="phrase">{look.phrase.text}</p>}
+    {look.lines?.slice(1).map((l, i) => <p class="look-line look-say" data-line={i + 1}>{l.text}</p>)}
+    {title && <p class="look-hint" aria-hidden="true">Scroll</p>}
+  </div>
+</section>

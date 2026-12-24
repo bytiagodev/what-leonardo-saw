@@ -1,12 +1,9 @@
 ---
-import '../styles/site.css';
+import '../styles/book.css';
 import { paperVars } from '../data/sheets.js';
 
-// `paper` names the sheet whose paper the page starts on. `where` is the small line at the top right.
-// `at` names the part of the book this address opens at (see Book.astro): the page is held hidden until the
-// document is parsed, moved to that part, then shown, so the reader never sees it scroll from the top.
-// On reload and on back or forward the browser restores the reader's own place instead.
-const { title, description, paper = 'armoured-vehicle', where = '', dark = false, at = '' } = Astro.props;
+// Every page is on the one paper of the site. `at` names the look this address opens at.
+const { title, description, at = '' } = Astro.props;
 ---
 <!doctype html>
 <html lang="en">
@@ -16,68 +13,42 @@ const { title, description, paper = 'armoured-vehicle', where = '', dark = false
     <title>{title}</title>
     <meta name="description" content={description} />
     <script is:inline define:vars={{ at }}>
-      var root = document.documentElement;
-      root.classList.add('js');
-      // The opening's first screen is his blank sheet and nothing else: the top line waits until the sheet has drawn
-      // (src/scripts/opening.js). Only on a fresh visit to the top of the opening, when the sheet will draw.
       (function () {
-        var drawn = [];
-        try { drawn = JSON.parse(sessionStorage.getItem('dimmi:drawn') || '[]'); } catch (e) {}
-        var top = (!at || at === 'opening') && !location.hash && !location.search && window.scrollY < 2;
-        var moving = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        if (top && moving && drawn.indexOf('water-sheet') < 0) {
-          root.classList.add('quiet');
-          setTimeout(function () { root.classList.remove('quiet'); }, 12000);
+        var root = document.documentElement;
+        root.classList.add('js');
+        // The looks move and draw themselves only with this class. If their script never arrives, it is taken off
+        // again and they are still pages.
+        if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          root.classList.add('moving');
+          setTimeout(function () { if (!window.__looks) root.classList.remove('moving'); }, 6000);
         }
-      })();
-      (function () {
+        if (!at || location.hash) return;
         var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
-        var fresh = !nav || nav.type === 'navigate' || nav.type === 'prerender';
-        var hash = decodeURIComponent(location.hash.slice(1));
-        if (!fresh || (!hash && (!at || at === 'opening'))) return;
-        root.classList.add('opening-at');
-        var placedY = -1;
+        if (nav && nav.type !== 'navigate' && nav.type !== 'prerender') return;
+        // Opened at a chapter: go there before the page is seen, and stay there while the type arrives.
+        root.classList.add('placing');
+        var moved = false, y = 0;
         var place = function () {
-          var el = (hash && document.getElementById(hash)) || document.getElementById(at);
-          // A moment under a pinned sheet is placed just below the stage, where it is read.
-          var scene = el && el.classList.contains('moment') && el.closest('.leaf-scene');
-          var stage = scene && scene.querySelector('.stage');
-          // The opening's stage reaches above the screen once pinned (a negative sticky top): only its lower part counts.
-          var shown = stage ? stage.offsetHeight + Math.min(0, parseFloat(getComputedStyle(stage).top) || 0) : 0;
-          if (el) window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - shown);
-          placedY = window.scrollY;
-          return el;
+          var el = document.getElementById(at);
+          if (el && !moved) { window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY); y = window.scrollY; }
         };
-        var moved = false;
-        var show = function () {
-          var el = place();
-          root.classList.remove('opening-at');
-          // The type arrives a moment later and can shift the page: hold the place until the reader moves.
-          // Any way of moving counts, the scrollbar included: if the page is no longer where it was put, it was moved.
-          var held = function () { if (Math.abs(window.scrollY - placedY) > 2) moved = true; if (!moved && el) place(); };
-          addEventListener('wheel', function () { moved = true; }, { once: true, passive: true });
-          addEventListener('touchstart', function () { moved = true; }, { once: true, passive: true });
-          addEventListener('keydown', function () { moved = true; }, { once: true });
-          if (document.fonts) document.fonts.ready.then(held);
-          addEventListener('load', held, { once: true });
-        };
-        document.addEventListener('DOMContentLoaded', show, { once: true });
-        setTimeout(function () { root.classList.remove('opening-at'); }, 3000);
+        var again = function () { if (Math.abs(window.scrollY - y) > 2) moved = true; place(); };
+        ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(function (t) { addEventListener(t, function () { moved = true; }, { once: true, passive: true }); });
+        document.addEventListener('DOMContentLoaded', function () {
+          place();
+          root.classList.remove('placing');
+          if (document.fonts) document.fonts.ready.then(again);
+          addEventListener('load', again, { once: true });
+        }, { once: true });
+        setTimeout(function () { root.classList.remove('placing'); }, 3000);
       })();
     </script>
-    {/* Without JavaScript an address like /inventions would open at the top of the book: go to the part's own anchor. */}
-    {at && at !== 'opening' && <noscript><meta http-equiv="refresh" content={`0; url=#${at}`} /></noscript>}
+    {at && <noscript><meta http-equiv="refresh" content={`0; url=#${at}`} /></noscript>}
+    <link rel="icon" href="data:," />
     <link rel="preload" href="/fonts/im-fell-double-pica-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/im-fell-double-pica-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin />
   </head>
-  <body style={paperVars(paper)} class:list={[{ dark }]}>
-    {/* On a page outside the book (sources, about, a whole sheet) the line scrolls away with the page instead of sitting over the text. */}
-    <header class:list={['top', { still: !!where }]}>
-      <a href="/">Dimmi</a>
-      {where ? <span>{where}</span> : <span class="year"></span>}
-    </header>
-    <main>
-      <slot />
-    </main>
+  <body style={paperVars('water-sheet')}>
+    <slot />
   </body>
 </html>

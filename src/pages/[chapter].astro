@@ -1,16 +1,13 @@
 ---
-// The same book as /, opened at one chapter (or the epilogue). Base.astro moves to it before the first paint.
+// The same document as /, opened at a chapter's drawing.
 import Base from '../layouts/Base.astro';
 import Book from '../components/Book.astro';
-import { opening } from '../content/opening.js';
-import { parts, titles } from '../content/index.js';
+import { chapters, titles } from '../content/index.js';
 
 export function getStaticPaths() {
-  return parts.map((part) => ({ params: { chapter: part.slug }, props: { part } }));
+  return chapters.map((chapter) => ({ params: { chapter: chapter.slug }, props: { chapter } }));
 }
 
-const { part } = Astro.props;
+const { chapter } = Astro.props;
 ---
-<Base title={titles[part.slug]} description={part.lede[0] ?? opening.description} paper={opening.sheet} at={part.slug}>
-  <Book at={part.slug} />
-</Base>
+<Base title={titles[chapter.slug]} description={chapter.description} at={chapter.slug}><Book /></Base>

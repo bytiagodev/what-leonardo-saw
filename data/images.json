@@ -264,5 +264,28 @@
       749
     ],
     "holder": "Collection of Bill Gates"
+  },
+  {
+    "id": "cats",
+    "title": "Cats, lions, and a dragon, RCIN 912363",
+    "usedIn": "What goes unnoticed about him?",
+    "file": "Leonardo da Vinci - RCIN 912363, Cats, lions, and a dragon c.1517-18.jpg",
+    "expected": [
+      1553,
+      2000
+    ],
+    "holder": "Royal Collection"
+  },
+  {
+    "id": "giacomo-page",
+    "title": "A page about Giacomo, Paris Manuscript C, f. 15v",
+    "usedIn": "What goes unnoticed about him?",
+    "file": "Leonardo da Vinci - 19-547122.jpg",
+    "expected": [
+      470,
+      650
+    ],
+    "holder": "Institut de France, Paris",
+    "photoCredit": "RMN"
   }
 ]

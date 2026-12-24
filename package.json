@@ -14,7 +14,8 @@
     "script": "node scripts/export-script.mjs",
     "test": "node --test tests/*.test.mjs",
     "blank": "node scripts/build-blank.mjs",
-    "order": "node scripts/build-order.mjs"
+    "order": "node scripts/build-order.mjs",
+    "lift": "node scripts/build-lift.mjs"
   },
   "dependencies": {
     "astro": "^7.4.8"

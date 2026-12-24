@@ -4,7 +4,12 @@
 // ink has arrived: alpha = smoothstep(t - edge, t, order). Order 255 means the blank is the scan there: never drawn.
 // The real image is an ordinary <img>, so if anything fails the reader sees the finished sheet.
 //
-//   const p = play(host, { blank, order, from, after, onframe })
+// With `ink` in place of `blank` (the lifted sheets, scripts/build-lift.mjs) the canvas holds his ink alone, with
+// nothing behind it, and shows it wherever its time has come: ink * (1 - smoothstep(t - edge, t, order)). The image
+// beneath must then be hidden until `finished`, or the ink would lie on itself. `size` is the canvas in device
+// pixels, so the drawing and the image that follows it are the same size on screen.
+//
+//   const p = play(host, { blank, order, from, after, onframe })   or   play(host, { ink, order, size })
 //                                                  host: the element the canvas goes in (.stage-cam), just after
 //                                                  `after` (the image), so the chalk marks stay above it
 //   await p.ready                                  true once the first frame is on screen, false if it never will be
@@ -33,6 +38,12 @@ void main() {
   gl_FragColor = vec4(texture2D(blank, v).rgb * a, a);
 }`;
 
+const FRAG_INK = `precision mediump float;
+uniform sampler2D blank; uniform sampler2D order; uniform float t; varying vec2 v;
+void main() {
+  gl_FragColor = texture2D(blank, v) * (1.0 - smoothstep(t - ${EDGE}, t, texture2D(order, v).r));
+}`;
+
 // Whether this browser can run the player at all. Asked once. A feature test, not a trial context: creating and
 // losing a WebGL context only to ask cost half a second on a slow phone at load (task 23), and the player creates
 // its own anyway, falling back to the finished sheet if that fails.
@@ -49,11 +60,11 @@ export function textureCap() { return innerWidth < 768 ? 2048 : 4096; }
 // Fetched, then decoded off the main thread into a bitmap, so the upload to the GPU does not decode a large image in
 // the middle of another sheet's drawing (a 150 to 250ms frame). No colour conversion: the order map's values are
 // times, and a colour profile applied to them would move them.
-async function load(src, signal) {
+async function load(src, signal, premultiplyAlpha = 'none') {
   const res = await fetch(src, { signal, priority: 'high' });
   if (!res.ok) throw new Error(`${src}: ${res.status}`);
   const blob = await res.blob();
-  return createImageBitmap(blob, { premultiplyAlpha: 'none', colorSpaceConversion: 'none' });
+  return createImageBitmap(blob, { premultiplyAlpha, colorSpaceConversion: 'none' });
 }
 
 function compile(gl, type, src) {
@@ -78,7 +89,7 @@ function texture(gl, img, unit) {
   return tex;
 }
 
-export function play(host, { blank, order, from = 0, after = null, under = null, onframe = null, keep = false, software = false }) {
+export function play(host, { blank, ink = null, size = null, order, from = 0, after = null, under = null, onframe = null, keep = false, software = false }) {
   // Time 0 is ink there from the start (a `paper` region): it shows from the first frame, so t starts past the edge.
   // From 1 or more the sheet starts finished (the epilogue's un-drawing).
   let t = from >= 1 ? END : Math.max(from, EDGE * 1.01), gl = null, canvas = null, texs = [], raf = 0, run = null, gone = false, failed = false;
@@ -148,14 +159,14 @@ export function play(host, { blank, order, from = 0, after = null, under = null,
     if (!gl) { failed = true; destroy(); return false; }
     // `under` is the image the blank covers: it must be there before any ink is uncovered.
     const scan = under && !(under.complete && under.naturalWidth) ? new Promise((resolve, reject) => { under.addEventListener('load', resolve, { once: true }); under.addEventListener('error', reject, { once: true }); }) : null;
-    try { images = await Promise.all([load(blank, abort.signal), load(order, abort.signal), scan]); }
+    try { images = await Promise.all([ink ? load(ink, abort.signal, 'premultiply') : load(blank, abort.signal), load(order, abort.signal), scan]); }
     catch { failed = true; destroy(); return false; }
     // The scan decoded before the drawing starts, so its first paint is not a long frame in the middle of it.
     // decode() can hang in a background tab, hence the limit.
     if (under?.decode) await Promise.race([under.decode().catch(() => {}), new Promise((r) => setTimeout(r, 600))]);
     if (gone) return false;
-    canvas.width = images[0].width;
-    canvas.height = images[0].height;
+    canvas.width = size?.[0] ?? images[0].width;
+    canvas.height = size?.[1] ?? images[0].height;
     // The setup is spread over several short tasks rather than one long one (task 23: on a fast machine with a good
     // graphics card it was a single 650ms task): the shaders compile in parallel and are waited for a frame at a time,
     // and each texture is uploaded in a task of its own.
@@ -163,7 +174,7 @@ export function play(host, { blank, order, from = 0, after = null, under = null,
     try {
       const prog = gl.createProgram();
       gl.attachShader(prog, compile(gl, gl.VERTEX_SHADER, VERT));
-      gl.attachShader(prog, compile(gl, gl.FRAGMENT_SHADER, FRAG));
+      gl.attachShader(prog, compile(gl, gl.FRAGMENT_SHADER, ink ? FRAG_INK : FRAG));
       gl.linkProgram(prog);
       const parallel = gl.getExtension('KHR_parallel_shader_compile');
       // Polled on a short timer, not on frames: a throttled tab (3 frames a second) would hold the setup for seconds.
@@ -189,6 +200,7 @@ export function play(host, { blank, order, from = 0, after = null, under = null,
       images = null;
       gl.uniform1i(gl.getUniformLocation(prog, 'blank'), 0);
       gl.uniform1i(gl.getUniformLocation(prog, 'order'), 1);
+      gl.disable(gl.BLEND);
       gl.viewport(0, 0, canvas.width, canvas.height);
       gl.clearColor(0, 0, 0, 0);
       gl.clear(gl.COLOR_BUFFER_BIT);
