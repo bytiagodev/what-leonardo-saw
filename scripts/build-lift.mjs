@@ -73,6 +73,15 @@ async function paperMean(v, wt, w, h, sigma) {
 async function lift(s) {
   const src = ['.jpg', '.png'].map((e) => join(root, 'originals', s.image + e)).find(existsSync);
   const [x0, y0, w, h] = s.window, n = w * h;
+  // `plain: true` is a painting: cut to its window and otherwise left alone.
+  if (s.plain) {
+    const made = await Promise.all(s.widths.map(async (W) => {
+      const f = `${s.id}-plain-${W}.webp`;
+      await sharp(src, { limitInputPixels: false }).extract({ left: x0, top: y0, width: w, height: h }).resize({ width: W }).webp({ quality: 84, effort: 5 }).toFile(join(out, f));
+      return { w: W, h: Math.round((h * W) / w), src: `/sheets/${f}` };
+    }));
+    return { window: { x: x0, y: y0, w, h }, files: [], orders: [], sheet: made, blank: [] };
+  }
   const scan = sharp(await sharp(src).extract({ left: x0, top: y0, width: w, height: h }).removeAlpha().toBuffer());
   const { data } = await (s.sharpen ? scan.sharpen({ sigma: s.sharpen, m1: 0.6, m2: 1.6 }) : scan).raw().toBuffer({ resolveWithObject: true });
   const rgb = [0, 1, 2].map((c) => { const p = new Float32Array(n); for (let i = 0; i < n; i++) p[i] = data[i * 3 + c]; return p; });
@@ -228,7 +237,8 @@ async function lift(s) {
       }
       sheet[i * 4 + 3] = bare[i * 4 + 3] = Math.round(edge[i]);
     }
-    for (const [buf, name, list, q] of [[sheet, 'sheet', sheetFiles, 84], [bare, 'blank', blanks, 86]]) for (const W of s.widths) {
+    // The bare one is only for a sheet that draws itself.
+    for (const [buf, name, list, q] of [[sheet, 'sheet', sheetFiles, 84], [bare, 'blank', blanks, 86]].slice(0, s.draw ? 2 : 1)) for (const W of s.widths) {
       const f = `${s.id}-${name}-${W}.webp`;
       await sharp(buf, { raw: { width: w, height: h, channels: 4 } }).resize({ width: W, kernel: 'lanczos3' }).webp({ quality: q, alphaQuality: 90, effort: 5, smartSubsample: true }).toFile(join(out, f));
       list.push({ w: W, h: Math.round((h * W) / w), src: `/sheets/${f}` });

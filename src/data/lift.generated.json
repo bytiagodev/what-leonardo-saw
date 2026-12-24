@@ -160,5 +160,89 @@
         "src": "/sheets/giacomo-page-blank-430.webp"
       }
     ]
+  },
+  "foetus": {
+    "window": {
+      "x": 95,
+      "y": 560,
+      "w": 2102,
+      "h": 1660
+    },
+    "files": [],
+    "orders": [],
+    "sheet": [
+      {
+        "w": 480,
+        "h": 379,
+        "src": "/sheets/foetus-sheet-480.webp"
+      },
+      {
+        "w": 1000,
+        "h": 790,
+        "src": "/sheets/foetus-sheet-1000.webp"
+      },
+      {
+        "w": 2102,
+        "h": 1660,
+        "src": "/sheets/foetus-sheet-2102.webp"
+      }
+    ],
+    "blank": []
+  },
+  "parachute": {
+    "window": {
+      "x": 420,
+      "y": 440,
+      "w": 1526,
+      "h": 860
+    },
+    "files": [],
+    "orders": [],
+    "sheet": [
+      {
+        "w": 480,
+        "h": 271,
+        "src": "/sheets/parachute-sheet-480.webp"
+      },
+      {
+        "w": 900,
+        "h": 507,
+        "src": "/sheets/parachute-sheet-900.webp"
+      },
+      {
+        "w": 1526,
+        "h": 860,
+        "src": "/sheets/parachute-sheet-1526.webp"
+      }
+    ],
+    "blank": []
+  },
+  "mona-lisa": {
+    "window": {
+      "x": 130,
+      "y": 140,
+      "w": 7580,
+      "h": 11200
+    },
+    "files": [],
+    "orders": [],
+    "sheet": [
+      {
+        "w": 500,
+        "h": 739,
+        "src": "/sheets/mona-lisa-plain-500.webp"
+      },
+      {
+        "w": 900,
+        "h": 1330,
+        "src": "/sheets/mona-lisa-plain-900.webp"
+      },
+      {
+        "w": 1400,
+        "h": 2069,
+        "src": "/sheets/mona-lisa-plain-1400.webp"
+      }
+    ],
+    "blank": []
   }
 }

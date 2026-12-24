@@ -8,14 +8,16 @@ import { pageSources } from '../src/content/sources-by-page.js';
 const plain = (html) => html.replace(/<\/?i>/g, '*');
 const out = [];
 const say = (...lines) => { for (const l of lines) out.push(l, ''); };
+const show = (parts) => { for (const p of parts) say(...(p.plate ?? p.picture ? [`*[Picture: ${(p.plate ?? p.picture).alt}]*`] : p.text.map(plain))); };
 const sources = (slug) => say(`*Sources: ${pageSources[slug].join(', ')}.*`);
 
 say('# Dimmi: the text', 'Generated from `src/content/` by `npm run script`. Edit the content files, not this file.');
-say('## The opening', `*On the drawing \`${opening.look.sheet}\`:* ${opening.title}. ${opening.look.phrase.text}`, ...opening.text.map(plain));
+say('## The opening', `*On the drawing \`${opening.look.sheet}\`:* ${opening.title}. ${opening.look.phrase.text}`);
+show(opening.parts);
 sources('opening');
 for (const c of chapters) {
   say(`## ${c.question}`, `*Address: \`/${c.slug}\`.*`);
-  for (const p of c.parts) say(...(p.plate ? [`*[The sheet: ${p.plate.alt}]*`] : p.text.map(plain)));
+  show(c.parts);
   sources(c.slug);
 }
 writeFileSync(new URL('../docs/script.md', import.meta.url), `${out.join('\n').trim()}\n`);

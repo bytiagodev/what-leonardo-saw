@@ -45,6 +45,8 @@ const SOURCES = {
   cenacolo: ['A fragile heritage, Cenacolo Vinciano', 'https://cenacolovinciano.org/en/museum/backstage/'],
   snopes: ["Da Vinci's last words, Snopes", 'https://www.snopes.com/da-vinci-last-words/'],
   frLeonardo: ['Léonard de Vinci, Wikipédia (in French)', 'https://fr.wikipedia.org/wiki/L%C3%A9onard_de_Vinci'],
+  bbcParachute: ['Da Vinci’s parachute flies, BBC News, 2000', 'http://news.bbc.co.uk/2/hi/science/nature/808246.stm'],
+  wikiParachute: ['Parachute, Wikipedia', 'https://en.wikipedia.org/wiki/Parachute'],
   wikiTank: ['Tank, Wikipedia', 'https://en.wikipedia.org/wiki/Tank'],
   stanfordTank: ['Leonardo’s Design, Stanford University: the toothed wheels and pinions of the armoured car', 'https://leonardodavinci.stanford.edu/submissions/ghoe/leonardo.htm'],
   wikiMelzi: ['Francesco Melzi, Wikipedia', 'https://en.wikipedia.org/wiki/Francesco_Melzi'],

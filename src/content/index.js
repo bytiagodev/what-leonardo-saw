@@ -11,5 +11,7 @@ export const titles = {
   ...Object.fromEntries(chapters.map((c) => [c.slug, `${c.question} | Dimmi`])),
 };
 
-/** Every part of the site that rests on sources, in reading order, with the sheets it shows. */
-export const parts = [{ slug: 'opening', name: 'The opening', sheets: [opening.look.sheet] }, ...chapters.map((c) => ({ slug: c.slug, name: c.question, sheets: [opening.look.sheet] }))];
+const sheetsOf = (list) => [...new Set(list.flatMap((p) => (p.plate ? [p.plate.sheet ?? opening.look.sheet] : p.picture ? [p.picture.id] : [])))];
+
+/** Every part of the site that rests on sources, in reading order, with the images it shows. */
+export const parts = [{ slug: 'opening', name: 'The opening', sheets: [...new Set([opening.look.sheet, ...sheetsOf(opening.parts)])] }, ...chapters.map((c) => ({ slug: c.slug, name: c.question, sheets: sheetsOf(c.parts) }))];

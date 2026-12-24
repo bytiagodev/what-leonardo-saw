@@ -8,7 +8,7 @@ In development, and not published. What is here is a finished sample: the openin
 
 ## What is in it
 
-- **One argument on one sheet.** The chapter is told on his drawing of an armoured vehicle, one part of the sheet at a time, with the words under it (`src/components/Plate.astro`).
+- **One argument, told on his drawings.** Each part of a sheet runs across the whole screen, with the words about it underneath (`src/components/Plate.astro`).
 - **His sheets, edge to edge.** Shown as they were scanned, with stains and torn edges, brought to the one paper colour of the site by `scripts/build-lift.mjs`.
 - **A drawing that draws itself.** The ink of the first sheet arrives stroke by stroke. A WebGL shader shows it in the order given by a map made for the sheet (`src/scripts/draw.js`, `src/scripts/look.js`).
 - **Chalk that explains.** Red arrows, ours, are drawn over the wheels to show why the machine could not move.

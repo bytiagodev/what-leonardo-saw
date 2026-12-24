@@ -1,8 +1,7 @@
 ---
 // The whole document: the opening, then the chapter. / opens it at the top, /inventions at the question.
 import Look from './Look.astro';
-import Plate from './Plate.astro';
-import Reading from './Reading.astro';
+import Parts from './Parts.astro';
 import { opening } from '../content/opening.js';
 import { inventions } from '../content/inventions.js';
 
@@ -10,9 +9,9 @@ const { slug, question, parts } = inventions;
 ---
 <main>
   <Look look={opening.look} title={opening.title} />
-  <Reading text={opening.text} />
+  <Parts parts={opening.parts} />
   <section id={slug}>
-    {parts.map((p, i) => p.plate ? <Plate plate={p.plate} id={opening.look.sheet} /> : <Reading text={p.text} question={i === 0 ? question : ''} />)}
+    <Parts parts={parts} question={question} />
   </section>
 </main>
 <footer class="foot"><nav aria-label="Site"><a href="/sources">Sources</a><a href="/about">About</a></nav></footer>

@@ -1,0 +1,8 @@
+---
+// A painting, whole, in the middle of the page.
+import { liftById } from '../data/lift.js';
+
+const { picture } = Astro.props;
+const { window: win, srcset, largest } = liftById(picture.id);
+---
+<figure class="picture"><img src={largest.src} srcset={srcset} sizes={`min(100vw - 48px, ${Math.round((win.w / win.h) * 92)}vh)`} width={win.w} height={win.h} alt={picture.alt} loading="lazy" decoding="async" /></figure>

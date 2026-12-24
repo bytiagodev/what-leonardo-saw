@@ -4,7 +4,11 @@ export const pageSources = {
   "opening": [
     "R1365",
     "wikiLeonardo",
-    "britannica"
+    "wikiMona",
+    "wikiSci",
+    "britannica",
+    "rct919102",
+    "rctAnatomy"
   ],
   "inventions": [
     "R1340",
@@ -13,6 +17,9 @@ export const pageSources = {
     "wikiSci",
     "wikiVehicle",
     "stanfordTank",
+    "bbcParachute",
+    "wikiNicholas",
+    "wikiParachute",
     "wikiAtlanticus",
     "wikiMelzi",
     "wikiTank",

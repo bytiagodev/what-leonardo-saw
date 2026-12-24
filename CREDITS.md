@@ -5,6 +5,9 @@ Every image on the site comes from Wikimedia Commons and is tagged public domain
 | Image | Used in | Commons file | Pixels | Holding institution | Licence tag |
 | --- | --- | --- | --- | --- | --- |
 | Armoured vehicle | The opening, Did his inventions help build the things we use today? | [Leonardo da Vinci - 1860,0616.99, Studies of military tank-like machines.jpg](https://commons.wikimedia.org/wiki/File:Leonardo_da_Vinci_-_1860,0616.99,_Studies_of_military_tank-like_machines.jpg) | 2500 x 1794 | British Museum | `PD-Art\|PD-old` |
+| Mona Lisa | The opening | [Mona Lisa, by Leonardo da Vinci, from C2RMF.jpg](https://commons.wikimedia.org/wiki/File:Mona_Lisa,_by_Leonardo_da_Vinci,_from_C2RMF.jpg) | 7854 x 11498 | Louvre | `PD-Art\|PD-old-auto-expired\|deathyear=1519` |
+| Foetus, RCIN 919102 | The opening | [Leonardo da Vinci - Studies of the foetus in the womb.jpg](https://commons.wikimedia.org/wiki/File:Leonardo_da_Vinci_-_Studies_of_the_foetus_in_the_womb.jpg) | 2289 x 3136 | Royal Collection | `PD-Art\|PD-old-auto-expired\|deathyear=1519` |
+| Parachute, Codex Atlanticus f. 1058v | Did his inventions help build the things we use today? | [Leonardo da Vinci - Ambrosiana-Codice-Atlantico-Codex-Atlanticus-f-1058-verso.jpg](https://commons.wikimedia.org/wiki/File:Leonardo_da_Vinci_-_Ambrosiana-Codice-Atlantico-Codex-Atlanticus-f-1058-verso.jpg) | 2000 x 2687 | Biblioteca Ambrosiana | `PD-Art\|PD-old` |
 
 His words are from Jean Paul Richter's translation, *The Notebooks of Leonardo da Vinci*, public domain ([Project Gutenberg](https://www.gutenberg.org/ebooks/5000)).
 

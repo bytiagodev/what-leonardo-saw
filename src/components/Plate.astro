@@ -3,8 +3,8 @@
 // pixel of the scan, never more than 1.5, and the view slides along the sheet so that it never leaves its edges.
 import { liftById } from '../data/lift.js';
 
-const { plate, id } = Astro.props;
-const { window: win, srcset, largest } = liftById(id);
+const { plate } = Astro.props;
+const { window: win, srcset, largest } = liftById(plate.sheet ?? 'armoured-vehicle');
 const [x, y, w, h] = plate.focus;
 const vars = `--w:${win.w};--h:${win.h};--fx:${x - win.x};--fy:${y - win.y};--fw:${w};--fh:${h}`;
 ---

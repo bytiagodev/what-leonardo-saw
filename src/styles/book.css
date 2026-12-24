@@ -27,9 +27,12 @@ a:focus-visible, .mirror:focus-visible { outline: 2px solid var(--chalk); outlin
 .question { width: min(12em, 100% - 44px); margin: 0 auto; padding-block: 4svh 7svh; font-style: italic; font-size: clamp(2.35rem, 1.5rem + 3.6vw, 5.2rem); line-height: 1.08; text-align: center; text-wrap: balance; }
 
 /* A part of the sheet, as wide as the screen. --u is one pixel of the scan, at most 1.5 (src/components/Plate.astro). */
-.plate { --u: min(100vw / var(--fw), 86svh / var(--fh), 1.5px); position: relative; height: calc(var(--fh) * var(--u)); margin: 0; overflow: hidden; }
+.plate { --u: min(max(100vw / var(--w), min(100vw / var(--fw), 86svh / var(--fh))), 1.5px); position: relative; height: calc(var(--fh) * var(--u)); margin: 0; overflow: hidden; }
 .plate-sheet { position: absolute; width: calc(var(--w) * var(--u)); height: calc(var(--h) * var(--u)); top: calc(var(--fy) * var(--u) * -1); left: clamp(100vw - var(--w) * var(--u), 50vw - (var(--fx) + var(--fw) / 2) * var(--u), 0px); }
 .plate-sheet > * { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* A painting, whole. */
+.picture { margin: 0; }
+.picture img { width: auto; height: auto; max-width: calc(100% - 48px); max-height: 92svh; margin-inline: auto; }
 .chalk path { fill: none; stroke: var(--chalk); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 0; }
 .chalk.waiting path { stroke-dashoffset: 1; visibility: hidden; transition: stroke-dashoffset 0.7s ease-in-out, visibility 0s; }
 .drawn > .plate-sheet > .chalk path { stroke-dashoffset: 0; visibility: visible; }
