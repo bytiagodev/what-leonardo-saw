@@ -45,6 +45,8 @@ const SOURCES = {
   cenacolo: ['A fragile heritage, Cenacolo Vinciano', 'https://cenacolovinciano.org/en/museum/backstage/'],
   snopes: ["Da Vinci's last words, Snopes", 'https://www.snopes.com/da-vinci-last-words/'],
   frLeonardo: ['Léonard de Vinci, Wikipédia (in French)', 'https://fr.wikipedia.org/wiki/L%C3%A9onard_de_Vinci'],
+  wikiTank: ['Tank, Wikipedia', 'https://en.wikipedia.org/wiki/Tank'],
+  stanfordTank: ['Leonardo’s Design, Stanford University: the toothed wheels and pinions of the armoured car', 'https://leonardodavinci.stanford.edu/submissions/ghoe/leonardo.htm'],
   wikiMelzi: ['Francesco Melzi, Wikipedia', 'https://en.wikipedia.org/wiki/Francesco_Melzi'],
   wikiMadrid: ['Codex Madrid (Leonardo), Wikipedia', 'https://en.wikipedia.org/wiki/Codex_Madrid_(Leonardo)'],
   rct912495: ['A man tricked by Gypsies, RCIN 912495, Royal Collection Trust', 'https://www.rct.uk/collection/912495/a-man-tricked-by-gypsies'],

@@ -4,15 +4,14 @@
 
 ## Status
 
-In development, and not published. What is here is a finished sample: the opening and one chapter, "What goes unnoticed about him?". Five more questions and an ending are planned. The rules it is built by are in `docs/rules.md`.
+In development, and not published. What is here is a finished sample: the opening and one chapter, "Did his inventions help build the things we use today?". Five more questions and an ending are planned. The rules it is built by are in `docs/rules.md`.
 
 ## What is in it
 
-- **His sheets, edge to edge.** Each fills the screen as it was scanned, with its stains and torn edges, brought to the one paper colour of the site by `scripts/build-lift.mjs`.
-- **His drawings in the margins.** Cats, birds, a horse: cut out of their sheets and laid beside the paragraph they belong to (`src/scripts/figures.js`).
-- **Drawings that draw themselves.** The ink arrives stroke by stroke. A WebGL shader shows it in the order given by a map made for each sheet (`src/scripts/draw.js`).
-- **A camera driven by scrolling.** The sheet fills the screen and the scroll travels over it (`src/scripts/look.js`, `src/scripts/camera.js`).
-- **A mirror.** He wrote backwards. On one page of his notebook there is a mirror to drag, which turns the writing round and says in English what it says (`src/scripts/mirror.js`).
+- **One argument on one sheet.** The chapter is told on his drawing of an armoured vehicle, one part of the sheet at a time, with the words under it (`src/components/Plate.astro`).
+- **His sheets, edge to edge.** Shown as they were scanned, with stains and torn edges, brought to the one paper colour of the site by `scripts/build-lift.mjs`.
+- **A drawing that draws itself.** The ink of the first sheet arrives stroke by stroke. A WebGL shader shows it in the order given by a map made for the sheet (`src/scripts/draw.js`, `src/scripts/look.js`).
+- **Chalk that explains.** Red arrows, ours, are drawn over the wheels to show why the machine could not move.
 - **Works without JavaScript** and with reduced motion: the drawings are still pages and all the text is there.
 
 ## Running it

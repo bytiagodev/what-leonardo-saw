@@ -1,4 +1,4 @@
-/* Dimmi. His sheets from edge to edge, and pages of reading with his drawings in the margins. docs/rules.md. */
+/* Dimmi. His sheet from edge to edge, and the words about it underneath. docs/rules.md. */
 
 @font-face { font-family: Fell; src: url(/fonts/im-fell-double-pica-latin-400-normal.woff2) format('woff2'); font-style: normal; font-display: swap; }
 @font-face { font-family: Fell; src: url(/fonts/im-fell-double-pica-latin-400-italic.woff2) format('woff2'); font-style: italic; font-display: swap; }
@@ -7,9 +7,9 @@
 html { -webkit-text-size-adjust: 100%; }
 body, .look-stage, .glass, .lip { background: var(--paper) url(/sheets/page-paper.jpg) 50% 0 / 1570px; }
 body {
-  --size: clamp(19.5px, 17.4px + 0.42vw, 29px); --col: 30em; --gap: 30px;
+  --size: clamp(20px, 17px + 0.62vw, 33px); --col: 32em;
   margin: 0; overflow-x: clip; color: var(--ink); cursor: default;
-  font: 400 var(--size) / 1.55 Fell, 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+  font: 400 var(--size) / 1.5 Fell, 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
 }
 h1, h2, h3, p, ul { margin: 0; padding: 0; font-size: 1em; font-weight: 400; }
 ul { list-style: none; }
@@ -21,31 +21,22 @@ a:focus-visible, .mirror:focus-visible { outline: 2px solid var(--chalk); outlin
 
 /* Reading */
 .prose { width: min(var(--col), 100% - 48px); margin-inline: auto; hyphens: manual; text-wrap: pretty; font-variant-numeric: oldstyle-nums; }
-.prose p + p, .para + .para > p { text-indent: 1.5em; }
-.reading { padding-block: 11svh; }
+.prose p + p { text-indent: 1.5em; }
+.reading { padding-block: 9svh; }
 .reading:has(.question) { padding-top: 0; }
-.reading.close { padding-block: 0 11svh; }
-.question { width: min(12em, 100% - 44px); margin: 0 auto; padding-block: 11svh 9svh; font-style: italic; font-size: clamp(2.35rem, 1.5rem + 3.6vw, 5.2rem); line-height: 1.08; text-align: center; text-wrap: balance; }
+.question { width: min(12em, 100% - 44px); margin: 0 auto; padding-block: 4svh 7svh; font-style: italic; font-size: clamp(2.35rem, 1.5rem + 3.6vw, 5.2rem); line-height: 1.08; text-align: center; text-wrap: balance; }
 
-/* His drawings in the margins. Each stands beside its paragraph, in the middle of the empty side. */
-.para, .beside { position: relative; }
-.para { --half: calc(var(--col) / 2); }
-.fig { margin: 0; }
-.fig-in { position: relative; display: block; aspect-ratio: var(--fw) / var(--fh); }
-.fig-in img, .fig-in canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-.moving.figures .fig:not(.drawn) img { visibility: hidden; }
-@media (min-width: 960px) {
-  .fig { position: absolute; top: var(--down); width: calc(50vw - var(--half) - 2 * var(--gap)); }
-  .fig.right { left: calc(50% + var(--half) + var(--gap)); }
-  .fig.left { right: calc(50% + var(--half) + var(--gap)); }
-  .fig-in { width: min(100%, var(--most)); margin-inline: auto; }
-}
-@media (min-width: 960px) and (max-width: 1240px) { body { --col: 25.5em; --gap: 18px; } }
-@media (max-width: 959px) {
-  .fig { margin-block: 1.1em; }
-  .fig-in { width: min(66%, var(--most)); }
-  .fig.right .fig-in { margin-left: auto; }
-}
+/* A part of the sheet, as wide as the screen. --u is one pixel of the scan, at most 1.5 (src/components/Plate.astro). */
+.plate { --u: min(100vw / var(--fw), 86svh / var(--fh), 1.5px); position: relative; height: calc(var(--fh) * var(--u)); margin: 0; overflow: hidden; }
+.plate-sheet { position: absolute; width: calc(var(--w) * var(--u)); height: calc(var(--h) * var(--u)); top: calc(var(--fy) * var(--u) * -1); left: clamp(100vw - var(--w) * var(--u), 50vw - (var(--fx) + var(--fw) / 2) * var(--u), 0px); }
+.plate-sheet > * { position: absolute; inset: 0; width: 100%; height: 100%; }
+.chalk path { fill: none; stroke: var(--chalk); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 0; }
+.chalk.waiting path { stroke-dashoffset: 1; visibility: hidden; transition: stroke-dashoffset 0.7s ease-in-out, visibility 0s; }
+.drawn > .plate-sheet > .chalk path { stroke-dashoffset: 0; visibility: visible; }
+.drawn .chalk .push path { transition-delay: 0.3s; }
+.drawn .chalk .push path + path { transition-delay: 0.9s; }
+.drawn .chalk .turn path { transition-delay: 1.5s; }
+.drawn .chalk .turn path + path { transition-delay: 2.15s; }
 
 /* A look, still: the whole sheet as a picture on the page, our lines above and below it. */
 .look { position: relative; }
@@ -82,8 +73,6 @@ a:focus-visible, .mirror:focus-visible { outline: 2px solid var(--chalk); outlin
 /* His page and the mirror */
 .his-page { padding-bottom: 150px; }
 .leaf { position: relative; width: min(calc(var(--w) * 1.2px), 100% - 40px); aspect-ratio: var(--w) / var(--h); margin: 8svh auto 0; }
-.beside { --half: 300px; }
-.beside .fig { top: 8svh; }
 .leaf-ink { width: 100%; height: auto; }
 .mirror { position: absolute; left: 0; top: 0; width: min(100% + 28px, 580px); cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
 .mirror.held { cursor: grabbing; }
@@ -117,4 +106,3 @@ a:focus-visible, .mirror:focus-visible { outline: 2px solid var(--chalk); outlin
 .plain .prose p + p { text-indent: 0; margin-top: 0.8em; }
 .plain li { line-height: 1.4; margin-bottom: 0.55em; padding-left: 1.2em; text-indent: -1.2em; overflow-wrap: anywhere; }
 @media (min-aspect-ratio: 1/1) { .moving .look-hint { right: auto; bottom: auto; transform: translateX(-50%); } }
-@media (max-width: 959px) { .fig.wide { display: none; } }

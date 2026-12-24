@@ -1,34 +1,21 @@
-// Which sources each part rests on, in reading order. Keys are from src/data/sources.js. Only "opening" and "unnoticed"
+// Which sources each part rests on, in reading order. Keys are from src/data/sources.js. Only "opening" and "inventions"
 // are shown today: the others belong to the chapters kept as material (src/content/index.js).
 export const pageSources = {
   "opening": [
-    "rct912579",
-    "R389",
-    "R1363",
     "R1365",
     "wikiLeonardo",
-    "britannica",
-    "nicholl"
+    "britannica"
   ],
   "inventions": [
     "R1340",
     "bm186006169",
-    "R1122",
-    "R1123",
-    "R1124",
-    "R1125",
-    "R1126",
-    "R1428",
-    "R1",
-    "wikiVehicle",
-    "wikiCrossbow",
-    "wikiBridge",
-    "wikiNicholas",
-    "wikiScrew",
-    "wikiSci",
     "henryFord",
-    "wikiTreatise",
-    "rctAnatomy",
+    "wikiSci",
+    "wikiVehicle",
+    "stanfordTank",
+    "wikiAtlanticus",
+    "wikiMelzi",
+    "wikiTank",
     "wikiLeonardo"
   ],
   "unnoticed": [

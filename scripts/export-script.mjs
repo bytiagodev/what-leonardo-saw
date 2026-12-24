@@ -14,10 +14,8 @@ say('# Dimmi: the text', 'Generated from `src/content/` by `npm run script`. Edi
 say('## The opening', `*On the drawing \`${opening.look.sheet}\`:* ${opening.title}. ${opening.look.phrase.text}`, ...opening.text.map(plain));
 sources('opening');
 for (const c of chapters) {
-  say(`## ${c.question}`, `*Address: \`/${c.slug}\`. On the drawing \`${c.look.sheet}\`:* ${c.look.lines.map((l) => l.text).join(' ')}`, ...c.text.map(plain));
-  say('### The page and the mirror', plain(c.page.text), '*In the mirror, line by line:*');
-  say([...c.page.lines, c.page.margin, ...c.page.chalk, c.page.other].map((l) => `- ${l.text}`).join('\n'));
-  say('### After the mirror', ...c.close.map(plain));
+  say(`## ${c.question}`, `*Address: \`/${c.slug}\`.*`);
+  for (const p of c.parts) say(...(p.plate ? [`*[The sheet: ${p.plate.alt}]*`] : p.text.map(plain)));
   sources(c.slug);
 }
 writeFileSync(new URL('../docs/script.md', import.meta.url), `${out.join('\n').trim()}\n`);

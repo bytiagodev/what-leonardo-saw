@@ -1,0 +1,25 @@
+---
+// A part of his sheet, as wide as the screen, with the words about it underneath. Pure CSS: `--u` is the size of one
+// pixel of the scan, never more than 1.5, and the view slides along the sheet so that it never leaves its edges.
+import { liftById } from '../data/lift.js';
+
+const { plate, id } = Astro.props;
+const { window: win, srcset, largest } = liftById(id);
+const [x, y, w, h] = plate.focus;
+const vars = `--w:${win.w};--h:${win.h};--fx:${x - win.x};--fy:${y - win.y};--fw:${w};--fh:${h}`;
+---
+<figure class="plate" style={vars}>
+  <div class="plate-sheet">
+    <img src={largest.src} srcset={srcset} sizes={`max(100vw, ${Math.round((win.w / w) * 100)}vw)`} width={win.w} height={win.h} alt={plate.alt} loading="lazy" decoding="async" />
+    {plate.chalk && (
+      <svg class="chalk" viewBox={`${win.x} ${win.y} ${win.w} ${win.h}`} aria-hidden="true">
+        {/* Both cages push down. */}
+        <g class="push"><path pathLength="1" d="M424 1112 C421 1140 426 1164 423 1192" /><path pathLength="1" d="M411 1175 L423 1194 L436 1176" /></g>
+        <g class="push"><path pathLength="1" d="M605 1112 C602 1140 607 1164 604 1192" /><path pathLength="1" d="M592 1175 L604 1194 L617 1176" /></g>
+        {/* The left wheel goes round one way, the right wheel the other. */}
+        <g class="turn"><path pathLength="1" d="M302 1130 C312 1080 354 1053 398 1057 C430 1060 456 1076 470 1103" /><path pathLength="1" d="M449 1096 L472 1107 L474 1081" /></g>
+        <g class="turn"><path pathLength="1" d="M771 1130 C762 1082 722 1057 680 1060 C644 1062 614 1078 598 1100" /><path pathLength="1" d="M596 1077 L596 1104 L621 1097" /></g>
+      </svg>
+    )}
+  </div>
+</figure>

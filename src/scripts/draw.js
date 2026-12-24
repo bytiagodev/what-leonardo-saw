@@ -103,6 +103,7 @@ export function play(host, { blank, ink = null, size = null, order, from = 0, af
 
   const render = () => {
     if (!gl) return;
+    if (!gl.program || gl.isContextLost()) return; // not set up yet, or the page is being left
     gl.uniform1f(gl.getUniformLocation(gl.program, 't'), t);
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     onframe?.(t);

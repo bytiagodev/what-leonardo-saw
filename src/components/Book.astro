@@ -1,27 +1,22 @@
 ---
-// The whole document: the opening, the first page of reading, and the chapter. / opens it at the top,
-// /unnoticed at the chapter's drawing.
+// The whole document: the opening, then the chapter. / opens it at the top, /inventions at the question.
 import Look from './Look.astro';
-import Mirror from './Mirror.astro';
+import Plate from './Plate.astro';
 import Reading from './Reading.astro';
 import { opening } from '../content/opening.js';
-import { unnoticed } from '../content/unnoticed.js';
+import { inventions } from '../content/inventions.js';
 
-const { text, figures, breakAt } = unnoticed;
+const { slug, question, parts } = inventions;
 ---
 <main>
   <Look look={opening.look} title={opening.title} />
-  <Reading text={opening.text} figures={opening.figures} first />
-  <Look look={unnoticed.look} />
-  <Reading text={text.slice(0, breakAt)} figures={figures} question={unnoticed.question} />
-  <Look look={unnoticed.second} />
-  <Reading text={text.slice(breakAt)} figures={figures} from={breakAt} />
-  <Mirror page={unnoticed.page} />
-  <Reading text={unnoticed.close} figures={unnoticed.closeFigures} close />
+  <Reading text={opening.text} />
+  <section id={slug}>
+    {parts.map((p, i) => p.plate ? <Plate plate={p.plate} id={opening.look.sheet} /> : <Reading text={p.text} question={i === 0 ? question : ''} />)}
+  </section>
 </main>
 <footer class="foot"><nav aria-label="Site"><a href="/sources">Sources</a><a href="/about">About</a></nav></footer>
 <script>
   import '../scripts/look.js';
-  import '../scripts/figures.js';
-  import '../scripts/mirror.js';
+  import '../scripts/plates.js';
 </script>

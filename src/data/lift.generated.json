@@ -1,4 +1,75 @@
 {
+  "armoured-vehicle": {
+    "window": {
+      "x": 126,
+      "y": 112,
+      "w": 2128,
+      "h": 1498
+    },
+    "files": [],
+    "orders": [
+      {
+        "w": 400,
+        "src": "/sheets/armoured-vehicle-ink-order-400.webp"
+      },
+      {
+        "w": 450,
+        "src": "/sheets/armoured-vehicle-ink-order-450.webp"
+      },
+      {
+        "w": 700,
+        "src": "/sheets/armoured-vehicle-ink-order-700.webp"
+      },
+      {
+        "w": 1064,
+        "src": "/sheets/armoured-vehicle-ink-order-1064.webp"
+      }
+    ],
+    "sheet": [
+      {
+        "w": 480,
+        "h": 338,
+        "src": "/sheets/armoured-vehicle-sheet-480.webp"
+      },
+      {
+        "w": 900,
+        "h": 634,
+        "src": "/sheets/armoured-vehicle-sheet-900.webp"
+      },
+      {
+        "w": 1400,
+        "h": 986,
+        "src": "/sheets/armoured-vehicle-sheet-1400.webp"
+      },
+      {
+        "w": 2128,
+        "h": 1498,
+        "src": "/sheets/armoured-vehicle-sheet-2128.webp"
+      }
+    ],
+    "blank": [
+      {
+        "w": 480,
+        "h": 338,
+        "src": "/sheets/armoured-vehicle-blank-480.webp"
+      },
+      {
+        "w": 900,
+        "h": 634,
+        "src": "/sheets/armoured-vehicle-blank-900.webp"
+      },
+      {
+        "w": 1400,
+        "h": 986,
+        "src": "/sheets/armoured-vehicle-blank-1400.webp"
+      },
+      {
+        "w": 2128,
+        "h": 1498,
+        "src": "/sheets/armoured-vehicle-blank-2128.webp"
+      }
+    ]
+  },
   "water-sheet": {
     "window": {
       "x": 106,
@@ -64,176 +135,7 @@
         "h": 1274,
         "src": "/sheets/water-sheet-blank-1786.webp"
       }
-    ],
-    "figures": {
-      "eddy": {
-        "src": "/sheets/water-sheet-fig-eddy.webp",
-        "order": "/sheets/water-sheet-fig-eddy-order.webp",
-        "w": 510,
-        "h": 560,
-        "native": 510
-      },
-      "eddies": {
-        "src": "/sheets/water-sheet-fig-eddies.webp",
-        "order": "/sheets/water-sheet-fig-eddies-order.webp",
-        "w": 717,
-        "h": 440,
-        "native": 717
-      }
-    }
-  },
-  "cats": {
-    "window": {
-      "x": 72,
-      "y": 100,
-      "w": 1380,
-      "h": 1788
-    },
-    "files": [],
-    "orders": [
-      {
-        "w": 400,
-        "src": "/sheets/cats-ink-order-400.webp"
-      },
-      {
-        "w": 690,
-        "src": "/sheets/cats-ink-order-690.webp"
-      }
-    ],
-    "sheet": [
-      {
-        "w": 480,
-        "h": 622,
-        "src": "/sheets/cats-sheet-480.webp"
-      },
-      {
-        "w": 800,
-        "h": 1037,
-        "src": "/sheets/cats-sheet-800.webp"
-      },
-      {
-        "w": 1380,
-        "h": 1788,
-        "src": "/sheets/cats-sheet-1380.webp"
-      }
-    ],
-    "blank": [
-      {
-        "w": 480,
-        "h": 622,
-        "src": "/sheets/cats-blank-480.webp"
-      },
-      {
-        "w": 800,
-        "h": 1037,
-        "src": "/sheets/cats-blank-800.webp"
-      },
-      {
-        "w": 1380,
-        "h": 1788,
-        "src": "/sheets/cats-blank-1380.webp"
-      }
-    ],
-    "figures": {
-      "fright": {
-        "src": "/sheets/cats-fig-fright.webp",
-        "order": "/sheets/cats-fig-fright-order.webp",
-        "w": 250,
-        "h": 255,
-        "native": 250
-      },
-      "washing": {
-        "src": "/sheets/cats-fig-washing.webp",
-        "order": "/sheets/cats-fig-washing-order.webp",
-        "w": 200,
-        "h": 215,
-        "native": 200
-      },
-      "crouch": {
-        "src": "/sheets/cats-fig-crouch.webp",
-        "order": "/sheets/cats-fig-crouch-order.webp",
-        "w": 210,
-        "h": 205,
-        "native": 210
-      },
-      "asleep": {
-        "src": "/sheets/cats-fig-asleep.webp",
-        "order": "/sheets/cats-fig-asleep-order.webp",
-        "w": 430,
-        "h": 290,
-        "native": 430
-      },
-      "fight": {
-        "src": "/sheets/cats-fig-fight.webp",
-        "order": "/sheets/cats-fig-fight-order.webp",
-        "w": 365,
-        "h": 245,
-        "native": 365
-      },
-      "pair": {
-        "src": "/sheets/cats-fig-pair.webp",
-        "order": "/sheets/cats-fig-pair-order.webp",
-        "w": 285,
-        "h": 240,
-        "native": 285
-      },
-      "dragon": {
-        "src": "/sheets/cats-fig-dragon.webp",
-        "order": "/sheets/cats-fig-dragon-order.webp",
-        "w": 265,
-        "h": 325,
-        "native": 265
-      },
-      "back": {
-        "src": "/sheets/cats-fig-back.webp",
-        "order": "/sheets/cats-fig-back-order.webp",
-        "w": 310,
-        "h": 325,
-        "native": 310
-      },
-      "stalk": {
-        "src": "/sheets/cats-fig-stalk.webp",
-        "order": "/sheets/cats-fig-stalk-order.webp",
-        "w": 415,
-        "h": 250,
-        "native": 415
-      },
-      "look": {
-        "src": "/sheets/cats-fig-look.webp",
-        "order": "/sheets/cats-fig-look-order.webp",
-        "w": 290,
-        "h": 205,
-        "native": 290
-      },
-      "heads": {
-        "src": "/sheets/cats-fig-heads.webp",
-        "order": "/sheets/cats-fig-heads-order.webp",
-        "w": 330,
-        "h": 150,
-        "native": 330
-      },
-      "curl": {
-        "src": "/sheets/cats-fig-curl.webp",
-        "order": "/sheets/cats-fig-curl-order.webp",
-        "w": 185,
-        "h": 205,
-        "native": 185
-      },
-      "tumble": {
-        "src": "/sheets/cats-fig-tumble.webp",
-        "order": "/sheets/cats-fig-tumble-order.webp",
-        "w": 335,
-        "h": 235,
-        "native": 335
-      },
-      "nap": {
-        "src": "/sheets/cats-fig-nap.webp",
-        "order": "/sheets/cats-fig-nap-order.webp",
-        "w": 345,
-        "h": 245,
-        "native": 345
-      }
-    }
+    ]
   },
   "giacomo-page": {
     "window": {
@@ -258,186 +160,5 @@
         "src": "/sheets/giacomo-page-blank-430.webp"
       }
     ]
-  },
-  "gypsies": {
-    "window": {
-      "x": 100,
-      "y": 100,
-      "w": 1394,
-      "h": 1772
-    },
-    "files": [],
-    "orders": [
-      {
-        "w": 400,
-        "src": "/sheets/gypsies-ink-order-400.webp"
-      },
-      {
-        "w": 697,
-        "src": "/sheets/gypsies-ink-order-697.webp"
-      }
-    ],
-    "sheet": [
-      {
-        "w": 480,
-        "h": 610,
-        "src": "/sheets/gypsies-sheet-480.webp"
-      },
-      {
-        "w": 800,
-        "h": 1017,
-        "src": "/sheets/gypsies-sheet-800.webp"
-      },
-      {
-        "w": 1394,
-        "h": 1772,
-        "src": "/sheets/gypsies-sheet-1394.webp"
-      }
-    ],
-    "blank": [
-      {
-        "w": 480,
-        "h": 610,
-        "src": "/sheets/gypsies-blank-480.webp"
-      },
-      {
-        "w": 800,
-        "h": 1017,
-        "src": "/sheets/gypsies-blank-800.webp"
-      },
-      {
-        "w": 1394,
-        "h": 1772,
-        "src": "/sheets/gypsies-blank-1394.webp"
-      }
-    ]
-  },
-  "rearing-horse": {
-    "window": {
-      "x": 80,
-      "y": 70,
-      "w": 1838,
-      "h": 1160
-    },
-    "files": [],
-    "orders": [],
-    "figures": {
-      "horse": {
-        "src": "/sheets/rearing-horse-fig-horse.webp",
-        "order": "/sheets/rearing-horse-fig-horse-order.webp",
-        "w": 720,
-        "h": 672,
-        "native": 836
-      }
-    }
-  },
-  "masquerader-horse": {
-    "window": {
-      "x": 120,
-      "y": 122,
-      "w": 1300,
-      "h": 2000
-    },
-    "files": [],
-    "orders": [],
-    "figures": {
-      "rider": {
-        "src": "/sheets/masquerader-horse-fig-rider.webp",
-        "order": "/sheets/masquerader-horse-fig-rider-order.webp",
-        "w": 720,
-        "h": 1039,
-        "native": 1178
-      }
-    }
-  },
-  "masquerader-lance": {
-    "window": {
-      "x": 84,
-      "y": 82,
-      "w": 1400,
-      "h": 2080
-    },
-    "files": [],
-    "orders": [],
-    "figures": {
-      "lance": {
-        "src": "/sheets/masquerader-lance-fig-lance.webp",
-        "order": "/sheets/masquerader-lance-fig-lance-order.webp",
-        "w": 720,
-        "h": 1037,
-        "native": 1396
-      }
-    }
-  },
-  "dimmi-pen-trial": {
-    "window": {
-      "x": 1050,
-      "y": 780,
-      "w": 320,
-      "h": 240
-    },
-    "files": [],
-    "orders": [],
-    "figures": {
-      "word": {
-        "src": "/sheets/dimmi-pen-trial-fig-word.webp",
-        "order": "/sheets/dimmi-pen-trial-fig-word-order.webp",
-        "w": 136,
-        "h": 98,
-        "native": 136
-      }
-    }
-  },
-  "birds-13": {
-    "window": {
-      "x": 2500,
-      "y": 640,
-      "w": 900,
-      "h": 420
-    },
-    "files": [],
-    "orders": [],
-    "figures": {
-      "high": {
-        "src": "/sheets/birds-13-fig-high.webp",
-        "order": "/sheets/birds-13-fig-high-order.webp",
-        "w": 720,
-        "h": 292,
-        "native": 790
-      }
-    }
-  },
-  "birds-15": {
-    "window": {
-      "x": 2500,
-      "y": 1000,
-      "w": 910,
-      "h": 2300
-    },
-    "files": [],
-    "orders": [],
-    "figures": {
-      "low": {
-        "src": "/sheets/birds-15-fig-low.webp",
-        "order": "/sheets/birds-15-fig-low-order.webp",
-        "w": 720,
-        "h": 288,
-        "native": 775
-      },
-      "glide": {
-        "src": "/sheets/birds-15-fig-glide.webp",
-        "order": "/sheets/birds-15-fig-glide-order.webp",
-        "w": 720,
-        "h": 195,
-        "native": 755
-      },
-      "small": {
-        "src": "/sheets/birds-15-fig-small.webp",
-        "order": "/sheets/birds-15-fig-small-order.webp",
-        "w": 625,
-        "h": 250,
-        "native": 625
-      }
-    }
   }
 }

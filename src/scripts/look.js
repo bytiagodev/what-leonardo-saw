@@ -61,8 +61,9 @@ class Look {
         // The sheet's top is the screen's top. The words stand in his empty paper and are as large as it lets them be.
         whole.s = cover;
         whole.y = win.y + Math.min(win.h / 2, H / 2 / cover);
-        // The hint beneath the phrase, in the same empty paper.
-        if (this.hint) Object.assign(this.hint.style, { left: `${W / 2 + (phrase.at[0] - whole.x) * cover}px`, top: `${H / 2 + (phrase.at[1] + 165 - whole.y) * cover}px` });
+        // The hint, in empty paper too.
+        const spot = this.data.hint;
+        if (this.hint && spot) Object.assign(this.hint.style, { left: `${W / 2 + (spot[0] - whole.x) * cover}px`, top: `${H / 2 + (spot[1] - whole.y) * cover}px` });
         t.at = title.at; t.el.style.fontSize = `${title.size * cover}px`;
         p.at = phrase.at; p.el.style.fontSize = `${Math.max(phrase.size * cover, 15)}px`; p.el.style.width = `${phrase.w * cover}px`;
       }

@@ -1,6 +1,5 @@
 ---
 // His page, and a mirror to lay on it (src/scripts/mirror.js). Without JavaScript the English is a short list below it.
-import Figure from './Figure.astro';
 import { liftById } from '../data/lift.js';
 
 const { page } = Astro.props;
@@ -20,7 +19,6 @@ const data = { window: win, lines: page.lines, margin: page.margin, chalk: page.
       <span class="handle" aria-hidden="true">Drag</span>
     </div>
   </div>
-  {page.figures.map((fig) => <Figure fig={fig} />)}
   </div>
   <div class="transcript">
     <h3>What the page says</h3>

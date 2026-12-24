@@ -4,84 +4,54 @@ Generated from `src/content/` by `npm run script`. Edit the content files, not t
 
 ## The opening
 
-*On the drawing `water-sheet`:* Dimmi. Tell me if anything was ever done.
+*On the drawing `armoured-vehicle`:* Dimmi. Leonardo da Vinci, one question at a time.
 
-The old man on that sheet was drawn in about 1512, when Leonardo da Vinci was about sixty. The water beside him is running past a board, four times over. The note underneath, which is written backwards, says that water moves the way hair does: part of it goes along with the current, and part of it turns into curls.
+Leonardo da Vinci was born near Florence in 1452 and died in France in 1519. He was trained as a painter, but fewer than twenty paintings are firmly his. What he mostly left is paper: thousands of pages of drawings and notes, most of it written from right to left, so that they read properly only in a mirror.
 
-I can’t tell you that the man is Leonardo. But he is what most of us see when we hear the name: very old, very wise and by himself, with his chin on his hand. It takes an effort to remember that he was ever fourteen.
+In one of them he wrote, “Tell me if anything was ever done.” In Italian “tell me” is a single word, *dimmi*. This book asks him questions, and looks for the answers on his own pages.
 
-He was born in 1452, in or near the hill town of Vinci, to a notary and a young woman who were not married to each other. The year after, each of them married somebody else. He was taught to read, write and do sums, and was never taught the Latin that educated men were supposed to have. One of his first memories, he said, was of a kite, the bird, coming down to his cradle and pushing its tail into his mouth. He took this as a sign that he was meant to write about kites.
+*Sources: R1365, wikiLeonardo, britannica.*
 
-At about fourteen he became a studio boy in Florence, under Andrea del Verrocchio, the leading painter and sculptor in the city. We remember the pupil as a painter too, though fewer than twenty paintings are firmly his. What he mostly left is paper: thousands of pages on water, flight, bones and light, with jokes in between, written with the left hand from right to left, so that they read properly only in a mirror. He meant to make books out of them and never published one.
+## Did his inventions help build the things we use today?
 
-The line we put on the sheet, “Tell me if anything was ever done”, comes from those pages. In Italian “tell me” is a single word, *dimmi*. I have borrowed it to ask about him. The small word here is his own *dimmi*, on another sheet, backwards as usual.
+*Address: `/inventions`.*
 
-And I would like to begin with the old man, because we have all known that picture for so long that it is easy to miss what has been left out of it.
+Hardly at all. He drew machines that look like ours, centuries early, and then almost nobody saw the drawings. The things we use were worked out again from the beginning, by other people. The sheet above shows how that could happen.
 
-*Sources: rct912579, R389, R1363, R1365, wikiLeonardo, britannica, nicholl.*
+It starts with a letter. When Leonardo was about thirty he wrote to Ludovico Sforza, the ruler of Milan, to ask for work. He listed ten things he could do, and nine of them were for war. The sixth was this: “I will make covered chariots, safe and unattackable which, entering among the enemy with their artillery, there is no body of men so great but they would break them.”
 
-## What goes unnoticed about him?
+He got to Milan, and in the 1480s, at Sforza’s court, he drew what he meant.
 
-*Address: `/unnoticed`. On the drawing `cats`:* Cats, mostly. One of them is a dragon.
+*[The sheet: The top half of the sheet: a rider and horses pulling a two-wheeled cart. Curved scythes stick out in front of the horses and behind the cart.]*
 
-Leonardo was in his middle sixties when he drew those cats. They sleep, wash, stalk and fight, and one of them has had a fright. Seven of the animals are not cats at all but a lioness, and the line he wrote along the bottom says why she was invited: the lion is the prince of this kind of animal, because its spine bends. The dragon is probably there because a dragon can bend as far as you like. He had a point to make about backbones, and by the end of the page there was a monster on it.
+He tried two ideas on the one sheet. In the first, horses pull a cart, and the turning of its wheels spins a set of scythes. They would cut down whoever was nearest, and he knew it. His note underneath says that when it passes through your own men you will wish to raise the shafts, “so that you will not injure anyone on your side”.
 
-It is a crowded sheet for someone who recommended an empty room. “While you are alone you are entirely your own,” he told painters, and with a single companion “you are but half your own”. People will think you mad, “but, you see, you will at any rate be alone”. In the very next sentence he gives in: if you must have company, find it in your studio.
+The second idea, below it, does away with the horses.
 
-He found a great deal of it, and he was not always a quiet companion himself. Vasari, who wrote his life a generation later and never met him, says he used to clean the guts of a sheep until they would fit in the palm of a hand, fix one end to a blacksmith’s bellows in the next room, and blow until they filled the place and drove everybody into a corner. In Rome, past sixty, he is supposed to have fitted a lizard with wings, horns and a beard, and to have kept it in a box to show to his friends, who ran. Vasari liked a good story, and these may be no more than that. But they are the stories people were still telling about him.
+*[The sheet: The armoured vehicle, closed: a wide cone of planks with guns all round its lower edge, moving to the right with dust and smoke behind it.]*
 
-That is what company could look like when he drew it: an old man in a wreath, and four faces closing in on him. But the boy is real. In Milan, in the summer of 1490, when he was thirty-eight, Leonardo took in a ten-year-old called Giacomo. On the second day he had some clothes cut out for him, and the money he had put aside to pay for them vanished from the purse. “I could never make him confess,” he wrote, “though I was quite certain of the fact.” The day after, he took the boy out to supper, where Giacomo “supped for two and did mischief for four”. By the following April the thefts filled half a page, with four words beside them in the margin: thief, liar, obstinate, glutton.
+This is the covered chariot of the letter. It is moving to the right, with dust and smoke behind it. The cover is a cone of wood, strengthened with metal plates, and it slopes so that shots glance off. Look under the rim: the small dark circles are the mouths of guns, all the way round.
 
-It reads like the case for sending a child home, and he was kept. He was given a nickname, Salai, after a devil in a comic poem. When he was about seventeen Leonardo had a cloak made for him, silver cloth trimmed with green velvet, and ended the account: “Salai stole the soldi”, the small coins. Many biographers think the two were lovers at some point. Nothing Leonardo wrote says so, no document of their time proves it, and he had come to the house as a child.
+The note says what it is for. It is “good for breaking the ranks, but you will want to follow it up”. The machine makes the hole, and the soldiers go in behind it. Four hundred years later, armies would use tanks in much the same way.
 
-So it was a full house, and on paper it is a very quiet one. The boy is the exception. As a rule the notebooks tell us who arrived, on what day and what they cost. A woman called Caterina came on 16 July 1493. That was his mother’s name, and some scholars think this was her. He doesn’t say. Probably a year or two later he paid for a Caterina’s burial, and we have the bill, down to the candles and the gravediggers. When his father died, in July 1504, he noted the hour, seven o’clock, and before the sentence was over he had noted it again. Sigmund Freud took these accounts for hidden feeling, leaking out as arithmetic. I would like that to be true, but he wrote down the wine and the barber as well.
+*[The sheet: The armoured vehicle with its cover off: a round hull holding four wheels and two cranks. His notes stand above and below it in mirror writing.]*
 
-For what he felt, you mostly have to ask whoever was standing beside him. In Florence he was hard to miss: he wore a rose-coloured tunic cut to the knee when everybody else’s was long, and kept his beard curled. One day some gentlemen arguing over a passage of Dante called him across to explain it. Leonardo said that Michelangelo, who was passing, would do it. Michelangelo took this for mockery. Explain it yourself, he said, you who made a model of a horse to be cast in bronze, couldn’t cast it, “and to your shame abandoned it”. Then he turned his back and left. A friend who was walking with him remembered that he “grew red”. The horse here is from those years in Florence, a study for a battle he was painting on a wall there. He abandoned that as well.
+Here he has taken the cover off. The line above the drawing says that this is “the way the car is arranged within”: four wheels, two cranks and no engine. The engine is the people. “Eight men operate it,” says the note underneath, “and the same men turn the car and pursue the enemy.”
 
-Once, at least, he nearly says it himself. Francesco Melzi was a young nobleman of Milan who became his pupil and was slow to answer letters. “Now wait till I come, by God,” Leonardo wrote in a draft, “and I shall make you write so much that perhaps you will become sick of it.” That is the warmest line of his that I know, and it is a threat. When Leonardo died in France, in 1519, it was Melzi who wrote to tell the family. He had been, Melzi said, “the best of fathers”.
+So they stand inside and turn the cranks, the cranks turn the wheels, and the whole thing rolls at the enemy. Except that it doesn’t. Look at how the cranks meet the wheels.
 
-And the thief? Nearly thirty years after the purse, Leonardo divided a garden outside the walls of Milan between two of his servants, for their “good and kind services”. Salai was one of them. He had already built a house on it.
+*[The sheet: The wheels and cranks from close by. Our red chalk arrows show that both ends of a crank push down, which turns the left wheel one way and the right wheel the other.]*
 
-There is one more entry on the page about him, below the thefts, in red chalk. It is what Leonardo had spent on the boy’s clothes in the first year: there was a cloak, there were six shirts and there were “24 pairs of shoes”. That is about a new pair every fortnight.
+The arrows are ours. At each end of a crank there is a small cage of bars, and the bars catch the pegs on a wheel. Both cages are on the same crank, so when one pushes down, so does the other. But the cage on the left pushes down the right-hand side of its wheel, and the cage on the right pushes down the left-hand side of its own.
 
-### The page and the mirror
+That turns the two wheels in opposite directions. The back of the machine tries to go forwards, the front tries to go backwards, and eight men sweat in the dark while it stays where it is.
 
-This is the page. He wrote it as he wrote nearly everything, with his left hand and from right to left, so it has its back to you. Drag the mirror over it and it turns round. The thefts are in brown ink, and there are more of them than I have told you about. One was spent on sweets, and one took place while Leonardo was arranging a festival, so two of his costume designs are keeping it company. They are much later, from his last years in France. The clothes are lower down, in red chalk, and the shoes are third from the last.
+It is not a hard mistake to put right. A military team built the vehicle for a BBC documentary, and once they had changed the gears, it worked. But they had to build one to do it. That is how a machine gets better: you make it, it jams, and you find out why. The British Museum says that the machines on this sheet, like almost all his inventions, were never built.
 
-*In the mirror, line by line:*
+Somebody else might have built it, if they had seen it. He left his papers to his pupil Francesco Melzi, and they were meant to be published. Melzi died in about 1570 with most of the work not done. His son kept the papers in the attic. After that they were given away, sold, and in some cases cut up and pasted into new books. This sheet went from one private collection to the next until 1860, when the British Museum bought it at a sale.
 
-- “On the 23rd of April 1490 I began this book, and recommenced the horse.”
-- “Giacomo came to live with me on St. Mary Magdalen’s day, 1490, aged 10 years.”
-- “The second day I had two shirts cut out for him ... and when I put aside some money to pay for these things he stole ...”
-- “... the money out of the purse; and I could never make him confess, though I was quite certain of the fact.”
-- “The day after, I went to sup with Giacomo Andrea, and the said Giacomo supped for two and did mischief for four; for he brake ...”
-- “... 3 cruets, spilled the wine, and after this came to sup where I ....”
-- “Item: on the 7th day of September he stole a silver point of the value of 22 soldi from Marco ...”
-- “... and when the said Marco had searched for it a long while ...”
-- “... he found it hidden in the said Giacomo’s box.”
-- “Item: on the 26th January following, I, being in the house of Messer Galeazzo da San Severino ...”
-- “... was arranging the festival for his jousting ...”
-- “... Giacomo went to the purse of one of them which lay on the bed with other clothes ...”
-- “... and took out such money as was in it.”
-- “Item: when I was in the same house, Maestro Agostino da Pavia gave to me a Turkish hide ...”
-- “... this Giacomo stole it of me within a month and sold it to a cobbler for 20 soldi ...”
-- “... with which money, by his own confession, he bought anise comfits.”
-- “Item: again, on the 2nd April, Giovan Antonio having left a silver point on a drawing of his ...”
-- “... Giacomo stole it, and this was of the value of 24 soldi ...”
-- In the margin: “Thief, liar, obstinate, glutton.”
-- “The first year”
-- “A cloak, 2 lire”
-- “6 shirts, 4 lire”
-- “3 jerkins, 6 lire”
-- “4 pairs of hose, 7 lire 8 soldi”
-- “1 lined doublet, 5 lire”
-- “24 pairs of shoes, 6 lire 5 soldi”
-- “A cap, 1 lira”
-- “Laces, 1 lira”
-- (Other notes, not about the boy.)
+The first British tank was built in 1915, in Lincoln, by a company that made farm machinery. It had an engine, and it ran on tracks. It was designed to get across a trench, which Leonardo’s would never have done. By then his drawing had been in a museum in London for fifty-five years.
 
-### After the mirror
+So he didn’t give us the tank. He had the right idea and the wrong gears, and he put them both away in a pile of paper. An invention has to leave the page, and his hardly ever did.
 
-What goes unnoticed about Leonardo, I think, is the noise. We have him down as the old man on the sheet, chin on hand, entirely his own, and his notebooks help to keep up the story, because the people in them are mostly dates and prices. But he paid for all those shoes, and somebody was running about in them, down the passage and past the door of a man who was trying to get something finished.
-
-*Sources: rct912363, rct912495, rct912326, rct912574, rct912575, R494, R720, R1350, R1372, R1373, R1384, R1458, R1520, R1522, R1523, R1528, R1534, R1566, richter1883, finestre, vasari, horne, muntz, freud, caterina, nicholl, wikiSalai, wikiMelzi, wikiLeonardo.*
+*Sources: R1340, bm186006169, henryFord, wikiSci, wikiVehicle, stanfordTank, wikiAtlanticus, wikiMelzi, wikiTank, wikiLeonardo.*

@@ -257,8 +257,11 @@ async function lift(s) {
   async function pagePaper(bare, [tx, ty, tw, th]) {
     const lap = 180, W = tw - lap, H = th - lap, res = Buffer.alloc(W * H * 3);
     const wide = [];
+    // The colour the sheet really has on the screen, so that a sheet and the page beside it are the same.
+    const M = [0, 1, 2].map((c) => { let t = 0, k = 0; for (let i = 0; i < n; i += 7) if (bare[i * 4 + 3] > 250) { t += bare[i * 4 + c]; k++; } return t / k; });
+    console.log(`  the paper is ${M.map(Math.round)}`);
     for (let c = 0; c < 3; c++) { const v = new Float32Array(n); for (let i = 0; i < n; i++) v[i] = bare[i * 4 + 3] > 250 ? bare[i * 4 + c] : P[c]; wide.push(await blurPlane(v, w, h, 220)); }
-    const at = (x, y, c) => { const i = (y + ty - y0) * w + x + tx - x0; return bare[i * 4 + c] - wide[c][i] + P[c]; };
+    const at = (x, y, c) => { const i = (y + ty - y0) * w + x + tx - x0; return bare[i * 4 + c] - wide[c][i] + M[c]; };
     for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) for (let c = 0; c < 3; c++) {
       const a = x < lap ? step(0, lap, x) : 1, b = y < lap ? step(0, lap, y) : 1;
       const row = (yy) => (a < 1 ? at(x, yy, c) * a + at(x + W, yy, c) * (1 - a) : at(x, yy, c));
