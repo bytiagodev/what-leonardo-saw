@@ -14,5 +14,4 @@ originals/
 CLAUDE.md
 .astro/
 
-# Superseded design brief, kept on disk only
-docs/fable-brief.md
+docs/
