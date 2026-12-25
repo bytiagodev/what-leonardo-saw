@@ -80,13 +80,10 @@ input[type=range]::-moz-range-thumb { width: 30px; height: 30px; border: 0; bord
 .nojs-only { display: none; }
 
 /* Contents */
-.contents-open {
-  position: fixed; top: 0.7rem; right: max(0.7rem, calc(var(--side) - 1rem)); z-index: 5; font: 700 1.05rem/1 Ysabeau, 'Gill Sans', sans-serif;
-  color: var(--ink); background: var(--blue); border: 0; border-radius: 2em; padding: 0 1rem 0.1rem; min-height: 44px; cursor: pointer;
-}
-.contents-open { transition: translate 0.25s; }
-.contents-open.away:not(:focus-visible) { translate: 0 -4.5rem; }
-.contents-open:hover { background: var(--white); }
+.top { position: fixed; top: 0.7rem; right: max(0.7rem, calc(var(--side) - 1rem)); z-index: 5; display: flex; gap: 0.5rem; transition: translate 0.25s; }
+.top.away:not(:has(:focus-visible)) { translate: 0 -4.5rem; }
+.top button { font: 700 1.05rem/1 Ysabeau, 'Gill Sans', sans-serif; color: var(--ink); background: var(--blue); border: 0; border-radius: 2em; padding: 0 1rem 0.1rem; min-height: 44px; cursor: pointer; }
+.top button:hover { background: var(--white); }
 .contents {
   position: fixed; inset: 0 0 0 auto; height: 100dvh; max-height: none; width: min(34rem, 100vw); border: 0; margin: 0; padding: 4.6rem 2rem 2rem;
   color: var(--ink); background: var(--white); overflow: auto;

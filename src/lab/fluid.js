@@ -1,6 +1,16 @@
 // Puts a fluid scene on a canvas. It starts when the canvas comes near the screen and stops when it leaves.
 export const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+// One button stops every stream on the page. Taking hold of anything red in the water lets it run again.
+const scenes = new Set();
+let still = false;
+export function hold(on) {
+  if (still === on) return;
+  still = on;
+  for (const run of scenes) run();
+  dispatchEvent(new CustomEvent('water', { detail: on }));
+}
+
 export function fluid(canvas, name, { options, onsize, onreport } = {}) {
   const env = { dpr: Math.min(2, devicePixelRatio || 1), calm };
   let send = null, waiting = [], size = [0, 0];
@@ -33,10 +43,15 @@ export function fluid(canvas, name, { options, onsize, onreport } = {}) {
     measure();
   };
 
-  let begun = false;
+  let begun = false, near = false;
+  const run = () => begun && say({ run: near && !still });
+  scenes.add(run);
+  canvas.parentElement.addEventListener('pointerdown', (e) => { if (e.target.closest('.grip')) hold(false); });
+  canvas.parentElement.addEventListener('keydown', (e) => { if (e.target.closest('.grip') && /^(Arrow|Home|End|Enter| )/.test(e.key)) hold(false); });
   new IntersectionObserver(([e]) => {
-    if (e.isIntersecting && !begun) { begun = true; start(); }
-    if (begun) say({ run: e.isIntersecting });
+    near = e.isIntersecting;
+    if (near && !begun) { begun = true; start(); }
+    run();
   }, { rootMargin: '25% 0px' }).observe(canvas);
 
   return say;

@@ -29,6 +29,7 @@ export class Runner {
       this.on = m.run;
       if (this.on && !this.calm) this.next(this.loop);
     }
+    if (!this.on && !this.calm && this.ready && (m.size || m.shapes || m.mask)) this.show(); // stopped, and still in its place
     // With reduced motion the scene settles out of sight, and only the result is shown.
     if (this.calm && this.ready && this.on) {
       clearTimeout(this.settle);

@@ -24,11 +24,14 @@ const { title, cls = '', description, home = false } = Astro.props;
     <link rel="apple-touch-icon" href={at('/apple-touch-icon.png')} />
     <link rel="preload" href={at('/fonts/ysabeau-latin-wght-normal.woff2')} as="font" type="font/woff2" crossorigin />
     <style is:inline set:html={files}></style>
-    <noscript><style>.grip, .acts, .slide, .stage { display: none !important; } .nojs-only { display: block; }</style></noscript>
+    <noscript><style>.stop, .grip, .acts, .slide, .stage { display: none !important; } .nojs-only { display: block; }</style></noscript>
   </head>
   <body>
     <a class="skip" href="#main">Skip to the text</a>
-    <button class="contents-open" popovertarget="contents">Contents</button>
+    <div class="top">
+      {home && <button class="stop" hidden>Stop the water</button>}
+      <button popovertarget="contents">Contents</button>
+    </div>
     <nav id="contents" class="contents" popover aria-label="Contents">
       <button popovertarget="contents" popovertargetaction="hide">Close</button>
       <ol>
@@ -38,10 +41,19 @@ const { title, cls = '', description, home = false } = Astro.props;
     </nav>
     <main id="main" class={cls}><slot /></main>
     <script>
+      import { calm, hold } from '../lab/fluid.js';
       const nav = document.getElementById('contents');
       nav?.addEventListener('click', (e) => { if ((e.target as Element).closest('a')) nav.hidePopover?.(); });
-      // The button leaves while you read down the page and returns when you turn back.
-      const open = document.querySelector('.contents-open')!;
+      // Moving water needs a way to stop it. With reduced motion it never moves.
+      const stop = document.querySelector<HTMLElement>('.stop');
+      if (stop && !calm) {
+        stop.hidden = false;
+        let on = false;
+        stop.addEventListener('click', () => hold(!on));
+        addEventListener('water', (e) => { on = (e as CustomEvent).detail; stop.textContent = on ? 'Let the water run' : 'Stop the water'; });
+      }
+      // The buttons leave while you read down the page and return when you turn back.
+      const open = document.querySelector('.top')!;
       let was = 0;
       addEventListener('scroll', () => {
         const y = scrollY;
