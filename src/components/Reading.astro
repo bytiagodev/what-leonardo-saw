@@ -1,8 +1,0 @@
----
-// A page of reading: one column of prose, set like a book. With a `question`, it opens on it.
-const { text, question = '' } = Astro.props;
----
-<article class="reading">
-  {question && <h2 class="question">{question}</h2>}
-  <div class="prose">{text.map((p) => <p set:html={p} />)}</div>
-</article>

@@ -1,9 +1,0 @@
----
-// Prose, parts of a sheet and paintings, in reading order.
-import Picture from './Picture.astro';
-import Plate from './Plate.astro';
-import Reading from './Reading.astro';
-
-const { parts, question = '' } = Astro.props;
----
-{parts.map((p, i) => p.plate ? <Plate plate={p.plate} /> : p.picture ? <Picture picture={p.picture} /> : <Reading text={p.text} question={i === 0 ? question : ''} />)}
