@@ -1,0 +1,53 @@
+---
+import Drawing from './Drawing.astro';
+import { titleOf } from '../content/parts.js';
+---
+<section class="part" id="heart">
+  <div class="prose">
+    <Drawing id="valve" sheet="aortic-valve" w="33%" small alt="Leonardo's drawing of the valve at the mouth of the aorta, cut through. The stream comes up between the flaps and curls over into the bulges on either side.">
+      The valve cut through. Blood comes up from below, and its edges curl over into the bulges on each side.
+    </Drawing>
+    <h2>{titleOf('heart')}</h2>
+    <p>Blood leaves the heart through a valve with three flaps. The heart squeezes and the flaps open. The heart lets go and they shut, before the blood can fall back. No muscle pulls them. What does?</p>
+    <p>Leonardo looked at the pipe just above the flaps, where the wall swells into three bulges. He had drawn enough water to know what it would do there. The edge of the stream would catch, turn back and curl into each bulge, and the curl would press the flaps together.</p>
+    <p>Then he tested it. He filled the heart of an ox with wax, had a glass model made from the cast, and ran water through it with grass seed in it, so that he could see the current turn.</p>
+  </div>
+
+  <div class="lab" id="pump">
+    <header>
+      <h3>Be the heart</h3>
+      <p>Hold the red pump to squeeze, and let go. The white specks are the grass seed. Watch them turn in the bulges and watch the flaps: nothing here tells them when to shut. They swing on the pressure of the water and nothing else.</p>
+    </header>
+    <div class="stage">
+      <canvas aria-hidden="true"></canvas>
+      <button class="grip" style="--dot:30px" aria-label="Pump. Hold to squeeze the heart, let go to rest it."></button>
+    </div>
+    <div class="says"><p>This is a flat slice with two flaps, where a heart has three. It shows the curl and it shows the flaps shut. It cannot show how much the one helps the other. For that, doctors had to look inside living people.</p></div>
+  </div>
+
+  <div class="prose">
+    <p>In 2014 a team in Oxford did. They filmed blood moving through beating hearts with a magnetic scanner, and saw it curl where Leonardo had drawn the curls. Their paper says so in its title: "Flow vortices in the aortic root: in vivo 4D-MRI confirms predictions of Leonardo da Vinci."</p>
+    <p>He had made his drawing five hundred years before, by thinking about rivers.</p>
+  </div>
+</section>
+
+<style>
+  .stage { --h: clamp(400px, 50vw, 800px); overflow: hidden; }
+  .grip { width: 76px; height: 76px; margin: -38px 0 0 -38px; left: 9%; top: 50%; cursor: pointer; touch-action: manipulation; }
+  .grip:global(.held) { --dot: 25px !important; }
+  @media (max-width: 820px) { .stage { --h: 150vw; } .grip { left: 50%; top: 91%; } }
+</style>
+
+<script>
+  import { fluid } from '../lab/fluid.js';
+
+  const stage = document.querySelector<HTMLElement>('#pump .stage')!;
+  const pump = stage.querySelector<HTMLElement>('.grip')!;
+  const say = fluid(stage.querySelector('canvas')!, 'heart');
+  const squeeze = (on: boolean) => { if (pump.classList.contains('held') !== on) { pump.classList.toggle('held', on); say({ squeeze: on }); } };
+  pump.addEventListener('pointerdown', (e) => { pump.setPointerCapture(e.pointerId); squeeze(true); });
+  for (const end of ['pointerup', 'pointercancel', 'blur']) pump.addEventListener(end, () => squeeze(false));
+  pump.addEventListener('contextmenu', (e) => e.preventDefault());
+  pump.addEventListener('keydown', (e) => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); squeeze(true); } });
+  pump.addEventListener('keyup', () => squeeze(false));
+</script>

@@ -59,7 +59,7 @@ export class Strands {
 
   // place(x, y, out) turns cells into pixels. Threads with the same pen are drawn together.
   draw(ctx, pens, place) {
-    const p = [0, 0];
+    const p = [0, 0], { solid, nx, ny } = this.flow;
     ctx.lineJoin = ctx.lineCap = 'round';
     pens.forEach((pen, tone) => {
       ctx.strokeStyle = pen.color;
@@ -68,12 +68,15 @@ export class Strands {
       for (const t of this.threads) {
         if (t.tone !== tone || t.n < 3) continue;
         const { a } = t;
-        place(a[0], a[1], p);
-        ctx.moveTo(p[0], p[1]);
-        let px = p[0], py = p[1];
-        for (let i = 1; i < t.n; i++) {
-          place(a[i * 2], a[i * 2 + 1], p);
-          ctx.quadraticCurveTo(px, py, (px + p[0]) / 2, (py + p[1]) / 2);
+        let down = false, px = 0, py = 0;
+        for (let i = 0; i < t.n; i++) {
+          const x = a[i * 2], y = a[i * 2 + 1];
+          // Whatever stands in the stream hides the ink that was there before it.
+          if (solid[Math.min(ny - 1, (y + 0.5) | 0) * nx + Math.min(nx - 1, (x + 0.5) | 0)]) { down = false; continue; }
+          place(x, y, p);
+          if (down) ctx.quadraticCurveTo(px, py, (px + p[0]) / 2, (py + p[1]) / 2);
+          else ctx.moveTo(p[0], p[1]);
+          down = true;
           px = p[0];
           py = p[1];
         }

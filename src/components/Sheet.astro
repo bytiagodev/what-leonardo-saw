@@ -1,0 +1,30 @@
+---
+---
+<dialog class="sheet" aria-label="The whole sheet">
+  <img alt="" />
+  <div>
+    <button class="act" data-turn aria-pressed="false">Hold it to a mirror</button>
+    <button class="act" data-shut>Close</button>
+  </div>
+</dialog>
+<script>
+  const box = document.querySelector<HTMLDialogElement>('dialog.sheet')!;
+  const img = box.querySelector('img')!, turn = box.querySelector<HTMLElement>('[data-turn]')!;
+  document.addEventListener('click', (e) => {
+    const a = (e.target as Element).closest<HTMLAnchorElement>('a[data-sheet]');
+    if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    img.src = a.href;
+    img.alt = a.dataset.sheet!;
+    turned(false);
+    box.showModal();
+  });
+  const turned = (on: boolean) => {
+    box.classList.toggle('turned', on);
+    turn.setAttribute('aria-pressed', String(on));
+    turn.textContent = on ? 'Turn it back' : 'Hold it to a mirror';
+  };
+  turn.addEventListener('click', () => turned(!box.classList.contains('turned')));
+  box.querySelector('[data-shut]')!.addEventListener('click', () => box.close());
+  box.addEventListener('click', (e) => { if (e.target === box || e.target === img) box.close(); });
+</script>

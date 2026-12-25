@@ -1,0 +1,18 @@
+---
+// One of his drawings, lifted off its paper. The text runs along the edge of the ink.
+import ink from '../content/ink.json';
+import pictures from '../content/pictures.json';
+const { id, sheet, alt, w = '46%', small = false } = Astro.props;
+const d = ink[id];
+const n = d.left.length;
+const edge = d.left.map((_, b) => Math.min(d.left[b], d.left[Math.max(0, b - 1)], d.left[Math.min(n - 1, b + 1)]));
+const pts = edge.flatMap((x, b) => [`${(x * 100).toFixed(1)}% ${((b / n) * 100).toFixed(1)}%`, `${(x * 100).toFixed(1)}% ${(((b + 1) / n) * 100).toFixed(1)}%`]);
+const shape = `polygon(100% 0%, ${pts.join(', ')}, 100% 100%)`;
+const big = d.widths.at(-1);
+---
+<figure class="drawing" style={`--w:${w}`}>
+  <div class:list={['ink', small && 'small']} style={`shape-outside: ${shape}`}>
+    <img src={`/ink/${id}-${big}.webp`} srcset={d.widths.map((x) => `/ink/${id}-${x}.webp ${x}w`).join(', ')} sizes={`(max-width: 820px) 92vw, ${w.replace('%', 'vw')}`} width={d.width} height={d.height} alt={alt} loading="lazy" />
+  </div>
+  <figcaption><slot /> <a href={`/sheets/${sheet}.jpg`} data-sheet={pictures[sheet].of}>See the whole sheet</a></figcaption>
+</figure>

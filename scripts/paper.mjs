@@ -60,7 +60,7 @@ const out = Buffer.alloc(N * N * 4);
 for (let i = 0; i < N * N; i++) {
   const v = Math.max(-3, Math.min(3, re[i] / sd)) / 3;
   out[i * 4] = out[i * 4 + 1] = out[i * 4 + 2] = v < 0 ? 0 : 255;
-  out[i * 4 + 3] = Math.round(Math.abs(v) * 46);
+  out[i * 4 + 3] = Math.round(Math.abs(v) * 18);
 }
 await sharp(out, { raw: { width: N, height: N, channels: 4 } }).webp({ quality: 40, alphaQuality: 60 }).toFile('public/ink/grain.webp');
 const { channels } = await sharp('originals/sforza-horse.jpg').extract({ left: 2150, top: 60, width: N, height: N }).stats();

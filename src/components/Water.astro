@@ -1,0 +1,61 @@
+---
+import Drawing from './Drawing.astro';
+import { titleOf } from '../content/parts.js';
+---
+<section class="part" id="water">
+  <div class="prose">
+    <Drawing id="water" sheet="water-sheet" w="40%" alt="Leonardo's drawing of water passing four boards. Behind each board the current twists into plaits.">
+      Boards standing in a current. Behind each one the water twists into plaits.
+    </Drawing>
+    <h2>{titleOf('water')}</h2>
+    <p>Put your hand in a stream. The water parts, closes behind your fingers and rolls up. It happens too fast to follow.</p>
+    <p>Leonardo followed it. He stood boards in running water, some square to the current and some aslant, and drew what came off their edges. Then he saw what his drawing looked like:</p>
+    <blockquote>Observe the motion of the surface of the water which resembles that of hair, and has two motions, of which one goes on with the flow of the surface, the other forms the lines of the eddies. <cite>Notebooks, 389</cite></blockquote>
+    <p>Hair hangs down by its weight and turns by its curl. Water runs on with the stream and turns in the eddy. Each has two motions, and the eye sees one line.</p>
+  </div>
+
+  <div class="lab" id="board">
+    <header>
+      <h3>Turn the board</h3>
+      <p>These threads are ink let into a stream. Your computer works out the current as you watch. Take the red end and turn the board: edge on, it hardly troubles the water; square on, it throws off curls, first from one side, then from the other.</p>
+    </header>
+    <div class="stage">
+      <canvas aria-hidden="true"></canvas>
+      <button class="grip" role="slider" aria-label="Angle of the board to the stream" aria-valuemin="-90" aria-valuemax="90" aria-valuenow="60"></button>
+    </div>
+  </div>
+
+  <div class="prose">
+    <Drawing id="falling" sheet="water-falling" w="56%" alt="Leonardo's drawing of two boards in a current. The water piles up against them, then streams away in long strands.">
+      Water piles up against a board and streams away in strands. Lower on the same sheet it falls from a sluice into a pool.
+    </Drawing>
+    <p>Nobody can hold an eddy still to draw it. Leonardo watched until he knew the pattern, and drew that. The curl he found behind a board he found again in rivers and in hair. Near the end of his life he found it in the heart.</p>
+  </div>
+</section>
+
+<script>
+  import { fluid } from '../lab/fluid.js';
+  import { grip, put } from '../lab/grip.js';
+
+  const stage = document.querySelector<HTMLElement>('#board .stage')!;
+  const knob = stage.querySelector<HTMLElement>('.grip')!;
+  let w = 0, h = 0, turn = (62 * Math.PI) / 180;
+  const say = fluid(stage.querySelector('canvas')!, 'stream', { options: { ink: true }, onsize(a, b) { w = a; h = b; set(); } });
+  const down = () => w < h * 0.85;
+  const hub = () => (down() ? [w * 0.5, h * 0.3] : [w * 0.27, h * 0.5]);
+  function set() {
+    const [x, y] = hub(), half = Math.min(w, h) * (down() ? 0.27 : 0.2), a = turn + (down() ? Math.PI / 2 : 0);
+    const dx = Math.cos(a) * half, dy = Math.sin(a) * half;
+    say({ shapes: [{ x: x - dx, y: y - dy, x2: x + dx, y2: y + dy, r: 9 }] });
+    put(knob, x + dx, y + dy);
+    let deg = Math.round((turn * 180) / Math.PI) % 180;
+    if (deg > 90) deg -= 180;
+    if (deg < -90) deg += 180;
+    knob.setAttribute('aria-valuenow', String(deg));
+    knob.setAttribute('aria-valuetext', `${Math.abs(deg)} degrees to the stream`);
+  }
+  grip(knob, {
+    move(x, y) { const [a, b] = hub(); turn = Math.atan2(y - b, x - a) - (down() ? Math.PI / 2 : 0); set(); },
+    nudge(dx, dy) { turn += (dx + dy) * (Math.PI / 36); set(); },
+  });
+</script>
