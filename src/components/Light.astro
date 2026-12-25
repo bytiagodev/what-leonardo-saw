@@ -47,7 +47,7 @@ import { titleOf } from '../content/parts.js';
 
 <script>
   import { lampOn, TILT, DEPTH } from '../lab/lamp.js';
-  import { grip, put, clamp } from '../lab/grip.js';
+  import { grip, put, clamp, narrow } from '../lab/grip.js';
 
   const lab = document.querySelector<HTMLElement>('#lamp')!;
   const canvas = lab.querySelector('canvas')!, knob = lab.querySelector<HTMLElement>('.grip')!, size = lab.querySelector('input')!;
@@ -70,8 +70,8 @@ import { titleOf } from '../content/parts.js';
   new ResizeObserver(() => {
     w = canvas.clientWidth; h = canvas.clientHeight;
     unit = Math.min(h / 4.9, w / 4.9);
-    mid = [w * (w > 820 ? 0.44 : 0.47), h * 0.74];
-    if (w <= 820 && at.x === -2.3) { at.x = -1.6; at.y = 3.5; }
+    mid = [w * (narrow.matches ? 0.47 : 0.44), h * 0.74];
+    if (narrow.matches && at.x === -2.3) { at.x = -1.6; at.y = 3.5; }
     ask();
   }).observe(canvas);
 

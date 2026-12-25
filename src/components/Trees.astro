@@ -47,7 +47,7 @@ import { titleOf } from '../content/parts.js';
 
 <script>
   import { stage, whenSeen } from '../lab/stage.js';
-  import { grip, put, clamp } from '../lab/grip.js';
+  import { grip, put, clamp, narrow } from '../lab/grip.js';
   import { grow, cut, along, wood } from '../lab/tree.js';
   import { calm } from '../lab/fluid.js';
 
@@ -64,7 +64,7 @@ import { titleOf } from '../content/parts.js';
   const girth = (l) => Math.sqrt(wood(l, share)) * box.thick;
 
   const ask = stage(lab.querySelector('canvas')!, (ctx, w, h, now) => {
-    const phone = w <= 820, room = phone ? h - w * 0.4 : h, wide = phone ? w * 0.94 : w * 0.62;
+    const phone = narrow.matches, room = phone ? h - w * 0.4 : h, wide = phone ? w * 0.94 : w * 0.62;
     const k = Math.min((room - 24) / tree.top, wide / (tree.right - tree.left));
     box = { k, x: (phone ? w * 0.03 : w * 0.05) + (wide - (tree.right - tree.left) * k) / 2 - tree.left * k, y: room - 4, thick: k * 0.036 };
     if (!born) born = now;

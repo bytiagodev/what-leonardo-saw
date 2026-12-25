@@ -25,5 +25,8 @@ export function grip(el, { move, nudge }) {
   });
 }
 
+// The width at which the styles change to the phone layout. A scrollbar makes the page narrower than the window,
+// so a width measured on the page can disagree with the styles.
+export const narrow = matchMedia('(max-width: 820px)');
 export const put = (el, x, y) => { el.style.left = `${x}px`; el.style.top = `${y}px`; };
 export const clamp = (v, a, b) => Math.min(b, Math.max(a, v));

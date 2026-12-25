@@ -46,7 +46,7 @@ import { titleOf } from '../content/parts.js';
 
 <script>
   import { stage } from '../lab/stage.js';
-  import { put } from '../lab/grip.js';
+  import { put, narrow } from '../lab/grip.js';
   import { drive, drawn, mended, TEETH } from '../lab/car.js';
 
   const INK = '#0d1a22', WHITE = '#f5f9f8', TAU = Math.PI * 2;
@@ -67,7 +67,7 @@ import { titleOf } from '../content/parts.js';
     gone += moved;
     if (held) tell(fixed ? 'Both pairs of wheels push forwards. It goes.' : 'The back wheels push forwards and the front wheels push backwards. It stays where it is.');
 
-    const phone = w <= 820, k = Math.min(h / 4.9, w / (phone ? 7.4 : 8)), ground = h - k * 0.32;
+    const phone = narrow.matches, k = Math.min(h / 4.9, w / (phone ? 7.4 : 8)), ground = h - k * 0.32;
     const span = w / k + 9, shiver = strain * Math.sin(now / 21) * 0.018;
     const cx = w / 2 + (((gone + span / 2) % span) - span / 2) * k + shiver * k;
     const X = (x: number) => cx + x * k, Y = (y: number) => ground - y * k;
