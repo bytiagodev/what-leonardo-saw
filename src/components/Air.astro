@@ -5,13 +5,18 @@ import { titleOf } from '../content/parts.js';
 ---
 <section class="part" id="air">
   <div class="prose">
-    <Drawing id="parachute" sheet="parachute" w="56%" alt="Leonardo's sketch of a man hanging from a pyramid of linen, with four lines of mirror writing beside him.">
-      The parachute and its note, in mirror writing.
+    <Drawing id="swoop" sheet="birds-15" w="50%" alt="Leonardo's pen sketch of a bird of prey seen from the front, its wings spread and long strokes of wind passing under them.">
+      A bird on the wind, from a page on how a bird climbs without beating its wings.
     </Drawing>
     <h2>{titleOf('air')}</h2>
     <p>Water holds up a boat. Leonardo watched birds and asked whether air could hold up a man.</p>
+  </div>
+  <div class="prose tent-note">
+    <Drawing id="parachute" sheet="parachute" w="56%" alt="Leonardo's sketch of a man hanging from a pyramid of linen, with four lines of mirror writing beside him.">
+      The parachute and its note, in mirror writing.
+    </Drawing>
     <blockquote>An object offers as much resistance to the air as the air does to the object. You may see that the beating of its wings against the air supports a heavy eagle in the highest and rarest atmosphere. <cite>Notebooks, 1126</cite></blockquote>
-    <p>On the same page he drew a man hanging from a tent. Give a man a tent of linen, says the note, with every gap stopped up, twelve braccia wide and twelve high, and he can throw himself from any height without harm. Twelve braccia is about seven metres.</p>
+    <p>Beside those words he drew a man hanging from a tent. Give a man a tent of linen, says the note, with every gap stopped up, twelve braccia wide and twelve high, and he can throw himself from any height without harm. Twelve braccia is about seven metres.</p>
   </div>
 
   <div class="lab" id="tent">
@@ -34,9 +39,22 @@ import { titleOf } from '../content/parts.js';
     <p>Nobody knows whether Leonardo built it. In 2000 a British skydiver, Adrian Nicholas, did. He used canvas, wood and rope, and it weighed 85 kilos. Experts told him it would not fly. A balloon lifted him 3,000 metres above South Africa, and he cut loose.</p>
     <p>It flew. He came down more smoothly, he said, than under a modern parachute. Near the ground he let the tent go and opened a second canopy, because he did not want 85 kilos of timber landing on top of him.</p>
   </div>
+
+  <div class="prose wing">
+    <Drawing id="bat" sheet="birds-15" w="46%" alt="Leonardo's quick sketch of a bat from the front, with jointed wings and a scalloped edge of skin.">
+      The bat, in the margin beside the note.
+    </Drawing>
+    <h3>Copy the bat</h3>
+    <p>He wanted wings as well. About 1505 he filled a notebook of 18 leaves with birds, and on one page he told himself which wing to build:</p>
+    <blockquote>Remember that your flying machine must imitate no other than the bat, because the web is what by its union gives the armour, or strength to the wings. <cite>Notebooks, 1123</cite></blockquote>
+    <p>Feathers stand apart, and air slips between them. A bat's wing is one skin. The tent follows the same rule: stop up every gap, and the air has to push.</p>
+  </div>
 </section>
 
 <style>
+  .tent-note { margin-top: clamp(2rem, 4vw, 3.5rem); }
+  .wing { margin-top: clamp(3rem, 6vw, 5.5rem); }
+  .wing h3 { margin-bottom: 0.7em; }
   .over { position: relative; }
   .stage { --h: clamp(520px, 82vh, 860px); }
   .read { position: absolute; left: var(--side); top: 9%; width: 11em; }
