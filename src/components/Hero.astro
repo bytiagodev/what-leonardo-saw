@@ -11,7 +11,7 @@
 <style>
   .hero { position: relative; height: 100svh; min-height: 600px; overflow: hidden; }
   .hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-  h1 { position: absolute; left: calc(var(--side) - 0.04em); top: 12svh; width: min-content; font-size: min(17.2vw, 29svh); line-height: 0.8; letter-spacing: -0.03em; }
+  h1 { position: absolute; left: calc(var(--side) - 0.04em); top: 12svh; width: min-content; font-size: min(17.2vw, 29svh, (max(100svh, 600px) * 0.825 - 8.5rem) / 2.4); line-height: 0.8; letter-spacing: -0.03em; }
   p { position: absolute; max-width: 27em; text-wrap: pretty; }
   .lead { left: var(--side); bottom: 5.5svh; font-weight: 600; max-width: min(27em, 100% - var(--side) * 2 - 13em); }
   .hint { right: var(--side); bottom: 5.5svh; font-weight: 700; margin: 0; max-width: 11em; }
