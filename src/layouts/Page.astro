@@ -14,6 +14,8 @@ const { title, cls = '', description, home = false } = Astro.props;
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="theme-color" content="#86aabd" />
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    <meta property="og:url" content={new URL(Astro.url.pathname, Astro.site)} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
@@ -24,7 +26,7 @@ const { title, cls = '', description, home = false } = Astro.props;
     <link rel="apple-touch-icon" href={at('/apple-touch-icon.png')} />
     <link rel="preload" href={at('/fonts/ysabeau-latin-wght-normal.woff2')} as="font" type="font/woff2" crossorigin />
     <style is:inline set:html={files}></style>
-    <noscript><style>.stop, .grip, .acts, .slide, .stage { display: none !important; } .nojs-only { display: block; }</style></noscript>
+    <noscript><style>.stop, .grip, .acts, .hint, .lab:not(#ruler), #ruler header, #ruler .tag, #ruler .tall { display: none !important; } #ruler .stage::before { content: none !important; }</style></noscript>
   </head>
   <body>
     <a class="skip" href="#main">Skip to the text</a>
