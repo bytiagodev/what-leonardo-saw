@@ -1,7 +1,7 @@
 ---
 import '../styles/page.css';
 import { parts } from '../content/parts.js';
-const { title, description, home = false } = Astro.props;
+const { title, cls = '', description, home = false } = Astro.props;
 ---
 <!doctype html>
 <html lang="en">
@@ -28,7 +28,7 @@ const { title, description, home = false } = Astro.props;
         <li><a href="/sources">Sources and pictures</a></li>
       </ol>
     </nav>
-    <main id="main"><slot /></main>
+    <main id="main" class={cls}><slot /></main>
     <script>
       const nav = document.getElementById('contents');
       nav?.addEventListener('click', (e) => { if ((e.target as Element).closest('a')) nav.hidePopover?.(); });

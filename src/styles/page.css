@@ -31,11 +31,13 @@ p + p, p + blockquote, blockquote + p { margin-top: 0.85em; }
 /* A part: a headline, prose that runs round a drawing, something to try, and what came of it. */
 .part { padding: clamp(5rem, 13vw, 12rem) var(--side) 0; }
 .prose { display: flow-root; }
-.prose > p, .prose > blockquote { max-width: calc(34em + var(--extra, 0em)); }
+.prose > p, .prose > blockquote { max-width: 40em; }
+@media (min-width: 1000px) { .prose:not(:has(figure)) > p { font-size: 1.3em; line-height: 1.38; } }
 .prose:has(figure) > p, .prose:has(figure) > blockquote { max-width: none; }
 
 blockquote { font-style: italic; font-size: 1.36em; line-height: 1.25; font-weight: 450; text-wrap: pretty; }
-blockquote cite { font-style: normal; font-size: 0.62em; font-weight: 500; white-space: nowrap; }
+cite { font-style: normal; font-size: 0.84em; white-space: nowrap; }
+blockquote cite { font-size: 0.62em; font-weight: 500; }
 
 figure.drawing { display: contents; }
 .drawing .ink { float: right; width: var(--w, 46%); shape-margin: 2.2rem; margin: 0 0 0 2rem; }

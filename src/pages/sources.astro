@@ -1,0 +1,59 @@
+---
+import Page from '../layouts/Page.astro';
+import Sheet from '../components/Sheet.astro';
+import sources from '../content/sources.json';
+import pictures from '../content/pictures.json';
+import { titleOf } from '../content/parts.js';
+const commons = (f) => 'https://commons.wikimedia.org/wiki/File:' + encodeURIComponent(f.replaceAll(' ', '_'));
+---
+<Page cls="sources" title="Sources and pictures: What Leonardo Saw" description="Where every fact, quotation and picture on What Leonardo Saw comes from.">
+  <h1>Sources and pictures</h1>
+  <p class="back"><a href="/">Back to What Leonardo Saw</a></p>
+
+  <h2>His words</h2>
+  <p>Every quotation is from <a href="https://www.gutenberg.org/ebooks/5000">The Notebooks of Leonardo da Vinci</a>, translated by Jean Paul Richter and published in 1883. The number beside a quotation is Richter's paragraph. The last line is number 1365. The measures of the body are number 343.</p>
+
+  <h2>The facts</h2>
+  {sources.map((s) => (
+    <section>
+      <h3>{titleOf(s.part)}</h3>
+      <ul>{s.items.map(([what, where, url]) => <li>{what}: <a href={url}>{where}</a></li>)}</ul>
+    </section>
+  ))}
+
+  <h2>The experiments</h2>
+  <ul>
+    <li>The streams, the air and the heart run a two-dimensional fluid worked out by the lattice Boltzmann method. It behaves like a real fluid, slowed down and flattened. It is not a measurement of a river, a parachute or a heart.</li>
+    <li>The speed of the parachute comes from the balance of weight and drag, with a drag coefficient of 0.8, which is usual for a flat canopy.</li>
+    <li>The tree is grown at random, and shares its wood at every fork by Leonardo's rule.</li>
+    <li>The shadow is worked out at every point by how much of the lamp the ball hides.</li>
+    <li>The car has the wheels and gears of the drawing, simplified to one shaft.</li>
+  </ul>
+
+  <h2>The pictures</h2>
+  <p>All are by Leonardo and out of copyright. The scans come from Wikimedia Commons, where they are marked public domain. For the drawings on the page, a program removed the paper and kept the ink. Nothing was redrawn.</p>
+  <ul class="pics">
+    {Object.entries(pictures).map(([id, p]) => (
+      <li><a href={`/sheets/${id}.jpg`} data-sheet={p.of}><img src={`/sheets/${id}.jpg`} alt="" loading="lazy" /></a><p><b>{p.title}.</b> {p.holder}. <a href={commons(p.file)}>The scan</a></p></li>
+    ))}
+  </ul>
+
+  <h2>The type</h2>
+  <p>Ysabeau, by Christian Thalmann, under the SIL Open Font License.</p>
+  <Sheet />
+</Page>
+
+<style is:global>
+  .sources { padding: clamp(4.5rem, 9vw, 8rem) var(--side) 5rem; }
+  .sources h1 { font-size: clamp(3rem, 9vw, 8rem); }
+  .sources h2 { font-size: clamp(1.9rem, 3.4vw, 3.2rem); margin: 1.8em 0 0.5em; max-width: none; }
+  .sources h3 { font-size: 1.15em; margin: 1.2em 0 0.3em; letter-spacing: 0; }
+  .sources > p, .sources ul:not(.pics) { max-width: 42em; }
+  .sources ul { padding-left: 1.1em; }
+  .sources li + li { margin-top: 0.4em; }
+  .sources .back { margin-top: 1.4rem; }
+  .sources .pics { list-style: none; padding: 0; margin-top: 2rem; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: 2.4rem 2rem; }
+  .sources .pics li { margin: 0; }
+  .sources .pics img { height: 15rem; width: 100%; object-fit: contain; object-position: left bottom; }
+  .sources .pics p { font-size: 0.82em; line-height: 1.35; margin-top: 0.7rem; }
+</style>

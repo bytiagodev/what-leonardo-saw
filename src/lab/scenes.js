@@ -11,6 +11,7 @@ const PENS = [
   { color: INK, width: 1.8 },
   { color: WHITE, width: 1.7 },
 ];
+const LEAD = 14; // cells of stream before it reaches the picture
 const PAD = 10; // rows of stream above and below the picture, so that its edges never run dry
 
 function inside(shape, x, y) {
@@ -46,20 +47,20 @@ export class Stream {
     this.dir = this.want === 'auto' ? (w < h * 0.85 ? 'down' : 'right') : this.want;
     const along = this.dir === 'right' ? w : h, across = this.dir === 'right' ? h : w;
     this.cs = Math.max(4.5, Math.sqrt((w * h) / this.cells));
-    const nx = Math.ceil(along / this.cs) + 3, ny = Math.ceil(across / this.cs) + PAD * 2;
+    const nx = Math.ceil(along / this.cs) + LEAD + 6, ny = Math.ceil(across / this.cs) + PAD * 2;
     this.flow = new Flow(nx, ny);
     const n = Math.round(ny / this.spread), seeds = [];
     for (let i = 0; i < n; i++) {
       const r = ((i * 7919) % 101) / 101;
       seeds.push({ x: 0.5, y: 0.5 + (i * (ny - 2)) / (n - 1), tone: r < 0.16 ? 3 : r < 0.5 ? 0 : r < 0.82 ? 1 : 2 });
     }
-    this.threads = new Strands(this.flow, seeds, { gap: 1.4, max: 1100 });
+    this.threads = new Strands(this.flow, seeds, { gap: 1.4, max: 900, loose: Math.round(this.cells / 200) });
     this.threads.lay();
     this.stand();
   }
 
   place = (x, y, out) => {
-    const a = (x - 0.5) * this.cs, b = (y + 0.5 - PAD) * this.cs;
+    const a = (x - 0.5 - LEAD) * this.cs, b = (y + 0.5 - PAD) * this.cs;
     if (this.dir === 'right') { out[0] = a; out[1] = b; }
     else if (this.dir === 'down') { out[0] = b; out[1] = a; }
     else { out[0] = b; out[1] = this.h - a; }
@@ -69,7 +70,7 @@ export class Stream {
     if (!this.flow) return;
     const p = [0, 0], { mask, shapes } = this;
     this.flow.setSolid((x, y) => {
-      if (x < 2) return false;
+      if (x < 4) return false;
       this.place(x, y, p);
       if (mask) {
         const i = Math.floor(p[0] * mask.k), j = Math.floor(p[1] * mask.k);

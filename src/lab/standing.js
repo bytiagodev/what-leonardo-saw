@@ -8,6 +8,7 @@ export async function standing(box, words) {
   let at = null;
   await document.fonts.ready;
   const say = fluid(box.querySelector('canvas'), 'stream', {
+    options: { dir: 'right' }, // along the lines of type, so that they part it and do not dam it
     onsize(w, h, say) {
       at ??= { x: post.offsetLeft + half, y: post.offsetTop + half };
       say({ mask: letters(box, words) });

@@ -32,6 +32,7 @@ export class Runner {
     // With reduced motion the scene settles out of sight, and only the result is shown.
     if (this.calm && this.ready && this.on) {
       clearTimeout(this.settle);
+      this.show();
       this.settle = setTimeout(() => {
         for (let i = 0; i < (this.scene.still ?? 260); i++) this.scene.tick(this.scene.steps[1]);
         this.show();

@@ -126,11 +126,12 @@ export class Flow {
       }
     }
 
-    // In at the left, out at the right.
+    // In at the left, out at the right. In open water the inlet holds the pressure even: whatever stands
+    // in the way may slow the stream, and it must not dam it.
     const g = this.g;
     for (let y = 0; y < ny; y++) {
       const c = y * nx;
-      if (!solid[c]) this.fill(c, rho[c + 1] || 1, this.inflow ? this.inflow(y) : u0, 0, g);
+      if (!solid[c]) this.fill(c, this.walls ? rho[c + 1] || 1 : 1, this.inflow ? this.inflow(y) : u0, 0, g);
       const o = c + nx - 1;
       if (!solid[o]) for (let i = 0; i < 9; i++) g[i][o] = g[i][o - 1];
       ux[o] = ux[o - 1];
