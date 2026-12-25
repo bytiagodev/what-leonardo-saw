@@ -8,7 +8,7 @@ The parts follow from each other:
 
 1. **Water curls like hair.** He drew currents as threads. Put a post in the stream and see why.
 2. **The same curl shuts the heart.** He took what he knew of rivers into the heart and was proved right in 2014.
-3. **Air pushes back.** If air behaves like water it can hold a man up. His parachute flew in 2000.
+3. **Air pushes back.** Air resists a body as the body resists the air, so it can hold a man up. His parachute flew in 2000.
 4. **The branches add up to the trunk.** Rivers split, vessels split, trees split, and one rule covers them.
 5. **A bigger light makes a softer shadow.** The rule behind the Mona Lisa's face.
 6. **You are as wide as you are tall.** He measured people as he measured trees.

@@ -69,9 +69,10 @@ test('the car as drawn goes nowhere, and with one gear moved it rolls forwards',
 });
 
 test('a stream half blocked near its mouth, as the title blocks it on a phone, never blows up', () => {
-  const f = new Flow(110, 200);
-  f.setSolid((x, y) => x > 16 && x < 92 && y % 30 < 17);
-  for (let i = 0; i < 3500; i++) f.step();
+  const lines = [[25, 42], [44, 60], [62, 78], [108, 130], [160, 192]];
+  const f = new Flow(95, 205);
+  f.setSolid((x, y) => x >= 4 && x < 86 && lines.some(([a, b]) => y >= a && y < b));
+  for (let i = 0; i < 6000; i++) f.step();
   let thin = 9, thick = 0;
   for (let c = 0; c < f.rho.length; c++) if (!f.solid[c]) { thin = Math.min(thin, f.rho[c]); thick = Math.max(thick, f.rho[c]); }
   assert.ok(thin > 0.6 && thick < 1.4, `density from ${thin} to ${thick}`);

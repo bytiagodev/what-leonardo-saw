@@ -1,34 +1,41 @@
-# Dimmi
+# What Leonardo Saw
 
-*Dimmi* is Italian for "tell me". This is a website about who Leonardo da Vinci was: a book you read on a screen. You look at one of his drawings for a while, then you read.
+Leonardo da Vinci watched water, hearts, trees and birds until he could say how they work. This site takes six things he worked out by looking, and one he got wrong, and lets you test each of them.
 
-## Status
+| Part | What you do |
+| --- | --- |
+| Water curls like hair | Turn a board in a stream and watch the curls come off it |
+| The same curl shuts the heart | Pump a heart valve whose flaps move only on the pressure of the water |
+| Air pushes back | Size Leonardo's parachute and see how hard a man lands |
+| The branches add up to the trunk | Cut a tree at any height and fit the cut ends together |
+| A bigger light makes a softer shadow | Move and resize the lamp that lights a ball |
+| You are as wide as you are tall | Set the Vitruvian Man to your own height |
+| He never saw this one move | Crank the armoured car, then move the gear he put in the wrong place |
 
-In development, and not published. What is here is a finished sample: the opening and one chapter, "Did his inventions help build the things we use today?". Five more questions and an ending are planned. The rules it is built by are in `docs/rules.md`.
-
-## What is in it
-
-- **One argument, told on his drawings.** Each part of a sheet runs across the whole screen, with the words about it underneath (`src/components/Plate.astro`).
-- **His sheets, edge to edge.** Shown as they were scanned, with stains and torn edges, brought to the one paper colour of the site by `scripts/build-lift.mjs`.
-- **A drawing that draws itself.** The ink of the first sheet arrives stroke by stroke. A WebGL shader shows it in the order given by a map made for the sheet (`src/scripts/draw.js`, `src/scripts/look.js`).
-- **Chalk that explains.** Red arrows, ours, are drawn over the wheels to show why the machine could not move.
-- **Works without JavaScript** and with reduced motion: the drawings are still pages and all the text is there.
-
-## Running it
+## Run it
 
 ```
 npm install
 npm run dev
 ```
 
-`npm run build` writes the static site to `dist/`.
+| Command | What it does |
+| --- | --- |
+| `npm run build` | Builds the site into `dist/` |
+| `npm test` | Tests the physics: the stream, the valve, the parachute, the tree, the car |
+| `npm run prose` | Reads the built pages for filler, em dashes and long sentences |
+| `npm run ink` | Lifts his ink off the scans listed in `data/drawings.json` |
+| `npm run paper` | Makes the page's paper from the blue sheet of the rider |
+| `npm run painting` | Crops the Mona Lisa |
 
-The web images are in `public/sheets/`. The original scans they are made from are not in the repository: `npm run images` fetches them from Wikimedia Commons into `originals/`, and `npm run lift` makes the sheets again. The other files in that folder belong to an earlier version and are kept as material.
+The last three need the full-size scans in `originals/`, which stay out of git. `CREDITS.md` names each one.
 
-## Images
+## How it works
 
-Leonardo's works are in the public domain. The scans come from Wikimedia Commons, tagged public domain. `CREDITS.md` lists each one with its source and holding institution.
+- Astro, plain JavaScript and one typeface. No framework.
+- `src/lab/flow.js` is a two-dimensional fluid (lattice Boltzmann). It runs in a worker, so the page stays smooth, and it stops when it leaves the screen.
+- `src/lab/strands.js` lets threads of ink go into that fluid. The title of the page stands in it as a solid object, letter by letter.
+- `src/lab/valve.js` never tells the flaps to shut. The tests check that they do.
+- Everything red can be dragged, touched or moved with the keyboard. The text and drawings read whole without JavaScript.
 
-## Built with
-
-[Astro](https://astro.build), plain JavaScript, WebGL, and [sharp](https://sharp.pixelplumbing.com) for the image pipeline.
+`docs/review.md` says what was wrong with the versions before this one. `docs/plan.md` says what this one is for.
