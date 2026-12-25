@@ -57,5 +57,6 @@ import { titleOf } from '../content/parts.js';
   grip(knob, {
     move(x, y) { const [a, b] = hub(); turn = Math.atan2(y - b, x - a) - (down() ? Math.PI / 2 : 0); set(); },
     nudge(dx, dy) { turn += (dx + dy) * (Math.PI / 36); set(); },
+    ends(top) { turn = top ? Math.PI / 2 : -Math.PI / 2; set(); },
   });
 </script>

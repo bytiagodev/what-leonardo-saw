@@ -138,6 +138,7 @@ import { titleOf } from '../content/parts.js';
       ask();
     },
     nudge(dx, dy) { at = clamp(at + (dx - dy) * 0.03, 0, 0.999); ask(); },
+    ends(top) { at = top ? 0.999 : 0; ask(); },
   });
   const setShare = (v: number) => { share = v; slide.value = String(v); slide.setAttribute('aria-valuetext', `${Math.round(v * 100)} parts of every 100`); rule.hidden = v === 1; ask(); };
   slide.addEventListener('input', () => setShare(Math.abs(+slide.value - 1) < 0.015 ? 1 : +slide.value));

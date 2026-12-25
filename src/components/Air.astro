@@ -75,5 +75,5 @@ import { titleOf } from '../content/parts.js';
     });
   }
   const to = (v: number) => { b = clamp(v, 3, 16); set(); };
-  grip(corner, { move: (x) => to(((x - middle()) * 2) / scale() / BRACCIO), nudge: (dx, dy, far) => to(b + (dx - dy) * (far ? 2 : 0.5)) });
+  grip(corner, { move: (x) => to(((x - middle()) * 2) / scale() / BRACCIO), nudge: (dx, dy, far) => to(b + (dx - dy) * (far ? 2 : 0.5)), ends: (top) => to(top ? 16 : 3) });
 </script>

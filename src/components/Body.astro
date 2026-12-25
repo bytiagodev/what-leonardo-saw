@@ -26,7 +26,7 @@ const man = ink.man, line = ink.line;
         <span class="tag foot" data-part="0.142857">Foot</span>
       </div>
       <p class="tall"><output aria-live="polite"></output></p>
-      <button class="grip" role="slider" aria-orientation="vertical" aria-label="Your height in centimetres" aria-valuemin="120" aria-valuemax="210" aria-valuenow="170"></button>
+      <button class="grip" role="slider" aria-orientation="vertical" aria-label="Your height in centimetres" aria-valuemin="120" aria-valuemax="205" aria-valuenow="170"></button>
     </div>
     <p class="credit"><a href={at('/sheets/vitruvian-man.jpg')} data-sheet={pictures['vitruvian-man'].of}>See the whole sheet</a></p>
   </div>
@@ -90,6 +90,7 @@ const man = ink.man, line = ink.line;
   grip(knob, {
     move(x, y) { cm = clamp(((stage.clientHeight - man.offsetHeight * 0.007 - y) / full()) * TOP, 120, 205); set(); },
     nudge(dx, dy, far) { cm = clamp(cm + (dx - dy) * (far ? 10 : 1), 120, 205); set(); },
+    ends(top) { cm = top ? 205 : 120; set(); },
   });
   new ResizeObserver(set).observe(stage);
   man.querySelector('img')!.addEventListener('load', set);

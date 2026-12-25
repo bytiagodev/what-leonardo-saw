@@ -1,6 +1,7 @@
 // The red things. A grip can be dragged with a mouse or a finger, or moved with the arrow keys.
 // move(x, y) gets a point inside the grip's parent, in pixels. nudge(dx, dy) gets -1, 0 or 1 for each arrow.
-export function grip(el, { move, nudge }) {
+// ends(top) is for a grip that runs along a scale: Home goes to its foot and End to its top.
+export function grip(el, { move, nudge, ends }) {
   let hold = null;
   el.addEventListener('pointerdown', (e) => {
     if (e.button) return;
@@ -18,6 +19,7 @@ export function grip(el, { move, nudge }) {
   el.addEventListener('pointerup', drop);
   el.addEventListener('pointercancel', drop);
   el.addEventListener('keydown', (e) => {
+    if (ends && (e.key === 'Home' || e.key === 'End')) { e.preventDefault(); ends(e.key === 'End'); return; }
     const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
     if (!d) return;
     e.preventDefault();
