@@ -54,7 +54,7 @@ export class Stream {
       const r = ((i * 7919) % 101) / 101;
       seeds.push({ x: 0.5, y: 0.5 + (i * (ny - 2)) / (n - 1), tone: r < 0.16 ? 3 : r < 0.5 ? 0 : r < 0.82 ? 1 : 2 });
     }
-    this.threads = new Strands(this.flow, seeds, { gap: 1.4, max: 900, loose: Math.round(this.cells / 200) });
+    this.threads = new Strands(this.flow, seeds, { gap: 1.4, max: 900, loose: Math.round(this.cells / 60) });
     this.threads.lay();
     this.stand();
   }
