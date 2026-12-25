@@ -1,21 +1,15 @@
 {
-  "name": "dimmi",
+  "name": "what-leonardo-saw",
   "private": true,
   "type": "module",
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "images": "node scripts/fetch-images.mjs",
-    "credits": "node scripts/make-credits.mjs",
-    "sheets": "node scripts/build-sheets.mjs",
-    "writing": "node scripts/build-writing.mjs",
-    "links": "node scripts/check-links.mjs",
-    "script": "node scripts/export-script.mjs",
+    "ink": "node scripts/ink.mjs",
+    "paper": "node scripts/paper.mjs",
     "test": "node --test tests/*.test.mjs",
-    "blank": "node scripts/build-blank.mjs",
-    "order": "node scripts/build-order.mjs",
-    "lift": "node scripts/build-lift.mjs"
+    "prose": "node scripts/prose.mjs"
   },
   "dependencies": {
     "astro": "^7.4.8"
