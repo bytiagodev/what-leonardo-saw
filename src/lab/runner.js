@@ -56,6 +56,7 @@ export class Runner {
     // Do less per frame on a slow machine: the water runs slower and the page stays smooth.
     this.cost += (performance.now() - t - this.cost) * 0.1;
     const [low, high] = this.scene.steps;
+    if (this.n > high) this.n = high;
     if (this.cost > 14 && this.n > low) this.n -= 0.1;
     else if (this.cost < 11 && this.n < high) this.n += 0.05;
   };

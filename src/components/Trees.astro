@@ -1,0 +1,147 @@
+---
+import Drawing from './Drawing.astro';
+import { titleOf } from '../content/parts.js';
+---
+<section class="part" id="trees">
+  <div class="prose">
+    <Drawing id="seed" sheet="heart-seed" w="38%" small alt="Leonardo's sketch of a seed and a heart, side by side. Each has roots below and a stem above.">
+      A peach stone and a heart, each with roots below and a stem above. Leonardo wrote "noccolo", stone, in the one and "core", heart, in the other.
+    </Drawing>
+    <h2>{titleOf('trees')}</h2>
+    <p>A river divides into channels. A vessel divides into smaller vessels, a trunk into boughs and twigs. Leonardo drew all three, and saw one plan in them. In each, what flows in at the bottom has to come out at the top.</p>
+    <p>So he looked for the sum:</p>
+    <blockquote>All the branches of a tree at every stage of its height when put together are equal in thickness to the trunk. <cite>Notebooks, 394</cite></blockquote>
+    <p>Saw through every branch at the same distance from the root, tie the cut ends in a bundle, and the bundle is as thick as the trunk. He says the same of rivers: all the channels, put together, equal the main stream.</p>
+  </div>
+
+  <div class="lab" id="saw">
+    <header>
+      <h3>Cut the tree</h3>
+      <p>Slide the red ring up the tree. Every branch it passes is cut there, and the cut ends are fitted together into one disc. The thin circle is the trunk.</p>
+    </header>
+    <div class="stage">
+      <canvas aria-hidden="true"></canvas>
+      <button class="grip" role="slider" aria-orientation="vertical" aria-label="Height of the cut" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></button>
+    </div>
+    <div class="says">
+      <p><output aria-live="polite"></output></p>
+      <div class="acts">
+        <label class="slide">Wood left after each fork <input type="range" min="0.7" max="1.3" step="0.01" value="1" /></label>
+        <button class="act" data-again>Grow another</button>
+        <button class="act" data-rule hidden>Back to the rule</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="prose">
+    <p>This tree was grown by his rule, so the disc is always full. Break the rule with the slider and look at what grows: a pole with a whisk on top, or a thin stem under boughs it could never carry.</p>
+    <p>Real trees come close to the rule, and many break it. In 2011 the physicist Christophe Eloy showed why they come close. Take a tree in which the wind strains every branch equally, twig and trunk alike. Work out how thick each branch must be, and you arrive at Leonardo's rule.</p>
+  </div>
+</section>
+
+<style>
+  .stage { --h: clamp(520px, 84vh, 880px); }
+  .grip { cursor: ns-resize; }
+  @media (max-width: 820px) { .stage { --h: 165vw; } }
+</style>
+
+<script>
+  import { stage, whenSeen } from '../lab/stage.js';
+  import { grip, put, clamp } from '../lab/grip.js';
+  import { grow, cut, along, wood } from '../lab/tree.js';
+  import { calm } from '../lab/fluid.js';
+
+  const INK = '#0d1a22', WHITE = '#f5f9f8', RED = '#9f1f16';
+  const lab = document.querySelector<HTMLElement>('#saw')!;
+  const ring = lab.querySelector<HTMLElement>('.grip')!, says = lab.querySelector('output')!;
+  const slide = lab.querySelector('input')!, rule = lab.querySelector<HTMLElement>('[data-rule]')!;
+  // Skip the squat ones: they waste the height of the screen.
+  const next = () => { let t; do t = grow(++seed); while ((t.right - t.left) / t.top > 1.02); return t; };
+  let seed = 11, tree = next(), share = 1, at = 0.66, born = 0, seen = calm;
+  let box = { k: 1, x: 0, y: 0, thick: 1 };
+
+  const spot = (l, t) => { const p = along(l, t); return { ...p, X: box.x + p.x * box.k, Y: box.y - p.y * box.k }; };
+  const girth = (l) => Math.sqrt(wood(l, share)) * box.thick;
+
+  const ask = stage(lab.querySelector('canvas')!, (ctx, w, h, now) => {
+    const phone = w <= 820, room = phone ? h - w * 0.4 : h, wide = phone ? w * 0.94 : w * 0.62;
+    const k = Math.min((room - 24) / tree.top, wide / (tree.right - tree.left));
+    box = { k, x: (phone ? w * 0.03 : w * 0.05) + (wide - (tree.right - tree.left) * k) / 2 - tree.left * k, y: room - 4, thick: k * 0.036 };
+    if (!born) born = now;
+    const age = seen ? (calm ? 9 : (now - born) / 1700) : 0, front = age * tree.reach * 1.35;
+
+    ctx.lineCap = 'round';
+    for (const pass of [0, 1]) for (const l of tree.limbs) {
+      if (l.from > front) continue;
+      const end = Math.min(1, (front - l.from) / (l.to - l.from)), r = girth(l);
+      if (pass && r < 2.2) continue;
+      ctx.beginPath();
+      for (let i = 0; i <= 8; i++) {
+        const p = spot(l, (i / 8) * end), off = pass ? -r * 0.62 : 0;
+        i ? ctx.lineTo(p.X + off * p.dy, p.Y + off * p.dx) : ctx.moveTo(p.X + off * p.dy, p.Y + off * p.dx);
+      }
+      ctx.strokeStyle = pass ? WHITE : INK;
+      ctx.lineWidth = pass ? Math.max(0.8, r * 0.12) : Math.max(0.7, r * 2);
+      ctx.stroke();
+    }
+
+    // the cut
+    const d = at * tree.reach, ends = cut(tree, d, share);
+    ctx.strokeStyle = RED;
+    ctx.lineCap = 'butt';
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    if (front >= d) for (const c of ends) {
+      const p = spot(c.limb, c.t), r = girth(c.limb) + 4;
+      ctx.moveTo(p.X - r * p.dy, p.Y - r * p.dx);
+      ctx.lineTo(p.X + r * p.dy, p.Y + r * p.dx);
+    }
+    ctx.stroke();
+    const m = ends.find((c) => c.limb.main) ?? ends[0], p = spot(m.limb, m.t);
+    put(ring, p.X, p.Y);
+
+    // the cut ends, laid one round the next: each band has the area of one branch
+    const R = phone ? w * 0.15 : Math.min(w * 0.115, h * 0.23), cx = phone ? w / 2 : w * 0.83, cy = phone ? h - w * 0.19 : h * 0.5;
+    let sum = 0;
+    ends.forEach((c, i) => {
+      const a = Math.sqrt(sum) * R, b = Math.sqrt((sum += c.area)) * R;
+      ctx.beginPath();
+      ctx.arc(cx, cy, b, 0, Math.PI * 2);
+      ctx.arc(cx, cy, a, 0, Math.PI * 2, true);
+      ctx.fillStyle = i % 2 ? WHITE : INK;
+      ctx.fill();
+    });
+    ctx.strokeStyle = INK;
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.arc(cx, cy, R, 0, Math.PI * 2);
+    ctx.stroke();
+
+    const n = ends.length, parts = Math.round(sum * 100);
+    const text = `${n === 1 ? 'One branch' : `${n} branches`} cut. For every 100 parts of wood in the trunk, ${n === 1 ? 'it has' : 'they have'} ${parts}.`;
+    if (says.textContent !== text) says.textContent = text;
+    ring.setAttribute('aria-valuenow', String(Math.round(at * 100)));
+    ring.setAttribute('aria-valuetext', text);
+    return seen && front < tree.reach * 1.6;
+  });
+
+  // The ring runs on the thickest line of branches, from root to twig.
+  const spine = () => tree.limbs.filter((l) => l.main);
+  grip(ring, {
+    move(x, y) {
+      let best = 1e9, to = at;
+      for (const l of spine()) for (let i = 0; i <= 10; i++) {
+        const q = spot(l, i / 10), far = Math.hypot((q.X - x) * 0.5, q.Y - y);
+        if (far < best) { best = far; to = (l.from + (i / 10) * (l.to - l.from)) / tree.reach; }
+      }
+      at = clamp(to, 0, 0.999);
+      ask();
+    },
+    nudge(dx, dy) { at = clamp(at + (dx - dy) * 0.03, 0, 0.999); ask(); },
+  });
+  const setShare = (v: number) => { share = v; slide.value = String(v); slide.setAttribute('aria-valuetext', `${Math.round(v * 100)} parts of every 100`); rule.hidden = v === 1; ask(); };
+  slide.addEventListener('input', () => setShare(Math.abs(+slide.value - 1) < 0.015 ? 1 : +slide.value));
+  rule.addEventListener('click', () => { setShare(1); slide.focus(); });
+  lab.querySelector('[data-again]')!.addEventListener('click', () => { tree = next(); born = 0; ask(); });
+  whenSeen(lab.querySelector('.stage')!, () => { if (!seen) { seen = true; born = 0; ask(); } });
+</script>

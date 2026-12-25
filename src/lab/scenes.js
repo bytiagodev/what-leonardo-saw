@@ -80,6 +80,8 @@ export class Stream {
   }
 
   set(m) {
+    if (m.steps) this.steps = m.steps;
+    if (m.canopy) this.canopy = m.canopy;
     if (m.mask) this.mask = m.mask;
     if (m.shapes) this.shapes = m.shapes;
     if (m.mask || m.shapes) this.stand();
@@ -92,6 +94,7 @@ export class Stream {
 
   draw(ctx) {
     this.threads.draw(ctx, PENS, this.place);
+    if (this.canopy) this.tent(ctx);
     if (!this.ink) return;
     ctx.fillStyle = ctx.strokeStyle = INK;
     ctx.lineCap = 'round';
@@ -201,5 +204,26 @@ export class Heart {
     }
   }
 }
+
+// Leonardo's tent: four sides of linen on a square frame, with a pole down the middle.
+Stream.prototype.tent = function (ctx) {
+  const { x, top, base, half, scale } = this.canopy, dip = half * 0.16;
+  const corner = [[x - half, base], [x - half * 0.18, base + dip], [x + half, base], [x + half * 0.18, base - dip]];
+  const line = (...p) => { ctx.beginPath(); p.forEach((q, i) => (i ? ctx.lineTo(...q) : ctx.moveTo(...q))); ctx.stroke(); };
+  ctx.strokeStyle = INK;
+  ctx.lineJoin = ctx.lineCap = 'round';
+  ctx.lineWidth = 0.9;
+  // the shaded side, hatched downwards from left to right, as a left-handed man hatches
+  for (let i = 1; i < 26; i++) {
+    const t = i / 26, a = [x + (corner[1][0] - x) * t, top + (corner[1][1] - top) * t], b = [x + half * t, top + (base - top) * t];
+    line(a, [a[0] + (b[0] - a[0]) * 0.42, a[1] + (b[1] - a[1]) * 0.42 + half * 0.05 * t]);
+  }
+  ctx.lineWidth = Math.max(2.2, scale * 0.07);
+  line([x, top], corner[0], corner[1], corner[2], [x, top], corner[1]);
+  ctx.lineWidth = Math.max(1.6, scale * 0.05);
+  line([x, base], [x, base + scale * 0.75]);
+  ctx.lineWidth = 0.9;
+  for (const c of [corner[0], corner[1], corner[2]]) line(c, [x, base + scale * 0.75]);
+};
 
 export const scenes = { stream: (o) => new Stream(o), heart: () => new Heart() };
