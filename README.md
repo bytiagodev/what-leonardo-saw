@@ -52,5 +52,5 @@ Leonardo's works are in the public domain, and the scans come from Wikimedia Com
 ---
 
 <p align="center">
-  <sub>Built by <a href="https://bytiago.com/en/">Tiago Teixeira</a></sub>
+  <sub>Code under the <a href="LICENSE">MIT licence</a> · Built by <a href="https://bytiago.com/en/">Tiago Teixeira</a></sub>
 </p>
