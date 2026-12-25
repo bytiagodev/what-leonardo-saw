@@ -25,31 +25,7 @@
 </style>
 
 <script>
-  import { fluid } from '../lab/fluid.js';
-  import { grip, put, clamp } from '../lab/grip.js';
-  import { letters } from '../lab/letters.js';
-
+  import { standing } from '../lab/standing.js';
   const hero = document.querySelector<HTMLElement>('.hero')!;
-  const post = hero.querySelector<HTMLElement>('.grip')!;
-  const R = 24;
-  let at = { x: 0, y: 0 }, moved = false;
-  const send = document.fonts.ready.then(() => {
-    const say = fluid(hero.querySelector('canvas')!, 'stream', {
-      onsize(w, h, say) {
-        if (!moved) at = { x: post.offsetLeft + 32, y: post.offsetTop + 32 };
-        at.x = clamp(at.x, 24, w - 24);
-        at.y = clamp(at.y, 24, h - 24);
-        say({ mask: letters(hero, { shapes: [hero.querySelector('h1')!], blocks: [...hero.querySelectorAll('p')] }) });
-        go(say);
-      },
-    });
-    return say;
-  });
-  const go = (say) => { put(post, at.x, at.y); say({ shapes: [{ ...at, r: R }] }); };
-  const to = (x, y) => {
-    moved = true;
-    at = { x: clamp(x, 24, hero.clientWidth - 24), y: clamp(y, 24, hero.clientHeight - 24) };
-    send.then(go);
-  };
-  grip(post, { move: to, nudge: (dx, dy) => to(at.x + dx * 16, at.y + dy * 16) });
+  standing(hero, { shapes: [hero.querySelector('h1')!], blocks: [...hero.querySelectorAll('p')] });
 </script>

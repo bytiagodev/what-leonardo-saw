@@ -1,0 +1,176 @@
+---
+import Drawing from './Drawing.astro';
+import { titleOf } from '../content/parts.js';
+---
+<section class="part" id="car">
+  <div class="prose">
+    <Drawing id="car-closed" sheet="armoured-vehicle" w="52%" alt="Leonardo's drawing of an armoured car like an upturned saucer, with guns all round its rim, throwing up dust.">
+      The car at work, guns all round.
+    </Drawing>
+    <h2>{titleOf('car')}</h2>
+    <p>When Leonardo was about thirty he wrote to the ruler of Milan and offered his services in ten points. Nine of them are about war. In the sixth he promises "covered chariots, safe and unattackable", which would break any body of men, however great. <cite>Notebooks, 1340</cite></p>
+    <p>A few years later he drew one. The shell comes down to the ground like a saucer turned over. Eight men work it, says the note, and the same men turn the car and chase the enemy. They stand inside and turn a crank, and the crank turns the wheels.</p>
+  </div>
+
+  <div class="lab" id="crank">
+    <header>
+      <h3>Turn the crank</h3>
+      <p>Hold the red crank and the men inside turn it. This is the drive as Leonardo drew it, seen from the side, with the front on the right.</p>
+    </header>
+    <div class="stage">
+      <canvas aria-hidden="true"></canvas>
+      <button class="grip" aria-label="Crank. Hold it to turn the wheels."></button>
+    </div>
+    <div class="says">
+      <p><output aria-live="polite">Hold the crank.</output></p>
+      <div class="acts"><button class="act" id="mend" aria-pressed="false">Move the front gear</button></div>
+    </div>
+  </div>
+
+  <div class="prose">
+    <Drawing id="car-open" sheet="armoured-vehicle" w="52%" alt="Leonardo's drawing of the car with its roof off. Two cranks stand between four large pegged wheels, with a small lantern gear against each wheel.">
+      The car with its roof off. The gears sit on the inner side of all four wheels, nearest the crew.
+    </Drawing>
+    <p>Both gears push down on the side of the wheel nearest the crew. For the back wheels that is the front edge, so they roll forwards. For the front wheels it is the back edge, so they roll backwards. The car strains and stays where it is.</p>
+    <p>Move the front gears to the far side of their wheels and it goes. In 2009 a team of engineers built the car for television, made that change, and drove it.</p>
+    <p>He got the other ideas on this page by watching a thing work. This one he could only imagine. One turn of a real crank would have shown him.</p>
+  </div>
+</section>
+
+<style>
+  .stage { --h: clamp(380px, 66vh, 640px); overflow: hidden; }
+  .grip { cursor: pointer; touch-action: manipulation; }
+  .says { min-height: 8em; }
+  @media (max-width: 820px) { .stage { --h: 92vw; } }
+</style>
+
+<script>
+  import { stage } from '../lab/stage.js';
+  import { put } from '../lab/grip.js';
+  import { drive, drawn, mended, TEETH } from '../lab/car.js';
+
+  const INK = '#0d1a22', WHITE = '#f5f9f8', TAU = Math.PI * 2;
+  const lab = document.querySelector<HTMLElement>('#crank')!;
+  const knob = lab.querySelector<HTMLElement>('.grip')!, says = lab.querySelector('output')!, mend = lab.querySelector<HTMLElement>('#mend')!;
+  let held = false, speed = 0, shaft = 0.6, roll = 0, gone = 0, strain = 0, gears: any = drawn, slide = 0, last = 0;
+  const tell = (t: string) => { if (says.textContent !== t) says.textContent = t; };
+
+  const ask = stage(lab.querySelector('canvas')!, (ctx, w, h, now) => {
+    const dt = Math.min(0.05, (now - last) / 1000 || 0.016);
+    last = now;
+    speed += ((held ? 5.2 : 0) - speed) * Math.min(1, dt * 5);
+    const turn = speed * dt, moved = drive(gears, turn), fixed = gears === mended;
+    slide += ((fixed ? 1 : 0) - slide) * Math.min(1, dt * 7);
+    shaft += fixed ? turn : turn * 0.12 * (1 - strain); // against itself the shaft gives a little and stops
+    strain += ((!fixed && held ? 1 : 0) - strain) * Math.min(1, dt * 3);
+    roll += moved;
+    gone += moved;
+    if (held) tell(fixed ? 'Both pairs of wheels push forwards. It goes.' : 'The back wheels push forwards and the front wheels push backwards. It stays where it is.');
+
+    const phone = w <= 820, k = Math.min(h / 4.9, w / (phone ? 7.4 : 8)), ground = h - k * 0.32;
+    const span = w / k + 9, shiver = strain * Math.sin(now / 21) * 0.018;
+    const cx = w / 2 + (((gone + span / 2) % span) - span / 2) * k + shiver * k;
+    const X = (x: number) => cx + x * k, Y = (y: number) => ground - y * k;
+    const line = (p: number[][], close = false) => { ctx.beginPath(); p.forEach(([x, y], i) => (i ? ctx.lineTo(X(x), Y(y)) : ctx.moveTo(X(x), Y(y)))); if (close) ctx.closePath(); };
+    ctx.lineCap = ctx.lineJoin = 'round';
+    ctx.strokeStyle = ctx.fillStyle = INK;
+
+    // the ground, in short strokes
+    ctx.lineWidth = 1.6;
+    ctx.beginPath(); ctx.moveTo(0, ground); ctx.lineTo(w, ground); ctx.stroke();
+    ctx.lineWidth = 0.9;
+    ctx.beginPath();
+    for (let i = 0; i < w / 9; i++) { const x = i * 9 + 4 * Math.sin(i * 5.1), l = 9 + 7 * Math.sin(i * 2.3); ctx.moveTo(x, ground + 3); ctx.lineTo(x + l, ground + 3 + l * 0.8); }
+    ctx.stroke();
+
+    // the shell, cut open: roof, rim and guns
+    ctx.lineWidth = Math.max(2, k * 0.035);
+    line([[-3.45, 1.55], [0, 4.25], [3.45, 1.55]]); ctx.stroke();
+    line([[-3.45, 1.55], [-3.1, 1.02], [-2.95, 0.55]]); ctx.stroke();
+    line([[3.45, 1.55], [3.1, 1.02], [2.95, 0.55]]); ctx.stroke();
+    ctx.lineWidth = 0.9;
+    ctx.beginPath();
+    for (let i = 0; i < 54; i++) {
+      const t = (i + 0.5) / 54, x = 3.45 * t, y = 4.25 - 2.7 * t, l = (0.34 + 0.12 * Math.sin(i * 2.1)) * Math.min(1, 0.4 + t);
+      ctx.moveTo(X(x), Y(y - 0.05)); ctx.lineTo(X(x - l * 0.1), Y(y - 0.05 - l));
+      if (i % 3 === 0) { ctx.moveTo(X(-x), Y(y - 0.05)); ctx.lineTo(X(-x + 0.05), Y(y - 0.05 - l * 0.45)); }
+    }
+    ctx.stroke();
+    for (const s of [-1, 1]) { // a gun through each side
+      ctx.lineWidth = Math.max(1.6, k * 0.028);
+      ctx.strokeRect(Math.min(X(s * 3.02), X(s * 3.85)), Y(1.42), 0.83 * k, 0.2 * k);
+      line([[s * 3.85, 1.47], [s * 3.85, 1.17]]); ctx.stroke();
+    }
+
+    // the wheels
+    const R = 1, at = { rear: -1.72, front: 1.72 };
+    const wheel = (x: number, a: number) => {
+      ctx.lineWidth = Math.max(2, k * 0.04);
+      ctx.beginPath(); ctx.arc(X(x), Y(R), R * k - ctx.lineWidth / 2, 0, TAU); ctx.stroke();
+      ctx.lineWidth = Math.max(1.2, k * 0.02);
+      ctx.beginPath(); ctx.arc(X(x), Y(R), R * 0.74 * k, 0, TAU); ctx.stroke();
+      ctx.beginPath(); ctx.arc(X(x), Y(R), R * 0.17 * k, 0, TAU); ctx.fill();
+      ctx.beginPath();
+      for (let i = 0; i < 8; i++) for (const o of [-0.045, 0.045]) { const b = a + (i / 8) * TAU; ctx.moveTo(X(x) + Math.cos(b + o * 3) * 0.17 * k, Y(R) + Math.sin(b + o * 3) * 0.17 * k); ctx.lineTo(X(x) + Math.cos(b + o) * 0.74 * k, Y(R) + Math.sin(b + o) * 0.74 * k); }
+      ctx.stroke();
+      for (let i = 0; i < TEETH.wheel; i++) { const b = a + (i / TEETH.wheel) * TAU; ctx.beginPath(); ctx.arc(X(x) + Math.cos(b) * 0.86 * k, Y(R) + Math.sin(b) * 0.86 * k, 0.047 * k, 0, TAU); ctx.fill(); }
+    };
+    const twist = strain * 0.05;
+    wheel(at.rear, roll + twist);
+    wheel(at.front, roll - twist);
+
+    // the shaft, its two gears and the crank
+    const rearGear = at.rear + 0.86, frontGear = at.front + (-0.86 + 1.72 * slide), swing = Math.sin(shaft) * 0.5;
+    ctx.lineWidth = Math.max(3, k * 0.07);
+    line([[rearGear - 0.12, R], [-0.24, R], [-0.24, R + swing], [0.24, R + swing], [0.24, R], [frontGear + 0.12, R]]); ctx.stroke();
+    const gear = (x: number) => {
+      const hw = 0.17, hh = 0.3;
+      ctx.fillStyle = '#86aabd';
+      ctx.fillRect(X(x - hw), Y(R + hh), hw * 2 * k, hh * 2 * k);
+      ctx.fillStyle = INK;
+      ctx.lineWidth = Math.max(2, k * 0.035);
+      line([[x - hw, R + hh], [x - hw, R - hh]]); ctx.stroke();
+      line([[x + hw, R + hh], [x + hw, R - hh]]); ctx.stroke();
+      for (let i = 0; i < TEETH.gear; i++) {
+        const a = shaft + (i / TEETH.gear) * TAU;
+        if (Math.cos(a) < 0) continue; // behind
+        const y = R - Math.sin(a) * hh;
+        ctx.lineWidth = Math.max(1.4, k * 0.035 * (0.4 + Math.cos(a) * 0.6));
+        line([[x - hw, y], [x + hw, y]]); ctx.stroke();
+      }
+    };
+    gear(rearGear);
+    gear(frontGear);
+
+    // which way each wheel is pushed
+    const show = Math.min(1, speed / 3);
+    if (show > 0.02) for (const [x, side] of [[at.rear, gears.rear], [at.front, gears.front]]) {
+      ctx.globalAlpha = show;
+      ctx.strokeStyle = ctx.fillStyle = WHITE;
+      ctx.lineWidth = Math.max(4, k * 0.075);
+      const r = R * 1.2 * k, a = -Math.PI / 2, d = 0.62 * side;
+      ctx.beginPath(); ctx.arc(X(x), Y(R), r, a - d, a + d, d < 0); ctx.stroke();
+      const e = a + d, ex = X(x) + Math.cos(e) * r, ey = Y(R) + Math.sin(e) * r, tx = -Math.sin(e) * side, ty = Math.cos(e) * side, z = k * 0.2;
+      ctx.beginPath(); ctx.moveTo(ex + tx * z, ey + ty * z); ctx.lineTo(ex + ty * z * 0.75, ey - tx * z * 0.75); ctx.lineTo(ex - ty * z * 0.75, ey + tx * z * 0.75); ctx.fill();
+      ctx.globalAlpha = 1;
+      ctx.strokeStyle = ctx.fillStyle = INK;
+    }
+
+    put(knob, Math.min(w - 24, Math.max(24, X(0))), Y(R + swing));
+    return held || speed > 0.03 || strain > 0.01 || Math.abs(slide - (fixed ? 1 : 0)) > 0.005;
+  });
+
+  const hold = (on: boolean) => { if (held === on) return; held = on; knob.classList.toggle('held', on); last = performance.now(); ask(); };
+  knob.addEventListener('pointerdown', (e) => { knob.setPointerCapture(e.pointerId); hold(true); });
+  for (const end of ['pointerup', 'pointercancel', 'blur', 'keyup']) knob.addEventListener(end, () => hold(false));
+  knob.addEventListener('contextmenu', (e) => e.preventDefault());
+  knob.addEventListener('keydown', (e) => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); hold(true); } });
+  mend.addEventListener('click', () => {
+    gears = gears === drawn ? mended : drawn;
+    mend.textContent = gears === mended ? 'Put it back as he drew it' : 'Move the front gear';
+    mend.setAttribute('aria-pressed', String(gears === mended));
+    tell(gears === mended ? 'The front gear now bears on the far side of its wheel. Hold the crank.' : 'Both gears bear on the side nearest the crew. Hold the crank.');
+    last = performance.now();
+    ask();
+  });
+</script>
