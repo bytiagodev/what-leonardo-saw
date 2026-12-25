@@ -1,4 +1,5 @@
 ---
+import { at } from '../content/at.js';
 import Page from '../layouts/Page.astro';
 import Sheet from '../components/Sheet.astro';
 import sources from '../content/sources.json';
@@ -8,7 +9,7 @@ const commons = (f) => 'https://commons.wikimedia.org/wiki/File:' + encodeURICom
 ---
 <Page cls="sources" title="Sources and pictures: What Leonardo Saw" description="Where every fact, quotation and picture on What Leonardo Saw comes from.">
   <h1>Sources and pictures</h1>
-  <p class="back"><a href="/">Back to What Leonardo Saw</a></p>
+  <p class="back"><a href={at('/')}>Back to What Leonardo Saw</a></p>
 
   <h2>His words</h2>
   <p>Every quotation is from <a href="https://www.gutenberg.org/ebooks/5000">The Notebooks of Leonardo da Vinci</a>, translated by Jean Paul Richter and published in 1883. The number beside a quotation is Richter's paragraph. The last line is number 1365. The measures of the body are number 343.</p>
@@ -34,7 +35,7 @@ const commons = (f) => 'https://commons.wikimedia.org/wiki/File:' + encodeURICom
   <p>All are by Leonardo and out of copyright. The scans come from Wikimedia Commons, where they are marked public domain. For the drawings on the page, a program removed the paper and kept the ink. Nothing was redrawn.</p>
   <ul class="pics">
     {Object.entries(pictures).map(([id, p]) => (
-      <li><a href={`/sheets/${id}.jpg`} data-sheet={p.of}><img src={`/sheets/${id}.jpg`} alt="" loading="lazy" /></a><p><b>{p.title}.</b> {p.holder}. <a href={commons(p.file)}>The scan</a></p></li>
+      <li><a href={at(`/sheets/${id}.jpg`)} data-sheet={p.of}><img src={at(`/sheets/${id}.jpg`)} alt="" loading="lazy" /></a><p><b>{p.title}.</b> {p.holder}. <a href={commons(p.file)}>The scan</a></p></li>
     ))}
   </ul>
 

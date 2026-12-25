@@ -1,4 +1,5 @@
 ---
+import { at } from '../content/at.js';
 import Drawing from './Drawing.astro';
 import { titleOf } from '../content/parts.js';
 ---
@@ -22,7 +23,7 @@ import { titleOf } from '../content/parts.js';
     <p class="read"><output class="wide" aria-live="polite"></output><span class="hits"></span></p>
     <div class="stage">
       <canvas aria-hidden="true"></canvas>
-      <img class="diver" src="/ink/diver-182.webp" width="130" height="205" alt="" />
+      <img class="diver" src={at('/ink/diver-182.webp')} width="130" height="205" alt="" />
       <button class="grip" role="slider" aria-label="Width of the tent in braccia" aria-valuemin="3" aria-valuemax="16" aria-valuenow="5"></button>
     </div>
     </div>

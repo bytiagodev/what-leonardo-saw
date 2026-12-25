@@ -1,4 +1,5 @@
 ---
+import { at } from '../content/at.js';
 import ink from '../content/ink.json';
 import pictures from '../content/pictures.json';
 import { titleOf } from '../content/parts.js';
@@ -17,7 +18,7 @@ const man = ink.man, line = ink.line;
     </header>
     <div class="stage">
       <div class="man">
-        <img src="/ink/man-1700.webp" srcset={man.widths.map((x) => `/ink/man-${x}.webp ${x}w`).join(', ')} sizes="(max-width: 820px) 92vw, 900px" width={man.width} height={man.height} loading="lazy" alt="Leonardo's drawing of a man with arms and legs outstretched in a circle and a square." />
+        <img src={at('/ink/man-1700.webp')} srcset={man.widths.map((x) => at(`/ink/man-${x}.webp`) + ` ${x}w`).join(', ')} sizes="(max-width: 820px) 92vw, 900px" width={man.width} height={man.height} loading="lazy" alt="Leonardo's drawing of a man with arms and legs outstretched in a circle and a square." />
         <span class="tag span" data-part="1">Arms</span>
         <span class="tag head" data-part="0.125">Head</span>
         <span class="tag chest" data-part="0.25">Shoulders</span>
@@ -27,13 +28,13 @@ const man = ink.man, line = ink.line;
       <p class="tall"><output aria-live="polite"></output></p>
       <button class="grip" role="slider" aria-orientation="vertical" aria-label="Your height in centimetres" aria-valuemin="120" aria-valuemax="210" aria-valuenow="170"></button>
     </div>
-    <p class="credit"><a href="/sheets/vitruvian-man.jpg" data-sheet={pictures['vitruvian-man'].of}>See the whole sheet</a></p>
+    <p class="credit"><a href={at('/sheets/vitruvian-man.jpg')} data-sheet={pictures['vitruvian-man'].of}>See the whole sheet</a></p>
   </div>
 
   <div class="prose">
     <p>Now stand against a door, stretch out your arms and get someone to mark the tips of your fingers. In 2020 researchers tried Leonardo's sums on body scans of 63,000 young American airmen. Every measure but two came within a tenth of his. One of the two was the arms: a fifth out. Take a tape and see who is right about you.</p>
     <p>His version of the rule is on the sheet, in his own hand, under the man's feet:</p>
-    <div class="hand-line"><img src="/ink/line-966.webp" width={line.width} height={line.height} alt="A line of Leonardo's mirror writing: Tanto apre l'omo ne le braccia quanto è la sua altezza." loading="lazy" /></div>
+    <div class="hand-line"><img src={at('/ink/line-966.webp')} width={line.width} height={line.height} alt="A line of Leonardo's mirror writing: Tanto apre l'omo ne le braccia quanto è la sua altezza." loading="lazy" /></div>
     <div class="acts"><button class="act" id="turn" aria-pressed="false">Hold it to a mirror</button></div>
     <p class="after"><i lang="it">Tanto apre l'omo ne le braccia quanto è la sua altezza.</i> A man opens his arms as wide as he is tall.</p>
   </div>

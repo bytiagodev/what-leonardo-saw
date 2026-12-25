@@ -1,6 +1,9 @@
 ---
+import { at } from '../content/at.js';
 import '../styles/page.css';
 import { parts } from '../content/parts.js';
+const face = (file, style) => `@font-face{font-family:Ysabeau;src:url(${at(`/fonts/ysabeau-latin-wght-${file}.woff2`)}) format('woff2');font-weight:1 1000;font-style:${style};font-display:swap}`;
+const files = `${face('normal', 'normal')}${face('italic', 'italic')}:root{--paper:url(${at('/ink/grain.webp')})}`;
 const { title, cls = '', description, home = false } = Astro.props;
 ---
 <!doctype html>
@@ -14,10 +17,13 @@ const { title, cls = '', description, home = false } = Astro.props;
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
-    <link rel="icon" href="/icon-48.png" sizes="48x48" type="image/png" />
-    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="preload" href="/fonts/ysabeau-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <meta property="og:image" content={new URL(at('/social.jpg'), Astro.site)} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href={at('/icon-48.png')} sizes="48x48" type="image/png" />
+    <link rel="icon" href={at('/icon.svg')} type="image/svg+xml" />
+    <link rel="apple-touch-icon" href={at('/apple-touch-icon.png')} />
+    <link rel="preload" href={at('/fonts/ysabeau-latin-wght-normal.woff2')} as="font" type="font/woff2" crossorigin />
+    <style is:inline set:html={files}></style>
     <noscript><style>.grip, .acts, .slide, .stage { display: none !important; } .nojs-only { display: block; }</style></noscript>
   </head>
   <body>
@@ -26,8 +32,8 @@ const { title, cls = '', description, home = false } = Astro.props;
     <nav id="contents" class="contents" popover aria-label="Contents">
       <button popovertarget="contents" popovertargetaction="hide">Close</button>
       <ol>
-        {parts.map((p) => <li><a href={`${home ? '' : '/'}#${p.id}`}>{p.title}</a></li>)}
-        <li><a href="/sources">Sources and pictures</a></li>
+        {parts.map((p) => <li><a href={`${home ? '' : at('/')}#${p.id}`}>{p.title}</a></li>)}
+        <li><a href={at('/sources/')}>Sources and pictures</a></li>
       </ol>
     </nav>
     <main id="main" class={cls}><slot /></main>
