@@ -141,14 +141,18 @@ export class Heart {
   }
 
   set(m) {
-    if ('squeeze' in m) { this.alone = false; this.valve.held = m.squeeze; this.clock = 0; }
+    if (!('squeeze' in m)) return;
+    if (this.alone) this.valve.squeeze(false); // so that the first press counts as a new one, even in mid-beat
+    this.alone = false;
+    this.valve.squeeze(m.squeeze);
+    this.clock = 0;
   }
 
   tick(n) {
     const { valve } = this;
     this.clock += n;
     if (!this.alone && !valve.held && this.clock > 14000) { this.alone = true; this.clock = 0; }
-    if (this.alone) valve.held = this.clock % 5600 < 1900;
+    if (this.alone) valve.squeeze(this.clock % 5600 < 1900);
     valve.step(n);
     const v = [0, 0], { flow, nx, ny } = valve;
     for (const s of this.seeds) {
