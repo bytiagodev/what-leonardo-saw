@@ -9,7 +9,7 @@ import { titleOf } from '../content/parts.js';
     </Drawing>
     <h2>{titleOf('trees')}</h2>
     <p>A river divides into channels. A vessel divides into smaller vessels, a trunk into boughs and twigs. Leonardo drew all three, and saw one plan in them. In each, what flows in at the bottom has to come out at the top.</p>
-    <p>So he looked for the sum:</p>
+    <p>So he compared the branches with the trunk:</p>
     <blockquote>All the branches of a tree at every stage of its height when put together are equal in thickness to the trunk below them. <cite>Notebooks, 394</cite></blockquote>
     <p>Saw through every branch at the same distance from the root, tie the cut ends in a bundle, and the bundle is as thick as the trunk. He says the same of rivers: all the channels, put together, equal the main stream.</p>
   </div>
@@ -26,7 +26,7 @@ import { titleOf } from '../content/parts.js';
     <div class="says">
       <p><output aria-live="polite"></output></p>
       <div class="acts">
-        <label class="slide">Wood left after each fork <input type="range" min="0.7" max="1.3" step="0.01" value="1" /></label>
+        <label class="slide"><span>Wood in the branches after each fork: <b data-share>100%</b></span> <input type="range" min="0.7" max="1.3" step="0.01" value="1" /></label>
         <button class="act" data-again>Grow another</button>
         <button class="act" data-rule hidden>Back to the rule</button>
       </div>
@@ -34,8 +34,8 @@ import { titleOf } from '../content/parts.js';
   </div>
 
   <div class="prose">
-    <p>This tree was grown by his rule, so the disc is always full. Break the rule with the slider and look at what grows: a pole with a whisk on top, or a thin stem under boughs it could never carry.</p>
-    <p>Real trees come close to the rule, and many break it. In 2011 the physicist Christophe Eloy showed why they come close. Take a tree in which the wind strains every branch equally, twig and trunk alike. Work out how thick each branch must be, and you arrive at Leonardo's rule.</p>
+    <p>This tree was grown by his rule, so the disc is always full. Break the rule with the slider and look at what grows: a thick trunk with twigs too thin for it, or a thin stem under boughs it could never carry.</p>
+    <p>Real trees come close to the rule, but many break it. In 2011 the physicist Christophe Eloy showed why they come close. Take a tree in which the wind strains every branch equally, twig and trunk alike. Work out how thick each branch must be, and you arrive at Leonardo's rule.</p>
   </div>
 </section>
 
@@ -54,7 +54,7 @@ import { titleOf } from '../content/parts.js';
   const INK = '#0d1a22', WHITE = '#f5f9f8', RED = '#9f1f16';
   const lab = document.querySelector<HTMLElement>('#saw')!;
   const ring = lab.querySelector<HTMLElement>('.grip')!, says = lab.querySelector('output')!;
-  const slide = lab.querySelector('input')!, rule = lab.querySelector<HTMLElement>('[data-rule]')!;
+  const slide = lab.querySelector('input')!, rule = lab.querySelector<HTMLElement>('[data-rule]')!, shown = lab.querySelector<HTMLElement>('[data-share]')!;
   // Skip the squat ones: they waste the height of the screen.
   const next = () => { let t; do t = grow(++seed); while ((t.right - t.left) / t.top > 1.02); return t; };
   let seed = 11, tree = next(), share = 1, at = 0.66, born = 0, seen = calm;
@@ -118,7 +118,7 @@ import { titleOf } from '../content/parts.js';
     ctx.stroke();
 
     const n = ends.length, parts = Math.round(sum * 100);
-    const text = `${n === 1 ? 'One branch' : `${n} branches`} cut. For every 100 parts of wood in the trunk, ${n === 1 ? 'it has' : 'they have'} ${parts}.`;
+    const text = `${n === 1 ? 'One branch cut. It has' : `${n} branches cut. Together they have`} ${parts}% of the trunk's wood.`;
     if (says.textContent !== text) says.textContent = text;
     ring.setAttribute('aria-valuenow', String(Math.round(at * 100)));
     ring.setAttribute('aria-valuetext', text);
@@ -140,7 +140,7 @@ import { titleOf } from '../content/parts.js';
     nudge(dx, dy) { at = clamp(at + (dx - dy) * 0.03, 0, 0.999); ask(); },
     ends(top) { at = top ? 0.999 : 0; ask(); },
   });
-  const setShare = (v: number) => { share = v; slide.value = String(v); slide.setAttribute('aria-valuetext', `${Math.round(v * 100)} parts of every 100`); rule.hidden = v === 1; ask(); };
+  const setShare = (v: number) => { share = v; slide.value = String(v); shown.textContent = `${Math.round(v * 100)}%`; slide.setAttribute('aria-valuetext', shown.textContent); rule.hidden = v === 1; ask(); };
   slide.addEventListener('input', () => setShare(Math.abs(+slide.value - 1) < 0.015 ? 1 : +slide.value));
   rule.addEventListener('click', () => { setShare(1); slide.focus(); });
   lab.querySelector('[data-again]')!.addEventListener('click', () => { tree = next(); born = 0; ask(); });
