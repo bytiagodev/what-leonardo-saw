@@ -33,7 +33,7 @@ import { titleOf } from '../content/parts.js';
 
 <style>
   .stage { --h: clamp(400px, 50vw, 800px); overflow: hidden; }
-  .grip { width: 76px; height: 76px; margin: -38px 0 0 -38px; left: 9%; top: 50%; cursor: pointer; touch-action: manipulation; }
+  .grip { width: 76px; height: 76px; margin: -38px 0 0 -38px; left: 9%; top: 50%; cursor: pointer; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
   .grip:global(.held) { --dot: 25px !important; }
   @media (max-width: 820px) { .stage { --h: 150vw; } .grip { left: 50%; top: 91%; } }
 </style>

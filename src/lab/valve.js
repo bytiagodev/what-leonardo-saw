@@ -9,7 +9,9 @@ export const LEAF = 17; // their length
 export const DEEPEST = 18; // how far the wall can stand back behind them
 
 const DAMP = 0.985, GAIN = 0.0042; // how heavy the flaps are, and how hard the pressure pushes them
-const FULL = 130; // how much one squeeze can send
+const PUSH = 0.085, DRAW = -0.03; // how fast the heart sends blood out, and draws it back
+const REST = 0.97; // the pressure in a resting heart, a little under the vessel's, so that the flaps stay shut
+const LEAST = 420; // steps that the shortest squeeze lasts: enough to open the flaps
 
 export class Valve {
   constructor({ depth = 11 } = {}) {
@@ -21,8 +23,8 @@ export class Valve {
     this.open = 0; // 0 shut, 1 flat against the stream
     this.speed = 0;
     this.held = false; // is the heart being squeezed?
-    this.left = FULL;
-    this.after = 0;
+    this.due = 0; // steps still owed to a short squeeze
+    this.inside = 1; // the pressure in the heart, smoothed
     this.flow.inflow = () => this.drive;
     this.drive = 0;
     this.set();
@@ -61,18 +63,23 @@ export class Valve {
     this.setAt = this.open;
   }
 
-  // While it is squeezed the heart pushes, until it is empty. Let go, and it draws back a little.
+  squeeze(on) {
+    if (on && !this.held) this.due = LEAST;
+    this.held = on;
+  }
+
+  // While it is squeezed the heart pushes. Let go, and it draws back until the flaps are shut. Then it
+  // settles at its resting pressure: if it went on drawing, the vacuum would hold the flaps shut against
+  // the next squeeze.
   pump() {
-    let want = 0;
-    if (this.held && this.left > 0) {
-      want = 0.085;
-      this.left -= this.drive;
-      this.after = 1500;
-    } else if (this.after > 0) {
-      want = -0.03;
-      this.after--;
-    } else this.left = Math.min(FULL, this.left + 0.09);
-    this.drive += (want - this.drive) * 0.0035;
+    const { flow, nx, cy } = this;
+    this.inside += (flow.rho[Math.round(cy) * nx + 12] - this.inside) * 0.02;
+    let want, haste;
+    if (this.held || this.due > 0) { want = PUSH; haste = 0.0035; }
+    else if (this.open > 0.05 || this.drive > -DRAW) { want = DRAW; haste = 0.01; }
+    else { want = Math.max(DRAW, Math.min(-DRAW, (REST - this.inside) * 0.1)); haste = 0.015; }
+    if (this.due > 0) this.due--;
+    this.drive += (want - this.drive) * haste;
   }
 
   pressure() {

@@ -27,11 +27,42 @@ test('the flaps open when the heart squeezes and shut when it lets go', () => {
     for (let i = 0; i < 1900; i++) { v.step(); widest = Math.max(widest, v.open); }
     v.held = false;
     let shut = false;
-    for (let i = 0; i < 3700; i++) { v.step(); if (v.open < 0.05) shut = true; }
+    for (let i = 0; i < 3700; i++) { v.step(); if (widest > 0.5 && v.open < 0.05) shut = true; }
     assert.ok(widest > 0.9, `opens: ${widest}`);
     assert.ok(shut && v.open < 0.05, `shuts and stays shut: ${v.open}`);
   }
 });
+
+// Steps held, steps at rest, and how many times over. A fast machine takes 1800 steps a second, a slow one 480.
+for (const [name, hold, rest, beats] of [
+  ['quick presses', 540, 540, 8],
+  ['taps', 60, 1200, 5],
+  ['presses with a short rest', 1080, 900, 5],
+  ['long holds', 9000, 900, 2],
+]) {
+  test(`every squeeze opens the flaps, and they stay open until it ends: ${name}`, () => {
+    const v = new Valve();
+    for (let beat = 1; beat <= beats; beat++) {
+      let widest = 0, least = 1, shut = false;
+      v.squeeze(true);
+      for (let i = 0; i < hold; i++) {
+        v.step();
+        widest = Math.max(widest, v.open);
+        if (i > 700) least = Math.min(least, v.open);
+      }
+      v.squeeze(false);
+      for (let i = 0; i < rest; i++) {
+        v.step();
+        widest = Math.max(widest, v.open);
+        if (widest > 0.5 && v.open < 0.05) shut = true;
+        else if (shut) assert.ok(v.open < 0.2, `beat ${beat} opens again by itself: ${v.open}`);
+      }
+      assert.ok(widest > 0.5, `beat ${beat} opens: ${widest}`);
+      assert.ok(least > 0.3, `beat ${beat} stays open while held: ${least}`);
+      assert.ok(shut, `beat ${beat} shuts`);
+    }
+  });
+}
 
 test('the flow turns back in the bulge while the heart squeezes', () => {
   const v = new Valve();
