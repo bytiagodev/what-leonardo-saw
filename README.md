@@ -2,7 +2,7 @@
   <img src="assets/banner.webp" alt="The words What Leonardo Saw standing in a stream, with threads of water curling off the letters and round a red post" width="100%" />
 </p>
 
-<p align="center"><a href="https://bytiagodev.github.io/what-leonardo-saw/"><strong>Step into the stream</strong></a></p>
+<p align="center"><a href="https://bytiagodev.github.io/what-leonardo-saw/"><strong>Open the site</strong></a></p>
 
 ---
 
@@ -26,7 +26,7 @@ Anything red can be moved or pressed.
 
 The stream, the heart and the air under the parachute are a fluid simulation running in your browser, with no video and no recorded motion. The title stands in the stream as a solid object, so the water has to go round the letters. Nothing tells the heart valve when to shut: the flaps swing on the pressure of the water around them.
 
-The simulation is a flat slice, and the page says what that leaves out. The valve shows the curl Leonardo drew and it shows the flaps closing. It cannot show how much the one helps the other.
+The simulation is a flat slice, and the page says what that leaves out. The valve shows the curl Leonardo drew and it shows the flaps closing. It cannot show how much the curl helps to shut them.
 
 ## The drawings are his
 
